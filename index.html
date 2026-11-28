@@ -1325,6 +1325,26 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
           <div class="err" id="loginErr"></div>
           <button class="btn primary block" id="btnLogin" type="submit">登 录</button>
         </form>
+        <p class="foot" id="smsLoginGoWrap">
+          <a href="#" id="smsLoginGo" style="color:var(--red);font-size:12.5px;text-decoration:underline">
+            手机号验证码登录</a>
+        </p>
+        <form id="smsLoginForm" novalidate hidden>
+          <label class="field"><span>手机号</span>
+            <input class="input" id="smsLoginPhone" type="tel" maxlength="11" inputmode="numeric"
+              placeholder="11 位手机号"></label>
+          <div style="margin:-4px 0 12px">
+            <button class="btn ghost sm" id="smsLoginSend" type="button">获取验证码</button>
+            <span class="hint" style="font-size:12px;margin-left:8px">3 小时内最多 3 次</span>
+          </div>
+          <label class="field"><span>验证码（6 位）</span>
+            <input class="input" id="smsLoginCode" type="text" maxlength="6" inputmode="numeric"
+              autocomplete="one-time-code" placeholder="6 位短信验证码"></label>
+          <div class="err" id="smsLoginErr"></div>
+          <button class="btn primary block" id="smsLoginBtn" type="button">登 录</button>
+          <p class="foot"><a href="#" id="smsLoginBack"
+            style="color:var(--red);font-size:12.5px;text-decoration:underline">账号密码登录</a></p>
+        </form>
         <p class="foot">账号由班级管理员统一发放</p>
       </div>
     </div>
@@ -1877,6 +1897,21 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
 
     <!-- 安全：异地登录 -->
     <section id="tab-security" hidden>
+      <div class="card" style="padding:16px;margin-bottom:16px">
+        <div class="panel-head" style="margin:0 0 10px">
+          <div><h3 style="font-size:15px">短信验证码设置</h3>
+            <div class="hint">Spug 推送模板编码：绑定手机号时给同学发 6 位验证码</div></div>
+        </div>
+        <div id="smsTplStat" class="hint" style="margin-bottom:10px">加载中…</div>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <label class="field" style="flex:1;min-width:200px;margin-bottom:0">
+            <span>Spug 推送模板编码</span>
+            <input class="input" id="smsTplCode" type="text" autocomplete="off"
+              placeholder="例如：SMS_123456">
+          </label>
+          <button class="btn primary sm" id="smsTplSave" type="button" style="height:38px">保存</button>
+        </div>
+      </div>
       <div class="panel-head">
         <div><h2>异地登录</h2>
           <div class="hint">同一账号短时间内跨地登录会记在这里（位移 ≥300 米且速度 &gt;100m/s）</div></div>
@@ -3202,6 +3237,8 @@ window.__supaReady = new Promise(function (resolve) {
     showActions(false);
     /* 登录页藏起来时公告条量不到宽度，显示出来后重画一次，短公告才不会做成两份滚动 */
     renderLoginNotice(S.boot && S.boot.login_notice);
+    /* 从短信登录状态退出/过期回来，先切回账号密码表单 */
+    if ($('smsLoginForm')) switchSmsLogin(false);
     setTimeout(function () { var u = $('username'); if (u) u.focus(); }, 150);
   }
 
@@ -3233,6 +3270,79 @@ window.__supaReady = new Promise(function (resolve) {
         return;
       }
       err.textContent = e.message;
+    });
+  }
+
+  /* ---------- 登录页：手机号验证码登录 ---------- */
+  function setSmsLoginErr(msg) {
+    var e1 = $('loginErr');
+    if (e1) e1.textContent = msg || '';
+    var e2 = $('smsLoginErr');
+    if (e2) e2.textContent = msg || '';
+  }
+  function switchSmsLogin(on) {
+    var lf = $('loginForm');
+    var sf = $('smsLoginForm');
+    if (!lf || !sf) return;
+    lf.hidden = !!on;
+    sf.hidden = !on;
+    var wrap = $('smsLoginGoWrap');
+    if (wrap) wrap.hidden = !!on;
+    var sub = document.querySelector('#loginView .login-card .sub');
+    if (sub) sub.textContent = on ? '请输入手机号和短信验证码' : '请输入登录名和密码';
+    setSmsLoginErr('');
+    try { clearSmsTimer(); } catch (e) {}
+    setTimeout(function () {
+      var f = on ? $('smsLoginPhone') : $('username');
+      if (f) f.focus();
+    }, 120);
+  }
+  function smsLoginPhoneVal() {
+    var el = $('smsLoginPhone');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function smsLoginCodeVal() {
+    var el = $('smsLoginCode');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function doSmsLoginSend() {
+    var b = this;
+    var pv = smsLoginPhoneVal();
+    if (!/^1[3-9][0-9]{9}$/.test(pv)) return setSmsLoginErr('手机号格式不对，请输入 11 位手机号');
+    setSmsLoginErr('');
+    busy(b, true, '发送中…');
+    api('api_sms_login_send', { p_phone: pv }).then(function (r) {
+      busy(b, false);
+      var can = (r && r.left != null) ? Number(r.left) : null;
+      if (can === 0) toast('验证码已发送，3 小时内次数已用完', 'ok', 3600);
+      else if (can != null && isFinite(can)) toast('验证码已发送，3 小时内还能发 ' + can + ' 次', 'ok', 3600);
+      else toast('验证码已发送', 'ok');
+      startSmsCountdown(b);
+    }, function (e) {
+      busy(b, false);
+      setSmsLoginErr((e && e.message) || '发送失败');
+    });
+  }
+  function doSmsLogin() {
+    var btn = $('smsLoginBtn');
+    var pv = smsLoginPhoneVal();
+    var code = smsLoginCodeVal();
+    if (!/^1[3-9][0-9]{9}$/.test(pv)) return setSmsLoginErr('手机号格式不对，请输入 11 位手机号');
+    if (!/^[0-9]{6}$/.test(code)) return setSmsLoginErr('请输入 6 位短信验证码');
+    setSmsLoginErr('');
+    busy(btn, true, '登 录');
+    api('api_sms_login_verify', { p_phone: pv, p_code: code }).then(function (r) {
+      busy(btn, false);
+      saveSession(r.token, r.profile);
+      S.token = r.token;
+      var pw = $('password');
+      if (pw) pw.value = '';
+      switchSmsLogin(false);
+      enter(r.profile);
+    }, function (e) {
+      busy(btn, false);
+      if (e.data && e.data.banned) { showBanNotice(e.data); return; }
+      setSmsLoginErr((e && e.message) || '登录失败');
     });
   }
 
@@ -3472,6 +3582,7 @@ window.__supaReady = new Promise(function (resolve) {
     var afterNoticeFinal = function () {
       afterNotice();
       setTimeout(maybeAskProfile, 700);
+      setTimeout(function () { phonePromptTries = 0; maybeAskPhoneBind(); }, 6500);
     };
 
     var afterLogin = function () {
@@ -4638,7 +4749,7 @@ window.__supaReady = new Promise(function (resolve) {
     return '<div class="news-item" data-post="' + esc(p.id) + '">' +
       '<div class="fb-head">' +
         (p.cat_name ? '<span class="badge gold" style="height:18px;font-size:11px">' + esc(p.cat_name) + '</span>' : '') +
-        '<img class="fb-avatar" src="' + esc(avatarUrlOf({ avatar_url: p.author_avatar })) + '" alt="" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
+        '<img class="fb-avatar" src="' + esc(avatarSrcFor(p.author_avatar)) + '" alt="" data-av="' + esc(p.author_avatar || '') + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
         '<span class="who" data-uid="' + esc(p.user_id || '') + '" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted">' + esc(p.author) + '</span>' +
         (p.author_role === 'vip' ? '<span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '') +
         statusTag(p.author_banned, p.author_banned_forever, p.author_muted, p.author_muted_forever) +
@@ -4749,6 +4860,8 @@ window.__supaReady = new Promise(function (resolve) {
           (r.muted ? '你被禁言了' : '今天还能发 ' + left + ' 条') + '</div>' +
       '</div>';
 
+    items.forEach(function (x) { cacheRemoteImage(x.author_avatar); });
+    hydrateAvatars(body);
     markForumRead(items);
 
     body.querySelector('.seg').addEventListener('click', function (e) {
@@ -5214,6 +5327,7 @@ window.__supaReady = new Promise(function (resolve) {
           snapBusy = true;
           snapRestored[key0] = true;
           b.innerHTML = snapTipHtml() + rec.html;
+          hydrateAvatars(b);
           snapBusy = false;
           return;
         }
@@ -5235,6 +5349,11 @@ window.__supaReady = new Promise(function (resolve) {
         var clone = el.cloneNode(true);
         Array.prototype.forEach.call(clone.querySelectorAll('.cache-slot'), function (x) {
           if (x.parentNode) x.parentNode.removeChild(x);
+        });
+        /* 头像只存 URL，不把 base64 塞进快照 */
+        Array.prototype.forEach.call(clone.querySelectorAll('img[data-av]'), function (im) {
+          var u = im.getAttribute('data-av');
+          if (u) im.src = u;
         });
         var html = clone.innerHTML;
         if (html.length < 200) return;
@@ -5264,6 +5383,60 @@ window.__supaReady = new Promise(function (resolve) {
   /* ================= 图片：发帖 / 头像共用 ================= */
   var AVATAR_DEFAULT = './avatar_default.png';
   var uploadSeq = 0;
+
+  /* ---------- 头像缓存：论坛里别人的头像也存本地，离线/秒开也能显示 ---------- */
+  var IMG_CACHE_PREFIX = 'xbh_img_1_';
+  var IMG_CACHE_MAX = 120;
+  function imgHash(t) {
+    var h = 5381;
+    t = String(t || '');
+    for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+    return Math.abs(h).toString(36);
+  }
+  function imgCacheGet(u) {
+    try {
+      var o = JSON.parse(localStorage.getItem(IMG_CACHE_PREFIX + imgHash(u)) || 'null');
+      return (o && o.u === u && o.d) ? o.d : '';
+    } catch (e) { return ''; }
+  }
+  function imgCachePut(u, d) {
+    if (!u || !d) return;
+    try {
+      localStorage.setItem(IMG_CACHE_PREFIX + imgHash(u), JSON.stringify({ u: u, d: d, t: Date.now() }));
+      var arr = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(IMG_CACHE_PREFIX) === 0) {
+          var o = null;
+          try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+          arr.push({ k: k, t: (o && o.t) || 0 });
+        }
+      }
+      if (arr.length > IMG_CACHE_MAX) {
+        arr.sort(function (a, b) { return a.t - b.t; });
+        arr.slice(0, arr.length - IMG_CACHE_MAX).forEach(function (x) { localStorage.removeItem(x.k); });
+      }
+    } catch (e) {}
+  }
+  function avatarSrcFor(u) { return u ? (imgCacheGet(u) || u) : AVATAR_DEFAULT; }
+  function cacheRemoteImage(u) {
+    if (!u || u.indexOf('http') !== 0 || imgCacheGet(u)) return;
+    try {
+      fetch(u, { mode: 'cors' }).then(function (r) { return r.blob(); }).then(function (b) {
+        var fr = new FileReader();
+        fr.onload = function () { imgCachePut(u, fr.result); };
+        fr.readAsDataURL(b);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function hydrateAvatars(root) {
+    if (!root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll('img[data-av]'), function (im) {
+      var u = im.getAttribute('data-av');
+      var c = u ? imgCacheGet(u) : '';
+      if (c) im.src = c;
+    });
+  }
 
   /* 上传到 Supabase Storage 的 media 桶：路径唯一，扩展名按 file.type 推
      cb(err, publicUrl)；prefix 是目录，baseName 可指定文件名（不带扩展名） */
@@ -6818,7 +6991,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'member') loadMemberAdmin();
     if (name === 'coupon') loadCouponAdmin();
     if (name === 'orders') loadOrderAdmin();
-    if (name === 'security') loadGeoAdmin();
+    if (name === 'security') { loadGeoAdmin(); loadSmsAdmin(); }
     if (name === 'reports') loadReportAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
@@ -7217,7 +7390,7 @@ window.__supaReady = new Promise(function (resolve) {
         ? '<div class="pf-bg" style="background-image:url(' + "'" + esc(u.bg_url) + "'" + ')"></div>'
         : '') +
       '<div class="pf-row">' +
-        '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
+        '<img class="pf-avatar" src="' + esc(avatarSrcFor(u.avatar_url)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-av="' + esc(u.avatar_url || '') + '" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
         '<div class="pf-main">' +
           '<div class="pf-val" style="font-size:16px;font-weight:700">' + esc(u.name) + vip +
             ' ' + statusTag(u.banned, u.banned_forever, u.muted, u.muted_forever) + '</div>' +
@@ -7239,6 +7412,28 @@ window.__supaReady = new Promise(function (resolve) {
   /* ================= 新用户：完善资料提示 ================= */
   /* 性别 / 生日 / 签名三项全空才弹；关掉一次之后这个账号不再弹 */
   var askProfileTries = 0;
+
+  /* 登录后提醒绑定手机号：每次登录都提醒，绑过就不再弹 */
+  var phonePromptTries = 0;
+  function maybeAskPhoneBind() {
+    var me = S.me || {};
+    if (!me.id) return;
+    if (me.phone) return;
+    if (me.role === 'admin' || me.role === 'staff') return;
+    if (modalEl) {
+      if (phonePromptTries++ < 8) setTimeout(maybeAskPhoneBind, 1200);
+      return;
+    }
+    var m = modal('绑定手机号',
+      '<p style="font-size:14px;line-height:1.9;color:var(--ink2)">' +
+        '绑定后可以用手机号验证码登录，也方便找回账号。' +
+      '</p>' +
+      '<p class="hint" style="margin-top:8px">在「我的 → 账号安全」里随时可以绑定或更换。</p>',
+      '<button class="btn ghost" type="button" data-close>稍后再说</button>' +
+      '<button class="btn primary" id="phoneBindGo" type="button">去绑定</button>', 420);
+    var go = m.querySelector('#phoneBindGo');
+    if (go) go.onclick = function () { closeModal(); openSecurityPage(); };
+  }
 
   function maybeAskProfile() {
     var me = S.me || {};
@@ -7394,7 +7589,7 @@ window.__supaReady = new Promise(function (resolve) {
             '</div></div>' +
 
             '<div class="pf-row">' +
-              '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
+              '<img class="pf-avatar" src="' + esc(avatarSrcFor(u.avatar_url)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-av="' + esc(u.avatar_url || '') + '" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
               '<div class="pf-main">' +
                 '<div class="pf-label">头像</div>' +
                 '<div class="pf-val" style="font-size:13.5px">' + (u.avatar_url ? '已设置' : '还没设置，先用默认头像') + '</div>' +
@@ -11626,6 +11821,20 @@ window.__supaReady = new Promise(function (resolve) {
     });
 
     $('loginForm').addEventListener('submit', function (e) { e.preventDefault(); doLogin(); });
+    if ($('smsLoginGo')) $('smsLoginGo').addEventListener('click', function (e) {
+      e.preventDefault();
+      switchSmsLogin(true);
+    });
+    if ($('smsLoginBack')) $('smsLoginBack').addEventListener('click', function (e) {
+      e.preventDefault();
+      switchSmsLogin(false);
+    });
+    if ($('smsLoginSend')) $('smsLoginSend').addEventListener('click', doSmsLoginSend);
+    if ($('smsLoginBtn')) $('smsLoginBtn').addEventListener('click', doSmsLogin);
+    if ($('smsLoginForm')) $('smsLoginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      doSmsLogin();
+    });
     $('btnLogout').addEventListener('click', logout);
     $('btnAdd2').addEventListener('click', openAdd);
     $('btnReset').addEventListener('click', openReset);
@@ -13361,6 +13570,220 @@ window.__supaReady = new Promise(function (resolve) {
     renderAlbumPage();
   }
 
+  /* ---------- 账号安全：手机号 / 短信验证码 ---------- */
+  var smsState = { on: false, tpl: false };
+  var smsTimer = null;
+
+  function clearSmsTimer() {
+    if (smsTimer) { clearInterval(smsTimer); smsTimer = null; }
+  }
+  function maskPhone(p) {
+    p = String(p || '');
+    if (/^1[0-9]{10}$/.test(p)) return p.slice(0, 3) + '****' + p.slice(7);
+    return p;
+  }
+  function smsPhoneVal() {
+    var el = $('secPhone');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function smsCodeVal() {
+    var el = $('secSmsCode');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function smsSaveMe(phone) {
+    S.me = S.me || {};
+    S.me.phone = phone;
+    try { saveSession(S.token, S.me); } catch (e) {}
+  }
+  function startSmsCountdown(btn) {
+    if (!btn) return;
+    clearSmsTimer();
+    var left = 59;
+    btn.disabled = true;
+    btn.textContent = '重新获取(' + left + 's)';
+    smsTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearSmsTimer();
+        btn.disabled = false;
+        btn.textContent = '获取验证码';
+        return;
+      }
+      btn.textContent = '重新获取(' + left + 's)';
+    }, 1000);
+  }
+
+  /* 备用：未启用短信验证/解绑时，直接用 api_set_phone 登记 */
+  function bindSecSavePhone() {
+    var savePhone = $('secPhoneSave');
+    if (!savePhone) return;
+    savePhone.onclick = function () {
+      var btn = this;
+      var v = smsPhoneVal();
+      if (v && !/^1[3-9][0-9]{9}$/.test(v)) {
+        return toast('手机号格式不对，请输入 11 位手机号', 'err', 3200);
+      }
+      busy(btn, true, '保存中…');
+      api('api_set_phone', { p_token: S.token, p_phone: v }).then(function (r) {
+        busy(btn, false);
+        smsSaveMe((r && r.phone != null) ? String(r.phone) : v);
+        toast(v ? '手机号已登记（未验证）' : '已解绑手机号', 'ok', 3000);
+        renderPhoneBox();
+      }, function (e) { busy(btn, false); toast(e.message || '保存失败', 'err', 3600); });
+    };
+  }
+
+  /* 短信验证流程：手机号 + 获取验证码 + 6 位验证码 */
+  function renderSmsForm() {
+    var box = $('secPhoneBox');
+    if (!box) return;
+    clearSmsTimer();
+    box.innerHTML = '<h3>手机号</h3>' +
+      '<p class="hint" style="margin-bottom:10px">短信验证码：3 小时内最多 3 次</p>' +
+      '<label class="field"><span>手机号</span>' +
+        '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
+          ' placeholder="11 位手机号"></label>' +
+      '<div style="margin:-4px 0 12px">' +
+        '<button class="btn ghost sm" id="secSmsSend" type="button">获取验证码</button></div>' +
+      '<p class="hint" id="secSmsTip" style="color:var(--red);margin-bottom:10px" hidden>' +
+        '短信通道未启用，请联系管理员</p>' +
+      '<label class="field"><span>验证码（6 位）</span>' +
+        '<input class="input" id="secSmsCode" type="text" maxlength="6" inputmode="numeric"' +
+          ' autocomplete="one-time-code" placeholder="6 位短信验证码"></label>' +
+      '<button class="btn primary sm" id="secSmsBind" type="button">验证并绑定</button>';
+
+    var send = $('secSmsSend');
+    if (send) send.onclick = function () {
+      var b = this;
+      var pv = smsPhoneVal();
+      if (!/^1[3-9][0-9]{9}$/.test(pv)) {
+        return toast('手机号格式不对，请输入 11 位手机号', 'err', 3200);
+      }
+      var tip = $('secSmsTip');
+      if (tip) tip.hidden = true;
+      busy(b, true, '发送中…');
+      api('api_sms_send', { p_token: S.token, p_phone: pv }).then(function (r) {
+        busy(b, false);
+        var can = (r && r.left != null) ? Number(r.left) : null;
+        if (can === 0) toast('验证码已发送，3 小时内次数已用完', 'ok', 3600);
+        else if (can != null && isFinite(can)) toast('验证码已发送，3 小时内还能发 ' + can + ' 次', 'ok', 3600);
+        else toast('验证码已发送', 'ok');
+        startSmsCountdown(b);
+      }, function (e) {
+        busy(b, false);
+        /* 被限频/被拒：服务端 error（含等待时间）原样提示，按钮保持可点 */
+        var msg = e.message || '发送失败';
+        toast(msg, 'err', 4200);
+        if (/通道未启用|未启用|未配置|not enable|channel|template/i.test(msg)) {
+          var t = $('secSmsTip');
+          if (t) t.hidden = false;
+        }
+      });
+    };
+
+    var bind = $('secSmsBind');
+    if (bind) bind.onclick = function () {
+      var b = this;
+      var pv = smsPhoneVal();
+      var code = smsCodeVal();
+      if (!/^1[3-9][0-9]{9}$/.test(pv)) {
+        return toast('手机号格式不对，请输入 11 位手机号', 'err', 3200);
+      }
+      if (!/^[0-9]{6}$/.test(code)) return toast('请输入 6 位短信验证码', 'err', 3200);
+      busy(b, true, '验证中…');
+      api('api_sms_verify', { p_token: S.token, p_phone: pv, p_code: code }).then(function (r) {
+        busy(b, false);
+        smsSaveMe((r && r.phone != null) ? String(r.phone) : pv);
+        toast('手机号绑定成功', 'ok');
+        clearSmsTimer();
+        renderSecurityPage();
+      }, function (e) { busy(b, false); toast(e.message || '验证失败', 'err', 4200); });
+    };
+  }
+
+  function renderPhoneBox() {
+    var box = $('secPhoneBox');
+    if (!box) return;
+    clearSmsTimer();
+    var me = S.me || {};
+    var phone = me.phone || '';
+    var head = '<h3>手机号</h3>';
+
+    /* 未启用短信验证：保留原来的 api_set_phone 登记（未验证） */
+    if (!(smsState.on && smsState.tpl)) {
+      box.innerHTML = head +
+        '<p class="hint" style="margin-bottom:10px">当前手机号：<b id="secPhoneNow">' +
+          (phone ? esc(maskPhone(phone)) : '未绑定') + '</b></p>' +
+        '<p class="hint" style="margin-bottom:10px">当前未启用短信验证，可先让管理员登记手机号</p>' +
+        '<label class="field"><span>手机号（留空 = 解绑）</span>' +
+          '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
+            ' placeholder="11 位手机号" value="' + esc(phone) + '"></label>' +
+        '<button class="btn primary sm" id="secPhoneSave" type="button">先登记（未验证）</button>';
+      bindSecSavePhone();
+      return;
+    }
+
+    if (phone) {
+      box.innerHTML = head +
+        '<p class="hint" style="margin-bottom:10px">已绑定：<b id="secPhoneNow">' +
+          esc(maskPhone(phone)) + '</b></p>' +
+        '<p class="hint" style="margin-bottom:10px">短信验证码：3 小时内最多 3 次</p>' +
+        '<button class="btn ghost sm" id="secPhoneChange" type="button"' +
+          ' style="margin-right:10px">更换</button>' +
+        '<button class="btn ghost sm" id="secPhoneUnbind" type="button">解绑</button>';
+      var chg = $('secPhoneChange');
+      if (chg) chg.onclick = function () { renderSmsForm(); };
+      var unb = $('secPhoneUnbind');
+      if (unb) unb.onclick = function () {
+        var btn = this;
+        confirmBox('解绑手机号', '解绑后短信验证码将无法接收，换号需要重新验证。',
+          '确定要解绑当前手机号吗？', '解绑').then(function (yes) {
+          if (!yes) return;
+          busy(btn, true, '处理中…');
+          api('api_set_phone', { p_token: S.token, p_phone: '' }).then(function () {
+            busy(btn, false);
+            smsSaveMe('');
+            toast('已解绑手机号', 'ok');
+            renderPhoneBox();
+          }, function (e) { busy(btn, false); toast(e.message || '解绑失败', 'err', 3600); });
+        });
+      };
+      return;
+    }
+
+    renderSmsForm();
+  }
+
+  function loadPhoneBox() {
+    var box = $('secPhoneBox');
+    if (!box) return;
+    var apply = function (r) {
+      smsState.on = !!(r && r.on);
+      smsState.tpl = !!(r && r.template_set);
+      renderPhoneBox();
+    };
+    var fallback = function () {
+      smsState.on = false;
+      smsState.tpl = false;
+      renderPhoneBox();
+    };
+    api('api_sms_status', { p_token: S.token }).then(function (r) {
+      if (box.isConnected) apply(r);
+    }, function (e) {
+      if (!box.isConnected) return;
+      /* 兼容两种签名：带 p_token 或零参数，都试一次 */
+      if (/数据库缺少这个功能|could not find the function|schema cache/i.test((e && e.message) || '')) {
+        api('api_sms_status', {}).then(function (r) {
+          if (box.isConnected) apply(r);
+        }, function () {
+          if (box.isConnected) fallback();
+        });
+        return;
+      }
+      fallback();
+    });
+  }
+
   /* ---------- 账号安全 ---------- */
   function renderSecurityPage() {
     var body = $('modBody');
@@ -13369,14 +13792,9 @@ window.__supaReady = new Promise(function (resolve) {
 
     body.innerHTML =
       '<div style="max-width:600px;margin:0 auto">' +
-        '<div class="ci-sec">' +
+        '<div class="ci-sec" id="secPhoneBox">' +
           '<h3>手机号</h3>' +
-          '<p class="hint" style="margin-bottom:10px">当前手机号：<b id="secPhoneNow">' +
-            (phone ? esc(phone) : '未绑定') + '</b></p>' +
-          '<label class="field"><span>手机号（留空 = 解绑）</span>' +
-            '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
-              ' placeholder="11 位手机号" value="' + esc(phone) + '"></label>' +
-          '<button class="btn primary sm" id="secPhoneSave" type="button">保存手机号</button>' +
+          '<div class="loading"><span class="spinner"></span>加载中…</div>' +
         '</div>' +
         '<div class="ci-sec">' +
           '<h3>修改密码</h3>' +
@@ -13396,25 +13814,7 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
       '</div>';
 
-    var savePhone = $('secPhoneSave');
-    if (savePhone) savePhone.onclick = function () {
-      var btn = this;
-      var el = $('secPhone');
-      var v = el ? String(el.value || '').trim() : '';
-      if (v && !/^1[3-9][0-9]{9}$/.test(v)) {
-        return toast('手机号格式不对，请输入 11 位手机号', 'err', 3200);
-      }
-      busy(btn, true, '保存中…');
-      api('api_set_phone', { p_token: S.token, p_phone: v }).then(function (r) {
-        busy(btn, false);
-        S.me = S.me || {};
-        S.me.phone = (r && r.phone != null) ? r.phone : v;
-        try { saveSession(S.token, S.me); } catch (e) {}
-        var now = $('secPhoneNow');
-        if (now) now.textContent = S.me.phone || '未绑定';
-        toast(v ? '手机号已保存' : '已解绑手机号', 'ok');
-      }, function (e) { busy(btn, false); toast(e.message || '保存失败', 'err', 3600); });
-    };
+    loadPhoneBox();
 
     var savePwd = $('secPwdSave');
     if (savePwd) savePwd.onclick = function () {
@@ -13599,6 +13999,56 @@ window.__supaReady = new Promise(function (resolve) {
       if (box.isConnected) {
         box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
       }
+    });
+  }
+
+  /* ---------- 管理端：短信验证码设置 ---------- */
+  function loadSmsAdmin() {
+    var stat = $('smsTplStat');
+    if (!stat) return;
+    var inp = $('smsTplCode');
+    var saveBtn = $('smsTplSave');
+
+    if (saveBtn && !saveBtn.__bound) {
+      saveBtn.__bound = 1;
+      saveBtn.onclick = function () {
+        var b = this;
+        var code = inp ? String(inp.value || '').trim() : '';
+        if (!code) return toast('请输入要更换的模板编码', 'err', 3200);
+        busy(b, true, '保存中…');
+        api('api_admin_set_sms_code', { p_token: S.token, p_code: code }).then(function () {
+          busy(b, false);
+          if (inp) inp.value = '';
+          toast('已保存', 'ok');
+          loadSmsAdmin();
+        }, function (e) { busy(b, false); toast(e.message || '保存失败', 'err', 3600); });
+      };
+    }
+
+    stat.hidden = false;
+    stat.style.color = '';
+    stat.textContent = '加载中…';
+    api('api_admin_sms_info', { p_token: S.token }).then(function (r) {
+      if (!stat.isConnected) return;
+      var on = !!(r && r.on);
+      var net = !!(r && r.pg_net);
+      var tpl = !!(r && r.template_set);
+      if (inp) {
+        inp.value = '';
+        inp.placeholder = tpl ? '已配置，如需更换请输入新编码' : '例如：SMS_123456';
+      }
+      var parts = [];
+      if (!net) {
+        parts.push('<span style="color:var(--red)">还没开启 pg_net，去 Supabase → Database → Extensions 打开它</span>');
+      }
+      if (tpl) parts.push('<span style="color:var(--red);font-weight:600">已配置</span>');
+      else parts.push('模板编码：未配置');
+      parts.push(on ? '短信验证：已开启' : '短信验证：未开启');
+      stat.innerHTML = parts.join('　·　');
+    }, function (e) {
+      if (!stat.isConnected) return;
+      stat.style.color = 'var(--red)';
+      stat.textContent = '读取失败：' + ((e && e.message) || '接口未部署');
     });
   }
 
