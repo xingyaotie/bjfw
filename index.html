@@ -1207,7 +1207,7 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
   background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .emoji-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:17px;
   line-height:1;padding:5px 8px;cursor:pointer;margin-top:4px}
-.emoji-pop{position:fixed;z-index:90;width:268px;max-width:calc(100vw - 16px);background:var(--card);
+.emoji-pop{position:fixed;z-index:9700;width:268px;max-width:calc(100vw - 16px);background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;
   grid-template-columns:repeat(8,1fr);gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .emoji-it{font-size:19px;line-height:1.35;background:none;border:none;padding:2px 0;cursor:pointer}
@@ -1345,6 +1345,13 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
           <p class="foot"><a href="#" id="smsLoginBack"
             style="color:var(--red);font-size:12.5px;text-decoration:underline">账号密码登录</a></p>
         </form>
+        <div id="smsChooseBox" hidden>
+          <p class="hint" style="font-size:13px;margin-bottom:10px">这个手机号绑定了多个账号，选一个进入</p>
+          <div id="smsChooseList"></div>
+          <div class="err" id="smsChooseErr"></div>
+          <p class="foot"><a href="#" id="smsChooseBack"
+            style="color:var(--red);font-size:12.5px;text-decoration:underline">重新获取验证码</a></p>
+        </div>
         <p class="foot">账号由班级管理员统一发放</p>
       </div>
     </div>
@@ -1912,6 +1919,14 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
           <button class="btn primary sm" id="smsTplSave" type="button" style="height:38px">保存</button>
         </div>
       </div>
+      <div class="panel-head" style="margin-top:18px">
+        <div><h2>密码修改通知</h2>
+          <div class="hint">同学修改密码后，新密码会发到这里（含明文，仅管理员可见）</div></div>
+        <button class="btn ghost sm" id="adminNoteReload" type="button" style="height:34px">刷新</button>
+      </div>
+      <div class="card" style="margin-bottom:16px"><div class="news" id="adminNoteBox">
+        <div class="loading"><span class="spinner"></span>加载中…</div>
+      </div></div>
       <div class="panel-head">
         <div><h2>异地登录</h2>
           <div class="hint">同一账号短时间内跨地登录会记在这里（位移 ≥300 米且速度 &gt;100m/s）</div></div>
@@ -3007,9 +3022,20 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="me-tags">' + tags + '</div>' +
           '</div>' +
         '</div>' +
+        (me.phone ? '' :
+          '<button type="button" id="mePhoneBindBar" style="display:flex;align-items:center;gap:10px;' +
+            'width:100%;margin-top:16px;padding:13px 16px;border:1px solid var(--line);' +
+            'border-radius:14px;background:var(--card);color:var(--ink);font:inherit;' +
+            'font-size:14px;text-align:left;cursor:pointer">' +
+            '<span style="display:inline-block;width:8px;height:8px;border-radius:999px;' +
+              'background:var(--red);flex:none"></span>' +
+            '<span style="flex:1;min-width:0">还没绑定手机号 · 点这里绑定</span>' +
+            '<span style="color:var(--muted)">›</span>' +
+          '</button>') +
         '<div class="me-rows">' +
           appMeRow(MI_ICON.profile, '设置', '资料、勋章、清除缓存', 'profile') +
-          appMeRow(MI_ICON.profile, '账号安全', '手机号、密码、登录设备', 'security') +
+          appMeRow(MI_ICON.profile, '账号安全',
+            me.phone ? '手机号、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
           appMeRow(MI_ICON.friend, '班级相册', '大家传的照片', 'album') +
           (isAdmin || memberHidden ? '' : appMeRow(MI_ICON.member, '会员', '方案与专属主题', 'member')) +
           appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
@@ -3030,6 +3056,12 @@ window.__supaReady = new Promise(function (resolve) {
     var avEl = $('meAvatar');
     /* 点头像是看大图，不是换头像；换头像去「设置 → 头像 → 更换」 */
     if (avEl) avEl.onclick = function () { openImageViewer(avatarUrlOf(me)); };
+
+    /* 未绑手机的常驻提示条：点了直接去账号安全页 */
+    var bindBar = $('mePhoneBindBar');
+    if (bindBar) bindBar.onclick = function () { openSecurityPage(); };
+
+    updateMeBadge();
 
     box.querySelector('.me-rows').addEventListener('click', function (e) {
       var b = e.target.closest('[data-meact]');
@@ -3284,6 +3316,7 @@ window.__supaReady = new Promise(function (resolve) {
     var lf = $('loginForm');
     var sf = $('smsLoginForm');
     if (!lf || !sf) return;
+    hideSmsChoose();
     lf.hidden = !!on;
     sf.hidden = !on;
     var wrap = $('smsLoginGoWrap');
@@ -3333,6 +3366,10 @@ window.__supaReady = new Promise(function (resolve) {
     busy(btn, true, '登 录');
     api('api_sms_login_verify', { p_phone: pv, p_code: code }).then(function (r) {
       busy(btn, false);
+      if (r && r.need_choose && r.ticket && r.accounts && r.accounts.length) {
+        showSmsChoose(r.ticket, r.accounts);
+        return;
+      }
       saveSession(r.token, r.profile);
       S.token = r.token;
       var pw = $('password');
@@ -3343,6 +3380,88 @@ window.__supaReady = new Promise(function (resolve) {
       busy(btn, false);
       if (e.data && e.data.banned) { showBanNotice(e.data); return; }
       setSmsLoginErr((e && e.message) || '登录失败');
+    });
+  }
+
+  /* 一个手机号绑了多个账号：让同学先选一个再进站 */
+  var smsChooseTicket = '';
+  function hideSmsChoose() {
+    smsChooseTicket = '';
+    var box = $('smsChooseBox');
+    if (box) box.hidden = true;
+    var list = $('smsChooseList');
+    if (list) list.innerHTML = '';
+    var ce = $('smsChooseErr');
+    if (ce) ce.textContent = '';
+  }
+  function smsChooseExpired() {
+    hideSmsChoose();
+    switchSmsLogin(true);
+    setSmsLoginErr('选择已过期，请重新获取验证码');
+  }
+  function showSmsChoose(ticket, accounts) {
+    var box = $('smsChooseBox');
+    var list = $('smsChooseList');
+    if (!box || !list) return;
+    smsChooseTicket = ticket;
+    var lf = $('loginForm'), sf = $('smsLoginForm');
+    if (lf) lf.hidden = true;
+    if (sf) sf.hidden = true;
+    var wrap = $('smsLoginGoWrap');
+    if (wrap) wrap.hidden = true;
+    var sub = document.querySelector('#loginView .login-card .sub');
+    if (sub) sub.textContent = '请选择要登录的账号';
+    setSmsLoginErr('');
+    var ce = $('smsChooseErr');
+    if (ce) ce.textContent = '';
+    list.innerHTML = accounts.map(function (a) {
+      return '<button type="button" data-smschoose="' + esc(a.id) + '" style="display:block;width:100%;' +
+        'text-align:left;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);' +
+        'border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer">' +
+        '<b style="font-size:14.5px">' + esc(a.name || a.username || '账号') + '</b>' +
+        '<span style="font-size:12px;color:var(--muted);margin-left:4px">' +
+          (a.username ? '（' + esc(a.username) + '）' : '') + '</span>' +
+      '</button>';
+    }).join('');
+    if (!box.__bound) {
+      box.__bound = 1;
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-smschoose]');
+        if (b) { doSmsChoose(b.getAttribute('data-smschoose'), b); return; }
+        var back = e.target.closest('#smsChooseBack');
+        if (back) {
+          e.preventDefault();
+          hideSmsChoose();
+          switchSmsLogin(true);
+        }
+      });
+    }
+    box.hidden = false;
+  }
+  function doSmsChoose(uid, btn) {
+    if (!smsChooseTicket || !uid) return smsChooseExpired();
+    if (btn) btn.disabled = true;
+    api('api_sms_login_choose', { p_ticket: smsChooseTicket, p_user_id: uid }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (!r || !r.token || !r.profile) {
+        var ce = $('smsChooseErr');
+        if (ce) ce.textContent = '登录信息不完整，请重新获取验证码';
+        return;
+      }
+      hideSmsChoose();
+      saveSession(r.token, r.profile);
+      S.token = r.token;
+      var pw = $('password');
+      if (pw) pw.value = '';
+      switchSmsLogin(false);
+      enter(r.profile);
+    }, function (e) {
+      if (btn) btn.disabled = false;
+      var msg = (e && e.message) || '选择失败';
+      if (/过期|失效|expired|invalid|ticket/i.test(msg)) return smsChooseExpired();
+      setSmsLoginErr(msg);
+      var ce = $('smsChooseErr');
+      if (ce) ce.textContent = msg;
     });
   }
 
@@ -4121,6 +4240,8 @@ window.__supaReady = new Promise(function (resolve) {
         '<button type="button" data-rkind="normal" class="' + (rankBoardKind === 'normal' ? 'on' : '') + '">普通榜</button>' +
         '<button type="button" data-rkind="gems" class="' + (rankBoardKind === 'gems' ? 'on' : '') + '">宝石榜</button>' +
         '<button type="button" data-rkind="checkin" class="' + (rankBoardKind === 'checkin' ? 'on' : '') + '">签到榜</button>' +
+        '<button type="button" data-rkind="birthday" class="' + (rankBoardKind === 'birthday' ? 'on' : '') + '">生日榜</button>' +
+        '<button type="button" data-rkind="joined" class="' + (rankBoardKind === 'joined' ? 'on' : '') + '">加入顺序</button>' +
       '</div>' +
       '<div id="rankBody"><div class="loading"><span class="spinner"></span>加载中…</div></div>';
     $('rankKind').addEventListener('click', function (e) {
@@ -4924,6 +5045,15 @@ window.__supaReady = new Promise(function (resolve) {
       if (!x.reply_count || x.reply_count > 3) return;
       var rbox = body.querySelector('[data-replies="' + x.id + '"]');
       if (rbox) loadForumReplies(x.id, rbox);
+    });
+
+    /* 之前展开过的帖子：重进论坛自动铺上次的跟评（先用缓存，再后台刷新） */
+    var openedRep = repOpenedList();
+    pageItems.forEach(function (x) {
+      if (!x.reply_count || x.reply_count <= 3) return;
+      if (openedRep.indexOf(x.id) < 0) return;
+      var rbox2 = body.querySelector('[data-replies="' + x.id + '"]');
+      if (rbox2) loadForumReplies(x.id, rbox2);
     });
   }
 
@@ -6036,15 +6166,30 @@ window.__supaReady = new Promise(function (resolve) {
     loadForumReplies(pid, box);
   }
 
+  var REP_OPEN_KEY = 'xbh_rep_open';
+  var repMem = {};
+  function repOpenedList() {
+    try { return JSON.parse(localStorage.getItem(REP_OPEN_KEY) || '[]') || []; } catch (e) { return []; }
+  }
+  function repOpenedMark(pid) {
+    try {
+      var arr = repOpenedList().filter(function (x) { return x !== pid; });
+      arr.unshift(pid);
+      localStorage.setItem(REP_OPEN_KEY, JSON.stringify(arr.slice(0, 40)));
+    } catch (e) {}
+  }
+
   function loadForumReplies(pid, box) {
     box.hidden = false;
+    repOpenedMark(pid);
 
-    var cachedRep = cacheGet('rep_' + pid);
-    if (cachedRep) paintForumReplies(pid, box, cachedRep);
+    var cachedRep = repMem[pid] || cacheGet('rep_' + pid);
+    if (cachedRep && cachedRep.length) paintForumReplies(pid, box, cachedRep);
     else box.innerHTML = '<div class="loading" style="padding:10px"><span class="spinner"></span>加载中…</div>';
 
     api('api_forum_replies', { p_token: S.token, p_post_id: pid }).then(function (r) {
       var items = r.items || [];
+      repMem[pid] = items;
       cacheSet('rep_' + pid, items);
       paintForumReplies(pid, box, items);
     }, function (e) {
@@ -6069,7 +6214,7 @@ window.__supaReady = new Promise(function (resolve) {
           : '<div class="hint">还没有人跟评</div>') +
         '<div style="margin-top:10px">' +
           '<textarea class="textarea" data-reply-input="' + esc(pid) + '" rows="2" maxlength="200"' +
-            ' placeholder="跟评（最多 200 字，同一条帖子最多 3 条）"></textarea>' +
+            ' placeholder="跟评（最多 200 字；普通每人每帖 30 条、VIP 60 条，贴主 3/5 条）"></textarea>' +
           '<div style="text-align:right;margin-top:6px">' +
             '<button type="button" class="emoji-btn" data-emoji-reply="' + esc(pid) + '" aria-label="表情"' +
               ' style="margin-right:6px">😊</button>' +
@@ -6897,6 +7042,8 @@ window.__supaReady = new Promise(function (resolve) {
               '<h4>' + esc(n.title) + '</h4>' +
               '<span class="time">' + fmt(n.created_at) + '</span></div>' +
             (sub ? '<p style="color:var(--muted);font-size:13px;margin-top:4px">' + esc(sub) + '</p>' : '') +
+            '<div class="hint" style="font-size:12px;margin-top:4px">' +
+              esc(n.author || '管理员') + ' 发布</div>' +
           '</div>';
         }).join('');
 
@@ -6991,7 +7138,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'member') loadMemberAdmin();
     if (name === 'coupon') loadCouponAdmin();
     if (name === 'orders') loadOrderAdmin();
-    if (name === 'security') { loadGeoAdmin(); loadSmsAdmin(); }
+    if (name === 'security') { loadGeoAdmin(); loadSmsAdmin(); loadAdminNotes(); }
     if (name === 'reports') loadReportAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
@@ -10073,9 +10220,9 @@ window.__supaReady = new Promise(function (resolve) {
         g.font = 'bold 40px sans-serif';
         g.fillText(item.name, W / 2, 130);
 
-        g.fillStyle = '#6B7280';
-        g.font = '26px monospace';
-        g.fillText('编号：' + item.code, W / 2, 182);
+        g.fillStyle = '#111827';
+        g.font = 'bold 44px monospace';
+        g.fillText('编号：' + item.code, W / 2, 192);
 
         g.fillStyle = '#1F2328';
         g.font = 'bold 34px sans-serif';
@@ -12796,7 +12943,7 @@ window.__supaReady = new Promise(function (resolve) {
    * ============================================================ */
   var extraState = { msgUnread: 0 };
   var chatState = { uid: '', name: '', left: 0, quote: null, msgs: [], peer: null, draft: '' };
-  var rankBoardKind = 'normal';      /* normal | gems | checkin */
+  var rankBoardKind = 'normal';      /* normal | gems | checkin | birthday | joined */
   var orderFilter = 'pending';       /* pending | paid | all */
 
   /* ---------- 半自动付费开 VIP ---------- */
@@ -12967,8 +13114,15 @@ window.__supaReady = new Promise(function (resolve) {
     var dot = $('meTabDot');
     if (!dot) return;
     var n = extraState.msgUnread || 0;
-    dot.hidden = !n;
-    dot.textContent = n > 0 ? (n > 9 ? '9+' : String(n)) : '';
+    if (n > 0) {
+      dot.hidden = false;
+      dot.textContent = n > 9 ? '9+' : String(n);
+      return;
+    }
+    /* 没有未读消息时，没绑手机也留一个小红点（不占数字） */
+    var noPhone = !((S.me && S.me.phone) || '');
+    dot.hidden = !noPhone;
+    dot.textContent = '';
   }
 
   function openMsgCenter() {
@@ -13073,37 +13227,152 @@ window.__supaReady = new Promise(function (resolve) {
     })();
   }
 
-  /* ---------- 排行榜：宝石榜 / 签到榜 ---------- */
+  /* ---------- 排行榜：宝石榜 / 签到榜 / 生日榜 / 加入顺序 ---------- */
+  var rankExtraCache = null;        /* api_extra_ranks 一次请求，切 tab 复用 */
+  var rankExtraAt = 0;
+  var RANK_MEDAL = [                /* 前三名：金 / 银 / 铜 */
+    { bg: '#FDF6E3', fg: '#8A6100', bd: '#F2E3B8' },
+    { bg: '#F2F4F7', fg: '#5B6270', bd: '#DDE2E9' },
+    { bg: '#F8EFE6', fg: '#8A5A2B', bd: '#EBD6C2' }
+  ];
+
   function paintExtraRank(kind) {
     var box = $('rankBody');
     if (!box) return;
+    var fresh = rankExtraCache && (+new Date() - rankExtraAt) < 90000;
+    if (fresh) { paintExtraRankBody(kind, rankExtraCache); return; }
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
 
     api('api_extra_ranks', { p_token: S.token }).then(function (r) {
       if (currentMod !== 'rank' || rankBoardKind !== kind) return;
-      var b2 = $('rankBody');
-      if (!b2) return;
-      var list = (kind === 'gems' ? (r.gems || []) : (r.checkin || [])).slice(0, 20);
-      if (!list.length) {
-        b2.innerHTML = '<div class="empty"><strong>还没有人上榜</strong>多发帖、多签到就能上来</div>';
-        return;
-      }
-      b2.innerHTML = '<div style="max-width:600px;margin:0 auto">' + list.map(function (x, i) {
-        var val = kind === 'gems' ? (x.gems || 0) : (x.streak || 0);
-        return '<div class="rank-row">' +
-          '<span class="rk">' + (i + 1) + '</span>' +
-          '<span class="nm"><span class="lnk" data-uid="' + esc(x.uid) + '">' +
-            esc(x.name) + '</span></span>' +
-          '<span class="sc">' + val + ' <small>' + (kind === 'gems' ? '宝石' : '天') + '</small>' +
-            (kind === 'checkin' ? ' <small>最长 ' + (x.best || 0) + ' 天</small>' : '') +
-          '</span>' +
-        '</div>';
-      }).join('') + '</div>';
+      rankExtraCache = r || {};
+      rankExtraAt = +new Date();
+      paintExtraRankBody(kind, rankExtraCache);
     }, function (e) {
       if (currentMod !== 'rank') return;
       var b2 = $('rankBody');
       if (b2) b2.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
+  }
+
+  function paintExtraRankBody(kind, r) {
+    var b2 = $('rankBody');
+    if (!b2) return;
+    r = r || {};
+    if (kind === 'birthday') return paintBirthdayRank(b2, r.birthday || []);
+    if (kind === 'joined') return paintJoinedRank(b2, r.joined || []);
+
+    var list = (kind === 'gems' ? (r.gems || []) : (r.checkin || [])).slice(0, 20);
+    if (!list.length) {
+      b2.innerHTML = '<div class="empty"><strong>还没有人上榜</strong>多发帖、多签到就能上来</div>';
+      return;
+    }
+    b2.innerHTML = '<div style="max-width:600px;margin:0 auto">' + list.map(function (x, i) {
+      var val = kind === 'gems' ? (x.gems || 0) : (x.streak || 0);
+      return '<div class="rank-row">' +
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="nm"><span class="lnk" data-uid="' + esc(x.uid) + '">' +
+          esc(x.name) + '</span></span>' +
+        '<span class="sc">' + val + ' <small>' + (kind === 'gems' ? '宝石' : '天') + '</small>' +
+          (kind === 'checkin' ? ' <small>最长 ' + (x.best || 0) + ' 天</small>' : '') +
+        '</span>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* 小标题 + 右侧说明 */
+  function rankHead(title, note) {
+    return '<div style="display:flex;align-items:baseline;gap:8px;margin:0 2px 10px">' +
+      '<b style="font-size:15px;color:var(--ink)">' + title + '</b>' +
+      '<small style="font-size:11.5px;color:var(--muted)">' + note + '</small></div>';
+  }
+
+  /* 生日：按后端给的顺序（年龄大在前），不排名次 */
+  function paintBirthdayRank(box, list) {
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><strong>还没有人填写生日</strong>在「我的资料」里填上生日就会出现在这里</div>';
+      return;
+    }
+    box.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
+      rankHead('生日榜', '按年龄从大到小，不排名') +
+      list.map(function (x) {
+        var md = rankMonthDay(x.birth);
+        var age = rankAge(x);
+        return '<div class="rank-row">' +
+          '<span class="nm"><span class="lnk" data-uid="' + esc(x.uid) + '">' +
+            esc(x.name || '同学') + '</span></span>' +
+          (md ? '<span style="font-size:12px;color:var(--muted);flex:none">' + esc(md) + '</span>' : '') +
+          (age ? '<span class="sc">' + age + ' <small>岁</small></span>'
+               : '<span class="sc"><small>没填年份</small></span>') +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  /* 加入顺序：前三名给金银铜，后面给加入日期 */
+  function paintJoinedRank(box, list) {
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><strong>还没有加入记录</strong>老同学陆续进来后就会显示</div>';
+      return;
+    }
+    box.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
+      rankHead('加入顺序', '按加入时间从早到晚') +
+      list.map(function (x, i) {
+        var rk = parseInt(x.rank, 10) > 0 ? parseInt(x.rank, 10) : (i + 1);
+        var md = RANK_MEDAL[rk - 1];
+        var rkHtml = md
+          ? '<span class="rk" style="width:24px;height:24px;line-height:22px;border-radius:50%;' +
+            'background:' + md.bg + ';color:' + md.fg + ';border:1px solid ' + md.bd + ';font-size:12px">' +
+            rk + '</span>'
+          : '<span class="rk">' + rk + '</span>';
+        var day = rankDay(x.joined_at);
+        return '<div class="rank-row">' + rkHtml +
+          '<span class="nm"><span class="lnk" data-uid="' + esc(x.uid) + '">' +
+            esc(x.name || '同学') + '</span></span>' +
+          '<span class="sc" style="font-size:12.5px;font-weight:400;color:var(--muted)">' +
+            (day ? '加入 ' + esc(day) : '—') + '</span>' +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  /* 生日取 MM-DD，没年份的按原样 */
+  function rankMonthDay(v) {
+    var s2 = String(v || '').replace(/^\s+|\s+$/g, '');
+    if (!s2) return '';
+    var m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s2);
+    if (m) {
+      var mo = m[2].length < 2 ? '0' + m[2] : m[2];
+      var dd = m[3].length < 2 ? '0' + m[3] : m[3];
+      return mo + '-' + dd;
+    }
+    if (/^\d{1,2}-\d{1,2}$/.test(s2)) return s2;
+    return s2.length > 12 ? s2.slice(0, 12) : s2;
+  }
+
+  /* 年龄：优先用后端 age，没有就按生日算 */
+  function rankAge(x) {
+    var a = parseInt(x && x.age, 10);
+    if (a > 0) return a;
+    var m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(String((x && x.birth) || ''));
+    if (!m) return 0;
+    var now = new Date();
+    var y = now.getFullYear(), mo = now.getMonth() + 1, dd = now.getDate();
+    var age = y - parseInt(m[1], 10);
+    var bm = parseInt(m[2], 10), bd = parseInt(m[3], 10);
+    if (mo < bm || (mo === bm && dd < bd)) age--;
+    return age > 0 ? age : 0;
+  }
+
+  /* 加入日期：统一成 YYYY-MM-DD */
+  function rankDay(v) {
+    var s2 = String(v || '').replace(/^\s+|\s+$/g, '');
+    if (!s2) return '';
+    var m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(s2);
+    if (m) {
+      var mo = m[2].length < 2 ? '0' + m[2] : m[2];
+      var dd = m[3].length < 2 ? '0' + m[3] : m[3];
+      return m[1] + '-' + mo + '-' + dd;
+    }
+    return s2.length > 10 ? s2.slice(0, 10) : s2;
   }
 
   /* ---------- 每日任务 ---------- */
@@ -13789,6 +14058,12 @@ window.__supaReady = new Promise(function (resolve) {
     var body = $('modBody');
     var me = S.me || {};
     var phone = me.phone || '';
+    var pwdAt = '';
+    if (me.password_changed_at) {
+      var pdd = new Date(me.password_changed_at);
+      pwdAt = isNaN(pdd.getTime()) ? String(me.password_changed_at).slice(0, 10)
+        : (pdd.getFullYear() + '-' + pad(pdd.getMonth() + 1) + '-' + pad(pdd.getDate()));
+    }
 
     body.innerHTML =
       '<div style="max-width:600px;margin:0 auto">' +
@@ -13798,12 +14073,18 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
         '<div class="ci-sec">' +
           '<h3>修改密码</h3>' +
+          '<p class="hint" style="font-size:12.5px;margin-bottom:8px">' +
+            '密码 1 个月只能改一次；修改后新密码会发送到管理端</p>' +
+          '<p class="hint" id="secPwdAt" style="font-size:12.5px;margin-bottom:12px"' +
+            (pwdAt ? '>' : ' hidden>') +
+            (pwdAt ? '上次修改：' + esc(pwdAt) : '') + '</p>' +
           '<label class="field"><span>旧密码</span>' +
             '<input class="input" id="secPwdOld" type="password" autocomplete="current-password"></label>' +
           '<label class="field"><span>新密码（至少 6 位）</span>' +
             '<input class="input" id="secPwdNew" type="password" autocomplete="new-password"></label>' +
           '<label class="field"><span>确认新密码</span>' +
             '<input class="input" id="secPwdNew2" type="password" autocomplete="new-password"></label>' +
+          '<div class="err" id="secPwdErr"></div>' +
           '<button class="btn primary sm" id="secPwdSave" type="button">修改密码</button>' +
         '</div>' +
         '<div class="ci-sec">' +
@@ -13826,16 +14107,40 @@ window.__supaReady = new Promise(function (resolve) {
       if (!o || !p1) return toast('请填写完整', 'err');
       if (p1.length < 6) return toast('新密码至少 6 位', 'err');
       if (p1 !== p2) return toast('两次输入不一致', 'err');
+      var pe0 = $('secPwdErr');
+      if (pe0) pe0.textContent = '';
       busy(btn, true, '提交中…');
       api('api_change_password', {
         p_token: S.token, p_old_password: o, p_new_password: p1
-      }).then(function () {
+      }).then(function (r) {
         busy(btn, false);
         if (eo) eo.value = '';
         if (en) en.value = '';
         if (en2) en2.value = '';
-        toast('密码已修改', 'ok');
-      }, function (e) { busy(btn, false); toast(e.message || '修改失败', 'err', 3600); });
+        var pe = $('secPwdErr');
+        if (pe) pe.textContent = '';
+        var at = r && r.password_changed_at;
+        if (at) {
+          S.me = S.me || {};
+          S.me.password_changed_at = at;
+          try { saveSession(S.token, S.me); } catch (e2) {}
+          var atEl = $('secPwdAt');
+          if (atEl) {
+            var ad = new Date(at);
+            var atTxt = isNaN(ad.getTime()) ? String(at).slice(0, 10)
+              : (ad.getFullYear() + '-' + pad(ad.getMonth() + 1) + '-' + pad(ad.getDate()));
+            atEl.hidden = false;
+            atEl.textContent = '上次修改：' + atTxt;
+          }
+        }
+        toast('密码已修改，新密码已发送到管理端', 'ok', 3600);
+      }, function (e) {
+        busy(btn, false);
+        var msg = (e && e.message) || '修改失败';
+        var pe = $('secPwdErr');
+        if (pe) pe.textContent = msg;
+        toast(msg, 'err', 4200);
+      });
     };
 
     var killBtn = $('secKillOthers');
@@ -14052,6 +14357,62 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* ---------- 管理端：密码修改通知 ---------- */
+  function loadAdminNotes() {
+    var box = $('adminNoteBox');
+    if (!box) return;
+
+    var rb = $('adminNoteReload');
+    if (rb && !rb.__bound) { rb.__bound = 1; rb.onclick = function () { loadAdminNotes(); }; }
+
+    if (!box.__bound) {
+      box.__bound = 1;
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-note-del]');
+        if (!b) return;
+        var id = b.getAttribute('data-note-del');
+        confirmBox('删除通知', '删除后不可恢复，确定要删掉这条密码修改通知吗？', '', '删除')
+          .then(function (yes) {
+            if (!yes) return;
+            b.disabled = true;
+            api('api_admin_notes_clear', { p_token: S.token, p_id: id }).then(function () {
+              toast('已删除', 'ok');
+              loadAdminNotes();
+            }, function (err) {
+              b.disabled = false;
+              toast((err && err.message) || '删除失败', 'err', 3600);
+            });
+          });
+      });
+    }
+
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_admin_notes', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      var items = (r && r.items) || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="empty"><strong>还没有通知</strong>同学修改密码后会出现在这里</div>';
+        return;
+      }
+      box.innerHTML = items.map(function (x) {
+        return '<div class="news-item">' +
+          '<div class="hd"><b>' + esc(x.title || '密码已修改') + '</b>' +
+            '<span class="time">' + esc(x.at || '') + '</span></div>' +
+          '<p style="font-size:13px;white-space:pre-wrap;word-break:break-all">' +
+            esc(x.content || '') + '</p>' +
+          '<div style="margin-top:10px">' +
+            '<button class="link danger" type="button" data-note-del="' + esc(x.id) + '">删除</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' +
+          esc((e && e.message) || '') + '</div>';
+      }
+    });
+  }
+
   /* ---------- 班级相册 ---------- */
   function renderAlbumPage() {
     $('modBody').innerHTML =
@@ -14235,6 +14596,7 @@ window.__supaReady = new Promise(function (resolve) {
     pop.innerHTML = EMOJIS.map(function (x) {
       return '<button type="button" class="emoji-it">' + x + '</button>';
     }).join('');
+    pop.style.zIndex = '9700';
     document.body.appendChild(pop);
 
     var r = btn.getBoundingClientRect();
@@ -14275,6 +14637,7 @@ window.__supaReady = new Promise(function (resolve) {
       return;
     }
     e.preventDefault();
+    e.stopPropagation();
     openEmojiPop(btn);
   });
 
