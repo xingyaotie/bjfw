@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#C8102E">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>徐悲鸿中学 · 2026级 · 班级服务平台</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8102E'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='serif' font-weight='bold'>徐</text></svg>">
 <style>
@@ -86,7 +87,7 @@ button{font-family:inherit;cursor:pointer}
 .forum-cat-head .fc-name{font-size:19px;font-weight:700;letter-spacing:2px}
 .forum-cat-head .fc-sub{font-size:12px;color:rgba(255,255,255,.82);margin-top:4px}
 .fc-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;
-  padding:11px 8px;border-bottom:1px solid #F1F2F5;cursor:pointer;font:inherit}
+  padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;font:inherit}
 .fc-row:last-child{border-bottom:none}
 .fc-row:hover{background:#FDF2F4}
 .fc-r-name{font-size:14px;font-weight:600;color:var(--ink)}
@@ -164,7 +165,7 @@ body.kb-open.kb-search #userSearchWrap{opacity:1;pointer-events:auto}
 .medal{border:1px solid var(--line);border-radius:12px;padding:8px 6px;background:#fff;
   aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;gap:5px;overflow:hidden}
-.medal.off{opacity:.45;background:#F7F8FA}
+.medal.off{opacity:.45;background:var(--bg)}
 .medal .mn{font-size:13.5px;font-weight:700;color:var(--ink)}
 .medal .mq{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .medal .ms{font-size:11.5px;color:var(--red);margin-top:5px}
@@ -183,7 +184,7 @@ body.theme-wujin .pk-col{background:#1B1710;border-color:#3A3122}
 body.theme-wujin .switch .slider{background:#3A3122}
 
 /* 工具面板里的一行 */
-.tool-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #F1F2F5}
+.tool-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
 .tool-row:last-child{border-bottom:none}
 .tool-row .ti{font-size:18px;width:24px;text-align:center}
 .tool-row .tt{font-size:14px;color:var(--ink);font-weight:600}
@@ -197,14 +198,14 @@ body.theme-wujin .switch .slider{background:#3A3122}
 .modal{width:100%;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;
   border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.18);transform:translateY(14px);transition:.22s;overflow:hidden}
 .mask.show .modal{transform:none}
-.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid #F1F2F5}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:16px;letter-spacing:.5px}
 .modal-x{border:none;background:none;font-size:24px;line-height:1;color:#A3A9B2;padding:0 4px;border-radius:6px}
 .modal-x:hover{color:var(--ink);background:#F3F4F6}
 .modal-body{padding:18px 20px;overflow-y:auto;font-size:14px;color:var(--ink2);line-height:1.7}
 .modal-body p{margin-bottom:10px}
 .modal-body p:last-child{margin-bottom:0}
-.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px 16px;border-top:1px solid #F1F2F5;background:#FCFCFD}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--card)}
 
 /* toast */
 .toasts{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9500;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
@@ -387,9 +388,9 @@ body.app-mode #userSearchWrap{display:none!important}
   background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42)}
 .me-rows{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .me-row{display:flex;align-items:center;gap:13px;width:100%;padding:16px 17px;background:none;border:none;
-  border-bottom:1px solid #F1F2F5;text-align:left;font-size:15px;color:var(--ink);transition:.15s}
+  border-bottom:1px solid var(--line);text-align:left;font-size:15px;color:var(--ink);transition:.15s}
 .me-row:last-child{border-bottom:none}
-.me-row:active{background:#FCFCFD}
+.me-row:active{background:var(--card)}
 .me-row .mi{width:24px;height:24px;flex:none;color:var(--ink2);display:flex;align-items:center;justify-content:center}
 .me-row .mi svg{display:block;width:19px;height:19px}
 .me-row .ms{font-size:12px;color:var(--muted);margin-top:2px}
@@ -474,12 +475,12 @@ body.theme-wujin .app-search-tip{color:#9A7B2E}
 
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
-th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);background:#FAFBFC;
+th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);
   border-bottom:1px solid var(--line);padding:11px 14px;white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid #F1F2F5;color:var(--ink2);vertical-align:middle}
+td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:middle}
 tr:last-child td{border-bottom:none}
 tbody tr{cursor:pointer;transition:background .15s}
-tbody tr:hover{background:#FCFCFD}
+tbody tr:hover{background:var(--card)}
 tbody tr.sel{background:#FDF2F4}
 tbody tr.sel td{border-bottom-color:#F6D5DA}
 tbody tr.sel .name{color:var(--red)}
@@ -490,11 +491,11 @@ tbody tr.sel .name{color:var(--red)}
   align-items:center;justify-content:center;font-size:11px;color:transparent}
 tr.sel .pick{border-color:var(--red);background:var(--red);color:#fff}
 
-.toolbar{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #F1F2F5;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .toolbar .input{height:38px;flex:1 1 220px;min-width:160px}
 .count{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .table-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:10px 16px;border-top:1px solid #F1F2F5;font-size:12px;color:var(--muted)}
+  padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 
 .actions{position:fixed;right:28px;bottom:24px;z-index:50;display:flex;gap:10px}
 .actions .btn{height:44px;padding:0 22px;box-shadow:0 10px 24px rgba(17,24,39,.16)}
@@ -740,7 +741,7 @@ body.s-down #downBar{display:block}
 .av-view{max-width:100%;max-height:70vh;border-radius:12px;display:block;margin:0 auto}
 .fb-body{font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
 .fb-replies{margin-top:10px;border-top:1px dashed #EEF0F3;padding-top:10px;display:flex;flex-direction:column;gap:8px}
-.fb-reply{background:#FAFBFC;border:1px solid #F1F2F5;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink2)}
+.fb-reply{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink2)}
 .fb-reply b{color:var(--ink);font-size:12.5px;margin-right:6px}
 .pick-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #F5F6F8;font-size:13.5px;color:var(--ink2)}
 .pick-row:last-child{border-bottom:none}
@@ -1038,8 +1039,8 @@ body.theme-light .status-card,
 body.theme-light .member-head{ background:var(--card); border-color:var(--line); }
 body.theme-light .input,
 body.theme-light .textarea{ border-color:var(--line); }
-body.theme-light table th{ background:#FAFBFC; border-color:var(--line); }
-body.theme-light table td{ border-color:#F1F2F5; }
+body.theme-light table th{ background:var(--bg); border-color:var(--line); }
+body.theme-light table td{ border-color:var(--line); }
 body.theme-light .perm-row,
 body.theme-light .pro-modal-head{ border-color:var(--line); }
 
@@ -1061,6 +1062,10 @@ body.theme-wujin .member-btn{background:rgba(212,160,23,.18);border-color:#5A441
   color:#E8C46A;border:1px solid #3A3122;margin-bottom:14px}
 .member-head b{font-size:15px;letter-spacing:1px}
 .member-head small{display:block;margin-top:4px;font-size:12.5px;color:#9A7B2E}
+[data-mbody]{color:var(--ink2)}
+[data-mbody] .rich,[data-mbody] .rich *{color:var(--ink2)}
+body.theme-heicheng [data-mbody],body.theme-heicheng [data-mbody] .rich,body.theme-heicheng [data-mbody] .rich *{color:#E8E4DD}
+body.theme-wujin [data-mbody],body.theme-wujin [data-mbody] .rich,body.theme-wujin [data-mbody] .rich *{color:#F2EDE3}
 
 /* 全屏提示层（类名不含 ad，避免被广告拦截插件误杀） */
 #xbhOvl{position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.72);display:flex;
@@ -1146,7 +1151,7 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
 .chip-btn.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 .chip-btn.none.on{background:#5B6270;border-color:#5B6270;color:#fff}
 
-.perm-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #F1F2F5}
+.perm-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .perm-row:last-child{border-bottom:none}
 .perm-row .who{width:150px;flex:none;font-size:13.5px;color:var(--ink)}
 .perm-row .who small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
@@ -1191,6 +1196,31 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
 .dt-row .dt-t{flex:1;min-width:0;font-size:13.5px;color:var(--ink)}
 .dt-row .dt-p{font-size:11.5px;color:var(--muted);margin-top:2px}
 
+/* ===== 1.3.1：班级相册 / 表情面板 / 账号安全 / 主页背景 ===== */
+.album-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.album-cell{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:var(--line);cursor:pointer}
+.album-cell img{width:100%;height:100%;object-fit:cover;display:block}
+.album-cell .del{position:absolute;top:4px;right:4px;z-index:2;border:none;border-radius:8px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:11px;line-height:1;padding:5px 8px;cursor:pointer}
+.album-cap{position:absolute;left:0;right:0;bottom:0;padding:12px 7px 5px;font-size:11px;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emoji-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:17px;
+  line-height:1;padding:5px 8px;cursor:pointer;margin-top:4px}
+.emoji-pop{position:fixed;z-index:90;width:268px;max-width:calc(100vw - 16px);background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;
+  grid-template-columns:repeat(8,1fr);gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.emoji-it{font-size:19px;line-height:1.35;background:none;border:none;padding:2px 0;cursor:pointer}
+.sec-dev{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);
+  font-size:13.5px;color:var(--ink)}
+.sec-dev:last-child{border-bottom:none}
+.sec-dev.cur{color:var(--red);font-weight:600}
+.sec-dev .ms{font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.pf-bg{height:120px;border-radius:14px;background-size:cover;background-position:center;
+  margin-bottom:-40px;background-color:var(--line)}
+.pf-bg+.pf-row{position:relative;z-index:1}
+.pf-bg+.pf-row .pf-avatar{border:3px solid var(--card);background:var(--card)}
+
 .chat-wrap{max-width:600px;margin:0 auto;display:flex;flex-direction:column}
 .chat-head{display:flex;align-items:baseline;gap:8px;padding:8px 4px 10px;
   border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -1219,6 +1249,52 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
 @media(max-width:640px){
   .pf-stats{grid-template-columns:repeat(2,1fr)}
 }
+/* ===== 1.3.1 修复：头像 / 深色弹窗 / 帖子高亮 ===== */
+/* 头像不受任何滤镜、混合模式影响；深色主题下也保持原样 */
+.fb-avatar,.pf-avatar,#meAvatar,.me-avatar img,.av-view,.av-view img,.av-ring img{
+  filter:none!important;background:#fff;mix-blend-mode:normal!important;opacity:1!important}
+body.theme-heicheng .fb-avatar,
+body.theme-heicheng .pf-avatar,
+body.theme-heicheng #meAvatar,
+body.theme-heicheng .av-view,
+body.theme-heicheng .av-view img,
+body.theme-heicheng .av-ring img{
+  filter:none!important;background:#fff;mix-blend-mode:normal!important;opacity:1!important}
+.me-avatar,.pf-avatar,.av-ring{cursor:pointer}
+
+/* 发帖图片：每张的状态条 */
+.compose-imgs .ci-state{position:absolute;left:0;right:0;bottom:0;padding:2px 0;text-align:center;
+  font-size:9.5px;line-height:1.3;background:rgba(17,24,39,.62);color:#fff;white-space:normal;word-break:break-all}
+.compose-imgs .ci-state.ok{background:rgba(18,112,61,.90)}
+.compose-imgs .ci-state.err{background:rgba(166,22,32,.92);cursor:pointer;font-weight:600}
+
+/* 跳到帖子后闪一下 */
+.post-flash{animation:postFlash 2s ease-out}
+@keyframes postFlash{0%{background:#FFF6D8}45%{background:#FFF6D8}100%{background:transparent}}
+body.theme-heicheng .post-flash{animation:postFlashDark 2s ease-out}
+@keyframes postFlashDark{0%{background:#2A2109}45%{background:#2A2109}100%{background:#0E0D0C}}
+
+/* 黑橙主题：弹窗不能白底灰字 */
+body.theme-heicheng .mask{background:rgba(0,0,0,.74)}
+body.theme-heicheng .modal{background:#141210;border:1px solid #2B2118;
+  box-shadow:0 24px 60px rgba(0,0,0,.78)}
+body.theme-heicheng .modal-head{background:#15120E;border-bottom-color:#2B2118}
+body.theme-heicheng .modal-head h3{color:#FFB05E}
+body.theme-heicheng .modal-body{background:#141210;color:#E6E7E9}
+body.theme-heicheng .modal-body .pf-label,
+body.theme-heicheng .modal-body .pf-hint,
+body.theme-heicheng .modal-body .hint{color:#9BA1A8}
+body.theme-heicheng .modal-body .pf-val,
+body.theme-heicheng .modal-body .perm-row,
+body.theme-heicheng .modal-body p{color:#E6E7E9}
+body.theme-heicheng .modal-foot{background:#0E0D0C;border-top-color:#2B2118}
+body.theme-heicheng .modal .input,
+body.theme-heicheng .modal .textarea,
+body.theme-heicheng .modal select{background:#111010;border-color:#2B2118;color:#E6E7E9}
+body.theme-heicheng .modal .input::placeholder,
+body.theme-heicheng .modal .textarea::placeholder{color:#6E7378}
+body.theme-heicheng .modal .modal-x{color:#9BA1A8}
+body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
 </style>
 </head>
 <body>
@@ -1260,10 +1336,10 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
 <div id="appView" hidden>
   <header class="topbar">
     <div class="inner">
-      <div class="brand-mark">徐</div>
+      <div class="brand-mark">x</div>
       <div class="brand-text">
-        <b>徐悲鸿中学</b>
-        <small id="brandSub">2026级 · 班级服务平台</small>
+        <b>xkyctp</b>
+        <small id="brandSub">班级平台</small>
       </div>
       <button class="member-btn" id="btnFirstAid" type="button" style="display:none;background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)">🧰 急救箱</button>
       <button class="member-btn" id="btnMember" type="button">会员</button>
@@ -1310,6 +1386,7 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
       <button class="tab" data-tab="member" type="button">会员</button>
       <button class="tab" data-tab="coupon" type="button">兑换券</button>
       <button class="tab" data-tab="orders" type="button">订单</button>
+      <button class="tab" data-tab="security" type="button">安全</button>
       <button class="tab" data-tab="reports" type="button">举报</button>
       <button class="tab" data-tab="dash" type="button">看板</button>
       <button class="tab" data-tab="checkin" type="button">签到</button>
@@ -1798,6 +1875,18 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
       </div></div>
     </section>
 
+    <!-- 安全：异地登录 -->
+    <section id="tab-security" hidden>
+      <div class="panel-head">
+        <div><h2>异地登录</h2>
+          <div class="hint">同一账号短时间内跨地登录会记在这里（位移 ≥300 米且速度 &gt;100m/s）</div></div>
+        <button class="btn ghost sm" id="btnGeoReload" type="button" style="height:34px">刷新</button>
+      </div>
+      <div class="card"><div class="news" id="geoAlertList">
+        <div class="loading"><span class="spinner"></span>加载中…</div>
+      </div></div>
+    </section>
+
     <!-- 举报处理 -->
     <section id="tab-reports" hidden>
       <div class="panel-head">
@@ -2152,6 +2241,13 @@ window.__supaReady = new Promise(function (resolve) {
  * ============================================================ */
 (function () {
   'use strict';
+
+  /* 7) 非本地的 http 一律换成 https：避免浏览器提示「未加密」直接进不去 */
+  if (location.protocol === 'http:' &&
+      !/(^|\.)(localhost|127\.0\.0\.1)$/i.test(String(location.hostname || ''))) {
+    location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+    return;
+  }
 
   /* 数据库地址：默认直连 Supabase。
      挂代理后不用改代码——网址后面加 ?api=https://你的代理地址 即可（记在本机）。
@@ -2715,6 +2811,7 @@ window.__supaReady = new Promise(function (resolve) {
     /* 点底部 tab 一律回到这个模块的一级页面（排行榜详情、魔方里层都要退回来） */
     rankFrom = '';
     if (t === 'forum') forumPage = 1;      /* 点论坛永远先看最新那页 */
+    if (t !== 'forum') forumTipState = ''; /* 离开论坛就把「更新完成」胶囊清掉 */
     if (t === 'rank') { rankState.view = 'list'; rankState.id = ''; }
 
     /* 那三个浮动按钮只属于「用户管理」，一离开就必须消失 */
@@ -2866,7 +2963,7 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML =
       '<div class="me-wrap">' +
         '<div class="me-hero">' +
-          '<div class="me-avatar" title="点头像换头像">' +
+          '<div class="me-avatar" title="点一下看大图">' +
             '<img id="meAvatar" src="' + esc(avatarUrlOf(me)) + '" alt=""' +
               ' onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
           '</div>' +
@@ -2877,6 +2974,8 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
         '<div class="me-rows">' +
           appMeRow(MI_ICON.profile, '设置', '资料、勋章、清除缓存', 'profile') +
+          appMeRow(MI_ICON.profile, '账号安全', '手机号、密码、登录设备', 'security') +
+          appMeRow(MI_ICON.friend, '班级相册', '大家传的照片', 'album') +
           (isAdmin || memberHidden ? '' : appMeRow(MI_ICON.member, '会员', '方案与专属主题', 'member')) +
           appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
           appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
@@ -2894,13 +2993,16 @@ window.__supaReady = new Promise(function (resolve) {
       '</div>';
 
     var avEl = $('meAvatar');
-    if (avEl) avEl.onclick = openAvatarPicker;
+    /* 点头像是看大图，不是换头像；换头像去「设置 → 头像 → 更换」 */
+    if (avEl) avEl.onclick = function () { openImageViewer(avatarUrlOf(me)); };
 
     box.querySelector('.me-rows').addEventListener('click', function (e) {
       var b = e.target.closest('[data-meact]');
       if (!b) return;
       var act = b.getAttribute('data-meact');
       if (act === 'profile') return openProfileModule();
+      if (act === 'security') return openSecurityPage();
+      if (act === 'album')   return openAlbumPage();
       if (act === 'member')  return openMemberModule();
       if (act === 'checkin') return openCheckinPage();
       if (act === 'friends') return openFriendsPage();
@@ -3298,6 +3400,7 @@ window.__supaReady = new Promise(function (resolve) {
     S.ad2Shown = false;
     bannedLoad();
     heartbeatStart();
+    geoCheckLogin();
 
     /* 登录成功就把键盘收掉，不然它会一直挂在屏幕上 */
     try {
@@ -3313,7 +3416,7 @@ window.__supaReady = new Promise(function (resolve) {
     $('userDot').textContent = (name || '我').slice(0, 1);
 
     if (profile.role === 'staff') {
-      $('brandSub').textContent = '2026级 · 附属端';
+      $('brandSub').textContent = '班级平台 · 附属端';
       $('userPanel').hidden = true;
       $('adminPanel').hidden = true;
       $('mePanel').hidden = true;
@@ -3327,7 +3430,7 @@ window.__supaReady = new Promise(function (resolve) {
       showActions(false);
       stInit();
     } else if (profile.role === 'admin') {
-      $('brandSub').textContent = '2026级 · 管理端';
+      $('brandSub').textContent = '班级平台 · 管理端';
       $('userPanel').hidden = true;
       $('adminPanel').hidden = false;
       $('btnMember').hidden = true;
@@ -3336,8 +3439,8 @@ window.__supaReady = new Promise(function (resolve) {
       switchTab('users');
     } else {
       $('brandSub').textContent = profile.role === 'vip'
-        ? '高级用户 · ' + name
-        : '2026级 · 班级服务平台';
+        ? '班级平台 · 高级用户 · ' + name
+        : '班级平台';
       $('adminPanel').hidden = true;
       $('btnMember').hidden = !!(S.boot && S.boot.status_member === 'hidden');
       $('userSearchWrap').style.display = '';
@@ -3646,6 +3749,16 @@ window.__supaReady = new Promise(function (resolve) {
       if (moreState.view === 'fb' || moreState.view === 'promo' || moreState.view === 'ver') return renderMore();
     }
     if (currentMod === 'couponNew') { leaveCouponPage(); return; }
+    if (currentMod === 'album' || currentMod === 'security') {
+      currentMod = '';
+      $('modView').hidden = true;
+      $('mePanel').hidden = false;
+      document.body.style.overflow = '';
+      document.body.classList.remove('app-mod');
+      $('modTitle').textContent = '我的';
+      renderAppMe();
+      return;
+    }
     if (currentMod === 'chat') {
       currentMod = 'friends';
       $('modTitle').textContent = '好友';
@@ -3698,6 +3811,8 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'friends') return renderFriendsPage();
     if (currentMod === 'compose') return renderComposePage();
     if (currentMod === 'chat') return renderChatPage();
+    if (currentMod === 'security') return renderSecurityPage();
+    if (currentMod === 'album') return renderAlbumPage();
   }
 
   /* ================= 搜索页 ================= */
@@ -4416,6 +4531,7 @@ window.__supaReady = new Promise(function (resolve) {
   var forumCats = [];
   var forumPage = 1;             // 第 1 页 = 最新（倒序翻页）
   var FORUM_PAGE_SIZE = 10;
+  var forumTipState = '';        // '' | 'loading' | 'done'：论坛自己的常驻缓存胶囊
 
   /* 已读的人名：渲染成真正的 <button>，onclick 直接调全局函数 */
   function readerBtn(x) {
@@ -4576,6 +4692,9 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function paintForumPage(r, stale) {
+    /* 3) 论坛缓存胶囊：进来「正在更新」，拿到新数据变「更新完成」并一直留着 */
+    if (stale) forumTipState = 'loading';
+    else if (forumTipState === 'loading') forumTipState = 'done';
     var body = $('modBody');
     var items = r.items || [];
     var left = Math.max(0, (r.my_limit || 3) - (r.my_today || 0));
@@ -4600,7 +4719,13 @@ window.__supaReady = new Promise(function (resolve) {
 
     body.innerHTML =
       '<div class="forum-wrap">' +
-        (stale ? '<div class="cache-tip"><span class="spinner" style="width:12px;height:12px"></span>正在更新…</div>' : '') +
+        (forumTipState
+          ? '<div class="cache-slot"><div class="cache-tip' + (forumTipState === 'done' ? ' is-done' : '') + '">' +
+            (forumTipState === 'done'
+              ? '<span class="ok-ico">✓</span>更新完成'
+              : '<span class="spinner" style="width:12px;height:12px"></span>正在更新…') +
+            '</div></div>'
+          : '') +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">' +
           '<div class="seg" style="margin:0">' +
             '<button type="button" data-fscope="all" class="' + (forumScope === 'all' ? 'on' : '') + '">全部</button>' +
@@ -5024,6 +5149,8 @@ window.__supaReady = new Promise(function (resolve) {
   /* 当前页面算一个 key：同一个页面（含二级页）只存一份 */
   function routeKey() {
     if (!currentMod) return '';
+    /* 搜索页 / 论坛用页面自己的缓存，不做整页快照（避免「正在更新」胶囊跳来跳去） */
+    if (currentMod === 'search' || currentMod === 'forum') return '';
     if (currentMod === 'rank') return 'p:rank:' + rankState.view + ':' + (rankState.id || '');
     if (currentMod === 'class') return 'p:class:' + hwState.view;
     if (currentMod === 'homework') return 'p:homework:' + hwState.view;
@@ -5077,6 +5204,7 @@ window.__supaReady = new Promise(function (resolve) {
     new MutationObserver(function () {
       var b = $('modBody');
       if (!b || !currentMod) return;
+      if (!routeKey()) return;              /* 搜索 / 论坛：不恢复、也不保存整页快照 */
 
       /* 一出现「加载中」，就先用上次的快照顶上 */
       if (!snapBusy && b.firstElementChild && b.firstElementChild.classList.contains('loading')) {
@@ -5160,6 +5288,8 @@ window.__supaReady = new Promise(function (resolve) {
       try { pub = bucket.getPublicUrl(p); } catch (e2) { pub = null; }
       var url = pub && pub.data && pub.data.publicUrl;
       if (!url) return cb(new Error('上传成功但拿不到图片地址，请找管理员'));
+      url = String(url);
+      if (/^http:\/\//i.test(url)) url = url.replace(/^http:\/\//i, 'https://');  /* 一律 https */
       cb(null, url);
     }, function (e) { cb(e); });
   }
@@ -5179,12 +5309,12 @@ window.__supaReady = new Promise(function (resolve) {
   function avatarUrlOf(u) {
     return (u && u.avatar_url) ? u.avatar_url : AVATAR_DEFAULT;
   }
-  /* 头像两个月只能改一次：下次可改日期 yyyy-mm-dd */
+  /* 头像 30 天只能改一次：下次可改日期 yyyy-mm-dd */
   function avatarNextText(setAt) {
     if (!setAt) return '';
     var d = new Date(setAt);
     if (isNaN(d)) return '';
-    d.setMonth(d.getMonth() + 2);
+    d.setDate(d.getDate() + 30);
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
@@ -5306,6 +5436,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<label class="field"><span>内容（最多 200 字）</span>' +
           '<textarea class="textarea" id="composeBody" rows="7" maxlength="200"' +
             ' placeholder="说点什么\u2026">' + esc(st.body) + '</textarea>' +
+          '<button type="button" class="emoji-btn" data-emoji-for="composeBody" aria-label="表情">😊</button>' +
           '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 200</span></label>' +
         '<div class="field"><span>发到哪个区</span>' +
           '<div class="chips" id="composeCat">' +
@@ -5369,22 +5500,130 @@ window.__supaReady = new Promise(function (resolve) {
     bindComposeImgs();
   }
 
-  /* 发帖页图片：预览缩略图 / 删除 / 配额提示 */
+  /* 8) 发帖图片：选好先预览（待上传）-> 压缩 -> 上传 -> 换 https 预览 -> 失败可点重试 */
+  function compressForumImg(file, cb) {
+    cb = cb || function () {};
+    var done = false;
+    function finish(f) { if (done) return; done = true; cb(f || file); }
+    try {
+      if (!file || !/^image\//i.test(String(file.type || '')) ||
+          typeof document === 'undefined' || !window.URL || !URL.createObjectURL) return finish(file);
+      var objUrl = URL.createObjectURL(file);
+      var img = new Image();
+      var timer = setTimeout(function () {
+        try { URL.revokeObjectURL(objUrl); } catch (e) {}
+        finish(file);
+      }, 8000);
+      img.onload = function () {
+        clearTimeout(timer);
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var max = 1600;
+          if (!w || !h) { try { URL.revokeObjectURL(objUrl); } catch (e) {} return finish(file); }
+          /* JPEG 已经够小就不动它 */
+          if (w <= max && h <= max && String(file.type || '').toLowerCase() === 'image/jpeg') {
+            try { URL.revokeObjectURL(objUrl); } catch (e) {}
+            return finish(file);
+          }
+          var scale = Math.min(1, max / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext ? cv.getContext('2d') : null;
+          if (!ctx) { try { URL.revokeObjectURL(objUrl); } catch (e) {} return finish(file); }
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          try { URL.revokeObjectURL(objUrl); } catch (e) {}
+          if (!cv.toBlob) return finish(file);
+          cv.toBlob(function (blob) {
+            if (!blob) return finish(file);
+            var name = String(file.name || 'image').replace(/\.[^.]+$/, '') + '.jpg';
+            var out = blob;
+            try { out = new File([blob], name, { type: 'image/jpeg' }); } catch (e) { out = blob; }
+            finish(out);
+          }, 'image/jpeg', 0.85);
+        } catch (e) {
+          try { URL.revokeObjectURL(objUrl); } catch (e2) {}
+          finish(file);
+        }
+      };
+      img.onerror = function () {
+        clearTimeout(timer);
+        try { URL.revokeObjectURL(objUrl); } catch (e) {}
+        finish(file);
+      };
+      img.src = objUrl;
+    } catch (e) { finish(file); }
+  }
+
+  function composeImgsPending() {
+    var list = composeState.imgs || [];
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i].status || 'pending') !== 'done') return true;
+    }
+    return false;
+  }
+
+  function paintComposeImgs() {
+    var box = $('composeImgs');
+    var list = composeState.imgs || [];
+    if (box) {
+      box.innerHTML = list.map(function (it, i) {
+        var st = it.status || 'pending';
+        var label = st === 'done' ? '✓ 已上传'
+          : st === 'fail' ? '上传失败，点这里重试'
+          : st === 'uploading' ? '上传中…' : '待上传';
+        return '<span class="ci-thumb"><img src="' + esc(it.url || '') + '" alt="">' +
+          '<button type="button" data-imgthumb-del="' + i + '" aria-label="移除">\u00d7</button>' +
+          '<span class="ci-state' + (st === 'done' ? ' ok' : st === 'fail' ? ' err' : '') + '"' +
+            (st === 'fail' ? ' data-imgretry="' + i + '" role="button"' : '') + '>' + label + '</span></span>';
+      }).join('');
+    }
+    var tip = $('composeImgTip');
+    if (tip) tip.textContent = '今天还能发图 ' + forumImgLeft() + ' 张';
+    var send = $('composeSend');
+    if (send) {
+      var pending = composeImgsPending();
+      send.disabled = pending;
+      send.title = pending ? '等图片传完再发' : '';
+    }
+  }
+
+  function uploadComposeImg(it) {
+    if (!it || !it.file) { if (it) it.status = 'done'; paintComposeImgs(); return; }
+    it.status = 'uploading';
+    it.err = null;
+    paintComposeImgs();
+    var uid = (S.me && S.me.id) || '';
+    compressForumImg(it.file, function (f) {
+      uploadToStorage(f, 'forum/' + uid, function (err, url) {
+        if (err) {
+          it.status = 'fail';
+          it.err = err;
+          paintComposeImgs();
+          toast('图片上传失败：' + storageErrText(err), 'err', 4200);
+          return;
+        }
+        url = String(url || '');
+        if (/^http:\/\//i.test(url)) url = url.replace(/^http:\/\//i, 'https://');
+        try {
+          if (it.url && it.url.indexOf('blob:') === 0) URL.revokeObjectURL(it.url);
+        } catch (e) {}
+        it.url = url;
+        it.remote = url;
+        it.status = 'done';
+        paintComposeImgs();
+      }, (uid ? uid + '_' : '') + Date.now() + '_' + Math.floor(Math.random() * 1000000));
+    });
+  }
+
   function bindComposeImgs() {
     var inp = $('composeFile');
     var btn = $('composeImgBtn');
     var box = $('composeImgs');
     if (!inp || !btn || !box) return;
-
-    function paint() {
-      var list = composeState.imgs || [];
-      box.innerHTML = list.map(function (it, i) {
-        return '<span class="ci-thumb"><img src="' + esc(it.url) + '" alt="">' +
-          '<button type="button" data-imgthumb-del="' + i + '" aria-label="移除">\u00d7</button></span>';
-      }).join('');
-      var tip = $('composeImgTip');
-      if (tip) tip.textContent = '今天还能发图 ' + forumImgLeft() + ' 张';
-    }
 
     btn.onclick = function () {
       if (forumImgLeft() <= 0) return toast('今天发图机会用完了', 'err', 3000);
@@ -5401,25 +5640,38 @@ window.__supaReady = new Promise(function (resolve) {
       if (files.length > room) toast('今天最多还能选 ' + room + ' 张', 'err', 3000);
       files.slice(0, room).forEach(function (f) {
         if (!/^image\//i.test(String(f.type || ''))) return toast('只能选图片', 'err', 2400);
+        var objUrl = '';
+        try { objUrl = URL.createObjectURL(f); } catch (e) { objUrl = ''; }
         composeState.imgs = composeState.imgs || [];
-        composeState.imgs.push({ file: f, url: URL.createObjectURL(f) });
+        var it = { file: f, url: objUrl, status: 'pending', remote: '' };
+        composeState.imgs.push(it);
+        uploadComposeImg(it);              /* 选完就开始传，发布时不用干等 */
       });
-      paint();
+      paintComposeImgs();
     };
 
     box.onclick = function (e) {
+      var retry = e.target.closest('[data-imgretry]');
+      if (retry) {
+        var ri = parseInt(retry.getAttribute('data-imgretry'), 10);
+        var rl = composeState.imgs || [];
+        if (!isNaN(ri) && rl[ri]) uploadComposeImg(rl[ri]);
+        return;
+      }
       var b = e.target.closest('[data-imgthumb-del]');
       if (!b) return;
       var i = parseInt(b.getAttribute('data-imgthumb-del'), 10);
       var list = composeState.imgs || [];
       if (isNaN(i) || !list[i]) return;
-      try { URL.revokeObjectURL(list[i].url); } catch (err) {}
+      try {
+        if (list[i].url && list[i].url.indexOf('blob:') === 0) URL.revokeObjectURL(list[i].url);
+      } catch (err) {}
       list.splice(i, 1);
       composeState.imgs = list;
-      paint();
+      paintComposeImgs();
     };
 
-    paint();
+    paintComposeImgs();
   }
 
   /* ＋ 号：@ 某人 / 引用帖子 */
@@ -5529,12 +5781,16 @@ window.__supaReady = new Promise(function (resolve) {
     if (bannedGuard(v)) return;
     composeState.body = v;
 
-    var imgs = composeState.imgs || [];
-    if (imgs.length > 3) imgs = imgs.slice(0, 3);
+    var imgs = (composeState.imgs || []).slice(0, 3);
     if (imgs.length > forumImgLeft()) return toast('今天发图机会用完了', 'err', 3200);
-    var uid = (S.me && S.me.id) || '';
+    if (composeImgsPending()) {
+      paintComposeImgs();
+      return toast('图片还没传完，等显示「✓ 已上传」再发', 'err', 3000);
+    }
+    var urls0 = imgs.map(function (it) { return it.remote || ''; })
+                    .filter(function (x) { return !!x; });
 
-    busy(btn, true, imgs.length ? '上传图片\u2026' : '发布中\u2026');
+    busy(btn, true, '发布中…');
 
     function doPost(urls) {
       var params = {
@@ -5550,37 +5806,23 @@ window.__supaReady = new Promise(function (resolve) {
         if (urls && urls.length) forumImgUse(urls.length);
         composeState.imgs = [];
         var gemTip = (r && r.reward) ? ('，宝石 +' + r.reward) : '';
-        toast(r && r.mentioned ? ('已发布，提醒了 ' + r.mentioned + ' 人' + gemTip) : ('已发布' + gemTip), 'ok');
+        if (urls && urls.length && (!r || !r.images || !r.images.length)) {
+          /* 图传上去了但帖子里没存住：多半是数据库还没更新 */
+          toast('图片没保存成功，请确认数据库已更新', 'err', 4600);
+        } else {
+          toast(r && r.mentioned ? ('已发布，提醒了 ' + r.mentioned + ' 人' + gemTip) : ('已发布' + gemTip), 'ok');
+        }
         currentMod = 'forum';
         $('modTitle').textContent = '论坛';
         renderForum();
       }, function (e) {
         busy(btn, false);
+        paintComposeImgs();
         toast(e.message, 'err', 3800);
       });
     }
 
-    if (!imgs.length) return doPost([]);
-
-    var ts = Date.now();
-    var urls = new Array(imgs.length);
-    var done = 0, failed = false;
-    imgs.forEach(function (it, i) {
-      uploadToStorage(it.file, 'forum/' + uid, function (err, url) {
-        if (failed) return;
-        if (err) {
-          failed = true;
-          busy(btn, false);
-          toast('图片上传失败：' + storageErrText(err), 'err', 4200);
-          return;
-        }
-        urls[i] = url;
-        done++;
-        if (done === imgs.length) {
-          doPost(urls.filter(function (x) { return !!x; }));
-        }
-      }, ts + '_' + i);
-    });
+    doPost(urls0);
   }
 
   /* 点一条帖子来引用 */
@@ -5656,6 +5898,8 @@ window.__supaReady = new Promise(function (resolve) {
           '<textarea class="textarea" data-reply-input="' + esc(pid) + '" rows="2" maxlength="200"' +
             ' placeholder="跟评（最多 200 字，同一条帖子最多 3 条）"></textarea>' +
           '<div style="text-align:right;margin-top:6px">' +
+            '<button type="button" class="emoji-btn" data-emoji-reply="' + esc(pid) + '" aria-label="表情"' +
+              ' style="margin-right:6px">😊</button>' +
             '<button class="btn primary sm" data-reply-send="' + esc(pid) + '" type="button" style="height:32px">发送</button>' +
           '</div>' +
         '</div>';
@@ -6553,7 +6797,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- 用户端 ---------- */
   /* ---------- 管理端：标签 ---------- */
   function switchTab(name) {
-    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'ad', 'rank', 'notice', 'status', 'orders', 'reports', 'dash', 'more', 'me'].forEach(function (k) {
+    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me'].forEach(function (k) {
       $('tab-' + k).hidden = (k !== name);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
@@ -6574,6 +6818,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'member') loadMemberAdmin();
     if (name === 'coupon') loadCouponAdmin();
     if (name === 'orders') loadOrderAdmin();
+    if (name === 'security') loadGeoAdmin();
     if (name === 'reports') loadReportAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
@@ -6968,8 +7213,11 @@ window.__supaReady = new Promise(function (resolve) {
     var g = genderText(u.gender);
     var vip = u.is_vip ? ' <span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '';
 
-    return '<div class="pf-row">' +
-        '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
+    return (u.bg_url
+        ? '<div class="pf-bg" style="background-image:url(' + "'" + esc(u.bg_url) + "'" + ')"></div>'
+        : '') +
+      '<div class="pf-row">' +
+        '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
         '<div class="pf-main">' +
           '<div class="pf-val" style="font-size:16px;font-weight:700">' + esc(u.name) + vip +
             ' ' + statusTag(u.banned, u.banned_forever, u.muted, u.muted_forever) + '</div>' +
@@ -7146,7 +7394,7 @@ window.__supaReady = new Promise(function (resolve) {
             '</div></div>' +
 
             '<div class="pf-row">' +
-              '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
+              '<img class="pf-avatar" src="' + esc(avatarUrlOf(u)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
               '<div class="pf-main">' +
                 '<div class="pf-label">头像</div>' +
                 '<div class="pf-val" style="font-size:13.5px">' + (u.avatar_url ? '已设置' : '还没设置，先用默认头像') + '</div>' +
@@ -7188,6 +7436,14 @@ window.__supaReady = new Promise(function (resolve) {
               (bioLeft > 0 ? '<div class="pf-hint">还要等 ' + bioLeft + ' 天才能再改</div>' : '') +
             '</div>' +
             '<button class="btn primary sm" id="pfSaveBio" type="button" style="height:34px;flex:none">保存</button>' +
+            '</div>' +
+
+            '<div class="pf-row"><div class="pf-main">' +
+              '<div class="pf-label">主页背景图</div>' +
+              '<div class="pf-val" style="font-size:13.5px">' + (u.bg_url ? '已设置' : '还没设置') + '</div>' +
+              '<div class="pf-hint">别人点开你的主页时，顶部会显示这张图</div>' +
+            '</div>' +
+            '<button class="btn ghost sm" id="pfBgSet" type="button" style="height:34px;flex:none">更换背景</button>' +
             '</div>' +
           '</div>' +
 
@@ -7262,6 +7518,9 @@ window.__supaReady = new Promise(function (resolve) {
 
       var avSet = body.querySelector('#pfAvatarSet');
       if (avSet) avSet.onclick = openAvatarPicker;
+
+      var bgSet = body.querySelector('#pfBgSet');
+      if (bgSet) bgSet.onclick = pickProfileBg;
 
       body.querySelector('#pfSaveBio').onclick = function () {
         var btn = this;
@@ -7670,9 +7929,7 @@ window.__supaReady = new Promise(function (resolve) {
         userFriendsHtml(uid, show, rel) +
         '</div>';
 
-      body.querySelectorAll('[data-fadd]').forEach(function (b) {
-        b.onclick = function () { addFriend(b.getAttribute('data-fadd'), b); };
-      });
+      /* 加好友统一交给全局 document click 处理，这里再绑一次会发两条申请 */
 
       loadProfileStats(uid, r.user);
     }, function (e) {
@@ -8133,7 +8390,7 @@ window.__supaReady = new Promise(function (resolve) {
     var m = modal('收到 ' + S.mails.length + ' 封新通知',
       '<div style="font-size:13px;color:var(--muted);margin-bottom:10px">只看标题，内容请到信箱里看；看过就不会再出现</div>' +
       list.map(function (x, i) {
-        return '<div style="padding:9px 0;border-bottom:1px solid #F1F2F5;font-size:14px;color:var(--ink)">' +
+        return '<div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)">' +
           (i + 1) + '. ' + esc(x.subject || '（无标题）') +
           '<span style="float:right;font-size:11.5px;color:var(--muted)">' + fmt(x.created_at) + '</span>' +
         '</div>';
@@ -9305,15 +9562,34 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  var friendBusy = {};                 /* 同一个 uid 没返回前只发一次 */
   function addFriend(uid, btn) {
     if (!uid || (S.me && S.me.id === uid)) return;
+    if (friendBusy[uid]) return;         /* in-flight 去重：连点也只发一条 */
+    friendBusy[uid] = true;
     if (btn) btn.disabled = true;
+
+    function done(msg) {
+      delete friendBusy[uid];
+      toast(msg || '已发送好友申请，等对方同意', 'ok', 3000);
+      var b = (btn && btn.parentNode) ? btn : document.querySelector('[data-fadd="' + uid + '"]');
+      if (b && b.parentNode) {
+        b.outerHTML = '<span class="badge gray" style="height:22px;font-size:11.5px">已申请，等对方同意</span>';
+      }
+    }
+
     api('api_friend_req', { p_token: S.token, p_uid: uid }).then(function (r) {
-      toast((r && r.msg) || '已发送好友申请，等对方同意', 'ok', 3000);
-      if (btn) btn.outerHTML = '<span class="badge gray" style="height:22px;font-size:11.5px">已申请，等对方同意</span>';
+      done(r && r.msg);
     }, function (e) {
-      if (btn) btn.disabled = false;
-      toast(e.message || '申请失败', 'err', 3200);
+      var msg = String((e && (e.message || e.error_description || e.error)) || '');
+      /* 数据库唯一键挡住了，说明之前已经申请过 / 已经是好友，按成功处理 */
+      if (/duplicate key|a_b_key|已经申请|已经是好友/i.test(msg)) {
+        done('已经申请过了');
+        return;
+      }
+      delete friendBusy[uid];
+      if (btn && btn.parentNode) btn.disabled = false;
+      toast(msg || '申请失败', 'err', 3200);
     });
   }
 
@@ -10383,7 +10659,7 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<div style="margin-top:10px" hidden data-mbody="' + esc(p.id) + '">' +
             (items.length ? items.map(function (it) {
-              return '<div style="padding:9px 0;border-bottom:1px solid #F1F2F5">' +
+              return '<div style="padding:9px 0;border-bottom:1px solid var(--line)">' +
                 '<div style="font-size:13.5px;font-weight:600;color:var(--ink)">' + esc(it.title) + '</div>' +
                 (String(it.content || '').trim()
                   ? '<div class="rich" style="margin-top:4px;font-size:13px">' + renderRich(it.content) + '</div>'
@@ -12507,6 +12783,7 @@ window.__supaReady = new Promise(function (resolve) {
       body.innerHTML = items.map(function (x, i) {
         var tag = x.type === 'like' ? '赞'
           : x.type === 'reply' ? '回复'
+          : x.type === 'quote' ? '引用'
           : x.type === 'friend' ? '好友' : '私聊';
         return '<button type="button" class="me-row" data-msg="' + i + '">' +
           '<span class="mi" style="font-size:13px;font-weight:600">' + tag + '</span>' +
@@ -12521,8 +12798,16 @@ window.__supaReady = new Promise(function (resolve) {
         if (!b) return;
         var x = items[parseInt(b.getAttribute('data-msg'), 10)];
         if (!x) return;
+        if (x.type === 'quote' && x.post_id) {
+          if (typeof window.__gotoForumPost === 'function') { window.__gotoForumPost(x.post_id); return; }
+          jumpToForumPost(x.post_id);
+          return;
+        }
         if (x.type === 'chat') { closeModal(); openChatPage(x.uid, x.name); return; }
-        if (x.post_id) { jumpToForumPost(x.post_id); return; }
+        /* 赞 / 回复 / 引用：直接翻到那一条帖子，不弹「更新完成」 */
+        if ((x.type === 'like' || x.type === 'reply' || x.type === 'quote') && x.post_id) {
+          gotoForumPost(x.post_id); return;
+        }
         if (x.uid) { closeModal(); openUserCard(x.uid); }
       });
     }, function (e) {
@@ -12530,23 +12815,51 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* 跳到论坛某条帖子：列表是异步画的，轮询等它出现 */
-  function jumpToForumPost(pid) {
+  /* 跳到论坛某条帖子：切论坛 -> 拉全部列表 -> 算分页 -> 画出来 -> 高亮那一条 */
+  function gotoForumPost(pid) {
     if (!pid) return;
     closeModal();
     if (TAB_UI) appTab('forum');
-    else openModule('forum', '论坛');
+    else if (currentMod !== 'forum') openModule('forum', '论坛');
+
+    api('api_forum_list', { p_token: S.token, p_scope: 'all' }).then(function (r) {
+      if (currentMod !== 'forum') return;
+      var items = (r && r.items) || [];
+      var idx = -1;
+      for (var i = 0; i < items.length; i++) {
+        if (String(items[i] && items[i].id) === String(pid)) { idx = i; break; }
+      }
+      if (idx < 0) { toast('帖子不在了', 'err', 2600); return; }
+
+      forumScope = 'all';
+      forumPage = Math.floor(idx / FORUM_PAGE_SIZE) + 1;
+      forumTipState = '';                 /* 跳转不显示「正在更新 / 更新完成」 */
+      paintForumPage(r, false);
+      flashForumPost(pid);
+    }, function (e) {
+      toast((e && e.message) || '帖子打不开', 'err', 3200);
+    });
+  }
+  window.__gotoForumPost = gotoForumPost;
+
+  /* 老名字保留：旧代码调 jumpToForumPost 也能用 */
+  function jumpToForumPost(pid) { return gotoForumPost(pid); }
+
+  /* 高亮一下那条帖子：列表可能还在异步重画，所以隔一会儿再找几次 */
+  function flashForumPost(pid) {
     var tries = 0;
     (function look() {
-      var el = document.querySelector('[data-post="' + pid + '"]');
+      var el = document.querySelector('[data-post="' + String(pid) + '"]');
       if (el) {
         try { el.scrollIntoView({ block: 'center' }); }
         catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-        el.style.outline = '2px solid var(--red)';
-        setTimeout(function () { el.style.outline = ''; }, 2400);
+        el.classList.remove('post-flash');
+        void el.offsetWidth;
+        el.classList.add('post-flash');
+        setTimeout(function () { el.classList.remove('post-flash'); }, 2200);
         return;
       }
-      if (++tries > 24) return;
+      if (++tries > 8) return;
       setTimeout(look, 250);
     })();
   }
@@ -12772,7 +13085,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (u && u.is_vip) cls += ' av-ring-gold';
     else if ((streak || 0) >= 7) cls += ' av-ring-red';
     var inner = (u && u.avatar_url)
-      ? '<img src="' + esc(u.avatar_url) + '" alt="">'
+      ? '<img src="' + esc(u.avatar_url) + '" alt="" title="查看大图" style="cursor:zoom-in" data-imgview="' + esc(u.avatar_url) + '">'
       : esc(String((u && u.name) || '?').slice(0, 1));
     return '<div class="' + cls + '">' + inner + '</div>';
   }
@@ -13008,11 +13321,512 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* 给内联 onclick 用的全局入口（已读名单里的按钮） */
+  /* 给内联 onclick / 其它代理用的全局入口 */
+  window.__gotoForumPost = gotoForumPost;
   window.__openUser = openUserCard;
   window.__openReaders = function (pid) {
     openReaders(pid, postReaders[pid] || []);
   };
+
+  /* ============================================================
+   * 1.3.1 新功能：账号安全 / 异地登录 / 班级相册 / 表情 / 主页背景
+   * ============================================================ */
+
+  /* ---------- 路由：账号安全 / 班级相册 ---------- */
+  function openSecurityPage() {
+    currentMod = 'security';
+    $('modTitle').textContent = '账号安全';
+    $('mePanel').hidden = true;
+    $('userPanel').hidden = true;
+    $('adminPanel').hidden = true;
+    $('modView').hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('app-mod');
+    slideIn($('modView'), 'right');
+    syncAppChrome();
+    renderSecurityPage();
+  }
+
+  function openAlbumPage() {
+    currentMod = 'album';
+    $('modTitle').textContent = '班级相册';
+    $('mePanel').hidden = true;
+    $('userPanel').hidden = true;
+    $('adminPanel').hidden = true;
+    $('modView').hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('app-mod');
+    slideIn($('modView'), 'right');
+    syncAppChrome();
+    renderAlbumPage();
+  }
+
+  /* ---------- 账号安全 ---------- */
+  function renderSecurityPage() {
+    var body = $('modBody');
+    var me = S.me || {};
+    var phone = me.phone || '';
+
+    body.innerHTML =
+      '<div style="max-width:600px;margin:0 auto">' +
+        '<div class="ci-sec">' +
+          '<h3>手机号</h3>' +
+          '<p class="hint" style="margin-bottom:10px">当前手机号：<b id="secPhoneNow">' +
+            (phone ? esc(phone) : '未绑定') + '</b></p>' +
+          '<label class="field"><span>手机号（留空 = 解绑）</span>' +
+            '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
+              ' placeholder="11 位手机号" value="' + esc(phone) + '"></label>' +
+          '<button class="btn primary sm" id="secPhoneSave" type="button">保存手机号</button>' +
+        '</div>' +
+        '<div class="ci-sec">' +
+          '<h3>修改密码</h3>' +
+          '<label class="field"><span>旧密码</span>' +
+            '<input class="input" id="secPwdOld" type="password" autocomplete="current-password"></label>' +
+          '<label class="field"><span>新密码（至少 6 位）</span>' +
+            '<input class="input" id="secPwdNew" type="password" autocomplete="new-password"></label>' +
+          '<label class="field"><span>确认新密码</span>' +
+            '<input class="input" id="secPwdNew2" type="password" autocomplete="new-password"></label>' +
+          '<button class="btn primary sm" id="secPwdSave" type="button">修改密码</button>' +
+        '</div>' +
+        '<div class="ci-sec">' +
+          '<h3>登录设备</h3>' +
+          '<div id="secSessions"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
+          '<button class="btn ghost sm" id="secKillOthers" type="button" style="margin-top:10px">' +
+            '退出其他设备</button>' +
+        '</div>' +
+      '</div>';
+
+    var savePhone = $('secPhoneSave');
+    if (savePhone) savePhone.onclick = function () {
+      var btn = this;
+      var el = $('secPhone');
+      var v = el ? String(el.value || '').trim() : '';
+      if (v && !/^1[3-9][0-9]{9}$/.test(v)) {
+        return toast('手机号格式不对，请输入 11 位手机号', 'err', 3200);
+      }
+      busy(btn, true, '保存中…');
+      api('api_set_phone', { p_token: S.token, p_phone: v }).then(function (r) {
+        busy(btn, false);
+        S.me = S.me || {};
+        S.me.phone = (r && r.phone != null) ? r.phone : v;
+        try { saveSession(S.token, S.me); } catch (e) {}
+        var now = $('secPhoneNow');
+        if (now) now.textContent = S.me.phone || '未绑定';
+        toast(v ? '手机号已保存' : '已解绑手机号', 'ok');
+      }, function (e) { busy(btn, false); toast(e.message || '保存失败', 'err', 3600); });
+    };
+
+    var savePwd = $('secPwdSave');
+    if (savePwd) savePwd.onclick = function () {
+      var btn = this;
+      var eo = $('secPwdOld'), en = $('secPwdNew'), en2 = $('secPwdNew2');
+      var o = eo ? String(eo.value || '') : '';
+      var p1 = en ? String(en.value || '') : '';
+      var p2 = en2 ? String(en2.value || '') : '';
+      if (!o || !p1) return toast('请填写完整', 'err');
+      if (p1.length < 6) return toast('新密码至少 6 位', 'err');
+      if (p1 !== p2) return toast('两次输入不一致', 'err');
+      busy(btn, true, '提交中…');
+      api('api_change_password', {
+        p_token: S.token, p_old_password: o, p_new_password: p1
+      }).then(function () {
+        busy(btn, false);
+        if (eo) eo.value = '';
+        if (en) en.value = '';
+        if (en2) en2.value = '';
+        toast('密码已修改', 'ok');
+      }, function (e) { busy(btn, false); toast(e.message || '修改失败', 'err', 3600); });
+    };
+
+    var killBtn = $('secKillOthers');
+    if (killBtn) killBtn.onclick = function () {
+      var btn = this;
+      confirmBox('退出其他设备', '其他设备上的登录会立刻作废，需要重新输入密码。',
+        '当前这台不受影响。', '退出').then(function (yes) {
+        if (!yes) return;
+        busy(btn, true, '处理中…');
+        api('api_kill_other_sessions', { p_token: S.token }).then(function (r) {
+          busy(btn, false);
+          toast((r && r.killed) ? ('已退出 ' + r.killed + ' 台设备') : '没有其他设备在登录', 'ok', 3000);
+          loadMySessions();
+        }, function (e) { busy(btn, false); toast(e.message || '操作失败', 'err', 3600); });
+      });
+    };
+
+    loadMySessions();
+  }
+
+  function loadMySessions() {
+    var box = $('secSessions');
+    if (!box) return;
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_my_sessions', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      var items = r.items || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="hint">没有查到登录记录</div>';
+        return;
+      }
+      box.innerHTML = items.map(function (s) {
+        return '<div class="sec-dev' + (s.current ? ' cur' : '') + '">' +
+          '<span style="flex:1;min-width:0">' +
+            (s.current ? '当前设备' : '其他设备') +
+            '<span class="ms" style="display:block">登录：' + esc(s.created_at || '—') +
+              '　到期：' + esc(s.expires_at || '—') + '</span>' +
+          '</span></div>';
+      }).join('');
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty" style="padding:8px"><strong>加载失败</strong>' +
+          esc(e.message) + '</div>';
+      }
+    });
+  }
+
+  /* ---------- 异地登录 ---------- */
+  var geoTriedToken = '';
+  function geoCheckLogin() {
+    try {
+      if (!S.token || !S.me) return;
+      if (geoTriedToken === S.token) return;
+      geoTriedToken = S.token;
+      if (!window.fetch) return;
+
+      var pick = function (d) {
+        if (!d || typeof d !== 'object') return null;
+        var lat = d.latitude != null ? d.latitude : d.lat;
+        var lng = d.longitude != null ? d.longitude : (d.lon != null ? d.lon : d.lng);
+        lat = parseFloat(lat);
+        lng = parseFloat(lng);
+        if (!isFinite(lat) || !isFinite(lng)) return null;
+        return {
+          lat: lat,
+          lng: lng,
+          city: String(d.city || d.region || d.region_name || '').slice(0, 40),
+          ip: String(d.ip || '').slice(0, 60)
+        };
+      };
+      var ask = function (url) {
+        return fetch(url, { cache: 'no-store' }).then(function (r) {
+          if (!r || !r.ok) throw new Error('geo http');
+          return r.json();
+        });
+      };
+
+      ask('https://ipwho.is/').then(function (d) {
+        var g = pick(d);
+        if (!g) throw new Error('geo empty');
+        return g;
+      }).catch(function () {
+        return ask('https://ipapi.co/json/').then(pick);
+      }).then(function (g) {
+        if (!g) return;
+        return api('api_geo_report_login', {
+          p_token: S.token, p_lat: g.lat, p_lng: g.lng, p_city: g.city, p_ip: g.ip
+        }).then(function (r) {
+          if (r && r.suspicious) showGeoAlert(r);
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function showGeoAlert(r) {
+    try {
+      var to = String((r && r.to_city) || '').trim() || '异地';
+      var dist = (r && r.dist != null) ? r.dist : 0;
+      var sec = (r && r.seconds != null) ? r.seconds : 0;
+      var m = modal('异地登录提醒',
+        '<div style="font-size:14.5px;line-height:1.9;color:var(--ink)">' +
+          '检测到你的账号刚刚在 <b>' + esc(to) + '</b> 地登录（距离约 ' +
+          esc(String(dist)) + ' 米、间隔 ' + esc(String(sec)) + ' 秒），<br>' +
+          '如不是本人操作请立即修改密码。' +
+        '</div>',
+        '<button class="btn ghost" type="button" data-close>知道了</button>' +
+        '<button class="btn primary" id="geoGoPwd" type="button">去改密码</button>', 460);
+      var go = m.querySelector('#geoGoPwd');
+      if (go) go.onclick = function () { closeModal(); openSecurityPage(); };
+    } catch (e) {}
+  }
+
+  /* ---------- 管理端：异地登录告警 ---------- */
+  function loadGeoAdmin() {
+    var box = $('geoAlertList');
+    if (!box) return;
+
+    var rb = $('btnGeoReload');
+    if (rb && !rb.__bound) { rb.__bound = 1; rb.onclick = function () { loadGeoAdmin(); }; }
+
+    if (!box.__bound) {
+      box.__bound = 1;
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-geo-clear]');
+        if (!b) return;
+        var id = b.getAttribute('data-geo-clear');
+        b.disabled = true;
+        api('api_admin_geo_clear', { p_token: S.token, p_id: id }).then(function () {
+          toast('已清除', 'ok');
+          loadGeoAdmin();
+        }, function (err) {
+          b.disabled = false;
+          toast(err.message || '清除失败', 'err', 3600);
+        });
+      });
+    }
+
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_admin_geo_alerts', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      var items = r.items || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="empty"><strong>没有异地登录记录</strong>一切正常</div>';
+        return;
+      }
+      box.innerHTML = items.map(function (x) {
+        return '<div class="news-item">' +
+          '<div class="hd"><b>' + esc(x.name || '同学') + '</b>' +
+            '<span class="badge" style="height:18px;font-size:11px">' +
+              esc(x.from_city || '未知') + ' → ' + esc(x.to_city || '未知') + '</span>' +
+            '<span class="time">' + esc(x.at || '') + '</span></div>' +
+          '<p style="font-size:13px">距离约 ' + (x.dist_m || 0) + ' 米 · 间隔 ' +
+            (x.seconds || 0) + ' 秒' +
+            (x.from_ip ? ' · ' + esc(x.from_ip) + ' → ' + esc(x.to_ip || '') : '') + '</p>' +
+          '<div style="display:flex;gap:14px;margin-top:10px">' +
+            '<button class="link danger" type="button" data-geo-clear="' + esc(x.id) + '">清除</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      }
+    });
+  }
+
+  /* ---------- 班级相册 ---------- */
+  function renderAlbumPage() {
+    $('modBody').innerHTML =
+      '<div style="max-width:680px;margin:0 auto">' +
+        '<div class="album-head">' +
+          '<button class="btn primary sm" id="albumUpBtn" type="button" style="height:34px">＋ 上传照片</button>' +
+          '<span class="hint" style="font-size:12.5px">每天最多 3 张 · 大家都能看到</span>' +
+          '<input type="file" id="albumFile" accept="image/*" style="display:none">' +
+        '</div>' +
+        '<div id="albumBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
+      '</div>';
+
+    var file = $('albumFile');
+    var up = $('albumUpBtn');
+    if (up && file) {
+      up.onclick = function () { file.click(); };
+      file.onchange = function () {
+        var f = file.files && file.files[0];
+        file.value = '';
+        if (f) albumUpload(f, up);
+      };
+    }
+    loadAlbumList();
+  }
+
+  function albumUpload(file, btn) {
+    if (!/^image\//i.test(String(file.type || ''))) return toast('只能选图片', 'err');
+    if (file.size && file.size > 10 * 1024 * 1024) return toast('图片太大了，换张小一点的', 'err');
+    busy(btn, true, '上传中…');
+    uploadToStorage(file, 'album', function (err, url) {
+      busy(btn, false);
+      if (err) return toast('上传失败：' + storageErrText(err), 'err', 4200);
+      askAlbumCaption(url);
+    });
+  }
+
+  function askAlbumCaption(url) {
+    var m = modal('照片说明',
+      '<label class="field"><span>写点什么（可空，最多 80 字）</span>' +
+        '<input class="input" id="albumCap" maxlength="80" placeholder="比如：运动会那天"></label>',
+      '<button class="btn ghost" type="button" data-close>跳过</button>' +
+      '<button class="btn primary" id="albumCapOk" type="button">发布</button>', 420);
+    var ok = m.querySelector('#albumCapOk');
+    var capEl = m.querySelector('#albumCap');
+    if (ok) ok.onclick = function () {
+      albumSubmit(url, capEl ? capEl.value : '', this);
+    };
+  }
+
+  function albumSubmit(url, caption, btn) {
+    busy(btn, true, '发布中…');
+    api('api_album_add', {
+      p_token: S.token, p_url: url, p_caption: String(caption || '').trim()
+    }).then(function (r) {
+      busy(btn, false);
+      closeModal();
+      toast('照片已发布' + ((r && r.left != null) ? ('，今天还能发 ' + r.left + ' 张') : ''), 'ok', 3000);
+      if (currentMod === 'album') loadAlbumList();
+    }, function (e) {
+      busy(btn, false);
+      toast(e.message || '发布失败', 'err', 4000);
+    });
+  }
+
+  function loadAlbumList() {
+    var box = $('albumBox');
+    if (!box) return;
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_album_list', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      var items = r.items || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="empty"><strong>还没有照片</strong>点上面的「＋ 上传照片」发第一张</div>';
+        return;
+      }
+      var myId = (S.me && S.me.id) || '';
+      box.innerHTML = '<div class="album-grid">' + items.map(function (x) {
+        var mine = myId && String(x.uid) === String(myId);
+        return '<div class="album-cell" data-imgview="' + esc(x.url) + '">' +
+          '<img src="' + esc(x.url) + '" alt="" loading="lazy">' +
+          (mine ? '<button type="button" class="del" data-album-del="' + esc(x.id) + '">删除</button>' : '') +
+          (x.caption ? '<span class="album-cap">' + esc(x.caption) + '</span>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      }
+    });
+  }
+
+  /* 删除按钮要抢在「点图放大」之前处理 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var del = t.closest('[data-album-del]');
+    if (!del) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var id = del.getAttribute('data-album-del');
+    confirmBox('删除照片', '删除后相册里就看不到了，确定吗？', '', '删除').then(function (yes) {
+      if (!yes) return;
+      api('api_album_delete', { p_token: S.token, p_id: id }).then(function () {
+        toast('已删除', 'ok');
+        loadAlbumList();
+      }, function (err) { toast(err.message || '删除失败', 'err', 3600); });
+    });
+  }, true);
+
+  /* ---------- 个人主页背景图 ---------- */
+  function pickProfileBg() {
+    var inp = $('bgFileInput');
+    if (!inp) {
+      inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'image/*';
+      inp.id = 'bgFileInput';
+      inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(inp);
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        inp.value = '';
+        if (f) uploadProfileBg(f);
+      });
+    }
+    inp.click();
+  }
+
+  function uploadProfileBg(file) {
+    if (!/^image\//i.test(String(file.type || ''))) return toast('只能选图片', 'err');
+    toast('背景上传中…', 'ok', 1600);
+    var uid = (S.me && S.me.id) || '';
+    uploadToStorage(file, 'bg', function (err, url) {
+      if (err) return toast('背景上传失败：' + storageErrText(err), 'err', 4200);
+      api('api_set_profile_bg', { p_token: S.token, p_url: url }).then(function (r) {
+        S.me = S.me || {};
+        S.me.bg_url = (r && r.bg_url) || url;
+        try { saveSession(S.token, S.me); } catch (e) {}
+        toast('主页背景已更新', 'ok');
+        if (currentMod === 'profile') renderProfile();
+      }, function (e) { toast(e.message || '背景修改失败', 'err', 4200); });
+    }, uid + '_bg_' + Date.now());
+  }
+
+  /* ---------- 表情面板（发帖 / 跟评共用） ---------- */
+  var EMOJIS = ['😀', '😁', '😂', '🤣', '😊', '😍', '🥰', '😎', '🤔', '😴',
+    '😭', '😡', '👍', '👎', '👏', '🙏', '💪', '🎉', '🔥', '💯',
+    '❤️', '💔', '✨', '⭐', '🌙', '☀️', '🍀', '🌸', '🎂', '🎁',
+    '🚀', '⚽', '🏀', '🎮', '📚', '✏️', '✅', '❌', '⚠️', '🙌'];
+
+  var emojiPop = null;
+  function closeEmojiPop() {
+    if (emojiPop && emojiPop.parentNode) emojiPop.parentNode.removeChild(emojiPop);
+    emojiPop = null;
+  }
+
+  function insertEmoji(ta, txt) {
+    if (!ta) return;
+    var s = ta.selectionStart;
+    var en = ta.selectionEnd;
+    if (typeof s !== 'number' || typeof en !== 'number') {
+      ta.value = String(ta.value || '') + txt;
+    } else {
+      var v = String(ta.value || '');
+      ta.value = v.slice(0, s) + txt + v.slice(en);
+      try { ta.selectionStart = ta.selectionEnd = s + txt.length; } catch (e) {}
+    }
+    try { ta.focus(); } catch (e2) {}
+    var ev = null;
+    try { ev = new Event('input', { bubbles: true }); }
+    catch (e3) {
+      try { ev = document.createEvent('Event'); ev.initEvent('input', true, true); } catch (e4) { ev = null; }
+    }
+    if (ev) { try { ta.dispatchEvent(ev); } catch (e5) {} }
+  }
+
+  function openEmojiPop(btn) {
+    closeEmojiPop();
+    var pop = document.createElement('div');
+    pop.className = 'emoji-pop';
+    pop.innerHTML = EMOJIS.map(function (x) {
+      return '<button type="button" class="emoji-it">' + x + '</button>';
+    }).join('');
+    document.body.appendChild(pop);
+
+    var r = btn.getBoundingClientRect();
+    var h = pop.offsetHeight || 200;
+    var w = pop.offsetWidth || 268;
+    var vh = window.innerHeight || 640;
+    var vw = window.innerWidth || 360;
+    var top = r.top - h - 8;
+    if (top < 8) top = Math.min(vh - h - 8, r.bottom + 8);
+    if (top < 8) top = 8;
+    var left = Math.max(8, Math.min(r.left, vw - w - 8));
+    pop.style.top = top + 'px';
+    pop.style.left = left + 'px';
+
+    pop.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var it = ev.target.closest ? ev.target.closest('.emoji-it') : null;
+      if (!it) return;
+      var ta;
+      if (btn.getAttribute('data-emoji-reply') != null) {
+        ta = document.querySelector('[data-reply-input="' + btn.getAttribute('data-emoji-reply') + '"]');
+      } else {
+        ta = $(btn.getAttribute('data-emoji-for'));
+      }
+      insertEmoji(ta, it.textContent);
+      closeEmojiPop();
+    });
+    emojiPop = pop;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-emoji-for],[data-emoji-reply]');
+    if (!btn) {
+      if (emojiPop && !(t.closest && t.closest('.emoji-pop'))) closeEmojiPop();
+      return;
+    }
+    e.preventDefault();
+    openEmojiPop(btn);
+  });
 
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
