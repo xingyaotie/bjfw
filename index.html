@@ -1335,7 +1335,7 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
               placeholder="11 位手机号"></label>
           <div style="margin:-4px 0 12px">
             <button class="btn ghost sm" id="smsLoginSend" type="button">获取验证码</button>
-            <span class="hint" style="font-size:12px;margin-left:8px">3 小时内最多 3 次</span>
+            
           </div>
           <label class="field"><span>验证码（6 位）</span>
             <input class="input" id="smsLoginCode" type="text" maxlength="6" inputmode="numeric"
@@ -1404,7 +1404,7 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
       <button class="tab" data-tab="hw" type="button">班级</button>
       <button class="tab" data-tab="cube" type="button">魔方教程</button>
       <button class="tab" data-tab="debug" type="button">魔方调试</button>
-      <button class="tab" data-tab="hwlib" type="button">作业</button>
+      <button class="tab" data-tab="hwlib" type="button">参考答案</button>
       <button class="tab" data-tab="mail" type="button">邮箱发送</button>
       <button class="tab" data-tab="feedback" type="button">反馈管理</button>
       <button class="tab" data-tab="forum" type="button">论坛</button>
@@ -1650,8 +1650,8 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
     <!-- 作业（总名称 → 分支；没有收费档，可以放图片） -->
     <section id="tab-hwlib" hidden>
       <div class="panel-head">
-        <div><h2>作业</h2>
-          <div class="hint">总名称 → 分支（名字 + 文字/图片）；<b>不收费</b>，只按会员方案里的「查看作业」放行</div></div>
+        <div><h2>参考答案</h2>
+          <div class="hint">总名称 → 分支（名字 + 文字/图片）；<b>不收费</b>，只按会员方案里的「查看参考答案」放行</div></div>
         <div style="display:flex;gap:8px">
           <button class="btn ghost sm" id="btnHwReload" type="button" style="height:34px">刷新</button>
           <button class="btn primary sm" id="btnHwNew" type="button" style="height:34px;padding:0 14px">＋ 新建总名称</button>
@@ -2739,7 +2739,7 @@ window.__supaReady = new Promise(function (resolve) {
     }
   };
 
-  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '作业', couponNew: '新建兑换券', redeem: '兑换 VIP' };
+  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换 VIP' };
   /* 底栏布局：网页和 App 用同一套，不再分两边 */
   var TAB_UI = true;
 
@@ -3347,9 +3347,7 @@ window.__supaReady = new Promise(function (resolve) {
     api('api_sms_login_send', { p_phone: pv }).then(function (r) {
       busy(b, false);
       var can = (r && r.left != null) ? Number(r.left) : null;
-      if (can === 0) toast('验证码已发送，3 小时内次数已用完', 'ok', 3600);
-      else if (can != null && isFinite(can)) toast('验证码已发送，3 小时内还能发 ' + can + ' 次', 'ok', 3600);
-      else toast('验证码已发送', 'ok');
+      toast('验证码已发送，预计 30 秒左右收到', 'ok', 3600);
       startSmsCountdown(b);
     }, function (e) {
       busy(b, false);
@@ -3629,6 +3627,7 @@ window.__supaReady = new Promise(function (resolve) {
     S.ad2Shown = false;
     bannedLoad();
     heartbeatStart();
+    api('api_login_notice', { p_token: S.token }).catch(function () {});
     geoCheckLogin();
 
     /* 登录成功就把键盘收掉，不然它会一直挂在屏幕上 */
@@ -4469,7 +4468,7 @@ window.__supaReady = new Promise(function (resolve) {
         moreBtn(LINE_ICON.fb, '反馈', '提问题、提建议，管理员会处理', 'fb') +
         moreBtn(LINE_ICON.promo, '推广信息', '价格和档期都在这儿', 'promo') +
         moreBtn(LINE_ICON.cube, '魔方', '教程和调试都在里面', 'cube') +
-        moreBtn(LINE_ICON.hw, '作业', '作业讲解和参考答案', 'hwlib') +
+        moreBtn(LINE_ICON.hw, '参考答案', '作业讲解和参考答案', 'hwlib') +
         moreBtn(LINE_ICON.ver, '版本信息', '版本号、更新日志、赞赏', 'ver') +
 
         '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px">' +
@@ -8412,7 +8411,9 @@ window.__supaReady = new Promise(function (resolve) {
           (banTxt ? ' ' + banTxt : '') +
         '</span></td>' +
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
-        '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) + '</td>' +
+        '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
+          (me ? '' : ' <button type="button" class="link danger" data-resetprofile="' + esc(u.id) + '">重置资料</button>') +
+        '</td>' +
       '</tr>';
     }).join('');
   }
@@ -9623,7 +9624,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="nm"><div>忘签到保护</div>' +
               '<div class="sub">漏签那天自动消耗 1 个，连胜不断 · 已拥有 ' + owned + ' 个</div></div>' +
             '<button type="button" class="btn primary sm" id="shopBuy" ' +
-              ((d.gems || 0) < 200 ? 'disabled' : '') + '>200 宝石购买</button>' +
+              ((d.gems || 0) < 500 ? 'disabled' : '') + '>500 宝石购买</button>' +
           '</div>' +
           '<div class="ci-shop-item">' +
             '<span class="ic">🎒</span>' +
@@ -11351,7 +11352,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<button type="button" class="fold ' + (open ? 'open' : '') + '" data-mfold="' + esc(p.id) + '">&#9656;</button>' +
           '<b style="font-size:14px;color:var(--ink)">' + esc(p.name) + '</b>' +
           (p.glass_nav ? '<span class="badge gold" style="height:18px;font-size:11px">毛玻璃底栏</span>' : '') +
-          (p.can_view_homework ? '<span class="badge red" style="height:18px;font-size:11px">看作业</span>' : '') +
+          (p.can_view_homework ? '<span class="badge red" style="height:18px;font-size:11px">看参考答案</span>' : '') +
           (p.black_orange ? '<span class="badge red" style="height:18px;font-size:11px">黑橙</span>' : '') +
           '<span class="hint">' + items.length + ' 项权益 · ' + (p.users || 0) + ' 人</span>' +
           '<span style="margin-left:auto;display:flex;gap:12px">' +
@@ -11376,7 +11377,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<label class="field" style="display:flex;align-items:center;gap:10px;margin-top:-8px">' +
         '<input type="checkbox" id="mpHw" ' + (item && item.can_view_homework ? 'checked' : '') +
           ' style="width:16px;height:16px;accent-color:var(--red);flex:none">' +
-        '<span style="font-size:13px;color:var(--ink2)">查看作业（勾了才能看「更多 → 作业」）</span></label>' +
+        '<span style="font-size:13px;color:var(--ink2)">查看参考答案（勾了才能看「更多 → 参考答案」）</span></label>' +
       '<label class="field" style="display:flex;align-items:center;gap:10px;margin-top:-8px">' +
         '<input type="checkbox" id="mpBO" ' + (item && item.black_orange ? 'checked' : '') +
           ' style="width:16px;height:16px;accent-color:var(--red);flex:none">' +
@@ -12725,6 +12726,21 @@ window.__supaReady = new Promise(function (resolve) {
       if (b.dataset.cube === 'del') deleteCube(id);
     });
 
+    document.addEventListener('click', function (e) {
+      var rb = e.target.closest('[data-resetprofile]');
+      if (!rb) return;
+      e.preventDefault();
+      var uid = rb.getAttribute('data-resetprofile');
+      confirmBox('重置资料', '只清除生日、性别、个性签名、头像和主页背景，名字/登录名/密码不动；头像冷却会归零。', '确定重置吗？', '重置').then(function (yes) {
+        if (!yes) return;
+        api('api_admin_reset_profile', { p_token: S.token, p_user_id: uid }).then(function () {
+          toast('资料已重置', 'ok');
+          S.sel = uid;
+          showUserDetail(uid);
+        }, function (err) { toast(err.message, 'err', 3600); });
+      });
+    });
+
     /* 全局兜底：不管在列表、弹窗还是哪，只要带 data-uid 的人名都能点开主页 */
     document.addEventListener('click', function (e) {
       /* 先处理「加好友 / 对方申请了，点这里同意」 */
@@ -12807,7 +12823,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (op && op.dataset.open === 'fb') { openFeedback(); return; }
       if (op && op.dataset.open === 'promo') { openPromo(); return; }
       if (op && op.dataset.open === 'cube') { openModule('cube', '魔方'); return; }
-      if (op && op.dataset.open === 'hwlib') { openModule('hwlib', '作业'); return; }
+      if (op && op.dataset.open === 'hwlib') { openModule('hwlib', '参考答案'); return; }
       if (op && op.dataset.open === 'ver') { renderVersion(); return; }
 
       if (e.target.closest('[data-theme]')) {
@@ -13908,7 +13924,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (!box) return;
     clearSmsTimer();
     box.innerHTML = '<h3>手机号</h3>' +
-      '<p class="hint" style="margin-bottom:10px">短信验证码：3 小时内最多 3 次</p>' +
+      '<p class="hint" style="margin-bottom:10px">短信验证码</p>' +
       '<label class="field"><span>手机号</span>' +
         '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
           ' placeholder="11 位手机号"></label>' +
@@ -13934,9 +13950,7 @@ window.__supaReady = new Promise(function (resolve) {
       api('api_sms_send', { p_token: S.token, p_phone: pv }).then(function (r) {
         busy(b, false);
         var can = (r && r.left != null) ? Number(r.left) : null;
-        if (can === 0) toast('验证码已发送，3 小时内次数已用完', 'ok', 3600);
-        else if (can != null && isFinite(can)) toast('验证码已发送，3 小时内还能发 ' + can + ' 次', 'ok', 3600);
-        else toast('验证码已发送', 'ok');
+        toast('验证码已发送，预计 30 秒左右收到', 'ok', 3600);
         startSmsCountdown(b);
       }, function (e) {
         busy(b, false);
@@ -13996,7 +14010,7 @@ window.__supaReady = new Promise(function (resolve) {
       box.innerHTML = head +
         '<p class="hint" style="margin-bottom:10px">已绑定：<b id="secPhoneNow">' +
           esc(maskPhone(phone)) + '</b></p>' +
-        '<p class="hint" style="margin-bottom:10px">短信验证码：3 小时内最多 3 次</p>' +
+        '<p class="hint" style="margin-bottom:10px">短信验证码</p>' +
         '<button class="btn ghost sm" id="secPhoneChange" type="button"' +
           ' style="margin-right:10px">更换</button>' +
         '<button class="btn ghost sm" id="secPhoneUnbind" type="button">解绑</button>';
@@ -14074,7 +14088,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="ci-sec">' +
           '<h3>修改密码</h3>' +
           '<p class="hint" style="font-size:12.5px;margin-bottom:8px">' +
-            '密码 1 个月只能改一次；修改后新密码会发送到管理端</p>' +
+            '密码 1 个月只能改一次</p>' +
           '<p class="hint" id="secPwdAt" style="font-size:12.5px;margin-bottom:12px"' +
             (pwdAt ? '>' : ' hidden>') +
             (pwdAt ? '上次修改：' + esc(pwdAt) : '') + '</p>' +
@@ -14133,7 +14147,7 @@ window.__supaReady = new Promise(function (resolve) {
             atEl.textContent = '上次修改：' + atTxt;
           }
         }
-        toast('密码已修改，新密码已发送到管理端', 'ok', 3600);
+        toast('密码已修改', 'ok', 3600);
       }, function (e) {
         busy(btn, false);
         var msg = (e && e.message) || '修改失败';
