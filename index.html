@@ -7,26 +7,40 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>徐悲鸿中学 · 2026级 · 班级服务平台</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8102E'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='serif' font-weight='bold'>徐</text></svg>">
+<link rel="icon" href="./logo.png">
+<link rel="apple-touch-icon" href="./logo.png">
 <style>
 :root{
   --red:#C8102E;--red-d:#9B0C24;--red-l:#E63946;
   --ink:#1F2328;--ink2:#4B5563;--muted:#8A9099;--line:#E7E9EE;--bg:#F6F7F9;--card:#fff;
   --sh:0 8px 24px rgba(17,24,39,.10);--r:14px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+html{scroll-behavior:smooth}
 body{
   font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
   background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
 }
-button{font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+a,label,input,textarea,select{touch-action:manipulation}
+/* 键盘 Tab 才显示焦点框，手指点不闪系统蓝框 */
+button:focus,a:focus{outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 
 /* ---------- 通用组件 ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;
   border:1px solid transparent;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:.5px;
   transition:.15s;white-space:nowrap}
 .btn[disabled]{opacity:.6;cursor:not-allowed}
+/* 按下去的手感：跟主题走，不再让系统刷一层蓝灰 */
+.btn:active:not([disabled]){transform:translateY(1px) scale(.985);filter:brightness(.96)}
+.btn.sm:active:not([disabled]){transform:scale(.96)}
+.chip-btn:active,.tab:active,.seg button:active,.forum-pager button:active{transform:scale(.96)}
 .btn.primary{background:linear-gradient(135deg,var(--red-l),var(--red));color:#fff;box-shadow:0 6px 16px rgba(200,16,46,.28)}
 .btn.primary:hover{box-shadow:0 9px 22px rgba(200,16,46,.36)}
 .btn.ghost{background:#fff;color:var(--ink2);border-color:var(--line)}
@@ -46,6 +60,13 @@ button{font-family:inherit;cursor:pointer}
 .input::placeholder,.textarea::placeholder{color:#AEB4BC}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(17,24,39,.06)}
+/* 线条统一：边框/底色换主题时渐变过去，不硬跳；滚动条也细一点 */
+.card,.ci-sec,.ci-hero,.ci-cal,.ci-sign,.me-rows,.rank-row,.news-item,.cube-card,.modal,.status-card,.me-row{
+  transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#modBody{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#modBody::-webkit-scrollbar{width:7px}
+#modBody::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+#modBody::-webkit-scrollbar-track{background:transparent}
 .badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
   font-size:12px;border:1px solid transparent;white-space:nowrap}
 .badge.red{color:#9B0C24;background:#FDF0F2;border-color:#F6D5DA}
@@ -80,6 +101,9 @@ button{font-family:inherit;cursor:pointer}
 /* 未读红点 */
 .dot-badge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;
   border-radius:999px;background:var(--red);color:#fff;font-size:10.5px;line-height:16px;text-align:center}
+/* 「我的」列表行里的小红点：点进去那一行，不只底栏有 */
+.me-msg-dot{width:8px;height:8px;border-radius:999px;background:var(--red);flex:none;margin-left:6px;
+  box-shadow:0 0 0 3px rgba(200,16,46,.12)}
 
 /* 论坛类别 */
 .forum-cat-head{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#C0392B,#A5291F);
@@ -590,6 +614,43 @@ body.theme-heicheng .cache-tip.is-done{background:#0E2418;border-color:#1E4A30;c
   .forum-pager .pg-tip{display:none}
 }
 
+/* 看图：缩放 / 平移 / 左右滑 */
+.iv-wrap{position:relative;overflow:hidden;background:#0B0B0C;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;min-height:220px;max-height:66vh;touch-action:none}
+.iv-img{max-width:100%;max-height:66vh;display:block;user-select:none;-webkit-user-drag:none;
+  transition:transform .08s linear;will-change:transform}
+.iv-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.iv-count{font-size:12.5px;color:var(--muted);min-width:52px;text-align:center}
+
+/* 班级周报：数字格子 */
+.wk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wk-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wk-cell b{display:block;font-size:19px;color:var(--ink);font-weight:700}
+.wk-cell span{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+
+/* 课表：今天/明天两张小卡 */
+.tt-today-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:560px){.tt-today-wrap{grid-template-columns:1fr}}
+.tt-today{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tt-today-h{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.tt-today-h small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.tt-today-row{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tt-today-row:last-child{border-bottom:0}
+.tt-today-row b{flex:none;min-width:52px;color:var(--muted);font-weight:600;font-size:12px}
+.tt-today-row span{color:var(--ink);min-width:0;word-break:break-all}
+.tt-today-empty{font-size:12.5px;color:var(--muted);padding:4px 0}
+
+/* 置顶帖：第一页最上面一小块，跟普通帖子区分开 */
+.pinned-title{font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 2px 6px;letter-spacing:.5px}
+.pinned-post{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;color:var(--ink2);
+  transition:border-color .18s,background-color .18s,box-shadow .18s}
+.pinned-post:hover{box-shadow:0 4px 14px rgba(17,24,39,.08)}
+.pinned-post:active{transform:scale(.995)}
+.pinned-post b{color:var(--ink);font-weight:600}
+.pinned-until{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+
 /* 签到页 + 日历 */
 .ci-wrap{max-width:560px;margin:0 auto}
 .ci-top{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
@@ -817,6 +878,26 @@ body.theme-wujin .chip .dot{ background:#D4A017; color:#12100C; }
 body.theme-wujin .btn-logout,
 body.theme-wujin .mail-btn{ background:rgba(212,160,23,.16); border-color:#5A4413; color:#E8C46A; }
 body.theme-wujin .rich{ color:#D4B25E; }
+/* 黑金：签到日历、提示条、状态卡这些原来漏改的浅色块 */
+body.theme-wujin .ci-d{ background:#171310; color:#D4B25E; }
+body.theme-wujin .ci-d.on{ background:#12260F; color:#9CCF7A; border-color:#2B4423; }
+body.theme-wujin .ci-d.today{ box-shadow:inset 0 0 0 2px #B8860B; }
+body.theme-wujin .ci-shop-item{ background:#1B1710; border-color:#3A3122; }
+body.theme-wujin .ci-sign{ background:#1B1710; border-color:#3A3122; }
+body.theme-wujin .cache-tip{ background:#1B1710; border-color:#3A3122; color:#9A7B2E; }
+body.theme-wujin .cache-tip.is-off{ background:#241505; border-color:#4A2A0C; color:#E8C46A; }
+body.theme-wujin .cache-tip.is-done{ background:#0E2418; border-color:#1E4A30; color:#5FD79A; }
+body.theme-wujin .pick-bar{ background:#241505; border-color:#4A2A0C; color:#E8C46A; }
+body.theme-wujin .status-card{ background:#1B1710; border-color:#3A3122; }
+body.theme-wujin .status-card b{ color:#F0D48A; }
+body.theme-wujin .status-card small{ color:#9A7B2E; }
+body.theme-wujin .status-card.on{ border-color:#B8860B; box-shadow:0 0 0 3px rgba(184,134,11,.18); }
+body.theme-wujin .status-card.on b{ color:#E8C46A; }
+body.theme-wujin .apk-dl{ background:#1B1710; border-color:#3A3122; color:#D4B25E; }
+body.theme-wujin .apk-dl small{ color:#9A7B2E; }
+body.theme-wujin .pf-avatar{ border-color:#3A3122; }
+body.theme-wujin .toast{ background:rgba(40,34,22,.96); color:#F0D48A; }
+body.theme-wujin ::selection{ background:rgba(212,160,23,.35); }
 
 /* ---------- vip 专属主题：整站换色，方框/底色一起换 ---------- */
 body.theme-danxia{
@@ -2983,13 +3064,14 @@ window.__supaReady = new Promise(function (resolve) {
     friend:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="3.2"/><path d="M3.4 19a5.4 5.4 0 0 1 10.4 0"/><circle cx="17.2" cy="9.6" r="2.5"/><path d="M15.6 18.8a4.6 4.6 0 0 1 4.9-3.5"/></svg>'
   };
 
-  function appMeRow(icon, title, sub, act, cls) {
+  function appMeRow(icon, title, sub, act, cls, dot) {
     return '<button type="button" class="me-row' + (cls ? ' ' + cls : '') + '" data-meact="' + act + '">' +
       '<span class="mi">' + icon + '</span>' +
       '<span style="flex:1;min-width:0">' +
         '<span>' + esc(title) + '</span>' +
         (sub ? '<span class="ms" style="display:block">' + esc(sub) + '</span>' : '') +
       '</span>' +
+      (dot ? '<span class="me-msg-dot" hidden></span>' : '') +
       '<span class="arrow">›</span>' +
     '</button>';
   }
@@ -3040,10 +3122,13 @@ window.__supaReady = new Promise(function (resolve) {
           (isAdmin || memberHidden ? '' : appMeRow(MI_ICON.member, '会员', '方案与专属主题', 'member')) +
           appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
           appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
-          appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '', 'mail') +
+          appMeRow(MI_ICON.mail, '我的收藏', '论坛里收藏的帖子', 'favs') +
+          appMeRow(MI_ICON.profile, '我的二维码', '同学扫码就能加你', 'qrcard') +
+          appMeRow(MI_ICON.profile, '改名卡', '用卡改显示名字', 'rename') +
+          appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '', 'mail', '', unread > 0) +
           appMeRow(MI_ICON.member, '我的订单', '买过的会员都在这里', 'orders') +
           appMeRow(MI_ICON.mail, '消息中心',
-            extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、好友和私聊', 'msgs') +
+            extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、好友和私聊', 'msgs', '', true) +
           ((me.role === 'admin' || me.role === 'staff') ? '' : appMeRow(MI_ICON.member, '扫码兑换', '扫 VIP 兑换券', 'redeem')) +
           (isAdmin ? appMeRow(MI_ICON.aid, '急救箱', '强制退出、维护工具', 'aid') : '') +
           appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
@@ -3062,6 +3147,8 @@ window.__supaReady = new Promise(function (resolve) {
     if (bindBar) bindBar.onclick = function () { openSecurityPage(); };
 
     updateMeBadge();
+    /* 换账号后别把上一个号的红点带过来：进来就按当前 token 重算一次 */
+    refreshMsgUnread();
 
     box.querySelector('.me-rows').addEventListener('click', function (e) {
       var b = e.target.closest('[data-meact]');
@@ -3073,6 +3160,9 @@ window.__supaReady = new Promise(function (resolve) {
       if (act === 'member')  return openMemberModule();
       if (act === 'checkin') return openCheckinPage();
       if (act === 'friends') return openFriendsPage();
+      if (act === 'favs')    return openMyFavs();
+      if (act === 'qrcard')  return openQrCard();
+      if (act === 'rename')  return openRenameCard();
       if (act === 'mail')    return openMailbox();
       if (act === 'orders')  return openMyOrders();
       if (act === 'msgs')    return openMsgCenter();
@@ -3622,11 +3712,23 @@ window.__supaReady = new Promise(function (resolve) {
     heartbeatTimer = setInterval(beat, 3 * 60 * 1000);
   }
 
-  function enter(profile) {
-    S.me = profile;
+  /* 二维码名片带过来的 ?u=<uid>：打开对方主页 */
+  function openDeepUser() {
+    try {
+      var m = /[?&]u=([0-9a-fA-F-]{36})/.exec(location.search || '');
+      if (!m) return;
+      var uid = m[1];
+      if (history.replaceState) history.replaceState(null, '', location.pathname + (location.hash || ''));
+      setTimeout(function () { openUserCard(uid); }, 400);
+    } catch (e) {}
+  }
+
+  function enter(profile) {    S.me = profile;
     S.ad2Shown = false;
     bannedLoad();
     heartbeatStart();
+    loadFavs();
+    openDeepUser();
     api('api_login_notice', { p_token: S.token }).catch(function () {});
     geoCheckLogin();
 
@@ -3847,6 +3949,8 @@ window.__supaReady = new Promise(function (resolve) {
   function logout() {
     var t = S.token;
     S.token = ''; S.me = null;
+    extraState.msgUnread = 0;          /* 别把上一个号的红点带回来 */
+    updateMeBadge();
     clearSession();
     closeModule();
     clearThemeClass();
@@ -4230,27 +4334,24 @@ window.__supaReady = new Promise(function (resolve) {
     syncAppChrome();
   }
 
+  /* 切榜那一排：列表和详情都显示，所以在任何一层都能直接换榜 */
+  function rankKindHtml() {
+    return '<div class="seg" id="rankKind" style="margin:0 0 12px">' +
+      '<button type="button" data-rkind="normal" class="' + (rankBoardKind === 'normal' ? 'on' : '') + '">普通榜</button>' +
+      '<button type="button" data-rkind="gems" class="' + (rankBoardKind === 'gems' ? 'on' : '') + '">宝石榜</button>' +
+      '<button type="button" data-rkind="checkin" class="' + (rankBoardKind === 'checkin' ? 'on' : '') + '">签到榜</button>' +
+      '<button type="button" data-rkind="birthday" class="' + (rankBoardKind === 'birthday' ? 'on' : '') + '">生日榜</button>' +
+      '<button type="button" data-rkind="joined" class="' + (rankBoardKind === 'joined' ? 'on' : '') + '">加入顺序</button>' +
+    '</div>';
+  }
+
   function renderRankPage() {
-    if (rankState.view === 'detail' && rankState.id) return renderRankDetail(rankState.id);
-    rankState.view = 'list';
     var body = $('modBody');
-    body.innerHTML =
-      '<div class="seg" id="rankKind" style="margin:0 0 12px">' +
-        '<button type="button" data-rkind="normal" class="' + (rankBoardKind === 'normal' ? 'on' : '') + '">普通榜</button>' +
-        '<button type="button" data-rkind="gems" class="' + (rankBoardKind === 'gems' ? 'on' : '') + '">宝石榜</button>' +
-        '<button type="button" data-rkind="checkin" class="' + (rankBoardKind === 'checkin' ? 'on' : '') + '">签到榜</button>' +
-        '<button type="button" data-rkind="birthday" class="' + (rankBoardKind === 'birthday' ? 'on' : '') + '">生日榜</button>' +
-        '<button type="button" data-rkind="joined" class="' + (rankBoardKind === 'joined' ? 'on' : '') + '">加入顺序</button>' +
-      '</div>' +
+    body.innerHTML = rankKindHtml() +
       '<div id="rankBody"><div class="loading"><span class="spinner"></span>加载中…</div></div>';
-    $('rankKind').addEventListener('click', function (e) {
-      var kb = e.target.closest('[data-rkind]');
-      if (!kb) return;
-      var k = kb.getAttribute('data-rkind');
-      if (k === rankBoardKind) return;
-      rankBoardKind = k;
-      renderRankPage();
-    });
+    /* 切换交给全局代理（见下方 rankKind 委托），整页重画/快照恢复都不会掉事件 */
+    if (rankState.view === 'detail' && rankState.id) { renderRankDetail(rankState.id); return; }
+    rankState.view = 'list';
     if (rankBoardKind !== 'normal') { paintExtraRank(rankBoardKind); return; }
     var rankBox = $('rankBody');
     api('api_rank_boards', { p_token: S.token }).then(function (r) {
@@ -4280,8 +4381,9 @@ window.__supaReady = new Promise(function (resolve) {
   function renderRankDetail(id) {
     rankState.view = 'detail';
     rankState.id = id;
-    var body = $('modBody');
-    body.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    var rankBox = $('rankBody');
+    if (!rankBox) { renderRankPage(); return; }
+    rankBox.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     api('api_rank_board', { p_token: S.token, p_id: id }).then(function (r) {
       if (currentMod !== 'rank' || rankState.id !== id) return;
       var b = r.board || {};
@@ -4307,10 +4409,17 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>';
       }).join('') : '<div class="empty"><strong>还没有人上榜</strong>等管理员加分</div>';
 
-      body.innerHTML = '<div style="max-width:600px;margin:0 auto">' + head + myLine + list + '</div>';
+      rankBox.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
+        '<button class="btn ghost sm" type="button" id="rankBackList" style="height:32px;margin:0 0 10px">‹ 全部榜单</button>' +
+        head + myLine + list + '</div>';
+      var bl = $('rankBackList');
+      if (bl) bl.onclick = function () {
+        rankState.view = 'list'; rankState.id = '';
+        renderRankPage();
+      };
     }, function (e) {
       if (currentMod !== 'rank') return;
-      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      rankBox.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
   }
 
@@ -4338,6 +4447,11 @@ window.__supaReady = new Promise(function (resolve) {
           '<button class="cube-opt" type="button" data-rank-open="1">' +
             '<span class="ico">' + LINE_ICON.rank + '</span>' +
             '<span><b>排行榜</b><small>看看谁排在前面</small></span>' +
+            '<span class="arrow">\u203a</span>' +
+          '</button>' +
+          '<button class="cube-opt" type="button" data-weekly="1">' +
+            '<span class="ico">' + LINE_ICON.news + '</span>' +
+            '<span><b>班级周报</b><small>本周发帖、签到和活跃同学</small></span>' +
             '<span class="arrow">\u203a</span>' +
           '</button>' +
         '</div>' +
@@ -4394,10 +4508,46 @@ window.__supaReady = new Promise(function (resolve) {
         body.innerHTML = '<div class="empty" style="padding:50px 20px"><strong>还没有课表</strong>管理员添加后就会显示</div>';
         return;
       }
-      body.innerHTML = ttTable(rows, false);
+      body.innerHTML = '<div style="max-width:760px;margin:0 auto">' +
+        ttTodayCard(rows) + ttTable(rows, false) + '</div>';
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
+  }
+
+  /* 今天 / 明天上什么课：从课表里抽一列出来，省得每天去表里找 */
+  function ttTodayCard(rows) {
+    var days = ['周一', '周二', '周三', '周四', '周五'];
+    var jsDay = new Date().getDay();          /* 0=周日 */
+    var todayIdx = (jsDay >= 1 && jsDay <= 5) ? jsDay - 1 : -1;
+    var tomorrowIdx = todayIdx < 0 ? 0 : (todayIdx < 4 ? todayIdx + 1 : -1);
+
+    function listOf(idx) {
+      if (idx < 0) return [];
+      var out = [];
+      rows.forEach(function (r) {
+        var v = r.cells && r.cells[idx] != null ? String(r.cells[idx]).trim() : '';
+        if (v) out.push({ label: r.label || '', v: v });
+      });
+      return out;
+    }
+    function block(title, idx, emptyTxt) {
+      var list = listOf(idx);
+      return '<div class="tt-today">' +
+        '<div class="tt-today-h">' + title +
+          '<small>' + (idx < 0 ? '周末' : (list.length ? list.length + ' 节' : '没课')) + '</small></div>' +
+        (list.length
+          ? list.map(function (x) {
+              return '<div class="tt-today-row"><b>' + esc(x.label) + '</b><span>' + esc(x.v) + '</span></div>';
+            }).join('')
+          : '<div class="tt-today-empty">' + emptyTxt + '</div>') +
+      '</div>';
+    }
+
+    return '<div class="tt-today-wrap">' +
+      block('今天 · ' + (todayIdx < 0 ? '周末' : days[todayIdx]), todayIdx, '今天没课，好好休息') +
+      block('明天 · ' + (tomorrowIdx < 0 ? '周末' : days[tomorrowIdx]), tomorrowIdx, '明天没课') +
+    '</div>';
   }
 
   /* 本周食堂菜单 */
@@ -4847,6 +4997,20 @@ window.__supaReady = new Promise(function (resolve) {
     return names + more;
   }
 
+  /* 收藏：登录后拉一次，本地记 id；帖子卡片上的星标靠它 */
+  var FAV = { map: {}, loaded: false };
+  function favHas(pid) { return !!(pid && FAV.map[pid]); }
+  function loadFavs(cb) {
+    if (!S.token) return;
+    api('api_my_favs', { p_token: S.token }).then(function (r) {
+      var m = {};
+      (r.items || []).forEach(function (x) { if (x && x.id) m[x.id] = 1; });
+      FAV.map = m;
+      FAV.loaded = true;
+      if (typeof cb === 'function') cb();
+    }, function () {});
+  }
+
   function forumPostCard(p, isAdmin) {
     postReaders[p.id] = p.readers || [];
     postLikers[p.id] = p.likers || [];
@@ -4885,6 +5049,12 @@ window.__supaReady = new Promise(function (resolve) {
         '<button type="button" class="link" data-like="' + esc(p.id) + '" style="' +
           (p.liked ? 'color:var(--red);font-weight:600' : '') + '">' +
           (p.liked ? '♥ 已赞 ' : '♡ 点赞 ') + (p.like_count || 0) + '</button>' +
+        '<button type="button" class="link" data-fav="' + esc(p.id) + '" style="' +
+          (favHas(p.id) ? 'color:var(--red);font-weight:600' : '') + '">' +
+          (favHas(p.id) ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+        (p.is_mine
+          ? '<button type="button" class="link" data-pin="' + esc(p.id) + '">置顶 200</button>'
+          : '') +
         (likeNames
           ? '<button type="button" class="link like-names" data-likers="' + esc(p.id) + '">' + esc(likeNames) + '</button>'
           : '') +
@@ -4969,6 +5139,7 @@ window.__supaReady = new Promise(function (resolve) {
             (r.muted ? ' disabled' : '') + '>＋ 发帖</button>' +
         '</div>' +
         head +
+        (forumPage === 1 ? '<div id="forumPinned"></div>' : '') +
         '<div id="forumList">' +
           (pageItems.length
             ? pageItems.map(function (x) { return forumPostCard(x, false); }).join('')
@@ -5006,6 +5177,7 @@ window.__supaReady = new Promise(function (resolve) {
     $('forumCatsBtn').onclick = openForumCats;
     $('forumMsgBtn').onclick = openForumLikes;
     checkForumMsgDot();
+    loadPinnedPosts();
 
     if (!r.muted) $('forumNew').onclick = function () { openForumCompose(left); };
 
@@ -5142,9 +5314,201 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* 置顶帖：第一页最上面单独一块 */
+  function loadPinnedPosts() {
+    var box = $('forumPinned');
+    if (!box) return;
+    api('api_pinned_posts', { p_token: S.token }).then(function (r) {
+      if (!document.body.contains(box)) return;
+      var items = r.items || [];
+      if (!items.length) { box.innerHTML = ''; return; }
+      box.innerHTML = '<div class="pinned-title">📌 置顶</div>' + items.map(function (x) {
+        return '<button type="button" class="pinned-post" data-postjump="' + esc(x.id) + '">' +
+          '<b>' + esc(x.name) + '</b>：' + esc(x.body) +
+          '<span class="pinned-until">置顶到 ' + esc(x.until_at) + '</span></button>';
+      }).join('');
+    }, function () {});
+  }
+
+  /* 收藏 / 取消收藏 */
+  function toggleFav(btn) {
+    var pid = btn.getAttribute('data-fav');
+    if (!pid) return;
+    btn.disabled = true;
+    api('api_fav_toggle', { p_token: S.token, p_post_id: pid }).then(function (r) {
+      btn.disabled = false;
+      if (r.faved) FAV.map[pid] = 1; else delete FAV.map[pid];
+      btn.innerHTML = r.faved ? '★ 已收藏' : '☆ 收藏';
+      btn.style.color = r.faved ? 'var(--red)' : '';
+      btn.style.fontWeight = r.faved ? '600' : '';
+      toast(r.faved ? '已收藏' : '已取消收藏', 'ok', 1400);
+    }, function (e) {
+      btn.disabled = false;
+      toast(e.message || '操作失败', 'err', 2600);
+    });
+  }
+
+  /* 置顶：200 宝石一天，可以叠 */
+  function confirmPin(btn) {
+    var pid = btn.getAttribute('data-pin');
+    if (!pid) return;
+    confirmBox('置顶这条帖子', '花 200 宝石，把它置顶 24 小时。',
+      '再买一次就再叠一天，论坛第一页最上面能看到。', '置顶').then(function (yes) {
+      if (!yes) return;
+      btn.disabled = true;
+      api('api_shop_buy_kind', { p_token: S.token, p_kind: 'pin', p_ref: pid }).then(function (r) {
+        btn.disabled = false;
+        toast('已置顶到 ' + (r.until || ''), 'ok', 3200);
+        var b = $('modBody');
+        if (b) loadPinnedPosts();
+        if (S.me) S.me.gems = r.gems;
+      }, function (e) {
+        btn.disabled = false;
+        toast(e.message || '置顶失败', 'err', 3600);
+      });
+    });
+  }
+
+  /* 我的收藏 */
+  function openMyFavs() {
+    var mo = modal('我的收藏', '<div class="loading"><span class="spinner"></span>加载中…</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 560);
+    var body = mo.querySelector('.modal-body');
+    api('api_my_favs', { p_token: S.token }).then(function (r) {
+      if (!document.body.contains(body)) return;
+      var items = r.items || [];
+      if (!items.length) {
+        body.innerHTML = '<div class="empty"><strong>还没有收藏</strong>论坛帖子上点「☆ 收藏」就会出现在这里</div>';
+        return;
+      }
+      body.innerHTML = items.map(function (x) {
+        return '<button type="button" class="me-row" data-postjump="' + esc(x.id) + '">' +
+          '<span style="flex:1;min-width:0;text-align:left">' +
+            '<span style="display:block;font-size:13.5px;color:var(--ink)">' + esc(x.body) + '</span>' +
+            '<span class="ms" style="display:block">' + esc(x.name) + ' · ' + esc(x.at) + '</span>' +
+          '</span><span class="arrow">›</span></button>';
+      }).join('');
+    }, function (e) {
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* 班级周报 */
+  function openWeeklyReport() {
+    var mo = modal('班级周报', '<div class="loading"><span class="spinner"></span>加载中…</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 520);
+    var body = mo.querySelector('.modal-body');
+    api('api_weekly_report', { p_token: S.token }).then(function (r) {
+      if (!document.body.contains(body)) return;
+      if (!r || r.ok === false) {
+        body.innerHTML = '<div class="empty"><strong>周报暂时打不开</strong>' +
+          esc((r && r.error) || '数据库还没升级？') + '</div>';
+        return;
+      }
+      var cells = [
+        ['本周发帖', (r.posts || 0) + ' 条'],
+        ['本周回复', (r.replies || 0) + ' 条'],
+        ['签到人次', (r.checkins || 0) + ' 次'],
+        ['签到率', (r.checkin_rate || 0) + '%'],
+        ['活跃同学', (r.active || 0) + ' 人'],
+        ['最长连胜', (r.best_streak || 0) + ' 天'],
+        ['新同学', (r.new_users || 0) + ' 人'],
+        ['在册同学', (r.students || 0) + ' 人']
+      ];
+      var top = r.top || [];
+      body.innerHTML =
+        '<div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:12px">' +
+          esc(r.week_start) + ' ~ ' + esc(r.week_end) + '（周一到周日）</div>' +
+        '<div class="wk-grid">' + cells.map(function (c) {
+          return '<div class="wk-cell"><b>' + c[1] + '</b><span>' + c[0] + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="news-sec-title" style="margin-top:16px">本周最活跃</div>' +
+        (top.length
+          ? top.map(function (x, i) {
+              return '<div class="perm-row" style="padding:8px 0">' +
+                '<span style="width:22px;color:var(--muted);font-size:13px">' + (i + 1) + '</span>' +
+                '<span style="flex:1;min-width:0;color:var(--ink)">' + esc(x.name) + '</span>' +
+                '<span class="hint">' + (x.n || 0) + ' 条</span></div>';
+            }).join('')
+          : '<div class="hint">这周还没有人发帖</div>') +
+        '<div class="hint" style="margin-top:14px;font-size:11.5px">统计不含管理端和附属端账号</div>';
+    }, function (e) {
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* 我的二维码：扫码打开我的主页 */
+  function openQrCard() {
+    var me = S.me || {};
+    if (!me.id) return toast('先登录', 'err');
+    var url = location.origin + location.pathname + '?u=' + encodeURIComponent(me.id);
+    loadLocalScript('./qrcode.js', function () {
+      try {
+        var qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        var n = qr.getModuleCount();
+        var cell = 8, pad = 32;
+        var size = n * cell + pad * 2;
+        var c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        var g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+        g.fillStyle = '#111827';
+        for (var y = 0; y < n; y++) {
+          for (var x2 = 0; x2 < n; x2++) {
+            if (qr.isDark(y, x2)) g.fillRect(pad + x2 * cell, pad + y * cell, cell, cell);
+          }
+        }
+        var dataUrl = c.toDataURL('image/png');
+        var mo = modal('我的二维码',
+          '<div style="text-align:center">' +
+            '<img src="' + dataUrl + '" alt="" style="width:220px;height:220px;background:#fff;border-radius:12px">' +
+            '<div style="margin-top:12px;font-size:15px;font-weight:700;color:var(--ink)">' +
+              esc(me.display_name || me.username || '我') + '</div>' +
+            '<div class="hint" style="margin-top:6px">同学用微信扫这个码，会直接打开你的主页，点「加好友」就行</div>' +
+          '</div>',
+          '<button class="btn ghost" type="button" data-close>关闭</button>' +
+          '<button class="btn primary" type="button" id="qrSave">保存图片</button>', 420);
+        var sv = mo.querySelector('#qrSave');
+        if (sv) sv.onclick = function () { saveImageFile(dataUrl, '我的二维码.png'); };
+      } catch (e) {
+        toast('二维码生成失败', 'err', 2600);
+      }
+    });
+  }
+
+  /* 改名卡：有卡才能改 */
+  function openRenameCard() {
+    var mo = modal('改名卡',
+      '<p class="hint" style="margin-bottom:10px">2–12 个字。没有卡先去商城买一张（300 宝石）。</p>' +
+      '<label class="field"><span>新的显示名字</span>' +
+        '<input class="input" id="rnName" maxlength="12" placeholder="例如：小明"></label>',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" type="button" id="rnOk">改名</button>', 420);
+    var ok = mo.querySelector('#rnOk');
+    if (ok) ok.onclick = function () {
+      var btn = this;
+      var nm = String(mo.querySelector('#rnName').value || '').trim();
+      if (nm.length < 2) return toast('至少 2 个字', 'err');
+      busy(btn, true, '保存中…');
+      api('api_rename_with_card', { p_token: S.token, p_name: nm }).then(function (r) {
+        busy(btn, false);
+        closeModal();
+        S.me = S.me || {};
+        S.me.display_name = r.name;
+        try { saveSession(S.token, S.me); } catch (e) {}
+        toast('改好了，现在叫 ' + r.name, 'ok', 2600);
+        if ($('mePanel') && !$('mePanel').hidden) renderAppMe();
+      }, function (e) {
+        busy(btn, false);
+        toast(e.message || '改名失败', 'err', 3600);
+      });
+    };
+  }
+
   /* 寻找类别 */
-  function openForumCats() {
-    var m = modal('寻找类别',
+  function openForumCats() {    var m = modal('寻找类别',
       '<div id="fcList"><div class="loading"><span class="spinner"></span>加载中…</div></div>',
       '<button class="btn ghost" type="button" data-close>关闭</button>' +
       '<button class="btn primary" id="fcApply" type="button">申请新类别</button>', 480);
@@ -5621,15 +5985,170 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* 点帖子里的图片放大看 */
-  function openImageViewer(url) {
+  /* 看图：双指缩放、双击放大、左右滑换图；电脑上滚轮缩放、拖动平移 */
+  function openImageViewer(url, list) {
     if (!url) return;
-    modal('查看图片',
-      '<img class="av-view" src="' + esc(url) + '" alt="">',
-      '<button class="btn ghost" type="button" data-close>关闭</button>', 720);
+
+    var imgs = [];
+    if (list && list.length) imgs = list.slice();
+    else {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-imgview]'), function (el) {
+        var u = el.getAttribute('data-imgview');
+        if (u && imgs.indexOf(u) < 0) imgs.push(u);
+      });
+    }
+    if (imgs.indexOf(url) < 0) imgs.unshift(url);
+    var idx = Math.max(0, imgs.indexOf(url));
+
+    var mo = modal('查看图片',
+      '<div class="iv-wrap" id="ivWrap"><img class="iv-img" id="ivImg" src="" alt="" draggable="false"></div>' +
+      '<div class="iv-bar">' +
+        '<button class="btn ghost sm" type="button" id="ivPrev">‹ 上一张</button>' +
+        '<span class="iv-count" id="ivCount"></span>' +
+        '<button class="btn ghost sm" type="button" id="ivNext">下一张 ›</button>' +
+      '</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>' +
+      '<button class="btn primary" type="button" id="ivSave">保存图片</button>', 860);
+
+    var wrap = mo.querySelector('#ivWrap');
+    var img = mo.querySelector('#ivImg');
+    var cnt = mo.querySelector('#ivCount');
+    var sc = 1, tx = 0, ty = 0;
+    var MAX = 4;
+
+    function apply() {
+      img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')';
+      wrap.style.cursor = sc > 1 ? 'grab' : 'default';
+    }
+    function reset() { sc = 1; tx = 0; ty = 0; apply(); }
+    function show(i) {
+      idx = (i + imgs.length) % imgs.length;
+      img.src = imgs[idx];
+      cnt.textContent = (idx + 1) + ' / ' + imgs.length;
+      var prev = mo.querySelector('#ivPrev'), next = mo.querySelector('#ivNext');
+      if (prev) prev.disabled = imgs.length < 2;
+      if (next) next.disabled = imgs.length < 2;
+      reset();
+    }
+    function zoomAt(cx, cy, next) {
+      next = Math.max(1, Math.min(MAX, next));
+      var k = next / sc;
+      tx = cx - (cx - tx) * k;
+      ty = cy - (cy - ty) * k;
+      sc = next;
+      if (sc <= 1.02) { tx = 0; ty = 0; sc = 1; }
+      apply();
+    }
+    function localPt(t) {
+      var r = wrap.getBoundingClientRect();
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+
+    /* 双指缩放 */
+    var pinch = null;
+    var touchStart = null;
+    wrap.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
+        pinch = {
+          d: Math.hypot(a.x - b.x, a.y - b.y),
+          cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, s: sc
+        };
+      } else if (e.touches.length === 1) {
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+      }
+    }, { passive: true });
+
+    wrap.addEventListener('touchmove', function (e) {
+      if (e.touches.length === 2 && pinch) {
+        var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinch.d > 0) zoomAt(pinch.cx, pinch.cy, pinch.s * (d / pinch.d));
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    wrap.addEventListener('touchend', function (e) {
+      pinch = null;
+      if (!touchStart) return;
+      var dt = Date.now() - touchStart.t;
+      var dx = (e.changedTouches[0].clientX - touchStart.x);
+      var dy = (e.changedTouches[0].clientY - touchStart.y);
+      /* 双击放大 / 还原 */
+      if (dt < 260 && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+        if (sc > 1.05) reset();
+        else zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 2.4);
+        touchStart = null;
+        return;
+      }
+      /* 没放大时左右滑换图 */
+      if (sc <= 1.02 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        show(idx + (dx < 0 ? 1 : -1));
+      }
+      touchStart = null;
+    });
+
+    /* 电脑：滚轮缩放 + 拖动 */
+    wrap.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var p = localPt(e);
+      zoomAt(p.x, p.y, sc * (e.deltaY < 0 ? 1.15 : 0.87));
+    }, { passive: false });
+
+    var dragging = false, dragStart = null;
+    wrap.addEventListener('mousedown', function (e) {
+      if (sc <= 1) return;
+      dragging = true;
+      dragStart = { x: e.clientX - tx, y: e.clientY - ty };
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      tx = e.clientX - dragStart.x;
+      ty = e.clientY - dragStart.y;
+      apply();
+    });
+    window.addEventListener('mouseup', function () { dragging = false; });
+
+    var prev = mo.querySelector('#ivPrev'), next = mo.querySelector('#ivNext');
+    if (prev) prev.onclick = function () { show(idx - 1); };
+    if (next) next.onclick = function () { show(idx + 1); };
+
+    var sv = mo.querySelector('#ivSave');
+    if (sv) sv.onclick = function () {
+      var u = imgs[idx];
+      if (u.indexOf('data:') === 0) { saveImageFile(u, '图片.png'); return; }
+      var btn = this;
+      busy(btn, true, '保存中…');
+      fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+        var fr = new FileReader();
+        fr.onload = function () {
+          busy(btn, false);
+          saveImageFile(String(fr.result), '图片.png');
+        };
+        fr.readAsDataURL(b);
+      }).catch(function () {
+        busy(btn, false);
+        toast('这张存不了，长按图片试试', 'err', 3000);
+      });
+    };
+
+    show(idx);
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    /* 排行榜切榜（普通/宝石/签到/生日/加入）：代理绑定，页面重画后照样能点 */
+    var kb = t.closest('[data-rkind]');
+    if (kb && currentMod === 'rank') {
+      var k = kb.getAttribute('data-rkind');
+      if (k && k !== rankBoardKind) {
+        rankBoardKind = k;
+        if (rankState.view !== 'list') { rankState.view = 'list'; rankState.id = ''; }
+        renderRankPage();
+      }
+      return;
+    }
     var iv = t.closest('[data-imgview]');
     if (iv) openImageViewer(iv.getAttribute('data-imgview'));
   });
@@ -9516,6 +10035,8 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<div class="ci-side">' +
             '<button type="button" class="btn ghost sm" id="ciShop">🛒 商城</button>' +
+            '<button type="button" class="btn ghost sm" id="ciMakeup">补签</button>' +
+            '<button type="button" class="btn ghost sm" id="ciShare">分享</button>' +
           '</div>' +
         '</div>' +
         cal +
@@ -9543,6 +10064,11 @@ window.__supaReady = new Promise(function (resolve) {
 
     var doBtn = $('ciDo');
     if (doBtn) doBtn.onclick = doCheckin;
+
+    var mkBtn = $('ciMakeup');
+    if (mkBtn) mkBtn.onclick = startMakeup;
+    var shBtn = $('ciShare');
+    if (shBtn) shBtn.onclick = function () { shareCheckin(d); };
 
     body.querySelectorAll('[data-cimon]').forEach(function (b) {
       b.onclick = function () {
@@ -9604,6 +10130,110 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* 日期加减（YYYY-MM-DD） */
+  function ciShiftDay(s, n) {
+    var p = String(s || '').split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  /* 补签：找最近 7 天里第一个没签的，用一张补签卡 */
+  function startMakeup() {
+    var info = ciState.info || {};
+    var days = info.days || [];
+    var map = {};
+    days.forEach(function (x) { map[x] = 1; });
+    var today = info.today || ciToday();
+    var target = '';
+    for (var i = 1; i <= 7; i++) {
+      var dd = ciShiftDay(today, -i);
+      if (!map[dd]) { target = dd; break; }
+    }
+    if (!target) return toast('最近 7 天都签过了，不用补', 'ok');
+    confirmBox('补签 ' + target, '用 1 张补签卡补这一天？',
+      '补完连胜会按实际签到记录重新算。', '补签').then(function (yes) {
+      if (!yes) return;
+      api('api_checkin_makeup', { p_token: S.token, p_day: target }).then(function (r) {
+        toast('补好了，现在连续 ' + (r.streak || 0) + ' 天', 'ok', 3200);
+        renderCheckinPage();
+      }, function (e) { toast(e.message || '补签失败', 'err', 3600); });
+    });
+  }
+
+  /* 签到分享图：画一张竖图，存相册 / 长按发群里 */
+  function shareCheckin(d) {
+    d = d || ciState.info || {};
+    var W = 720, H = 1000;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    if (!x) return toast('这台设备画不了图', 'err');
+
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#C8102E'); g.addColorStop(1, '#7C0A1B');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    x.textAlign = 'center';
+    x.fillStyle = 'rgba(255,255,255,.92)';
+    x.font = 'bold 30px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText('徐悲鸿中学 · 班级服务平台', W / 2, 72);
+
+    x.fillStyle = 'rgba(255,255,255,.97)';
+    x.fillRect(48, 112, W - 96, H - 250);
+
+    var days = d.days || [];
+    var today = String(d.today || '');
+    var ym = today.slice(0, 7);
+    var monthCount = 0;
+    days.forEach(function (y) { if (String(y).slice(0, 7) === ym) monthCount++; });
+
+    x.fillStyle = '#8A9099';
+    x.font = '24px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText(today, W / 2, 182);
+
+    x.fillStyle = '#C8102E';
+    x.font = 'bold 140px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText(String(d.streak || 0), W / 2, 340);
+
+    x.fillStyle = '#4B5563';
+    x.font = '26px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText('连续签到（天）', W / 2, 388);
+
+    function statRow(yy, label, val) {
+      x.fillStyle = '#F6F7F9';
+      x.fillRect(96, yy, W - 192, 96);
+      x.fillStyle = '#8A9099';
+      x.font = '24px "Microsoft YaHei","PingFang SC",sans-serif';
+      x.textAlign = 'left';
+      x.fillText(label, 128, yy + 58);
+      x.fillStyle = '#1F2328';
+      x.font = 'bold 34px "Microsoft YaHei","PingFang SC",sans-serif';
+      x.textAlign = 'right';
+      x.fillText(String(val), W - 128, yy + 60);
+      x.textAlign = 'center';
+    }
+    statRow(432, '最长连续', (d.best || 0) + ' 天');
+    statRow(548, '本月已签', monthCount + ' 天');
+    statRow(664, '我的宝石', (d.gems || 0) + ' 颗');
+
+    x.fillStyle = '#8A9099';
+    x.font = '22px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText('每天签到攒宝石，商城能换保护、补签和改名卡', W / 2, 812);
+
+    x.fillStyle = '#C8102E';
+    x.font = 'bold 24px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText('一起来签到吧', W / 2, 900);
+
+    var url = c.toDataURL('image/png');
+    var mo = modal('签到分享图',
+      '<img class="av-view" src="' + url + '" alt="">',
+      '<button class="btn ghost" type="button" data-close>关闭</button>' +
+      '<button class="btn primary" type="button" id="ciSaveImg">保存图片</button>', 720);
+    var sv = mo.querySelector('#ciSaveImg');
+    if (sv) sv.onclick = function () { saveImageFile(url, '签到卡.png'); };
+  }
+
   /* ---------- 商城 ---------- */
   function openCheckinShop() {
     var mo = modal('商城', '<div id="shopBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>',
@@ -9616,15 +10246,37 @@ window.__supaReady = new Promise(function (resolve) {
         var prot = d.protect || {};
         var owned = prot.owned || 0;
         var equipped = prot.equipped || 0;
+        var gems = d.gems || 0;
         box.innerHTML =
-          '<div class="hint" style="margin-bottom:12px">宝石：<b style="color:var(--ink)">' + (d.gems || 0) + '</b>' +
+          '<div class="hint" style="margin-bottom:12px">宝石：<b style="color:var(--ink)">' + gems + '</b>' +
             '　·　发一条论坛评论 +10 宝石</div>' +
           '<div class="ci-shop-item">' +
             '<span class="ic">🛡</span>' +
-            '<div class="nm"><div>忘签到保护</div>' +
+            '<div class="nm"><div>忘签到保护 · 500</div>' +
               '<div class="sub">漏签那天自动消耗 1 个，连胜不断 · 已拥有 ' + owned + ' 个</div></div>' +
-            '<button type="button" class="btn primary sm" id="shopBuy" ' +
-              ((d.gems || 0) < 500 ? 'disabled' : '') + '>500 宝石购买</button>' +
+            '<button type="button" class="btn primary sm" data-buy="protect" id="shopBuy" ' +
+              (gems < 500 ? 'disabled' : '') + '>购买</button>' +
+          '</div>' +
+          '<div class="ci-shop-item">' +
+            '<span class="ic">💎</span>' +
+            '<div class="nm"><div>双倍宝石卡 · 300</div>' +
+              '<div class="sub">24 小时内发帖、回复宝石翻倍，再买一次就再叠一天</div></div>' +
+            '<button type="button" class="btn primary sm" data-buy="double" ' +
+              (gems < 300 ? 'disabled' : '') + '>购买</button>' +
+          '</div>' +
+          '<div class="ci-shop-item">' +
+            '<span class="ic">📅</span>' +
+            '<div class="nm"><div>补签卡 · 200</div>' +
+              '<div class="sub">补最近 7 天漏签的一天，连胜按实际记录重算</div></div>' +
+            '<button type="button" class="btn primary sm" data-buy="makeup" ' +
+              (gems < 200 ? 'disabled' : '') + '>购买</button>' +
+          '</div>' +
+          '<div class="ci-shop-item">' +
+            '<span class="ic">✏️</span>' +
+            '<div class="nm"><div>改名卡 · 300</div>' +
+              '<div class="sub">改一次显示名字（2–12 个字），在「设置」里用</div></div>' +
+            '<button type="button" class="btn primary sm" data-buy="rename" ' +
+              (gems < 300 ? 'disabled' : '') + '>购买</button>' +
           '</div>' +
           '<div class="ci-shop-item">' +
             '<span class="ic">🎒</span>' +
@@ -9636,20 +10288,40 @@ window.__supaReady = new Promise(function (resolve) {
                 (equipped >= Math.min(owned, 6) ? 'disabled' : '') + '>＋</button>' +
             '</div>' +
           '</div>' +
-          '<div class="hint" style="font-size:12px;margin-top:6px">签到页右上角「商城」随时可以进来。</div>';
+          '<div class="hint" style="font-size:12px;margin-top:6px">' +
+            '帖子置顶在论坛里自己帖子下面「置顶 200/天」买。</div>';
 
-        var buy = box.querySelector('#shopBuy');
-        if (buy) buy.onclick = function () {
-          busy(buy, true, '购买中…');
-          api('api_shop_buy', { p_token: S.token }).then(function () {
-            busy(buy, false);
-            toast('买好了，记得在下面装备', 'ok');
-            paintShop();
-          }, function (e) {
-            busy(buy, false);
-            toast(e.message || '购买失败', 'err', 3200);
-          });
-        };
+        Array.prototype.forEach.call(box.querySelectorAll('[data-buy]'), function (b) {
+          b.onclick = function () {
+            var kind = b.getAttribute('data-buy');
+            var label = kind === 'protect' ? '忘签到保护'
+              : kind === 'double' ? '双倍宝石卡'
+              : kind === 'makeup' ? '补签卡' : '改名卡';
+
+            function doBuy() {
+              busy(b, true, '购买中…');
+              var p = kind === 'protect'
+                ? api('api_shop_buy', { p_token: S.token })
+                : api('api_shop_buy_kind', { p_token: S.token, p_kind: kind });
+              p.then(function (r2) {
+                busy(b, false);
+                if (S.me && r2 && r2.gems != null) S.me.gems = r2.gems;
+                if (kind === 'double' && r2.until) toast('双倍到 ' + r2.until, 'ok', 3200);
+                else if (r2.cards != null) toast('买好了，现在有 ' + r2.cards + ' 张', 'ok', 2600);
+                else toast('买好了，记得在下面装备', 'ok', 2600);
+                paintShop();
+              }, function (e2) {
+                busy(b, false);
+                toast(e2.message || '购买失败', 'err', 3200);
+              });
+            }
+
+            /* 保护一直是一点就买；新加的道具先问一句 */
+            if (kind === 'protect') return doBuy();
+            confirmBox('购买' + label, '确定花宝石买「' + label + '」吗？', '宝石花了不能退。', '购买')
+              .then(function (yes) { if (yes) doBuy(); });
+          };
+        });
 
         var minus = box.querySelector('#shopMinus');
         if (minus) minus.onclick = function () { ciEquip(equipped - 1, paintShop); };
@@ -12800,6 +13472,19 @@ window.__supaReady = new Promise(function (resolve) {
         return;
       }
 
+      var favBtn = e.target.closest('[data-fav]');
+      if (favBtn) { toggleFav(favBtn); return; }
+
+      var pinBtn = e.target.closest('[data-pin]');
+      if (pinBtn) { confirmPin(pinBtn); return; }
+
+      var pjump = e.target.closest('[data-postjump]');
+      if (pjump) {
+        closeModal();
+        gotoForumPost(pjump.getAttribute('data-postjump'));
+        return;
+      }
+
       var exp = e.target.closest('[data-expand]');
       if (exp && currentMod === 'forum') {
         var rbox = $('modBody').querySelector('[data-replies="' + exp.dataset.expand + '"]');
@@ -12809,6 +13494,7 @@ window.__supaReady = new Promise(function (resolve) {
 
       if (e.target.closest('[data-open-news]')) { openModule('news', '班级热点'); return; }
       if (e.target.closest('[data-rank-open]')) { openRankFromClass(); return; }
+      if (e.target.closest('[data-weekly]')) { openWeeklyReport(); return; }
 
       var hwp = e.target.closest('[data-hwp]');
       if (hwp) { renderHwLibBranches(hwp.getAttribute('data-hwp')); return; }
@@ -13127,18 +13813,17 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function updateMeBadge() {
-    var dot = $('meTabDot');
-    if (!dot) return;
     var n = extraState.msgUnread || 0;
-    if (n > 0) {
-      dot.hidden = false;
-      dot.textContent = n > 9 ? '9+' : String(n);
-      return;
+    var dot = $('meTabDot');
+    if (dot) {
+      dot.hidden = n <= 0;
+      dot.textContent = n > 0 ? (n > 9 ? '9+' : String(n)) : '';
     }
-    /* 没有未读消息时，没绑手机也留一个小红点（不占数字） */
-    var noPhone = !((S.me && S.me.phone) || '');
-    dot.hidden = !noPhone;
-    dot.textContent = '';
+    /* 底栏有红点，点进来要能看出是哪一行：给「消息中心」那一行也点一个 */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-meact="msgs"] .me-msg-dot'),
+      function (x) { x.hidden = n <= 0; }
+    );
   }
 
   function openMsgCenter() {
@@ -13154,23 +13839,49 @@ window.__supaReady = new Promise(function (resolve) {
       if ($('mePanel') && !$('mePanel').hidden) renderAppMe();
 
       var items = r.items || [];
-      if (!items.length) {
-        body.innerHTML = '<div class="empty"><strong>暂时没有新消息</strong>' +
-          '有人赞你、回复你、加你好友或给你发私聊时会出现在这里</div>';
-        return;
-      }
-      body.innerHTML = items.map(function (x, i) {
-        var tag = x.type === 'like' ? '赞'
-          : x.type === 'reply' ? '回复'
-          : x.type === 'quote' ? '引用'
-          : x.type === 'friend' ? '好友' : '私聊';
-        return '<button type="button" class="me-row" data-msg="' + i + '">' +
-          '<span class="mi" style="font-size:13px;font-weight:600">' + tag + '</span>' +
-          '<span style="flex:1;min-width:0;text-align:left">' +
-            esc(x.name || '有人') + ' ' + esc(x.text || '') +
-            '<span class="ms" style="display:block">' + esc(x.at || '') + '</span>' +
-          '</span><span class="arrow">›</span></button>';
-      }).join('');
+      body.innerHTML = items.length
+        ? items.map(function (x, i) {
+            var tag = x.type === 'like' ? '赞'
+              : x.type === 'reply' ? '回复'
+              : x.type === 'quote' ? '引用'
+              : x.type === 'friend' ? '好友' : '私聊';
+            return '<button type="button" class="me-row" data-msg="' + i + '">' +
+              '<span class="mi" style="font-size:13px;font-weight:600">' + tag + '</span>' +
+              '<span style="flex:1;min-width:0;text-align:left">' +
+                esc(x.name || '有人') + ' ' + esc(x.text || '') +
+                '<span class="ms" style="display:block">' + esc(x.at || '') + '</span>' +
+              '</span><span class="arrow">›</span></button>';
+          }).join('')
+        : '<div class="empty"><strong>暂时没有新消息</strong>' +
+            '有人赞你、回复你、加你好友或给你发私聊时会出现在这里</div>';
+
+      /* 回复我的 / @我的：单独聚合在最上面，不用一条条翻帖子 */
+      api('api_inbox_me', { p_token: S.token }).then(function (r2) {
+        if (!document.body.contains(body)) return;
+        var rp = (r2 && r2.replies) || [];
+        var mn = (r2 && r2.mentions) || [];
+        var extra = '';
+        if (rp.length) {
+          extra += '<div class="news-sec-title">回复我的 · ' + rp.length + '</div>' +
+            rp.map(function (x) {
+              return '<button type="button" class="me-row" data-postjump="' + esc(x.post_id) + '">' +
+                '<span class="mi" style="font-size:12px;font-weight:600">回复</span>' +
+                '<span style="flex:1;min-width:0;text-align:left">' +
+                  esc(x.name) + '：' + esc(x.body) +
+                  '<span class="ms" style="display:block">原文：' + esc(x.post_body) + ' · ' + esc(x.at) + '</span>' +
+                '</span><span class="arrow">›</span></button>';
+            }).join('');
+        }
+        if (mn.length) {
+          extra += '<div class="news-sec-title" style="margin-top:14px">@我的 · ' + mn.length + '</div>' +
+            mn.map(function (x) {
+              return '<div class="perm-row" style="padding:8px 0">' +
+                '<span style="flex:1;min-width:0;font-size:13.5px;color:var(--ink2)">' + esc(x.body) +
+                  '<span class="ms" style="display:block">' + esc(x.at) + '</span></span></div>';
+            }).join('');
+        }
+        if (extra) body.insertAdjacentHTML('afterbegin', extra);
+      }, function () {});
 
       body.addEventListener('click', function (e) {
         var b = e.target.closest('[data-msg]');
@@ -14068,6 +14779,8 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* ---------- 账号安全 ---------- */
+  /* 登录与设备 / 修改密码 / 手机号 分三块，默认先看登录 */
+  var secTab = 'login';
   function renderSecurityPage() {
     var body = $('modBody');
     var me = S.me || {};
@@ -14081,14 +14794,20 @@ window.__supaReady = new Promise(function (resolve) {
 
     body.innerHTML =
       '<div style="max-width:600px;margin:0 auto">' +
-        '<div class="ci-sec" id="secPhoneBox">' +
+        '<div class="seg" id="secTabs" style="margin-bottom:14px">' +
+          '<button type="button" data-sectab="login" class="' + (secTab === 'login' ? 'on' : '') + '">登录与设备</button>' +
+          '<button type="button" data-sectab="pwd" class="' + (secTab === 'pwd' ? 'on' : '') + '">修改密码</button>' +
+          '<button type="button" data-sectab="phone" class="' + (secTab === 'phone' ? 'on' : '') + '">手机号</button>' +
+        '</div>' +
+        '<div class="ci-sec" id="secPhoneBox" data-secpane="phone"' +
+          (secTab === 'phone' ? '' : ' hidden') + '>' +
           '<h3>手机号</h3>' +
           '<div class="loading"><span class="spinner"></span>加载中…</div>' +
         '</div>' +
-        '<div class="ci-sec">' +
+        '<div class="ci-sec" data-secpane="pwd"' + (secTab === 'pwd' ? '' : ' hidden') + '>' +
           '<h3>修改密码</h3>' +
           '<p class="hint" style="font-size:12.5px;margin-bottom:8px">' +
-            '密码 1 个月只能改一次</p>' +
+            '密码 1 个月只能改一次；登录设备不在这里管</p>' +
           '<p class="hint" id="secPwdAt" style="font-size:12.5px;margin-bottom:12px"' +
             (pwdAt ? '>' : ' hidden>') +
             (pwdAt ? '上次修改：' + esc(pwdAt) : '') + '</p>' +
@@ -14101,13 +14820,28 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="err" id="secPwdErr"></div>' +
           '<button class="btn primary sm" id="secPwdSave" type="button">修改密码</button>' +
         '</div>' +
-        '<div class="ci-sec">' +
+        '<div class="ci-sec" data-secpane="login"' + (secTab === 'login' ? '' : ' hidden') + '>' +
           '<h3>登录设备</h3>' +
+          '<p class="hint" style="font-size:12.5px;margin-bottom:8px">' +
+            '这里只看谁在登录，改密码请切到「修改密码」</p>' +
           '<div id="secSessions"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
           '<button class="btn ghost sm" id="secKillOthers" type="button" style="margin-top:10px">' +
             '退出其他设备</button>' +
         '</div>' +
       '</div>';
+
+    var tabs = $('secTabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sectab]');
+      if (!b) return;
+      secTab = b.getAttribute('data-sectab');
+      Array.prototype.forEach.call(this.children, function (x) {
+        x.classList.toggle('on', x.getAttribute('data-sectab') === secTab);
+      });
+      Array.prototype.forEach.call(body.querySelectorAll('[data-secpane]'), function (p) {
+        p.hidden = p.getAttribute('data-secpane') !== secTab;
+      });
+    });
 
     loadPhoneBox();
 
