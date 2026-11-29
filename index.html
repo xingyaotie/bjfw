@@ -411,6 +411,10 @@ body.app-mode #userSearchWrap{display:none!important}
 .me-tag{font-size:11px;letter-spacing:1px;padding:2px 9px;border-radius:999px;
   background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.42)}
 .me-rows{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+/* 「我的」分组小标题：把十几个入口分成 个人 / 消息 / 班级 / 其它 */
+.me-sec{padding:9px 17px 8px;font-size:11.5px;letter-spacing:2px;color:var(--muted);
+  background:var(--bg);border-top:1px solid var(--line)}
+.me-sec:first-child{border-top:0}
 .me-row{display:flex;align-items:center;gap:13px;width:100%;padding:16px 17px;background:none;border:none;
   border-bottom:1px solid var(--line);text-align:left;font-size:15px;color:var(--ink);transition:.15s}
 .me-row:last-child{border-bottom:none}
@@ -479,6 +483,12 @@ body.theme-wujin .app-brand i{color:#E8C46A}
   color:#fff;display:flex;align-items:center;justify-content:center;padding:0;
   box-shadow:0 4px 12px rgba(200,16,46,.3);transition:transform .15s}
 .app-search-go:active{transform:scale(.92)}
+/* 搜索框右边的扫一扫 */
+.app-scan-btn{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--ink2);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.16s}
+.app-scan-btn:hover{border-color:var(--red);color:var(--red)}
+.app-scan-btn:active{transform:scale(.92)}
 body.theme-wujin .app-search-go{background:#B8860B;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .app-search-tip{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;letter-spacing:1px}
 .app-search-sec{font-size:11.5px;color:var(--muted);letter-spacing:2px;margin:18px 0 8px;padding-left:4px}
@@ -572,6 +582,18 @@ body.glass-nav .music-pill{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .apk-dl .arrow{margin-left:auto;color:var(--muted)}
 body.theme-heicheng .apk-dl{background:#111010;border-color:#2B2118}
 
+/* 搜索页底部：会员 / 扫码兑换入口卡 */
+.search-entries{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.entry-card{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font:inherit;
+  text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);transition:border-color .18s,box-shadow .18s,transform .12s}
+.entry-card:hover{border-color:var(--red);box-shadow:0 6px 18px rgba(17,24,39,.06)}
+.entry-card:active{transform:scale(.99)}
+.ec-ico{font-size:18px;flex:none}
+.ec-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ec-txt b{font-size:14px;font-weight:600;color:var(--ink)}
+.ec-txt small{font-size:11.5px;color:var(--muted)}
+
 /* 扫码框：方框 + 从上往下的扫描线 */
 .scan-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;min-height:230px}
 .scan-wrap video{width:100%;display:block;min-height:230px;object-fit:cover}
@@ -621,6 +643,11 @@ body.theme-heicheng .cache-tip.is-done{background:#0E2418;border-color:#1E4A30;c
   transition:transform .08s linear;will-change:transform}
 .iv-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
 .iv-count{font-size:12.5px;color:var(--muted);min-width:52px;text-align:center}
+
+/* 会员页底部的说明：自愿赞助 / 未成年人 / 可退款 */
+.member-note{margin-top:14px;padding:11px 13px;border:1px dashed var(--line);border-radius:10px;
+  background:var(--bg);font-size:11.5px;line-height:1.8;color:var(--muted);text-align:left}
+.member-note b{color:var(--ink2);font-weight:600}
 
 /* 班级周报：数字格子 */
 .wk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1434,6 +1461,9 @@ body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
             style="color:var(--red);font-size:12.5px;text-decoration:underline">重新获取验证码</a></p>
         </div>
         <p class="foot">账号由班级管理员统一发放</p>
+        <p class="foot" style="font-size:11.5px;line-height:1.7;color:#9AA0A8">
+          本站由本班同学自建，非学校官方平台，仅班级内部使用
+        </p>
       </div>
     </div>
   </div>
@@ -2647,6 +2677,8 @@ window.__supaReady = new Promise(function (resolve) {
   var modalEl = null;
   function closeModal() {
     if (!modalEl) return;
+    /* 扫码弹窗关掉时一定要把摄像头关掉，不然灯一直亮 */
+    try { stopUserScan(); } catch (e) {}
     var m = modalEl; modalEl = null;
     m.classList.remove('show');
     setTimeout(function () { m.remove(); }, 200);
@@ -3115,27 +3147,26 @@ window.__supaReady = new Promise(function (resolve) {
             '<span style="color:var(--muted)">›</span>' +
           '</button>') +
         '<div class="me-rows">' +
-          appMeRow(MI_ICON.profile, '设置', '资料、勋章、清除缓存', 'profile') +
+          '<div class="me-sec">个人</div>' +
+          appMeRow(MI_ICON.profile, '设置', '资料、勋章、二维码、清除缓存', 'profile') +
           appMeRow(MI_ICON.profile, '账号安全',
             me.phone ? '手机号、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
           appMeRow(MI_ICON.friend, '班级相册', '大家传的照片', 'album') +
-          (isAdmin || memberHidden ? '' : appMeRow(MI_ICON.member, '会员', '方案与专属主题', 'member')) +
-          appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
-          appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
-          appMeRow(MI_ICON.mail, '我的收藏', '论坛里收藏的帖子', 'favs') +
-          appMeRow(MI_ICON.profile, '我的二维码', '同学扫码就能加你', 'qrcard') +
-          appMeRow(MI_ICON.profile, '改名卡', '用卡改显示名字', 'rename') +
-          appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '', 'mail', '', unread > 0) +
-          appMeRow(MI_ICON.member, '我的订单', '买过的会员都在这里', 'orders') +
+          '<div class="me-sec">消息</div>' +
           appMeRow(MI_ICON.mail, '消息中心',
-            extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、好友和私聊', 'msgs', '', true) +
-          ((me.role === 'admin' || me.role === 'staff') ? '' : appMeRow(MI_ICON.member, '扫码兑换', '扫 VIP 兑换券', 'redeem')) +
+            extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、@我、私聊', 'msgs', '', true) +
+          appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '管理员发的通知', 'mail', '', unread > 0) +
+          appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
+          '<div class="me-sec">班级</div>' +
+          appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
+          '<div class="me-sec">其它</div>' +
           (isAdmin ? appMeRow(MI_ICON.aid, '急救箱', '强制退出、维护工具', 'aid') : '') +
           appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
           appMeRow(MI_ICON.update, '检查更新', '看看有没有新版本', 'update') +
           appMeRow(MI_ICON.logout, '退出登录', '下次进来要重新输入密码', 'logout', 'danger') +
         '</div>' +
-        '<div class="me-foot">徐悲鸿中学 · 班级服务平台</div>' +
+        '<div class="me-foot">徐悲鸿中学 · 班级服务平台<br>' +
+          '<span style="font-size:11px;color:var(--muted)">学生自建 · 非学校官方 · 仅班级内部使用</span></div>' +
       '</div>';
 
     var avEl = $('meAvatar');
@@ -3160,9 +3191,6 @@ window.__supaReady = new Promise(function (resolve) {
       if (act === 'member')  return openMemberModule();
       if (act === 'checkin') return openCheckinPage();
       if (act === 'friends') return openFriendsPage();
-      if (act === 'favs')    return openMyFavs();
-      if (act === 'qrcard')  return openQrCard();
-      if (act === 'rename')  return openRenameCard();
       if (act === 'mail')    return openMailbox();
       if (act === 'orders')  return openMyOrders();
       if (act === 'msgs')    return openMsgCenter();
@@ -4162,6 +4190,14 @@ window.__supaReady = new Promise(function (resolve) {
             '<circle cx="10.8" cy="10.8" r="6.6"/><path d="m20 20-4.6-4.6"/></svg>' +
           '<input id="appSearchInput" type="search" placeholder="搜同学、搜功能" ' +
             'autocomplete="off" enterkeyhint="go">' +
+          '<button type="button" id="appScanBtn" class="app-scan-btn" aria-label="扫一扫">' +
+            '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
+              'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="3.6" y="3.6" width="6" height="6" rx="1"/>' +
+              '<rect x="14.4" y="3.6" width="6" height="6" rx="1"/>' +
+              '<rect x="3.6" y="14.4" width="6" height="6" rx="1"/>' +
+              '<path d="M14.4 14.4h2.4v2.4M20.4 14.4h.01M20.4 17.4h.01M17.4 20.4h3"/></svg>' +
+          '</button>' +
           '<button type="button" id="appSearchGo" class="app-search-go" aria-label="前往">' +
             '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
@@ -4181,10 +4217,32 @@ window.__supaReady = new Promise(function (resolve) {
             '<span>下载安卓版 App<small>装上不用每次登录，打开更快</small></span>' +
             '<span class="arrow">↓</span>' +
           '</a>') +
+        '<div class="search-entries">' +
+          ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
+            ((S.boot && S.boot.status_member === 'hidden') ? '' :
+              '<button type="button" class="entry-card" data-go="member">' +
+                '<span class="ec-ico">💎</span>' +
+                '<span class="ec-txt"><b>会员</b><small>方案、专属主题、我的订单</small></span>' +
+                '<span class="arrow">›</span></button>')) +
+          ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
+            '<button type="button" class="entry-card" data-go="redeem">' +
+              '<span class="ec-ico">🎟</span>' +
+              '<span class="ec-txt"><b>扫码兑换</b><small>扫 VIP 兑换券，马上开通</small></span>' +
+              '<span class="arrow">›</span></button>') +
+        '</div>' +
       '</div>';
 
     var input = $('appSearchInput');
     var out = $('appSearchOut');
+
+    var ent = $('modBody') && $('modBody').querySelector('.search-entries');
+    if (ent) ent.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]');
+      if (!b) return;
+      var go = b.getAttribute('data-go');
+      if (go === 'member') return openMemberModule();
+      if (go === 'redeem') return openRedeemPage();
+    });
 
     function featsHtml(kw) {
       if (searchScope !== 'all') return '';
@@ -4290,6 +4348,7 @@ window.__supaReady = new Promise(function (resolve) {
       run();
     });
     $('appSearchGo').onclick = function () { clearTimeout(timer); run(); };
+    if ($('appScanBtn')) $('appScanBtn').onclick = openUserScan;
 
     $('appScope').addEventListener('click', function (e) {
       var b = e.target.closest('[data-scope]');
@@ -5135,6 +5194,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<button class="btn ghost sm" id="forumCatsBtn" type="button" style="height:32px">寻找类别</button>' +
           '<button class="btn ghost sm" id="forumMsgBtn" type="button" style="height:32px;position:relative">' +
             '🔔 消息<span id="forumMsgDot" class="dot-badge" hidden></span></button>' +
+          '<button class="btn ghost sm" id="forumFavBtn" type="button" style="height:32px">★ 收藏</button>' +
           '<button class="btn primary sm" id="forumNew" type="button" style="margin-left:auto;height:32px;padding:0 16px"' +
             (r.muted ? ' disabled' : '') + '>＋ 发帖</button>' +
         '</div>' +
@@ -5176,6 +5236,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     $('forumCatsBtn').onclick = openForumCats;
     $('forumMsgBtn').onclick = openForumLikes;
+    if ($('forumFavBtn')) $('forumFavBtn').onclick = openMyFavs;
     checkForumMsgDot();
     loadPinnedPosts();
 
@@ -5478,33 +5539,142 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* 改名卡：有卡才能改 */
-  function openRenameCard() {
-    var mo = modal('改名卡',
-      '<p class="hint" style="margin-bottom:10px">2–12 个字。没有卡先去商城买一张（300 宝石）。</p>' +
-      '<label class="field"><span>新的显示名字</span>' +
-        '<input class="input" id="rnName" maxlength="12" placeholder="例如：小明"></label>',
-      '<button class="btn ghost" type="button" data-close>取消</button>' +
-      '<button class="btn primary" type="button" id="rnOk">改名</button>', 420);
-    var ok = mo.querySelector('#rnOk');
-    if (ok) ok.onclick = function () {
-      var btn = this;
-      var nm = String(mo.querySelector('#rnName').value || '').trim();
-      if (nm.length < 2) return toast('至少 2 个字', 'err');
-      busy(btn, true, '保存中…');
-      api('api_rename_with_card', { p_token: S.token, p_name: nm }).then(function (r) {
-        busy(btn, false);
-        closeModal();
-        S.me = S.me || {};
-        S.me.display_name = r.name;
-        try { saveSession(S.token, S.me); } catch (e) {}
-        toast('改好了，现在叫 ' + r.name, 'ok', 2600);
-        if ($('mePanel') && !$('mePanel').hidden) renderAppMe();
-      }, function (e) {
-        busy(btn, false);
-        toast(e.message || '改名失败', 'err', 3600);
+  /* ---------- 扫一扫：扫同学的个人码 / 兑换券，也能从相册选图 ---------- */
+  var userScan = { stream: null, timer: null };
+
+  function stopUserScan() {
+    if (userScan.timer) { clearInterval(userScan.timer); userScan.timer = null; }
+    if (userScan.stream) {
+      try { userScan.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      userScan.stream = null;
+    }
+  }
+
+  function parseQrPayload(text) {
+    var s = String(text || '').trim();
+    var u = /[?&]u=([0-9a-fA-F-]{36})/.exec(s);
+    if (u) return { kind: 'user', uid: u[1] };
+    var c = /^XKYCTP[:|]([A-Za-z0-9_-]{4,40})$/.exec(s);
+    if (c) return { kind: 'coupon', code: c[1] };
+    if (/^[0-9a-fA-F-]{36}$/.test(s)) return { kind: 'user', uid: s };
+    return null;
+  }
+
+  function handleScanText(text) {
+    var p = parseQrPayload(text);
+    if (!p) { toast('这不是班级平台的二维码', 'err', 2600); return false; }
+    stopUserScan();
+    closeModal();
+    if (p.kind === 'coupon') {
+      openRedeemPage();
+      setTimeout(function () { redeemPreview(p.code); }, 260);
+      return true;
+    }
+    setTimeout(function () { openUserCard(p.uid); }, 240);
+    return true;
+  }
+
+  function decodeQrFromFile(file, cb) {
+    loadLocalScript('./jsQR.js', function () {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 1400 / Math.max(img.width || 1, img.height || 1));
+          var w = Math.max(1, Math.round((img.width || 1) * scale));
+          var h = Math.max(1, Math.round((img.height || 1) * scale));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var g = c.getContext('2d');
+          g.drawImage(img, 0, 0, w, h);
+          try {
+            var data = g.getImageData(0, 0, w, h);
+            var hit = (window.jsQR || jsQR)(data.data, w, h);
+            cb(hit && hit.data ? hit.data : '');
+            return;
+          } catch (e) {}
+          cb('');
+        };
+        img.onerror = function () { cb(''); };
+        img.src = String(reader.result);
+      };
+      reader.onerror = function () { cb(''); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function pickScanImage() {
+    var inp = document.getElementById('scanImageInput');
+    if (!inp) {
+      inp = document.createElement('input');
+      inp.type = 'file';
+      inp.id = 'scanImageInput';
+      inp.accept = 'image/*';
+      inp.style.display = 'none';
+      document.body.appendChild(inp);
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        try { inp.value = ''; } catch (e) {}
+        if (!f) return;
+        toast('正在识别…', 'ok', 1100);
+        decodeQrFromFile(f, function (txt) {
+          if (!txt) { toast('图上没认出二维码，换一张清楚点的', 'err', 3200); return; }
+          handleScanText(txt);
+        });
       });
-    };
+    }
+    try { inp.click(); } catch (e) { toast('打不开相册', 'err', 2400); }
+  }
+
+  function openUserScan() {
+    var mo = modal('扫一扫',
+      '<div class="scan-wrap">' +
+        '<video id="scanVideo" playsinline muted></video>' +
+        '<div class="scan-frame"><i class="scan-line"></i></div>' +
+      '</div>' +
+      '<div class="row" style="margin-top:10px;align-items:center">' +
+        '<button class="btn ghost sm" id="scanPick" type="button" style="height:34px">🖼 相册选图</button>' +
+        '<span class="hint" style="font-size:12px">扫同学的个人码，或从相册选一张</span>' +
+      '</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 460);
+
+    mo.querySelector('#scanPick').onclick = pickScanImage;
+
+    var video = mo.querySelector('#scanVideo');
+    loadLocalScript('./jsQR.js', function () {
+      if (!document.body.contains(video)) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast('这台设备打不开摄像头，用「相册选图」试试', 'err', 3400);
+        return;
+      }
+      if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+        .then(function (stream) {
+          if (!document.body.contains(video)) {
+            try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+            return;
+          }
+          userScan.stream = stream;
+          video.srcObject = stream;
+          video.play();
+          var canvas = document.createElement('canvas');
+          var ctx = canvas.getContext('2d');
+          userScan.timer = setInterval(function () {
+            if (!document.body.contains(video)) return stopUserScan();
+            if (!video.videoWidth) return;
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+            try {
+              var data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              var hit = (window.jsQR || jsQR)(data.data, canvas.width, canvas.height);
+              if (hit && hit.data) handleScanText(hit.data);
+            } catch (e) {}
+          }, 500);
+        }, function () {
+          toast('摄像头打不开，用「相册选图」试试', 'err', 3400);
+        });
+    });
   }
 
   /* 寻找类别 */
@@ -7487,6 +7657,9 @@ window.__supaReady = new Promise(function (resolve) {
             '<span class="arrow">›</span>' +
           '</button>';
         }).join('') +
+        '<div class="hint" style="font-size:11.5px;line-height:1.7;margin-top:4px">' +
+          '费用为<b>自愿赞助</b>，用于平台运营，<b>与学校无关</b>；未成年人请先征得监护人同意。' +
+        '</div>' +
       '</div>';
     }
 
@@ -8253,6 +8426,13 @@ window.__supaReady = new Promise(function (resolve) {
               '<div class="pf-val" style="font-size:16px;font-weight:700">' + esc(u.name) + '</div>' +
             '</div></div>' +
 
+            '<div class="pf-row"><div class="pf-main">' +
+              '<div class="pf-label">我的二维码</div>' +
+              '<div class="pf-val" style="font-size:13.5px">同学扫码就能打开你的主页加好友</div>' +
+            '</div>' +
+            '<button class="btn ghost sm" id="pfQrBtn" type="button" style="height:34px;flex:none">查看</button>' +
+            '</div>' +
+
             '<div class="pf-row">' +
               '<img class="pf-avatar" src="' + esc(avatarSrcFor(u.avatar_url)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-av="' + esc(u.avatar_url || '') + '" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
               '<div class="pf-main">' +
@@ -8325,6 +8505,8 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>';
 
       var picked = u.gender;
+      var qrBtn = body.querySelector('#pfQrBtn');
+      if (qrBtn) qrBtn.onclick = openQrCard;
       body.querySelector('#pfGender').addEventListener('click', function (e) {
         var b = e.target.closest('[data-g]');
         if (!b) return;
@@ -10035,7 +10217,6 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<div class="ci-side">' +
             '<button type="button" class="btn ghost sm" id="ciShop">🛒 商城</button>' +
-            '<button type="button" class="btn ghost sm" id="ciMakeup">补签</button>' +
             '<button type="button" class="btn ghost sm" id="ciShare">分享</button>' +
           '</div>' +
         '</div>' +
@@ -10065,8 +10246,6 @@ window.__supaReady = new Promise(function (resolve) {
     var doBtn = $('ciDo');
     if (doBtn) doBtn.onclick = doCheckin;
 
-    var mkBtn = $('ciMakeup');
-    if (mkBtn) mkBtn.onclick = startMakeup;
     var shBtn = $('ciShare');
     if (shBtn) shBtn.onclick = function () { shareCheckin(d); };
 
@@ -10130,37 +10309,6 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* 日期加减（YYYY-MM-DD） */
-  function ciShiftDay(s, n) {
-    var p = String(s || '').split('-');
-    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-    d.setDate(d.getDate() + n);
-    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-  }
-
-  /* 补签：找最近 7 天里第一个没签的，用一张补签卡 */
-  function startMakeup() {
-    var info = ciState.info || {};
-    var days = info.days || [];
-    var map = {};
-    days.forEach(function (x) { map[x] = 1; });
-    var today = info.today || ciToday();
-    var target = '';
-    for (var i = 1; i <= 7; i++) {
-      var dd = ciShiftDay(today, -i);
-      if (!map[dd]) { target = dd; break; }
-    }
-    if (!target) return toast('最近 7 天都签过了，不用补', 'ok');
-    confirmBox('补签 ' + target, '用 1 张补签卡补这一天？',
-      '补完连胜会按实际签到记录重新算。', '补签').then(function (yes) {
-      if (!yes) return;
-      api('api_checkin_makeup', { p_token: S.token, p_day: target }).then(function (r) {
-        toast('补好了，现在连续 ' + (r.streak || 0) + ' 天', 'ok', 3200);
-        renderCheckinPage();
-      }, function (e) { toast(e.message || '补签失败', 'err', 3600); });
-    });
-  }
-
   /* 签到分享图：画一张竖图，存相册 / 长按发群里 */
   function shareCheckin(d) {
     d = d || ciState.info || {};
@@ -10219,7 +10367,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     x.fillStyle = '#8A9099';
     x.font = '22px "Microsoft YaHei","PingFang SC",sans-serif';
-    x.fillText('每天签到攒宝石，商城能换保护、补签和改名卡', W / 2, 812);
+    x.fillText('每天签到攒宝石，漏签有忘签到保护', W / 2, 812);
 
     x.fillStyle = '#C8102E';
     x.font = 'bold 24px "Microsoft YaHei","PingFang SC",sans-serif';
@@ -10258,27 +10406,6 @@ window.__supaReady = new Promise(function (resolve) {
               (gems < 500 ? 'disabled' : '') + '>购买</button>' +
           '</div>' +
           '<div class="ci-shop-item">' +
-            '<span class="ic">💎</span>' +
-            '<div class="nm"><div>双倍宝石卡 · 300</div>' +
-              '<div class="sub">24 小时内发帖、回复宝石翻倍，再买一次就再叠一天</div></div>' +
-            '<button type="button" class="btn primary sm" data-buy="double" ' +
-              (gems < 300 ? 'disabled' : '') + '>购买</button>' +
-          '</div>' +
-          '<div class="ci-shop-item">' +
-            '<span class="ic">📅</span>' +
-            '<div class="nm"><div>补签卡 · 200</div>' +
-              '<div class="sub">补最近 7 天漏签的一天，连胜按实际记录重算</div></div>' +
-            '<button type="button" class="btn primary sm" data-buy="makeup" ' +
-              (gems < 200 ? 'disabled' : '') + '>购买</button>' +
-          '</div>' +
-          '<div class="ci-shop-item">' +
-            '<span class="ic">✏️</span>' +
-            '<div class="nm"><div>改名卡 · 300</div>' +
-              '<div class="sub">改一次显示名字（2–12 个字），在「设置」里用</div></div>' +
-            '<button type="button" class="btn primary sm" data-buy="rename" ' +
-              (gems < 300 ? 'disabled' : '') + '>购买</button>' +
-          '</div>' +
-          '<div class="ci-shop-item">' +
             '<span class="ic">🎒</span>' +
             '<div class="nm"><div>已装备：' + equipped + ' / 6</div>' +
               '<div class="sub">最多装备 6 个（最多保护 6 天连胜）</div></div>' +
@@ -10291,37 +10418,19 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="hint" style="font-size:12px;margin-top:6px">' +
             '帖子置顶在论坛里自己帖子下面「置顶 200/天」买。</div>';
 
-        Array.prototype.forEach.call(box.querySelectorAll('[data-buy]'), function (b) {
-          b.onclick = function () {
-            var kind = b.getAttribute('data-buy');
-            var label = kind === 'protect' ? '忘签到保护'
-              : kind === 'double' ? '双倍宝石卡'
-              : kind === 'makeup' ? '补签卡' : '改名卡';
-
-            function doBuy() {
-              busy(b, true, '购买中…');
-              var p = kind === 'protect'
-                ? api('api_shop_buy', { p_token: S.token })
-                : api('api_shop_buy_kind', { p_token: S.token, p_kind: kind });
-              p.then(function (r2) {
-                busy(b, false);
-                if (S.me && r2 && r2.gems != null) S.me.gems = r2.gems;
-                if (kind === 'double' && r2.until) toast('双倍到 ' + r2.until, 'ok', 3200);
-                else if (r2.cards != null) toast('买好了，现在有 ' + r2.cards + ' 张', 'ok', 2600);
-                else toast('买好了，记得在下面装备', 'ok', 2600);
-                paintShop();
-              }, function (e2) {
-                busy(b, false);
-                toast(e2.message || '购买失败', 'err', 3200);
-              });
-            }
-
-            /* 保护一直是一点就买；新加的道具先问一句 */
-            if (kind === 'protect') return doBuy();
-            confirmBox('购买' + label, '确定花宝石买「' + label + '」吗？', '宝石花了不能退。', '购买')
-              .then(function (yes) { if (yes) doBuy(); });
-          };
-        });
+        var buyBtn = box.querySelector('#shopBuy');
+        if (buyBtn) buyBtn.onclick = function () {
+          busy(buyBtn, true, '购买中…');
+          api('api_shop_buy', { p_token: S.token }).then(function (r2) {
+            busy(buyBtn, false);
+            if (S.me && r2 && r2.gems != null) S.me.gems = r2.gems;
+            toast('买好了，记得在下面装备', 'ok', 2600);
+            paintShop();
+          }, function (e2) {
+            busy(buyBtn, false);
+            toast(e2.message || '购买失败', 'err', 3200);
+          });
+        };
 
         var minus = box.querySelector('#shopMinus');
         if (minus) minus.onclick = function () { ciEquip(equipped - 1, paintShop); };
@@ -11022,6 +11131,7 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<div class="row" style="margin-top:10px;align-items:center">' +
             '<button class="btn ghost sm" id="torchBtn" type="button" style="height:34px">💡 手电筒</button>' +
+            '<button class="btn ghost sm" id="redeemPickImg" type="button" style="height:34px">🖼 相册选图</button>' +
             '<span class="hint" style="font-size:12px">把二维码放进方框里</span>' +
           '</div>' +
         '</div>' +
@@ -11039,6 +11149,7 @@ window.__supaReady = new Promise(function (resolve) {
       '</div>';
 
     $('torchBtn').onclick = toggleTorch;
+    if ($('redeemPickImg')) $('redeemPickImg').onclick = pickRedeemImage;
     loadMyCoupons();
 
     $('redeemManual').onclick = function () {
@@ -11095,7 +11206,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (currentMod !== 'redeem' || redeemState.view !== 'scan') return;
       var video = $('redeemVideo');
       if (!video || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast('这台设备不能调摄像头，直接输编号吧', 'err', 3000);
+        toast('这台设备打不开摄像头，可以用「相册选图」或直接输编号', 'err', 3600);
         return;
       }
       if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
@@ -11122,6 +11233,54 @@ window.__supaReady = new Promise(function (resolve) {
         .catch(function () {
           toast('摄像头打不开，直接输编号吧', 'err', 3000);
         });
+    });
+  }
+
+  /* 从相册选一张图识别二维码（摄像头打不开时的备用） */
+  function pickRedeemImage() {
+    var inp = document.getElementById('redeemImageInput');
+    if (!inp) {
+      inp = document.createElement('input');
+      inp.type = 'file';
+      inp.id = 'redeemImageInput';
+      inp.accept = 'image/*';
+      inp.style.display = 'none';
+      document.body.appendChild(inp);
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        try { inp.value = ''; } catch (e) {}
+        if (f) decodeRedeemImage(f);
+      });
+    }
+    try { inp.click(); } catch (e) { toast('打不开相册', 'err', 2400); }
+  }
+
+  function decodeRedeemImage(file) {
+    toast('正在识别…', 'ok', 1200);
+    loadLocalScript('./jsQR.js', function () {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 1400 / Math.max(img.width || 1, img.height || 1));
+          var w = Math.max(1, Math.round((img.width || 1) * scale));
+          var h = Math.max(1, Math.round((img.height || 1) * scale));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var g = c.getContext('2d');
+          g.drawImage(img, 0, 0, w, h);
+          try {
+            var data = g.getImageData(0, 0, w, h);
+            var hit = (window.jsQR || jsQR)(data.data, w, h);
+            if (hit && hit.data) { handleRedeemPayload(hit.data); return; }
+          } catch (e) {}
+          toast('图上没认出二维码，换一张清楚点的试试', 'err', 3600);
+        };
+        img.onerror = function () { toast('这张图打不开，换一张试试', 'err', 2600); };
+        img.src = String(reader.result);
+      };
+      reader.onerror = function () { toast('读取图片失败', 'err', 2600); };
+      reader.readAsDataURL(file);
     });
   }
 
@@ -11648,12 +11807,22 @@ window.__supaReady = new Promise(function (resolve) {
         (isVip ? colorPickerHtml() : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div style="text-align:center;margin:18px 0 6px">' +
-          '<button class="btn primary" type="button" id="memBuyBtn" onclick="window.__memberOrderBtn(this)">' +
-            '购买会员（人工确认）</button>' +
+          '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+            '<button class="btn primary" type="button" id="memBuyBtn" onclick="window.__memberOrderBtn(this)">' +
+              '开通会员（自愿赞助）</button>' +
+            '<button class="btn ghost" type="button" id="memOrdersBtn">我的订单</button>' +
+          '</div>' +
           '<div class="hint" style="font-size:12px;margin-top:8px;line-height:1.7">' +
-            '选方案下单 → 管理员确认收款 → 自动开通 VIP</div>' +
+            '选方案下单 → 管理员确认 → 自动开通 VIP</div>' +
+          '<div class="member-note">' +
+            '本会员为<b>自愿赞助</b>，用于班级平台运营和活动支出，<b>与学校无关</b>。' +
+            '未成年人请在监护人同意后再开通；开通后 <b>7 天内未使用可联系管理员全额退款</b>。' +
+          '</div>' +
         '</div>' +
       '</div>';
+
+    var ob = $('memOrdersBtn');
+    if (ob) ob.onclick = openMyOrders;
 
     api('api_member_page', { p_token: S.token }).then(function (r) {
       var plans = r.plans || [];
@@ -13656,9 +13825,13 @@ window.__supaReady = new Promise(function (resolve) {
         return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
       }).join('');
 
-      var m = modal('购买会员（人工确认）',
+      var m = modal('开通会员（自愿赞助）',
         '<p class="hint" style="margin-bottom:12px;line-height:1.7">' +
-          '选好方案下单，把钱转给管理员并在备注里说一声；管理员确认收款后会自动给你开通 VIP。</p>' +
+          '选好方案下单，把赞助费转给管理员并在备注里说一声；管理员确认后会自动给你开通 VIP。</p>' +
+        '<div class="member-note" style="margin:0 0 12px">' +
+          '本会员为<b>自愿赞助</b>，用于平台运营和活动支出，<b>与学校无关</b>。' +
+          '未成年人请在监护人同意后开通；开通后 <b>7 天内未使用可全额退款</b>。' +
+        '</div>' +
         '<label class="field"><span>方案<em>*</em></span>' +
           '<select class="input" id="moPlan">' + (opts || '<option value="">还没有方案</option>') + '</select></label>' +
         '<label class="field"><span>天数<em>*</em></span>' +
@@ -13701,10 +13874,12 @@ window.__supaReady = new Promise(function (resolve) {
   function orderStatusText(s) {
     if (s === 'paid') return '已开通';
     if (s === 'cancelled') return '已取消';
+    if (s === 'refunded') return '已退款';
     return '待确认';
   }
   function orderStatusBadge(s) {
-    var cls = s === 'paid' ? 'st-done' : (s === 'cancelled' ? 'gray' : 'st-doing');
+    var cls = s === 'paid' ? 'st-done'
+      : (s === 'cancelled' || s === 'refunded') ? 'gray' : 'st-doing';
     return '<span class="badge ' + cls + '" style="height:18px;font-size:11px">' +
       orderStatusText(s) + '</span>';
   }
@@ -13719,7 +13894,7 @@ window.__supaReady = new Promise(function (resolve) {
       var items = r.items || [];
       if (!items.length) {
         body.innerHTML = '<div class="empty"><strong>还没有订单</strong>' +
-          '在会员页点「购买会员（人工确认）」下一个</div>';
+          '在会员页点「开通会员（自愿赞助）」可以下一个</div>';
         return;
       }
       body.innerHTML = items.map(function (x) {
