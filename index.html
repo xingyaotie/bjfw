@@ -582,7 +582,7 @@ body.glass-nav .music-pill{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .apk-dl .arrow{margin-left:auto;color:var(--muted)}
 body.theme-heicheng .apk-dl{background:#111010;border-color:#2B2118}
 
-/* 搜索页底部：会员 / 扫码兑换入口卡 */
+/* 搜索页底部：会员 / 奖券兑换入口卡 */
 .search-entries{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .entry-card{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font:inherit;
   text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -4212,7 +4212,7 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
         '<div id="appSearchOut"></div>' +
         (IS_APP ? '' :
-          '<a class="apk-dl" href="https://xingyaotie.github.io/bjfw/xkyctp.apk" target="_blank" rel="noopener">' +
+          '<a class="apk-dl" href="https://xingyaotie.cn/xkyctp.apk" target="_blank" rel="noopener">' +
             '<span style="font-size:18px">📱</span>' +
             '<span>下载安卓版 App<small>装上不用每次登录，打开更快</small></span>' +
             '<span class="arrow">↓</span>' +
@@ -4227,7 +4227,7 @@ window.__supaReady = new Promise(function (resolve) {
           ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
             '<button type="button" class="entry-card" data-go="redeem">' +
               '<span class="ec-ico">🎟</span>' +
-              '<span class="ec-txt"><b>扫码兑换</b><small>扫 VIP 兑换券，马上开通</small></span>' +
+              '<span class="ec-txt"><b>奖券兑换</b><small>扫 VIP 兑换券，马上开通</small></span>' +
               '<span class="arrow">›</span></button>') +
         '</div>' +
       '</div>';
@@ -4694,7 +4694,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<span style="font-size:12px;color:var(--muted);letter-spacing:2px">手机 App</span>' +
             '<div style="flex:1;height:1px;background:var(--line)"></div>' +
           '</div>' +
-          '<a class="cube-opt" id="apkLink" href="https://xingyaotie.github.io/bjfw/xkyctp.apk" ' +
+          '<a class="cube-opt" id="apkLink" href="https://xingyaotie.cn/xkyctp.apk" ' +
              'style="text-decoration:none;margin-bottom:6px">' +
             '<span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" ' +
               'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
@@ -4717,7 +4717,7 @@ window.__supaReady = new Promise(function (resolve) {
   function loadApkVersion() {
     var el = $('apkVer');
     if (!el || !window.fetch) return;
-    fetch('https://xingyaotie.github.io/bjfw/app_version.json', { cache: 'no-store' })
+    fetch('https://xingyaotie.cn/app_version.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.versionName) el.textContent = 'v' + j.versionName + ' · 装上不用每次登录';
@@ -4735,7 +4735,7 @@ window.__supaReady = new Promise(function (resolve) {
       try { el.textContent = 'v' + window.XkyctpShell.version() + '（安卓端）'; return; } catch (e) {}
     }
     if (!window.fetch) { el.textContent = '—'; return; }
-    fetch('https://xingyaotie.github.io/bjfw/app_version.json', { cache: 'no-store' })
+    fetch('https://xingyaotie.cn/app_version.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!el.isConnected) return;
@@ -11064,7 +11064,7 @@ window.__supaReady = new Promise(function (resolve) {
     switchTab('coupon');
   }
 
-  /* ---------- 用户端：扫码兑换 ---------- */
+  /* ---------- 用户端：奖券兑换 ---------- */
   function openRedeemPage() {
     if (!S.me || S.me.role === 'admin' || S.me.role === 'staff') return;
     redeemState = { view: 'scan', info: null, stream: null, timer: null };
