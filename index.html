@@ -7018,7 +7018,7 @@ window.__supaReady = new Promise(function (resolve) {
         busy(send, true, '发送中…');
         api('api_forum_reply', { p_token: S.token, p_post_id: pid, p_body: v }).then(function (r) {
           busy(send, false);
-          toast('已跟评' + ((r && r.reward) ? ('，宝石 +' + r.reward) : ''), 'ok');
+          toast('已跟评', 'ok');
           cacheDel('rep_' + pid);
           renderForum();
         }, function (e) { busy(send, false); toast(e.message, 'err', 3800); });
@@ -8360,7 +8360,9 @@ window.__supaReady = new Promise(function (resolve) {
       /* 管理端看详情：手机号 + 会员剩余（v52 才有，老库没有就显示未绑/未开） */
       (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
         '<div class="pf-label">手机号</div>' +
-        '<div class="pf-val">' + (u.phone ? esc(maskPhone(u.phone)) : '<span class="hint">未绑定</span>') + '</div>' +
+        '<div class="pf-val">' + (u.phone
+          ? '<a href="tel:' + esc(u.phone) + '" style="color:var(--red);text-decoration:none">' + esc(u.phone) + '</a>'
+          : '<span class="hint">未绑定</span>') + '</div>' +
       '</div></div>' : '') +
       (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
         '<div class="pf-label">会员</div>' +
@@ -9237,7 +9239,9 @@ window.__supaReady = new Promise(function (resolve) {
           (banTxt ? ' ' + banTxt : '') +
         '</span>' +
         '<div class="hint" style="font-size:11.5px;margin-top:3px">' +
-          (u.phone ? '📱 ' + esc(maskPhone(u.phone)) : '未绑手机') +
+          (u.phone
+            ? '📱 <a href="tel:' + esc(u.phone) + '" style="color:inherit;text-decoration:none">' + esc(u.phone) + '</a>'
+            : '未绑手机') +
           (u.vip_days_left ? '　·　会员剩余 ' + u.vip_days_left + ' 天' : '') +
         '</div></td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
@@ -10526,13 +10530,14 @@ window.__supaReady = new Promise(function (resolve) {
         var gems = d.gems || 0;
         box.innerHTML =
           '<div class="hint" style="margin-bottom:12px">宝石：<b style="color:var(--ink)">' + gems + '</b>' +
-            '　·　发一条论坛评论 +10 宝石</div>' +
+            '<span style="color:var(--ink);font-weight:600">宝石 ' + gems + '</span>' +
+            '　·　发帖 +10 宝石，跟评不加宝石</div>' +
           '<div class="ci-shop-item">' +
             '<span class="ic">🛡</span>' +
-            '<div class="nm"><div>忘签到保护 · 500</div>' +
+            '<div class="nm"><div>忘签到保护 · 400</div>' +
               '<div class="sub">漏签那天自动消耗 1 个，连胜不断 · 已拥有 ' + owned + ' 个</div></div>' +
             '<button type="button" class="btn primary sm" data-buy="protect" id="shopBuy" ' +
-              (gems < 500 ? 'disabled' : '') + '>购买</button>' +
+              (gems < 400 ? 'disabled' : '') + '>购买</button>' +
           '</div>' +
           '<div class="ci-shop-item">' +
             '<span class="ic">🎒</span>' +
@@ -14328,12 +14333,12 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
       rankHead('生日榜', '按年龄从大到小，不排名') +
       list.map(function (x) {
-        var md = rankMonthDay(x.birth);
+        var bd = String(x.birth || '').trim();
         var age = rankAge(x);
         return '<div class="rank-row">' +
           '<span class="nm"><span class="lnk" data-uid="' + esc(x.uid) + '">' +
             esc(x.name || '同学') + '</span></span>' +
-          (md ? '<span style="font-size:12px;color:var(--muted);flex:none">' + esc(md) + '</span>' : '') +
+          (bd ? '<span style="font-size:12px;color:var(--muted);flex:none">' + esc(bd) + '</span>' : '') +
           (age ? '<span class="sc">' + age + ' <small>岁</small></span>'
                : '<span class="sc"><small>没填年份</small></span>') +
         '</div>';
@@ -14878,11 +14883,6 @@ window.__supaReady = new Promise(function (resolve) {
   function clearSmsTimer() {
     if (smsTimer) { clearInterval(smsTimer); smsTimer = null; }
   }
-  function maskPhone(p) {
-    p = String(p || '');
-    if (/^1[0-9]{10}$/.test(p)) return p.slice(0, 3) + '****' + p.slice(7);
-    return p;
-  }
   function smsPhoneVal() {
     var el = $('secPhone');
     return el ? String(el.value || '').trim() : '';
@@ -15012,7 +15012,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (!(smsState.on && smsState.tpl)) {
       box.innerHTML = head +
         '<p class="hint" style="margin-bottom:10px">当前手机号：<b id="secPhoneNow">' +
-          (phone ? esc(maskPhone(phone)) : '未绑定') + '</b></p>' +
+          (phone ? esc(phone) : '未绑定') + '</b></p>' +
         '<p class="hint" style="margin-bottom:10px">当前未启用短信验证，可先让管理员登记手机号</p>' +
         '<label class="field"><span>手机号（留空 = 解绑）</span>' +
           '<input class="input" id="secPhone" type="tel" maxlength="11" inputmode="numeric"' +
@@ -15025,7 +15025,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (phone) {
       box.innerHTML = head +
         '<p class="hint" style="margin-bottom:10px">已绑定：<b id="secPhoneNow">' +
-          esc(maskPhone(phone)) + '</b></p>' +
+          esc(phone) + '</b></p>' +
         '<p class="hint" style="margin-bottom:10px">短信验证码</p>' +
         '<button class="btn ghost sm" id="secPhoneChange" type="button"' +
           ' style="margin-right:10px">更换</button>' +
