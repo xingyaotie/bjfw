@@ -104,6 +104,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 /* 「我的」列表行里的小红点：点进去那一行，不只底栏有 */
 .me-msg-dot{width:8px;height:8px;border-radius:999px;background:var(--red);flex:none;margin-left:6px;
   box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+/* 会员剩余天数：金色小标签，跟普通身份标签区分开 */
+.me-tag.vip-left{background:rgba(200,16,46,.08);border-color:rgba(200,16,46,.28);color:var(--red);font-weight:600}
+body.theme-wujin .me-tag.vip-left{background:rgba(212,160,23,.14);border-color:#5A4413;color:#E8C46A}
+body.theme-heicheng .me-tag.vip-left{background:rgba(255,122,24,.14);border-color:#4A2A0C;color:#FFB05E}
 
 /* 论坛类别 */
 .forum-cat-head{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#C0392B,#A5291F);
@@ -593,6 +597,28 @@ body.theme-heicheng .apk-dl{background:#111010;border-color:#2B2118}
 .ec-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ec-txt b{font-size:14px;font-weight:600;color:var(--ink)}
 .ec-txt small{font-size:11.5px;color:var(--muted)}
+
+/* 班级页最下面的「使用教程」入口 */
+.tut-entry{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;padding:14px 15px;
+  font:inherit;text-align:left;cursor:pointer;color:var(--ink2);
+  background:linear-gradient(135deg,rgba(200,16,46,.06),rgba(200,16,46,.02));
+  border:1px dashed rgba(200,16,46,.32);border-radius:14px;transition:.18s}
+.tut-entry:hover{border-color:var(--red);background:rgba(200,16,46,.07)}
+.tut-entry:active{transform:scale(.995)}
+.tut-entry .te-ico{font-size:19px;flex:none}
+.tut-entry .te-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tut-entry .te-txt b{font-size:14px;color:var(--ink)}
+.tut-entry .te-txt small{font-size:11.5px;color:var(--muted)}
+body.theme-wujin .tut-entry{border-color:rgba(184,134,11,.45);background:rgba(212,160,23,.07)}
+body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba(255,122,24,.07)}
+
+/* 教程弹窗里的条目 */
+.tut-sec{font-size:12.5px;font-weight:700;color:var(--red);margin:14px 0 6px;letter-spacing:1px}
+.tut-sec:first-child{margin-top:0}
+.tut-row{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tut-row:last-child{border-bottom:0}
+.tut-row b{flex:none;min-width:96px;color:var(--ink);font-weight:600}
+.tut-row span{flex:1;min-width:0;color:var(--muted);word-break:break-all}
 
 /* 扫码框：方框 + 从上往下的扫描线 */
 .scan-wrap{position:relative;border-radius:12px;overflow:hidden;background:#000;min-height:230px}
@@ -3119,6 +3145,9 @@ window.__supaReady = new Promise(function (resolve) {
     var tags = roleTxt ? '<span class="me-tag">' + esc(roleTxt) + '</span>' : '';
     if (!isAdmin && me.member_plan_name) tags += '<span class="me-tag">' + esc(me.member_plan_name) + '</span>';
     if (me.class_name) tags += '<span class="me-tag">' + esc(me.class_name) + '</span>';
+    /* 会员剩余天数：主页就能看到，不用去管理端问 */
+    var vLeft = vipDaysLeft(me.vip_until);
+    if (vLeft > 0) tags += '<span class="me-tag vip-left">会员剩余 ' + vLeft + ' 天</span>';
 
     var unread = (S.mails && S.mails.length) || 0;
     var memberHidden = !!(S.boot && S.boot.status_member === 'hidden');
@@ -4514,6 +4543,11 @@ window.__supaReady = new Promise(function (resolve) {
             '<span class="arrow">\u203a</span>' +
           '</button>' +
         '</div>' +
+        '<button type="button" class="tut-entry" data-tutorial="1">' +
+          '<span class="te-ico">📖</span>' +
+          '<span class="te-txt"><b>使用教程</b><small>每个功能在哪，一条条写清楚了</small></span>' +
+          '<span class="arrow">\u203a</span>' +
+        '</button>' +
       '</div>';
   }
 
@@ -5452,6 +5486,71 @@ window.__supaReady = new Promise(function (resolve) {
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
+  }
+
+  /* 使用教程：所有功能在哪，按「入口-入口-入口」写 */
+  var TUT = [
+    ['账号', [
+      ['手机号登录', '登录页-手机号验证码登录'],
+      ['绑定手机号', '我的-账号安全-手机号'],
+      ['修改密码', '我的-账号安全-修改密码'],
+      ['换头像/资料', '我的-设置'],
+      ['我的二维码', '我的-设置-我的二维码'],
+      ['换主题', '我的-会员-vip专属主题']
+    ]],
+    ['签到与宝石', [
+      ['每日签到', '我的-签到'],
+      ['商城', '我的-签到-商城'],
+      ['装备忘签到保护', '我的-签到-商城-已装备 加减号'],
+      ['签到分享图', '我的-签到-分享']
+    ]],
+    ['论坛', [
+      ['发帖', '论坛-右上角 ＋发帖'],
+      ['收藏帖子', '论坛-帖子下面 ☆收藏'],
+      ['看我的收藏', '论坛-顶部 ★收藏'],
+      ['置顶自己的帖子', '论坛-我的帖子-置顶 200'],
+      ['收到的赞', '论坛-🔔消息']
+    ]],
+    ['班级', [
+      ['看作业', '班级-班级作业'],
+      ['看课表', '班级-班级课表（今天和明天在最上面）'],
+      ['食堂菜单', '班级-本周食堂菜单'],
+      ['排行榜', '班级-排行榜'],
+      ['班级周报', '班级-班级周报']
+    ]],
+    ['会员与奖券', [
+      ['开通会员', '搜索页-会员'],
+      ['看剩余天数', '我的-顶部「会员剩余 N 天」'],
+      ['奖券兑换', '搜索页-奖券兑换，或搜索框旁边扫码'],
+      ['扫码加好友', '搜索框旁边扫码，或让对方打开 我的-设置-我的二维码']
+    ]],
+    ['消息与好友', [
+      ['消息中心', '我的-消息中心（回复我的/@我的在最上面）'],
+      ['好友', '我的-好友'],
+      ['私聊', '我的-好友-点一个人-聊天'],
+      ['加好友', '搜同学-点他-加好友'],
+      ['信箱', '我的-信箱']
+    ]],
+    ['其它', [
+      ['反馈问题', '更多-反馈'],
+      ['看版本', '更多-版本信息'],
+      ['背景音乐', '我的-背景音乐'],
+      ['清缓存', '我的-设置-缓存']
+    ]]
+  ];
+
+  function openTutorial() {
+    if (S.me && (S.me.role === 'admin' || S.me.role === 'staff')) return;
+    var html = TUT.map(function (g) {
+      return '<div class="tut-sec">' + esc(g[0]) + '</div>' +
+        g[1].map(function (x) {
+          return '<div class="tut-row"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
+        }).join('');
+    }).join('');
+    modal('使用教程',
+      '<p class="hint" style="margin-bottom:10px">格式是「入口-入口-入口」，照着点就能找到</p>' +
+      '<div>' + html + '</div>',
+      '<button class="btn ghost" type="button" data-close>知道了</button>', 580);
   }
 
   /* 班级周报 */
@@ -8060,7 +8159,12 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
 
     api('api_admin_user_profile', { p_token: S.token, p_user_id: uid }).then(function (r) {
-      box.innerHTML = profileCardHtml(r.user, r.medals, true);
+      var u = r.user || {};
+      var cached = (S.users || []).filter(function (x) { return x.id === uid; })[0] || {};
+      if (!u.phone && cached.phone) u.phone = cached.phone;
+      if (u.vip_days_left == null && cached.vip_days_left != null) u.vip_days_left = cached.vip_days_left;
+      if (!u.vip_until && cached.vip_until) u.vip_until = cached.vip_until;
+      box.innerHTML = profileCardHtml(u, r.medals, true);
     }, function (e) {
       box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
@@ -8084,6 +8188,15 @@ window.__supaReady = new Promise(function (resolve) {
     if (!setAt) return 0;
     var end = new Date(setAt).getTime() + days * 86400000;
     var left = end - Date.now();
+    return left > 0 ? Math.ceil(left / 86400000) : 0;
+  }
+
+  /* 会员还剩几天：vip_until 形如 "2026-12-31 10:00" */
+  function vipDaysLeft(v) {
+    if (!v) return 0;
+    var t = Date.parse(String(v).replace(' ', 'T'));
+    if (isNaN(t)) return 0;
+    var left = t - Date.now();
     return left > 0 ? Math.ceil(left / 86400000) : 0;
   }
 
@@ -8244,6 +8357,18 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="pf-label">个性签名</div>' +
         '<div class="pf-val">' + (u.bio ? esc(u.bio) : '<span class="hint">还没写</span>') + '</div>' +
       '</div></div>' +
+      /* 管理端看详情：手机号 + 会员剩余（v52 才有，老库没有就显示未绑/未开） */
+      (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
+        '<div class="pf-label">手机号</div>' +
+        '<div class="pf-val">' + (u.phone ? esc(maskPhone(u.phone)) : '<span class="hint">未绑定</span>') + '</div>' +
+      '</div></div>' : '') +
+      (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
+        '<div class="pf-label">会员</div>' +
+        '<div class="pf-val">' + (u.vip_days_left > 0
+          ? ('剩余 <b style="color:var(--red)">' + u.vip_days_left + '</b> 天' +
+             (u.vip_until ? '<span class="hint">（到 ' + esc(u.vip_until) + '）</span>' : ''))
+          : '<span class="hint">未开通或已过期</span>') + '</div>' +
+      '</div></div>' : '') +
       medalFoldHtml(medals);
   }
 
@@ -9110,7 +9235,11 @@ window.__supaReady = new Promise(function (resolve) {
           (roleTxt ? ' <span class="badge ' + (u.role === 'admin' ? 'red' : 'gold') + '" style="height:18px;font-size:11px">' + roleTxt + '</span>' : '') +
           (u.status === 'disabled' ? ' <span class="badge gray" style="height:18px;font-size:11px">已停用</span>' : '') +
           (banTxt ? ' ' + banTxt : '') +
-        '</span></td>' +
+        '</span>' +
+        '<div class="hint" style="font-size:11.5px;margin-top:3px">' +
+          (u.phone ? '📱 ' + esc(maskPhone(u.phone)) : '未绑手机') +
+          (u.vip_days_left ? '　·　会员剩余 ' + u.vip_days_left + ' 天' : '') +
+        '</div></td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
         '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
           (me ? '' : ' <button type="button" class="link danger" data-resetprofile="' + esc(u.id) + '">重置资料</button>') +
@@ -13664,6 +13793,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (e.target.closest('[data-open-news]')) { openModule('news', '班级热点'); return; }
       if (e.target.closest('[data-rank-open]')) { openRankFromClass(); return; }
       if (e.target.closest('[data-weekly]')) { openWeeklyReport(); return; }
+      if (e.target.closest('[data-tutorial]')) { openTutorial(); return; }
 
       var hwp = e.target.closest('[data-hwp]');
       if (hwp) { renderHwLibBranches(hwp.getAttribute('data-hwp')); return; }
