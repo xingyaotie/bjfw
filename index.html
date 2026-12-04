@@ -586,6 +586,15 @@ body.glass-nav .music-pill{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .apk-dl .arrow{margin-left:auto;color:var(--muted)}
 body.theme-heicheng .apk-dl{background:#111010;border-color:#2B2118}
 
+/* 投稿热点的防刷提醒 */
+.warn-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.75;
+  background:rgba(200,16,46,.07);border:1px solid rgba(200,16,46,.25);color:var(--ink2)}
+.warn-note b{color:var(--red);font-weight:700}
+body.theme-wujin .warn-note{background:rgba(212,160,23,.10);border-color:rgba(184,134,11,.4)}
+body.theme-wujin .warn-note b{color:#E8C46A}
+body.theme-heicheng .warn-note{background:rgba(255,122,24,.10);border-color:rgba(255,122,24,.4)}
+body.theme-heicheng .warn-note b{color:#FFB05E}
+
 /* 搜索页底部：会员 / 奖券兑换入口卡 */
 .search-entries{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .entry-card{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font:inherit;
@@ -629,6 +638,9 @@ body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba
 .scan-line{position:absolute;left:6%;right:6%;top:6%;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:scanMove 2s linear infinite}
 @keyframes scanMove{0%{top:6%}100%{top:92%}}
+/* 手电筒开着时按钮高亮 */
+.btn.torch-on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(200,16,46,.18)}
+.btn.torch-on:hover{background:var(--red);color:#fff}
 
 /* 缓存提示：先显示旧的，再同步 */
 .cache-slot{height:34px}
@@ -2980,6 +2992,7 @@ window.__supaReady = new Promise(function (resolve) {
   function appTab(t) {
     if (!TAB_UI) return;
     dropKeyboard();
+    navStack = [];                    /* 换底栏页，之前的「返回原页」作废 */
     if (!TAB_DEF[t]) t = appHomeTab();
     if (t === 'admin' && !(S.me && S.me.role === 'admin')) t = appHomeTab();
 
@@ -3780,12 +3793,28 @@ window.__supaReady = new Promise(function (resolve) {
     } catch (e) {}
   }
 
+  /* 微信扫奖券二维码带过来的 ?c=<code>：直接打开兑换预览 */
+  function openDeepCoupon() {
+    try {
+      var m = /[?&]c=([A-Za-z0-9_-]{4,40})/.exec(location.search || '');
+      if (!m) return;
+      var code = m[1].toUpperCase();
+      if (history.replaceState) history.replaceState(null, '', location.pathname + (location.hash || ''));
+      setTimeout(function () {
+        if (!S.me || S.me.role === 'admin' || S.me.role === 'staff') return;
+        openRedeemPage('search', true);
+        redeemPreview(code);
+      }, 450);
+    } catch (e) {}
+  }
+
   function enter(profile) {    S.me = profile;
     S.ad2Shown = false;
     bannedLoad();
     heartbeatStart();
     loadFavs();
     openDeepUser();
+    openDeepCoupon();
     api('api_login_notice', { p_token: S.token }).catch(function () {});
     geoCheckLogin();
 
@@ -4037,6 +4066,8 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* ---------- 全屏模块 ---------- */
   var currentMod = '';
+  /* 从哪个页面点进「个人主页」的：返回时按原路退 */
+  var navStack = [];
 
   /* 左下角搜索：平时永远是一个圆，点了才展开（管理员看不到） */
   function collapseSearch() {
@@ -4059,6 +4090,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function openModule(mod, name) {
+    navStack = [];                    /* 从入口进新模块，之前的返回栈作废 */
     currentMod = mod;
     if (mod === 'cube') { S.cubeLoaded = false; cubeState = { view: 'home', type: cubeState.type || 'top' }; }
     if (mod === 'homework') { hwState.view = 'home'; }
@@ -4091,6 +4123,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   function closeModule() {
     currentMod = '';
+    navStack = [];
     cubeState.view = 'home';
     moreState.view = 'info';
     hwState.view = 'home';
@@ -4106,6 +4139,22 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* 魔方里面有多层，返回键逐层退 */
   function modBack() {
+    /* 个人主页：退回点进来的那一页（排行榜 / 论坛 / 搜索 / 好友…） */
+    if (currentMod === 'userpage') {
+      var prev = navStack.pop();
+      if (prev) {
+        currentMod = prev.mod;
+        $('modTitle').textContent = prev.title || '';
+        renderModule();
+        syncAppChrome();
+        return;
+      }
+      currentMod = '';
+      $('modView').hidden = true;
+      if (TAB_UI) { appTab(APP_TAB || 'me'); return; }
+      $('userPanel').hidden = false;
+      return;
+    }
     if (currentMod === 'cube') {
       if (cubeState.view === 'content') return renderCubeTutorials(true);
       if (cubeState.view === 'debugBranch') return renderCubeDebugProject(cubeState.projectId);
@@ -4158,6 +4207,15 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'couponDetail') { leaveCouponDetail(); return; }
     if (currentMod === 'redeem') {
       stopRedeemScan();
+      var from = redeemFrom;
+      redeemFrom = '';
+      if (from === 'search') {          /* 从搜索页进来的，退回去还是搜索页 */
+        currentMod = 'search';
+        $('modTitle').textContent = '搜索';
+        renderSearchPage();
+        syncAppChrome();
+        return;
+      }
       currentMod = '';
       $('modView').hidden = true;
       $('mePanel').hidden = false;
@@ -4270,7 +4328,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (!b) return;
       var go = b.getAttribute('data-go');
       if (go === 'member') return openMemberModule();
-      if (go === 'redeem') return openRedeemPage();
+      if (go === 'redeem') return openRedeemPage('search');
     });
 
     function featsHtml(kw) {
@@ -5516,7 +5574,8 @@ window.__supaReady = new Promise(function (resolve) {
       ['看课表', '班级-班级课表（今天和明天在最上面）'],
       ['食堂菜单', '班级-本周食堂菜单'],
       ['排行榜', '班级-排行榜'],
-      ['班级周报', '班级-班级周报']
+      ['班级周报', '班级-班级周报'],
+      ['投稿热点', '班级-班级热点-右上角 ＋投稿（每条 +299 宝石）']
     ]],
     ['会员与奖券', [
       ['开通会员', '搜索页-会员'],
@@ -5653,7 +5712,8 @@ window.__supaReady = new Promise(function (resolve) {
     var s = String(text || '').trim();
     var u = /[?&]u=([0-9a-fA-F-]{36})/.exec(s);
     if (u) return { kind: 'user', uid: u[1] };
-    var c = /^XKYCTP[:|]([A-Za-z0-9_-]{4,40})$/.exec(s);
+    var c = /[?&]c=([A-Za-z0-9_-]{4,40})/.exec(s) ||
+            /^XKYCTP[:|]([A-Za-z0-9_-]{4,40})$/.exec(s);
     if (c) return { kind: 'coupon', code: c[1] };
     if (/^[0-9a-fA-F-]{36}$/.test(s)) return { kind: 'user', uid: s };
     return null;
@@ -5665,7 +5725,7 @@ window.__supaReady = new Promise(function (resolve) {
     stopUserScan();
     closeModal();
     if (p.kind === 'coupon') {
-      openRedeemPage();
+      openRedeemPage('search', true);
       setTimeout(function () { redeemPreview(p.code); }, 260);
       return true;
     }
@@ -5733,11 +5793,40 @@ window.__supaReady = new Promise(function (resolve) {
       '</div>' +
       '<div class="row" style="margin-top:10px;align-items:center">' +
         '<button class="btn ghost sm" id="scanPick" type="button" style="height:34px">🖼 相册选图</button>' +
+        '<button class="btn ghost sm" id="scanTorch" type="button" style="height:34px">💡 手电筒</button>' +
         '<span class="hint" style="font-size:12px">扫同学的个人码，或从相册选一张</span>' +
       '</div>',
       '<button class="btn ghost" type="button" data-close>关闭</button>', 460);
 
     mo.querySelector('#scanPick').onclick = pickScanImage;
+
+    /* 手电筒：点一下开，再点关；开着时按钮高亮，不弹「已打开」 */
+    var torchOn = false;
+    var torchBtn = mo.querySelector('#scanTorch');
+    if (torchBtn) torchBtn.onclick = function () {
+      var track = userScan.stream && userScan.stream.getVideoTracks
+        ? userScan.stream.getVideoTracks()[0] : null;
+      if (!track) return;                     /* 摄像头还没起来，按了也没用 */
+      torchOn = !torchOn;
+      try {
+        var p = track.applyConstraints({ advanced: [{ torch: torchOn }] });
+        if (p && p.then) {
+          p.then(function () {
+            torchBtn.classList.toggle('torch-on', torchOn);
+          }, function () {
+            torchOn = false;
+            torchBtn.classList.remove('torch-on');
+            toast('这台手机不支持手电筒', 'err', 2400);
+          });
+        } else {
+          torchBtn.classList.toggle('torch-on', torchOn);
+        }
+      } catch (e) {
+        torchOn = false;
+        torchBtn.classList.remove('torch-on');
+        toast('这台手机不支持手电筒', 'err', 2400);
+      }
+    };
 
     var video = mo.querySelector('#scanVideo');
     loadLocalScript('./jsQR.js', function () {
@@ -7853,12 +7942,15 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* 学生投稿热点（每周 10 次，发布后直接显示） */
+  /* 学生投稿热点（每周 30 次，发布后直接显示） */
 
   function openNewsApply() {
     var m = modal('投稿班级热点',
-      '<p class="hint" style="margin-bottom:12px;line-height:1.7">' +
-        '每周最多 10 次，发布后会直接出现在「班级热点」里。</p>' +
+      '<p class="hint" style="margin-bottom:10px;line-height:1.7">' +
+        '每周最多 30 次，发布后会直接出现在「班级热点」里，每次 +299 宝石。</p>' +
+      '<div class="warn-note">' +
+        '<b>禁止刷热点</b>：把同一件事拆成很多段、反复投稿来拿宝石的，<b>发现直接封号</b>，奖励一并清空。' +
+      '</div>' +
       '<label class="field"><span>标题<em>*</em></span>' +
         '<input class="input" id="naTitle" maxlength="40" placeholder="例如：本周五运动会"></label>' +
       '<label class="field"><span>小字（可选，列表里显示这一行）</span>' +
@@ -7872,7 +7964,7 @@ window.__supaReady = new Promise(function (resolve) {
     api('api_news_my_applies', { p_token: S.token }).then(function (r) {
       var items = r.items || [];
       m.querySelector('#naMine').innerHTML =
-        '<div class="hint" style="margin-top:6px">本周已投稿 ' + (r.used || 0) + ' / 10</div>' +
+        '<div class="hint" style="margin-top:6px">本周已投稿 ' + (r.used || 0) + ' / 30</div>' +
         (items.length
           ? '<div class="pf-label" style="margin:10px 0 6px">我的投稿</div>' + items.slice(0, 6).map(function (x) {
               var tag = x.status === 'approved' ? '已发布' : x.status === 'rejected' ? '已删除' : '已发布';
@@ -9070,6 +9162,11 @@ window.__supaReady = new Promise(function (resolve) {
   /* 看别人的主页：整页打开，带返回 */
   function openUserCard(uid) {
     if (!uid) return;
+    /* 记住是从哪一页点进来的，返回时原路退回 */
+    if (currentMod && currentMod !== 'userpage') {
+      navStack.push({ mod: currentMod, title: $('modTitle').textContent });
+      if (navStack.length > 10) navStack.shift();
+    }
     currentMod = 'userpage';
     $('modTitle').textContent = '个人主页';
     $('mePanel').hidden = true;
@@ -11118,7 +11215,7 @@ window.__supaReady = new Promise(function (resolve) {
     loadLocalScript('./qrcode.js', function () {
       try {
         var qr = qrcode(0, 'M');
-        qr.addData('XKYCTP:' + item.code);
+        qr.addData('https://xingyaotie.cn/?c=' + encodeURIComponent(item.code));
         qr.make();
 
         var W = 640, H = 900;
@@ -11199,11 +11296,13 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* ---------- 用户端：奖券兑换 ---------- */
-  function openRedeemPage() {
+  var redeemFrom = '';                  /* 从哪进来的：search / ''（我的） */
+  function openRedeemPage(from, skipScan) {
     if (!S.me || S.me.role === 'admin' || S.me.role === 'staff') return;
-    redeemState = { view: 'scan', info: null, stream: null, timer: null };
+    redeemFrom = from || (currentMod === 'search' ? 'search' : '');
+    redeemState = { view: 'scan', info: null, stream: null, timer: null, skipScan: !!skipScan };
     currentMod = 'redeem';
-    $('modTitle').textContent = '兑换 VIP';
+    $('modTitle').textContent = '奖券兑换';
     $('mePanel').hidden = true;
     $('userPanel').hidden = true;
     $('adminPanel').hidden = true;
@@ -11251,7 +11350,11 @@ window.__supaReady = new Promise(function (resolve) {
           '<p class="hint" style="text-align:center;font-size:12.5px;margin-top:12px">*兑换后兑换券将会作废，请决定好后再兑换</p>' +
           '<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" type="button" id="redeemBackScan">换个券</button></div>' +
         '</div>';
-      $('redeemBackScan').onclick = function () { redeemState.view = 'scan'; renderRedeemPage(); };
+      $('redeemBackScan').onclick = function () {
+        redeemState.view = 'scan';
+        redeemState.skipScan = false;
+        renderRedeemPage();
+      };
       $('redeemGo').onclick = redeemConfirm;
       return;
     }
@@ -11291,7 +11394,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (!v) return toast('先输入编号', 'err');
       redeemPreview(v);
     };
-    startRedeemScan();
+    if (!redeemState.skipScan) startRedeemScan();
   }
 
   function toggleTorch() {
@@ -11427,8 +11530,12 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function handleRedeemPayload(text) {
-    var m = /^XKYCTP[:|]([A-Za-z0-9_-]{4,40})$/.exec(String(text || '').trim());
-    if (!m) { toast('这不是班级平台的兑换券', 'err', 2200); return; }
+    var s = String(text || '').trim();
+    /* 新格式：微信直接扫出来的链接 https://xingyaotie.cn/?c=CODE
+       老格式：XKYCTP:CODE（老券面图还能用） */
+    var m = /[?&]c=([A-Za-z0-9_-]{4,40})/.exec(s) ||
+            /^XKYCTP[:|]([A-Za-z0-9_-]{4,40})$/.exec(s);
+    if (!m) { toast('这不是班级平台的奖券', 'err', 2200); return; }
     stopRedeemScan();
     redeemPreview(m[1]);
   }
