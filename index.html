@@ -28,6 +28,13 @@ a,label,input,textarea,select{touch-action:manipulation}
 /* 键盘 Tab 才显示焦点框，手指点不闪系统蓝框 */
 button:focus,a:focus{outline:none}
 button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* 手感统一：长按不选字、不弹放大镜、不拖出图片残影 */
+.btn,.tab,.chip-btn,.me-row,.entry-card,.tile,.link,.rd-btn,.seg button,
+.forum-pager button,.app-scan-btn,.app-search-go{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tab,.chip-btn,.me-row,.entry-card,.tile,.link{touch-action:manipulation}
+img{-webkit-user-drag:none}
+::selection{background:rgba(200,16,46,.16);color:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
@@ -36,7 +43,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;
   border:1px solid transparent;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:.5px;
   transition:.15s;white-space:nowrap}
-.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn[disabled]{opacity:.55;cursor:not-allowed;filter:saturate(.7)}
+/* 按钮里的线条图标：跟字一个色，尺寸统一 */
+.btn>svg{width:15px;height:15px;flex:none}
+.btn.sm>svg{width:14px;height:14px}
+/* 相册 / 手电筒：浅色主题下是纯黑线条，深色主题跟字走（否则看不见） */
+.btn>svg.ln{stroke:#111}
+body.theme-wujin .btn>svg.ln,body.theme-heicheng .btn>svg.ln{stroke:currentColor}
+.btn.torch-on>svg.ln{stroke:currentColor}
 /* 按下去的手感：跟主题走，不再让系统刷一层蓝灰 */
 .btn:active:not([disabled]){transform:translateY(1px) scale(.985);filter:brightness(.96)}
 .btn.sm:active:not([disabled]){transform:scale(.96)}
@@ -5879,6 +5893,18 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- 扫一扫：扫同学的个人码 / 兑换券，也能从相册选图 ---------- */
   var userScan = { stream: null, timer: null };
 
+  /* 扫描页的两个图标：纯线条，跟按钮字同色（浅色主题下就是黑线） */
+  var LN_ICON = {
+    album: '<svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2.6"/>' +
+      '<circle cx="8.4" cy="9.6" r="1.5"/><path d="M3.6 16.8l4.4-4.3a1.9 1.9 0 0 1 2.7 0l3.2 3.2"/>' +
+      '<path d="M13.5 14.3l2.3-2.2a1.9 1.9 0 0 1 2.7 0l1.9 1.8"/></svg>',
+    torch: '<svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><rect x="7.6" y="2.6" width="8.8" height="4.2" rx="1.4"/>' +
+      '<path d="M9 6.8v3.1l1.5 2.2v7.6a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5v-7.6l1.5-2.2V6.8"/>' +
+      '<path d="M11.2 14.7h1.6"/></svg>'
+  };
+
   function stopUserScan() {
     if (userScan.timer) { clearInterval(userScan.timer); userScan.timer = null; }
     if (userScan.stream) {
@@ -5901,6 +5927,7 @@ window.__supaReady = new Promise(function (resolve) {
   function handleScanText(text) {
     var p = parseQrPayload(text);
     if (!p) { toast('这不是班级平台的二维码', 'err', 2600); return false; }
+    try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
     stopUserScan();
     closeModal();
     if (p.kind === 'coupon') {
@@ -5971,13 +5998,24 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="scan-frame"><i class="scan-line"></i></div>' +
       '</div>' +
       '<div class="row" style="margin-top:10px;align-items:center">' +
-        '<button class="btn ghost sm" id="scanPick" type="button" style="height:34px">🖼 相册选图</button>' +
-        '<button class="btn ghost sm" id="scanTorch" type="button" style="height:34px">💡 手电筒</button>' +
-        '<span class="hint" style="font-size:12px">扫同学的个人码，或从相册选一张</span>' +
+        '<button class="btn ghost sm" id="scanPick" type="button" style="height:34px">' +
+          LN_ICON.album + '相册选图</button>' +
+        '<button class="btn ghost sm" id="scanTorch" type="button" style="height:34px" disabled>' +
+          LN_ICON.torch + '手电筒</button>' +
+        '<span class="hint" id="scanHint" style="font-size:12px">扫同学的个人码，或从相册选一张</span>' +
       '</div>',
       '<button class="btn ghost" type="button" data-close>关闭</button>', 460);
 
     mo.querySelector('#scanPick').onclick = pickScanImage;
+
+    /* 摄像头起不来时：把「相册选图」变成主按钮，别让人愣在那儿 */
+    var pickBtn = mo.querySelector('#scanPick');
+    var hintEl = mo.querySelector('#scanHint');
+    function scanCamFail(msg) {
+      toast(msg, 'err', 3400);
+      if (pickBtn) { pickBtn.classList.remove('ghost'); pickBtn.classList.add('primary'); }
+      if (hintEl) hintEl.textContent = '摄像头打不开，点「相册选图」';
+    }
 
     /* 手电筒：点一下开，再点关；开着时按钮高亮，不弹「已打开」 */
     var torchOn = false;
@@ -6011,7 +6049,7 @@ window.__supaReady = new Promise(function (resolve) {
     loadLocalScript('./jsQR.js', function () {
       if (!document.body.contains(video)) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast('这台设备打不开摄像头，用「相册选图」试试', 'err', 3400);
+        scanCamFail('这台设备打不开摄像头');
         return;
       }
       if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
@@ -6024,6 +6062,12 @@ window.__supaReady = new Promise(function (resolve) {
           userScan.stream = stream;
           video.srcObject = stream;
           video.play();
+          if (torchBtn) torchBtn.removeAttribute('disabled');
+          /* 12 秒还扫不出来，给一句提示，别让人一直举着手机 */
+          setTimeout(function () {
+            if (!document.body.contains(hintEl)) return;
+            hintEl.textContent = '一直扫不出来？点「相册选图」';
+          }, 12000);
           var canvas = document.createElement('canvas');
           var ctx = canvas.getContext('2d');
           userScan.timer = setInterval(function () {
@@ -6039,7 +6083,7 @@ window.__supaReady = new Promise(function (resolve) {
             } catch (e) {}
           }, 500);
         }, function () {
-          toast('摄像头打不开，用「相册选图」试试', 'err', 3400);
+          scanCamFail('摄像头打不开');
         });
     });
   }
@@ -11648,8 +11692,10 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="scan-frame"><i class="scan-line"></i></div>' +
           '</div>' +
           '<div class="row" style="margin-top:10px;align-items:center">' +
-            '<button class="btn ghost sm" id="torchBtn" type="button" style="height:34px">💡 手电筒</button>' +
-            '<button class="btn ghost sm" id="redeemPickImg" type="button" style="height:34px">🖼 相册选图</button>' +
+            '<button class="btn ghost sm" id="torchBtn" type="button" style="height:34px" disabled>' +
+              LN_ICON.torch + '手电筒</button>' +
+            '<button class="btn ghost sm" id="redeemPickImg" type="button" style="height:34px">' +
+              LN_ICON.album + '相册选图</button>' +
             '<span class="hint" style="font-size:12px">把二维码放进方框里</span>' +
           '</div>' +
         '</div>' +
@@ -11675,23 +11721,46 @@ window.__supaReady = new Promise(function (resolve) {
       if (!v) return toast('先输入编号', 'err');
       redeemPreview(v);
     };
+    /* 粘贴编号就自动查，不用再点一次「查询」 */
+    $('redeemCode').addEventListener('paste', function () {
+      var el = this;
+      setTimeout(function () {
+        var v = (el.value || '').trim();
+        if (v.length >= 4) redeemPreview(v);
+      }, 30);
+    });
+    $('redeemCode').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      this.blur();
+      var v = (this.value || '').trim();
+      if (!v) return toast('先输入编号', 'err');
+      redeemPreview(v);
+    });
     if (!redeemState.skipScan) startRedeemScan();
   }
 
+  /* 手电筒：跟扫一扫一样，开着标黄，不弹提示；摄像头没起来时按钮是灰的 */
   function toggleTorch() {
     var st = redeemState;
-    if (!st.stream) return toast('先让摄像头打开', 'err');
-    var track = st.stream.getVideoTracks()[0];
+    var btn = $('torchBtn');
+    var track = st.stream && st.stream.getVideoTracks ? st.stream.getVideoTracks()[0] : null;
     if (!track) return;
+    function paint(on) { if (btn) btn.classList.toggle('torch-on', !!on); }
     st.torch = !st.torch;
     try {
-      track.applyConstraints({ advanced: [{ torch: !!st.torch }] }).then(function () {
-        toast(st.torch ? '手电筒已打开' : '手电筒已关闭', 'ok', 1500);
-      }, function () {
-        toast('这台手机不支持手电筒', 'err', 2000);
-      });
+      var p = track.applyConstraints({ advanced: [{ torch: !!st.torch }] });
+      if (p && p.then) {
+        p.then(function () { paint(st.torch); }, function () {
+          st.torch = false; paint(false);
+          toast('这台手机不支持手电筒', 'err', 2400);
+        });
+      } else {
+        paint(st.torch);
+      }
     } catch (e) {
-      toast('这台手机不支持手电筒', 'err', 2000);
+      st.torch = false; paint(false);
+      toast('这台手机不支持手电筒', 'err', 2400);
     }
   }
 
@@ -11720,11 +11789,16 @@ window.__supaReady = new Promise(function (resolve) {
 
   function startRedeemScan() {
     stopRedeemScan();
+    function camFail(msg) {
+      toast(msg, 'err', 3400);
+      var pb = $('redeemPickImg');
+      if (pb) { pb.classList.remove('ghost'); pb.classList.add('primary'); }
+    }
     loadLocalScript('./jsQR.js', function () {
       if (currentMod !== 'redeem' || redeemState.view !== 'scan') return;
       var video = $('redeemVideo');
       if (!video || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast('这台设备打不开摄像头，可以用「相册选图」或直接输编号', 'err', 3600);
+        camFail('这台设备打不开摄像头，用「相册选图」或直接输编号');
         return;
       }
       if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
@@ -11733,6 +11807,7 @@ window.__supaReady = new Promise(function (resolve) {
           redeemState.stream = stream;
           video.srcObject = stream;
           video.play();
+          if ($('torchBtn')) $('torchBtn').removeAttribute('disabled');
           var canvas = document.createElement('canvas');
           var ctx = canvas.getContext('2d');
           redeemState.timer = setInterval(function () {
@@ -11749,7 +11824,7 @@ window.__supaReady = new Promise(function (resolve) {
           }, 500);
         })
         .catch(function () {
-          toast('摄像头打不开，直接输编号吧', 'err', 3000);
+          camFail('摄像头打不开，用「相册选图」或直接输编号');
         });
     });
   }
