@@ -441,6 +441,10 @@ body.app-mode #userSearchWrap{display:none!important}
 .rank-row:nth-child(1) .rk{color:#C8102E}
 .rank-off{font-size:13px;color:var(--muted);background:rgba(0,0,0,.04);border-radius:12px;
   padding:10px 14px;margin-bottom:12px;text-align:center}
+/* 排行榜「我的名次」小条 */
+.my-rank{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--bg);
+  border:1px solid var(--line);font-size:12.5px;color:var(--ink2);line-height:1.7}
+.my-rank b{color:var(--red);font-size:15px;font-weight:700;margin:0 1px}
 body.theme-wujin .rank-row{background:#1B1710;box-shadow:none}
 body.theme-wujin .rank-row .nm{color:#E8C46A}
 body.theme-wujin .rank-row.me{background:#221C12;outline-color:#B8860B}
@@ -586,6 +590,16 @@ body.glass-nav .music-pill{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .apk-dl .arrow{margin-left:auto;color:var(--muted)}
 body.theme-heicheng .apk-dl{background:#111010;border-color:#2B2118}
 
+/* 首次登录引导 */
+.guide-list{display:flex;flex-direction:column;gap:2px}
+.guide-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.guide-row:last-child{border-bottom:0}
+.guide-row .gn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.guide-row .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.guide-row .gt b{font-size:14px;color:var(--ink);font-weight:600}
+.guide-row .gt small{font-size:12.5px;color:var(--muted);line-height:1.6}
+
 /* 投稿热点的防刷提醒 */
 .warn-note{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.75;
   background:rgba(200,16,46,.07);border:1px solid rgba(200,16,46,.25);color:var(--ink2)}
@@ -638,9 +652,11 @@ body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba
 .scan-line{position:absolute;left:6%;right:6%;top:6%;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:scanMove 2s linear infinite}
 @keyframes scanMove{0%{top:6%}100%{top:92%}}
-/* 手电筒开着时按钮高亮 */
-.btn.torch-on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(200,16,46,.18)}
-.btn.torch-on:hover{background:var(--red);color:#fff}
+/* 手电筒开着时按钮标黄（不闪红） */
+.btn.torch-on{background:#FFF6E0;border-color:#E8B93B;color:#8A5A00;box-shadow:0 0 0 3px rgba(232,185,59,.22)}
+.btn.torch-on:hover{background:#FFF1CF;border-color:#D9A72A;color:#7A4E00}
+body.theme-wujin .btn.torch-on{background:#2A2113;border-color:#B8860B;color:#E8C46A;box-shadow:0 0 0 3px rgba(184,134,11,.25)}
+body.theme-heicheng .btn.torch-on{background:#2A1C05;border-color:#FFB05E;color:#FFC46B;box-shadow:0 0 0 3px rgba(255,176,94,.22)}
 
 /* 缓存提示：先显示旧的，再同步 */
 .cache-slot{height:34px}
@@ -1441,6 +1457,81 @@ body.theme-heicheng .modal .input::placeholder,
 body.theme-heicheng .modal .textarea::placeholder{color:#6E7378}
 body.theme-heicheng .modal .modal-x{color:#9BA1A8}
 body.theme-heicheng .modal .modal-x:hover{background:#1E1913;color:#FFB05E}
+
+/* ---------- 深色主题：字号整体收一档 ----------
+   黑底上同样的字看着更大更笨，统一小 0.5–1px，行高稍微放开 */
+body.theme-wujin,
+body.theme-heicheng{font-size:15px}
+
+body.theme-wujin .fb-body,
+body.theme-heicheng .fb-body{font-size:13px;line-height:1.82}
+
+body.theme-wujin .fb-reply,
+body.theme-heicheng .fb-reply{font-size:12.5px}
+
+body.theme-wujin .news-item h4,
+body.theme-heicheng .news-item h4{font-size:14px}
+
+body.theme-wujin .news-item p,
+body.theme-heicheng .news-item p{font-size:13px}
+
+body.theme-wujin .me-row,
+body.theme-heicheng .me-row{font-size:13.5px}
+
+body.theme-wujin .rank-row .nm,
+body.theme-heicheng .rank-row .nm{font-size:14px}
+
+body.theme-wujin .tut-row,
+body.theme-heicheng .tut-row{font-size:12.5px}
+
+body.theme-wujin .hint,
+body.theme-heicheng .hint{font-size:12px}
+
+body.theme-wujin .ci-rw,
+body.theme-wujin .ci-fr,
+body.theme-heicheng .ci-rw,
+body.theme-heicheng .ci-fr{font-size:13px}
+
+body.theme-wujin .input,
+body.theme-wujin .textarea,
+body.theme-heicheng .input,
+body.theme-heicheng .textarea{font-size:13.5px}
+
+body.theme-wujin .btn,
+body.theme-heicheng .btn{font-size:13.5px}
+
+body.theme-wujin .btn.sm,
+body.theme-heicheng .btn.sm{font-size:12.5px}
+
+body.theme-wujin .modal-body,
+body.theme-heicheng .modal-body{font-size:14px}
+
+body.theme-wujin .my-rank,
+body.theme-heicheng .my-rank,
+body.theme-wujin .member-note,
+body.theme-heicheng .member-note{font-size:12px}
+
+/* 点赞 / 收藏：Q 弹一下（只动 scale，不挤动旁边的字） */
+@keyframes qPop{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.32)}
+  45%{transform:scale(.88)}
+  65%{transform:scale(1.12)}
+  82%{transform:scale(.96)}
+  100%{transform:scale(1)}
+}
+.link.q-pop{display:inline-block;transform-origin:center;
+  animation:qPop .44s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){.link.q-pop{animation:none}}
+
+/* ---------- 登录后：从雾里浮出来 ---------- */
+#fogIn{position:fixed;inset:0;z-index:9700;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%, var(--card) 0%, var(--bg) 62%, var(--bg) 100%);
+  opacity:1;transition:opacity .95s ease;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#fogIn.out{opacity:0}
+#appView{transition:filter .95s ease,transform .95s cubic-bezier(.22,.61,.36,1),opacity .95s ease}
+body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transition:none}
 </style>
 </head>
 <body>
@@ -3808,6 +3899,30 @@ window.__supaReady = new Promise(function (resolve) {
     } catch (e) {}
   }
 
+  /* 登录后：像从雾里浮出来 —— 一层薄雾散开，页面由模糊变清楚 */
+  function fogReveal() {
+    try {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      var el = document.getElementById('fogIn');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'fogIn';
+        document.body.appendChild(el);
+      }
+      el.classList.remove('out');
+      document.body.classList.add('fogging');
+      void el.offsetWidth;                    /* 强制重排，动画才会重播 */
+      requestAnimationFrame(function () {
+        el.classList.add('out');
+        document.body.classList.remove('fogging');
+      });
+      setTimeout(function () {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 1200);
+    } catch (e) {}
+  }
+
   function enter(profile) {    S.me = profile;
     S.ad2Shown = false;
     bannedLoad();
@@ -3815,6 +3930,11 @@ window.__supaReady = new Promise(function (resolve) {
     loadFavs();
     openDeepUser();
     openDeepCoupon();
+    if (profile.role !== 'admin' && profile.role !== 'staff') {
+      api('api_member_expiry_notice', { p_token: S.token }).then(function (r) {
+        if (r && r.created && r.days) toast('会员还剩 ' + r.days + ' 天，记得续费', 'ok', 4200);
+      }, function () {});
+    }
     api('api_login_notice', { p_token: S.token }).catch(function () {});
     geoCheckLogin();
 
@@ -3873,6 +3993,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (profile.role !== 'staff') loadMailBadge();
 
     if (TAB_UI && profile.role !== 'staff') { buildTabbar(); appTab(appHomeTab()); }
+    fogReveal();
 
     var welcome = function () {
       if (profile.role === 'vip') showVipWelcome(name);
@@ -3888,6 +4009,7 @@ window.__supaReady = new Promise(function (resolve) {
     var afterNoticeFinal = function () {
       afterNotice();
       setTimeout(maybeAskProfile, 700);
+      setTimeout(maybeShowGuide, 1400);
       setTimeout(function () { phonePromptTries = 0; maybeAskPhoneBind(); }, 6500);
     };
 
@@ -4542,9 +4664,17 @@ window.__supaReady = new Promise(function (resolve) {
           (b.unit_desc ? '<div class="hint" style="margin-top:3px">' + esc(b.unit_desc) + '</div>' : '') +
         '</div>';
 
-      var myLine = (r.my_score > 0)
-        ? '<div class="hint" style="margin:0 0 12px 2px">我的：' + r.my_score + ' ' + esc(unit) + '</div>'
-        : '<div class="rank-off">你当前未上榜</div>';
+      var myLine;
+      if (r.my_rank > 0) {
+        var gapTxt = (r.next_score != null && r.next_score > r.my_score)
+          ? (' · 还差 ' + (r.next_score - r.my_score) + ' ' + esc(unit) + '到第 ' + (r.my_rank - 1) + ' 名')
+          : ' · 已经是第一';
+        myLine = '<div class="my-rank">第 <b>' + r.my_rank + '</b> 名 / 共 ' + (r.total || 0) + ' 人' +
+          '　·　我 ' + r.my_score + ' ' + esc(unit) + gapTxt + '</div>';
+      } else {
+        myLine = '<div class="rank-off">你还没上榜' +
+          (r.total ? '（共 ' + r.total + ' 人）' : '') + '　·　继续加油</div>';
+      }
 
       var list = rows.length ? rows.map(function (x, i) {
         return '<div class="rank-row' + (x.is_me ? ' me' : '') + '">' +
@@ -5484,6 +5614,15 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* 收藏 / 取消收藏 */
+  /* Q 弹一下：先放大再回弹，图标和数字一起动 */
+  function qPop(el) {
+    if (!el) return;
+    el.classList.remove('q-pop');
+    void el.offsetWidth;
+    el.classList.add('q-pop');
+    setTimeout(function () { el.classList.remove('q-pop'); }, 460);
+  }
+
   function toggleFav(btn) {
     var pid = btn.getAttribute('data-fav');
     if (!pid) return;
@@ -5494,6 +5633,7 @@ window.__supaReady = new Promise(function (resolve) {
       btn.innerHTML = r.faved ? '★ 已收藏' : '☆ 收藏';
       btn.style.color = r.faved ? 'var(--red)' : '';
       btn.style.fontWeight = r.faved ? '600' : '';
+      qPop(btn);
       toast(r.faved ? '已收藏' : '已取消收藏', 'ok', 1400);
     }, function (e) {
       btn.disabled = false;
@@ -5598,6 +5738,16 @@ window.__supaReady = new Promise(function (resolve) {
     ]]
   ];
 
+  /* 常见问题：自助排查，减少来问 */
+  var FAQ = [
+    ['登录不上', '先确认网址是 xingyaotie.cn；再换 WiFi / 流量试；微信里打不开就点右上角「在浏览器打开」。'],
+    ['短信验证码收不到', '等 60 秒再点获取；核对手机号；还是不行就用账号密码登录，或找管理员。'],
+    ['图片传不上去', '图片太大先截图再传；每天张数有限：普通 1 张、会员 2 张。'],
+    ['密码忘了', '找管理员重置；重置后第一次登录请马上改成自己的密码。'],
+    ['会员开了没到账', '等管理员确认；超过 1 小时还没到，把订单号发给管理员。'],
+    ['热点没奖励', '次数用完或被判定重复投稿；拆段刷热点会取消奖励甚至封号。']
+  ];
+
   function openTutorial() {
     if (S.me && (S.me.role === 'admin' || S.me.role === 'staff')) return;
     var html = TUT.map(function (g) {
@@ -5606,6 +5756,10 @@ window.__supaReady = new Promise(function (resolve) {
           return '<div class="tut-row"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
         }).join('');
     }).join('');
+    html += '<div class="tut-sec">常见问题</div>' +
+      FAQ.map(function (x) {
+        return '<div class="tut-row"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
+      }).join('');
     modal('使用教程',
       '<p class="hint" style="margin-bottom:10px">格式是「入口-入口-入口」，照着点就能找到</p>' +
       '<div>' + html + '</div>',
@@ -5625,21 +5779,22 @@ window.__supaReady = new Promise(function (resolve) {
         return;
       }
       var cells = [
-        ['本周发帖', (r.posts || 0) + ' 条'],
-        ['本周回复', (r.replies || 0) + ' 条'],
-        ['签到人次', (r.checkins || 0) + ' 次'],
-        ['签到率', (r.checkin_rate || 0) + '%'],
-        ['活跃同学', (r.active || 0) + ' 人'],
-        ['最长连胜', (r.best_streak || 0) + ' 天'],
-        ['新同学', (r.new_users || 0) + ' 人'],
-        ['在册同学', (r.students || 0) + ' 人']
+        ['本周发帖', r.posts || 0, ' 条'],
+        ['本周回复', r.replies || 0, ' 条'],
+        ['签到人次', r.checkins || 0, ' 次'],
+        ['签到率', r.checkin_rate || 0, '%'],
+        ['活跃同学', r.active || 0, ' 人'],
+        ['最长连胜', r.best_streak || 0, ' 天'],
+        ['新同学', r.new_users || 0, ' 人'],
+        ['在册同学', r.students || 0, ' 人']
       ];
       var top = r.top || [];
       body.innerHTML =
         '<div style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:12px">' +
           esc(r.week_start) + ' ~ ' + esc(r.week_end) + '（周一到周日）</div>' +
         '<div class="wk-grid">' + cells.map(function (c) {
-          return '<div class="wk-cell"><b>' + c[1] + '</b><span>' + c[0] + '</span></div>';
+          return '<div class="wk-cell"><b data-count="' + c[1] + '" data-suffix="' + esc(c[2]) + '">0' + esc(c[2]) + '</b>' +
+            '<span>' + c[0] + '</span></div>';
         }).join('') + '</div>' +
         '<div class="news-sec-title" style="margin-top:16px">本周最活跃</div>' +
         (top.length
@@ -5651,6 +5806,30 @@ window.__supaReady = new Promise(function (resolve) {
             }).join('')
           : '<div class="hint">这周还没有人发帖</div>') +
         '<div class="hint" style="margin-top:14px;font-size:11.5px">统计不含管理端和附属端账号</div>';
+
+      /* 每次打开都从 0 往上滚一遍 */
+      var nums = body.querySelectorAll('[data-count]');
+      Array.prototype.forEach.call(nums, function (el) {
+        var target = Number(el.getAttribute('data-count')) || 0;
+        var suffix = el.getAttribute('data-suffix') || '';
+        var dur = Math.min(900, 320 + target * 6);
+        var start = null;
+        function step(ts) {
+          if (!document.body.contains(el)) return;
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) {
+            if (window.requestAnimationFrame) window.requestAnimationFrame(step);
+            else setTimeout(function () { step(Date.now()); }, 16);
+          } else {
+            el.textContent = target + suffix;
+          }
+        }
+        if (window.requestAnimationFrame) window.requestAnimationFrame(step);
+        else step(Date.now());
+      });
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
@@ -6598,8 +6777,52 @@ window.__supaReady = new Promise(function (resolve) {
     syncAppChrome();
   }
 
+  /* ---------- 发帖草稿：会员可在「会员」页开关，默认开 ---------- */
+  var draftTimer = null;
+  function draftUid() { return (S.me && S.me.id) || ''; }
+  function draftKey() { return 'xbh_draft_' + draftUid(); }
+  function draftOn() {
+    try { return localStorage.getItem('xbh_draft_on_' + draftUid()) !== '0'; } catch (e) { return true; }
+  }
+  function saveDraft() {
+    if (!draftOn()) return;
+    try {
+      var ta = $('composeBody');
+      if (!ta) return;
+      var v = String(ta.value || '');
+      if (v.trim()) {
+        localStorage.setItem(draftKey(), JSON.stringify({
+          body: v, cat: composeState.cat || '', at: Date.now()
+        }));
+      } else {
+        localStorage.removeItem(draftKey());
+      }
+    } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      var s = localStorage.getItem(draftKey());
+      if (!s) return null;
+      var o = JSON.parse(s);
+      if (!o || !o.body) return null;
+      if (Date.now() - (Number(o.at) || 0) > 7 * 86400000) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function clearDraft() {
+    try { localStorage.removeItem(draftKey()); } catch (e) {}
+  }
+
   function renderComposePage() {
     var st = composeState;
+    /* 有草稿就填回来（图片不保存，只恢复文字和分区） */
+    if (!st.body && draftOn()) {
+      var dft = loadDraft();
+      if (dft) {
+        st.body = dft.body;
+        if (dft.cat) st.cat = dft.cat;
+      }
+    }
     var quoteHtml = '';
     if (st.quote) {
       quoteHtml = '<div class="quote-box" style="margin-bottom:10px">' +
@@ -6645,7 +6868,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<button type="button" class="btn primary" id="composeSend">发布</button>' +
         '</div>' +
         '<p class="hint" style="font-size:12.5px">今天还能发 ' + st.left +
-          ' 条；连续空行不要超过 2 行。</p>' +
+          ' 条；连续空行不要超过 2 行。' + (draftOn() ? '内容会自动存草稿。' : '') + '</p>' +
       '</div>';
 
     var ta = $('composeBody');
@@ -6653,6 +6876,8 @@ window.__supaReady = new Promise(function (resolve) {
       composeState.body = ta.value;
       var c = $('composeCount');
       if (c) c.textContent = ta.value.length + ' / 200';
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(saveDraft, 600);
     });
     ta.focus();
 
@@ -6985,6 +7210,8 @@ window.__supaReady = new Promise(function (resolve) {
         if (urls && urls.length) forumImgUse(urls.length);
         composeState.imgs = [];
         var gemTip = (r && r.reward) ? ('，宝石 +' + r.reward) : '';
+        clearDraft();
+        composeState.body = '';
         if (urls && urls.length && (!r || !r.images || !r.images.length)) {
           /* 图传上去了但帖子里没存住：多半是数据库还没更新 */
           toast('图片没保存成功，请确认数据库已更新', 'err', 4600);
@@ -8469,6 +8696,42 @@ window.__supaReady = new Promise(function (resolve) {
   /* ================= 新用户：完善资料提示 ================= */
   /* 性别 / 生日 / 签名三项全空才弹；关掉一次之后这个账号不再弹 */
   var askProfileTries = 0;
+
+  /* ---------- 第一次登录：30 秒看懂 ---------- */
+  var guideTries = 0;
+  function guideRowHtml(n, t, d) {
+    return '<div class="guide-row"><span class="gn">' + n + '</span>' +
+      '<span class="gt"><b>' + esc(t) + '</b><small>' + esc(d) + '</small></span></div>';
+  }
+  function maybeShowGuide() {
+    var me = S.me || {};
+    if (!me.id || me.role === 'admin' || me.role === 'staff') return;
+    var key = 'xbh_guide_seen_' + me.id;
+    var seen = false;
+    try { seen = localStorage.getItem(key) === '1'; } catch (e) {}
+    if (seen) return;
+    if (modalEl) { if (guideTries++ < 8) setTimeout(maybeShowGuide, 1500); return; }
+
+    var m = modal('第一次用？30 秒看懂',
+      '<div class="guide-list">' +
+        guideRowHtml('1', '底部四个入口', '搜索、班级、论坛、更多；「我的」在右下角') +
+        guideRowHtml('2', '签到攒宝石', '我的-签到；宝石能换忘签到保护') +
+        guideRowHtml('3', '会员和奖券', '搜索页最下面；奖券可以让同学扫码给你') +
+        guideRowHtml('4', '发帖和跟评', '论坛右上角＋发帖；发帖 +10 宝石，跟评不加') +
+      '</div>' +
+      '<p class="hint" style="margin-top:12px;font-size:12px">更多功能：班级页最下面「使用教程」</p>',
+      '<button class="btn primary" type="button" id="guideOk">开始使用</button>', 460);
+
+    function done() {
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+      closeModal();
+    }
+    var ok = m.querySelector('#guideOk');
+    if (ok) ok.onclick = done;
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.hasAttribute('data-close')) done();
+    });
+  }
 
   /* 登录后提醒绑定手机号：每次登录都提醒，绑过就不再弹 */
   var phonePromptTries = 0;
@@ -11333,8 +11596,26 @@ window.__supaReady = new Promise(function (resolve) {
       return;
     }
 
-    if (st.view === 'preview') {
+    if (st.view === 'used') {
       body.innerHTML =
+        '<div style="max-width:520px;margin:0 auto;text-align:center;padding-top:26px">' +
+          '<div style="font-size:44px">🎫</div>' +
+          '<h2 style="font-size:19px;color:var(--ink);margin:10px 0">这张奖券已经被用过了</h2>' +
+          '<div class="hint">' + esc(st.info.name || '') +
+            (st.info.code ? '（' + esc(st.info.code) + '）' : '') + '</div>' +
+          (st.info.used_by ? '<div class="hint" style="margin-top:6px">兑换人：' + esc(st.info.used_by) + '</div>' : '') +
+          (st.info.used_at ? '<div class="hint" style="margin-top:2px">兑换时间：' + esc(st.info.used_at) + '</div>' : '') +
+          '<div style="margin-top:20px"><button class="btn primary" type="button" id="redeemUsedBack">再扫一张</button></div>' +
+        '</div>';
+      var ub = $('redeemUsedBack');
+      if (ub) ub.onclick = function () {
+        redeemState = { view: 'scan', info: null, stream: null, timer: null, skipScan: false };
+        renderRedeemPage();
+      };
+      return;
+    }
+
+    if (st.view === 'preview') {      body.innerHTML =
         '<div style="max-width:520px;margin:0 auto">' +
           '<div class="card" style="padding:18px">' +
             '<div class="pf-label">兑换券</div>' +
@@ -11545,6 +11826,11 @@ window.__supaReady = new Promise(function (resolve) {
     stopRedeemScan();
     $('modBody').innerHTML = '<div class="loading"><span class="spinner"></span>查询中…</div>';
     api('api_coupon_preview', { p_token: S.token, p_code: codeUp }).then(function (r) {
+      if (r && r.used) {
+        redeemState = { view: 'used', info: r, stream: null, timer: null };
+        renderRedeemPage();
+        return;
+      }
       redeemState = { view: 'preview', info: r, stream: null, timer: null };
       renderRedeemPage();
     }, function (e) {
@@ -12035,6 +12321,19 @@ window.__supaReady = new Promise(function (resolve) {
     renderMember();
   }
 
+  /* 会员专属开关：发帖草稿自动保存 */
+  function draftToggleHtml() {
+    return '<div class="card" style="padding:14px 16px;margin-bottom:14px">' +
+      '<div style="display:flex;align-items:center;gap:12px">' +
+        '<div style="flex:1;min-width:0">' +
+          '<b style="font-size:13.5px;color:var(--ink)">发帖草稿自动保存</b>' +
+          '<div class="hint" style="font-size:12px;margin-top:3px">写一半退出，下次进来还在（只存文字，不存图片）</div>' +
+        '</div>' +
+        '<label class="switch"><input type="checkbox" id="draftToggle"' + (draftOn() ? ' checked' : '') + '>' +
+        '<span class="slider"></span></label>' +
+      '</div></div>';
+  }
+
   function renderMember() {
     var isVip = S.me && S.me.role === 'vip';
     var mine = (S.me && S.me.member_plan_id) || '';
@@ -12046,6 +12345,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<small>' + (isVip ? '你已经是高级会员' : '开通会员请联系班级管理员') + '</small>' +
         '</div>' +
         (isVip ? colorPickerHtml() : '') +
+        (isVip ? draftToggleHtml() : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div style="text-align:center;margin:18px 0 6px">' +
           '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
@@ -12064,6 +12364,14 @@ window.__supaReady = new Promise(function (resolve) {
 
     var ob = $('memOrdersBtn');
     if (ob) ob.onclick = openMyOrders;
+
+    var dt = $('draftToggle');
+    if (dt) dt.onchange = function () {
+      try {
+        localStorage.setItem('xbh_draft_on_' + draftUid(), this.checked ? '1' : '0');
+      } catch (e) {}
+      toast(this.checked ? '已开启草稿自动保存' : '已关闭草稿自动保存', 'ok', 1800);
+    };
 
     api('api_member_page', { p_token: S.token }).then(function (r) {
       var plans = r.plans || [];
@@ -13878,6 +14186,7 @@ window.__supaReady = new Promise(function (resolve) {
           like.innerHTML = (r.liked ? '♥ 已赞 ' : '♡ 点赞 ') + r.count;
           like.style.color = r.liked ? 'var(--red)' : '';
           like.style.fontWeight = r.liked ? '600' : '';
+          qPop(like);
         }, function (err) { toast(err.message, 'err', 2600); });
         return;
       }
@@ -14407,11 +14716,26 @@ window.__supaReady = new Promise(function (resolve) {
     if (kind === 'joined') return paintJoinedRank(b2, r.joined || []);
 
     var list = (kind === 'gems' ? (r.gems || []) : (r.checkin || [])).slice(0, 20);
+    var me = r.me || {};
+    var meHtml = '';
+    if (kind === 'gems' && me.total) {
+      meHtml = me.gems_rank
+        ? ('第 <b>' + me.gems_rank + '</b> 名 / 共 ' + me.total + ' 人　·　我 ' + (me.gems || 0) + ' 宝石')
+        : ('我 ' + (me.gems || 0) + ' 宝石　·　还没上榜（共 ' + me.total + ' 人）');
+    } else if (kind === 'checkin' && me.total) {
+      meHtml = me.checkin_rank
+        ? ('第 <b>' + me.checkin_rank + '</b> 名 / 共 ' + me.total + ' 人　·　我连续 ' + (me.checkin || 0) + ' 天')
+        : ('我连续 ' + (me.checkin || 0) + ' 天　·　还没上榜（共 ' + me.total + ' 人）');
+    }
+
     if (!list.length) {
-      b2.innerHTML = '<div class="empty"><strong>还没有人上榜</strong>多发帖、多签到就能上来</div>';
+      b2.innerHTML = (meHtml ? '<div class="my-rank">' + meHtml + '</div>' : '') +
+        '<div class="empty"><strong>还没有人上榜</strong>多发帖、多签到就能上来</div>';
       return;
     }
-    b2.innerHTML = '<div style="max-width:600px;margin:0 auto">' + list.map(function (x, i) {
+    b2.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
+      (meHtml ? '<div class="my-rank">' + meHtml + '</div>' : '') +
+      list.map(function (x, i) {
       var val = kind === 'gems' ? (x.gems || 0) : (x.streak || 0);
       return '<div class="rank-row">' +
         '<span class="rk">' + (i + 1) + '</span>' +
