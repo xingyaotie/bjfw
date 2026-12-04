@@ -896,6 +896,27 @@ body.s-down #downBar{display:block}
 .pf-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);margin-right:12px}
 .av-view{max-width:100%;max-height:70vh;border-radius:12px;display:block;margin:0 auto}
 .fb-body{font-size:13.5px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+/* 帖子里的视频卡片：站里不存视频，点了去对应平台看 */
+.vid-card{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:12px;background:#FAFAFB;text-align:left;font:inherit;color:var(--ink);
+  transition:background .15s,transform .12s}
+.vid-card:active{transform:scale(.995);background:#F1F2F5}
+.vid-play{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(200,16,46,.24)}
+.vid-play svg{width:13px;height:13px;margin-left:2px}
+.vid-info{flex:1;min-width:0}
+.vid-info b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.vid-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+.vid-go{flex:none;font-size:12px;font-weight:600;color:var(--red)}
+.vid-detect{margin-top:8px;display:flex;align-items:center;gap:7px;font-size:12px;color:#146C33;
+  background:#EBF9F0;border:1px solid #CFEEDB;border-radius:8px;padding:7px 10px}
+body.theme-wujin .vid-card{background:#1F1B14;border-color:#33291A}
+body.theme-wujin .vid-card:active{background:#262017}
+body.theme-wujin .vid-play{background:#B8860B;box-shadow:0 4px 10px rgba(184,134,11,.3)}
+body.theme-heicheng .vid-card{background:#171410;border-color:#2B2118}
+body.theme-heicheng .vid-card:active{background:#20180F}
+body.theme-heicheng .vid-play{background:#FF7A18;box-shadow:0 4px 10px rgba(255,122,24,.3)}
+body.theme-heicheng .vid-detect{background:#12200F;border-color:#24401E;color:#8FD9A0}
 .fb-replies{margin-top:10px;border-top:1px dashed #EEF0F3;padding-top:10px;display:flex;flex-direction:column;gap:8px}
 .fb-reply{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink2)}
 .fb-reply b{color:var(--ink);font-size:12.5px;margin-right:6px}
@@ -5306,6 +5327,70 @@ window.__supaReady = new Promise(function (resolve) {
     }, function () {});
   }
 
+  /* ---------- 帖子里的视频：只认链接，站里不存视频文件 ----------
+     B 站 / 视频号 / 抖音 / 小红书 的链接贴进正文，自动画成一张卡片，点了去平台看 */
+  var VID_U = '[A-Za-z0-9\\-._~:/?#@!$&()*+,;=%]*';
+  var VID_HOSTS = [
+    { name: '哔哩哔哩', re: new RegExp('https?://(?:www\\.|m\\.)?bilibili\\.com/video/(?:BV[0-9A-Za-z]{8,12}|av\\d+)' + VID_U, 'i') },
+    { name: '哔哩哔哩', re: new RegExp('https?://(?:b23\\.tv|bili2233\\.cn)/[0-9A-Za-z]+', 'i') },
+    { name: '腾讯视频', re: new RegExp('https?://v\\.qq\\.com/' + VID_U, 'i') },
+    { name: '抖音', re: new RegExp('https?://(?:www\\.|v\\.)?douyin\\.com/' + VID_U, 'i') },
+    { name: '微信视频号', re: new RegExp('https?://channels\\.weixin\\.qq\\.com/' + VID_U, 'i') },
+    { name: '微信视频号', re: new RegExp('https?://[A-Za-z0-9.\\-]*weixin\\.qq\\.com/[A-Za-z0-9\\-._~:/?#@!$&()*+,;=%]*sph[^\\s]*', 'i') },
+    { name: '小红书', re: new RegExp('https?://(?:www\\.)?xiaohongshu\\.com/' + VID_U, 'i') },
+    { name: '小红书', re: new RegExp('https?://xhslink\\.com/[0-9A-Za-z]+', 'i') }
+  ];
+
+  function videoLinkOf(text) {
+    var s = String(text == null ? '' : text);
+    if (!/https?:\/\//i.test(s)) return null;
+    for (var i = 0; i < VID_HOSTS.length; i++) {
+      var m = VID_HOSTS[i].re.exec(s);
+      if (!m) continue;
+      var idm = /(BV[0-9A-Za-z]{8,12})/.exec(m[0]) || /(av\d+)/i.exec(m[0]);
+      return { url: m[0], name: VID_HOSTS[i].name, tag: idm ? idm[1].toUpperCase() : '' };
+    }
+    return null;
+  }
+
+  var VID_PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="M8 5.4v13.2a1 1 0 0 0 1.5.87l10.4-6.6a1 1 0 0 0 0-1.74L9.5 4.53A1 1 0 0 0 8 5.4z"/></svg>';
+
+  function videoCardHtml(v) {
+    return '<button type="button" class="vid-card" data-vurl="' + esc(v.url) + '"' +
+      ' data-vname="' + esc(v.name) + '">' +
+      '<span class="vid-play">' + VID_PLAY_SVG + '</span>' +
+      '<span class="vid-info"><b>' + esc(v.name) + ' 视频</b>' +
+        '<span class="vid-sub">' + esc(v.tag || '点一下去平台看') + '</span></span>' +
+      '<span class="vid-go">打开 ›</span>' +
+    '</button>';
+  }
+
+  /* 正文里有视频链接：链接从文字里摘掉，换成一整张卡片 */
+  function fbBodyHtml(text) {
+    var s = String(text == null ? '' : text);
+    var v = videoLinkOf(s);
+    if (!v) return '<div class="fb-body">' + esc(s) + '</div>';
+    var rest = s.split(v.url).join(' ').replace(/[ \t]{2,}/g, ' ').trim();
+    return (rest ? '<div class="fb-body">' + esc(rest) + '</div>' : '') + videoCardHtml(v);
+  }
+
+  /* App 里有原生桥就直接调系统浏览器；老版本 App 没这个桥，就复制链接 */
+  function openVideoLink(url, name) {
+    var u = String(url || '');
+    if (!/^https?:\/\//i.test(u)) return;
+    var shell = window.XkyctpShell;
+    if (shell && typeof shell.openExternal === 'function') {
+      try { shell.openExternal(u); return; } catch (e) {}
+    }
+    if (IS_APP) {
+      try { if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {}
+      toast('链接已复制，去' + (name || '浏览器') + '打开', 'ok', 3200);
+      return;
+    }
+    try { window.open(u, '_blank', 'noopener'); } catch (e) {}
+  }
+
   function forumPostCard(p, isAdmin) {
     postReaders[p.id] = p.readers || [];
     postLikers[p.id] = p.likers || [];
@@ -5336,7 +5421,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<span class="time">' + esc(p.created_at) + '</span>' +
       '</div>' +
       quote +
-      '<div class="fb-body">' + esc(p.body) + '</div>' +
+      fbBodyHtml(p.body) +
       imgsHtml +
       '<div style="margin-top:8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">' +
         '<button type="button" class="link" data-expand="' + esc(p.id) + '">' +
@@ -5721,6 +5806,7 @@ window.__supaReady = new Promise(function (resolve) {
       ['收藏帖子', '论坛-帖子下面 ☆收藏'],
       ['看我的收藏', '论坛-顶部 ★收藏'],
       ['置顶自己的帖子', '论坛-我的帖子-置顶 200'],
+      ['发视频', '论坛-发帖-把 B 站 / 视频号 / 抖音链接粘进内容，自动变视频卡片'],
       ['收到的赞', '论坛-🔔消息']
     ]],
     ['班级', [
@@ -5757,6 +5843,7 @@ window.__supaReady = new Promise(function (resolve) {
     ['登录不上', '先确认网址是 xingyaotie.cn；再换 WiFi / 流量试；微信里打不开就点右上角「在浏览器打开」。'],
     ['短信验证码收不到', '等 60 秒再点获取；核对手机号；还是不行就用账号密码登录，或找管理员。'],
     ['图片传不上去', '图片太大先截图再传；每天张数有限：普通 1 张、会员 2 张。'],
+    ['视频发不出去', '站里不存视频，只认 B 站 / 视频号 / 抖音 / 小红书链接：先在那上面发好，再把链接粘进帖子。'],
     ['密码忘了', '找管理员重置；重置后第一次登录请马上改成自己的密码。'],
     ['会员开了没到账', '等管理员确认；超过 1 小时还没到，把订单号发给管理员。'],
     ['热点没奖励', '次数用完或被判定重复投稿；拆段刷热点会取消奖励甚至封号。']
@@ -6883,7 +6970,9 @@ window.__supaReady = new Promise(function (resolve) {
           '<textarea class="textarea" id="composeBody" rows="7" maxlength="200"' +
             ' placeholder="说点什么\u2026">' + esc(st.body) + '</textarea>' +
           '<button type="button" class="emoji-btn" data-emoji-for="composeBody" aria-label="表情">😊</button>' +
-          '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 200</span></label>' +
+          '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 200</span>' +
+          '<div class="hint" style="font-size:12px;margin-top:6px">想发视频：把 B 站 / 视频号 / 抖音的链接粘进内容里，会自动变成一张视频卡片</div>' +
+          '<div id="composeVid"></div></label>' +
         '<div class="field"><span>发到哪个区</span>' +
           '<div class="chips" id="composeCat">' +
             '<button type="button" class="chip-btn ' + (st.cat === '' ? 'on' : '') + '" data-pcat="">公共</button>' +
@@ -6920,9 +7009,11 @@ window.__supaReady = new Promise(function (resolve) {
       composeState.body = ta.value;
       var c = $('composeCount');
       if (c) c.textContent = ta.value.length + ' / 200';
+      paintComposeVid();
       clearTimeout(draftTimer);
       draftTimer = setTimeout(saveDraft, 600);
     });
+    paintComposeVid();
     ta.focus();
 
     $('composeCat').addEventListener('click', function (e) {
@@ -6946,6 +7037,16 @@ window.__supaReady = new Promise(function (resolve) {
     $('composePlus').onclick = openComposeAddMenu;
     $('composeSend').onclick = sendCompose;
     bindComposeImgs();
+  }
+
+  /* 发帖页：粘了视频链接就当场告诉他「认出来了」 */
+  function paintComposeVid() {
+    var box = $('composeVid');
+    if (!box) return;
+    var v = videoLinkOf(composeState.body);
+    box.innerHTML = v
+      ? '<div class="vid-detect">✓ 已识别 ' + esc(v.name) + ' 视频，发布后显示成卡片</div>'
+      : '';
   }
 
   /* 8) 发帖图片：选好先预览（待上传）-> 压缩 -> 上传 -> 换 https 预览 -> 失败可点重试 */
@@ -14276,6 +14377,12 @@ window.__supaReady = new Promise(function (resolve) {
       if (pjump) {
         closeModal();
         gotoForumPost(pjump.getAttribute('data-postjump'));
+        return;
+      }
+
+      var vcard = e.target.closest('[data-vurl]');
+      if (vcard) {
+        openVideoLink(vcard.getAttribute('data-vurl'), vcard.getAttribute('data-vname'));
         return;
       }
 
