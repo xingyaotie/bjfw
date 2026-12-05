@@ -843,6 +843,7 @@ body.theme-heicheng .ci-d.on{background:#0E2418;color:#5FD79A;border-color:#1E4A
 .shop-prices{margin-top:6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .shop-price{color:var(--red);font-weight:700;font-size:14px}
 .shop-old{color:var(--muted);text-decoration:line-through;font-size:11.5px}
+.shop-cash{color:#0E7B4F;font-weight:700;font-size:13.5px}
 .shop-quota{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 .shop-foot{padding:8px 10px;border-top:1px solid var(--line);display:flex;align-items:center;
   justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -2045,6 +2046,14 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
       <div class="card" style="padding:14px;margin-bottom:16px">
         <div class="pf-label" style="margin-bottom:8px">每个方案最多买几件（0 = 不限，买满后这个方案的商品会对该同学变灰）</div>
         <div id="shopQuotaBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:16px">
+        <div class="pf-label" style="margin-bottom:8px">打折活动（开着显示现价，关着显示原价）</div>
+        <div id="shopCampBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:16px">
+        <div class="pf-label" style="margin-bottom:8px">现金订单（学生下了单，收到钱后点「确认收款」）</div>
+        <div id="shopOrderBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>
       </div>
       <div class="card" style="padding:14px">
         <div class="pf-label" style="margin-bottom:8px">商品</div>
@@ -11610,20 +11619,64 @@ window.__supaReady = new Promise(function (resolve) {
   function renderShopPage() {
     var body = $('modBody');
     body.innerHTML = skeletonHtml(4);
-    api('api_shop_page', { p_token: S.token }).then(function (r) {
+    Promise.all([
+      api('api_shop_page', { p_token: S.token }),
+      api('api_shop_cash_items', { p_token: S.token }).catch(function () { return { items: [] }; }),
+      api('api_shop_campaign', {}).catch(function () { return { on: false, rate: 100, name: '' }; })
+    ]).then(function (res) {
       if (currentMod !== 'shop') return;
+      var r = res[0];
+      var camp = res[2] || {};
+      var saleOn = !!camp.on;
+      shopState.saleOn = saleOn;
       if (!r || r.ok === false) {
         body.innerHTML = '<div class="empty"><strong>商城打不开</strong>' +
           esc((r && r.error) || '数据库没升级的话，先跑最新的 SQL') + '</div>';
         return;
       }
+      var cashMap = {};
+      ((res[1] && res[1].items) || []).forEach(function (c) { cashMap[String(c.id)] = c; });
+      (r.items || []).forEach(function (x) {
+        var c = cashMap[String(x.id)];
+        if (c) {
+          x.cash_price = c.cash_price;
+          x.cash_old = c.cash_old;
+          x.cash_pending = c.pending;
+          x.cash_paid = c.paid;
+        }
+        if (saleOn) {
+          x.price_show = x.price;
+          x.price_cut = (x.price_old > x.price) ? x.price_old : 0;
+          if (x.cash_price > 0) {
+            x.cash_show = x.cash_price;
+            x.cash_cut = (x.cash_old > x.cash_price) ? x.cash_old : 0;
+          }
+        } else {
+          x.price_show = (x.price_old > 0) ? x.price_old : x.price;
+          x.price_cut = 0;
+          if (x.cash_price > 0) {
+            x.cash_show = (x.cash_old > 0) ? x.cash_old : x.cash_price;
+            x.cash_cut = 0;
+          }
+        }
+      });
       shopState.data = r;
       if (!shopState.tier) shopState.tier = r.my_plan_id || 'free';
       paintShopPage();
+      maybeShopSaleToast(camp);
     }, function (e) {
       if (currentMod !== 'shop') return;
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
+  }
+
+  /* 进商城弹一次「正在打折」，当天不再弹 */
+  function maybeShopSaleToast(camp) {
+    if (!camp || !camp.on) return;
+    var key = 'xbh_sale_seen_' + ((S.me && S.me.id) || '') + '_' + (camp.name || '') + '_' + (camp.rate || 0);
+    try { if (localStorage.getItem(key) === new Date().toDateString()) return; } catch (e) {}
+    try { localStorage.setItem(key, new Date().toDateString()); } catch (e) {}
+    toast('[' + (camp.name || '打折') + '] 当前正在打折，赶快去购买', 'ok', 4200);
   }
 
   function paintShopPage() {
@@ -11683,7 +11736,102 @@ window.__supaReady = new Promise(function (resolve) {
     Array.prototype.forEach.call(body.querySelectorAll('[data-shopbuy]'), function (btn) {
       btn.onclick = function () { shopConfirmBuy(btn.getAttribute('data-shopbuy'), btn); };
     });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-shopcash]'), function (btn) {
+      btn.onclick = function () { shopCashOrder(btn.getAttribute('data-shopcash'), btn); };
+    });
+    body.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      var card = e.target.closest('[data-shop-open]');
+      if (card) openShopDetail(card.getAttribute('data-shop-open'));
+    });
     paintShopProtect();
+  }
+
+  /* 商品详情：点商品卡才看得到长说明 */
+  function openShopDetail(itemId) {
+    var mo = modal('商品详情',
+      '<div class="loading"><span class="spinner"></span>加载中…</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 520);
+    var body = mo.querySelector('.modal-body');
+    api('api_shop_detail', { p_token: S.token, p_item_id: itemId }).then(function (r) {
+      if (!document.body.contains(body)) return;
+      if (!r || r.ok === false) {
+        body.innerHTML = '<div class="empty"><strong>打不开</strong>' + esc((r && r.error) || '') + '</div>';
+        return;
+      }
+      var x = r.item || {};
+      var saleOn = !!shopState.saleOn;
+      var gemShow = saleOn ? (x.price || 0) : ((x.price_old > 0) ? x.price_old : (x.price || 0));
+      var gemCut = (saleOn && x.price_old > x.price) ? x.price_old : 0;
+      var cashPrice = saleOn ? (x.cash_price || 0) : ((x.cash_old > 0) ? x.cash_old : (x.cash_price || 0));
+      var cashCut = (saleOn && x.cash_old > x.cash_price) ? x.cash_old : 0;
+      var priceRows = '<div class="shop-prices"><span class="shop-price">' + gemShow + ' 宝石</span>' +
+        (gemCut > gemShow ? '<span class="shop-old">' + gemCut + '</span>' : '') + '</div>';
+      if (x.cash_price > 0) {
+        priceRows += '<div class="shop-prices"><span class="shop-cash">¥' + cashPrice + '</span>' +
+          (cashCut > cashPrice ? '<span class="shop-old">¥' + cashCut + '</span>' : '') +
+          '<span class="hint" style="font-size:11.5px">现金 · 线下给管理员</span></div>';
+      }
+      var status = '';
+      if (r.locked) status = '<span class="badge gray">需要更高档会员才能买</span>';
+      else if (r.soldout) status = '<span class="badge gray">这个方案的名额用完了</span>';
+      else if (r.pending) status = '<span class="badge gold">已下单，等管理员确认收款</span>';
+      else if (r.owned) status = '<span class="badge gray">已拥有 ' + r.owned + ' 个</span>';
+
+      var btns = [];
+      if (!r.locked && !r.soldout) {
+        if ((r.gems || 0) >= gemShow) {
+          btns.push('<button type="button" class="btn primary" data-sd-buy="' + esc(x.id) + '">宝石买（' + gemShow + '）</button>');
+        }
+        if (x.cash_on && cashPrice > 0 && !r.pending) {
+          btns.push('<button type="button" class="btn ghost" data-sd-cash="' + esc(x.id) + '">现金买（¥' + cashPrice + '）</button>');
+        }
+      }
+
+      body.innerHTML =
+        (x.image_url
+          ? '<img src="' + esc(x.image_url) + '" alt="" style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;display:block">'
+          : '') +
+        '<div style="font-size:17px;font-weight:700;color:var(--ink);margin:12px 0 4px">' + esc(x.name) + '</div>' +
+        (x.note ? '<div class="hint" style="font-size:12.5px">' + esc(x.note) + '</div>' : '') +
+        '<div style="margin-top:10px">' + priceRows + '</div>' +
+        (status ? '<div style="margin-top:10px">' + status + '</div>' : '') +
+        (x.detail
+          ? '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);' +
+            'font-size:13.5px;line-height:1.9;color:var(--ink2);white-space:pre-wrap">' + esc(x.detail) + '</div>'
+          : '') +
+        (btns.length
+          ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' + btns.join('') + '</div>'
+          : '');
+
+      var b1 = body.querySelector('[data-sd-buy]');
+      if (b1) b1.onclick = function () { closeModal(); shopConfirmBuy(x.id, null); };
+      var b2 = body.querySelector('[data-sd-cash]');
+      if (b2) b2.onclick = function () { closeModal(); shopCashOrder(x.id, null); };
+    }, function (e) {
+      if (!document.body.contains(body)) return;
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
+
+  /* 现金买：先下单，管理员确认收款后才算买成 */
+  function shopCashOrder(itemId, btn) {
+    var d = shopState.data || {};
+    var x = (d.items || []).filter(function (i) { return String(i.id) === String(itemId); })[0];
+    if (!x) return;
+    confirmBox('现金购买', '「' + x.name + '」现金 ¥' + x.cash_price + '。',
+      '下单后把钱交给管理员，他点「确认收款」才算买成；没确认之前可以取消。', '下单').then(function (yes) {
+      if (!yes) return;
+      if (btn) busy(btn, true, '下单中…');
+      api('api_shop_cash_order', { p_token: S.token, p_item_id: itemId }).then(function () {
+        if (btn) busy(btn, false);
+        toast('已下单，把钱给管理员后等他确认', 'ok', 3600);
+        renderShopPage();
+      }, function (e) {
+        if (btn) busy(btn, false);
+        toast(e.message || '下单失败', 'err', 3600);
+      });
+    });
   }
 
   /* 忘签到保护的装备（买是买，装是装，这里还能调 0-6） */
@@ -11715,9 +11863,11 @@ window.__supaReady = new Promise(function (resolve) {
     var locked = !!x.locked;
     var soldout = !!x.soldout;
     var noGem = (gems || 0) < (x.price || 0);
-    var priceHtml = '<span class="shop-price">' + (x.price || 0) + ' 宝石</span>' +
-      (x.price_old && x.price_old > x.price
-        ? '<span class="shop-old">' + x.price_old + '</span>' : '');
+    var show = (x.price_show != null) ? x.price_show : x.price;
+    var cut = (x.price_show != null) ? x.price_cut : x.price_old;
+    var priceHtml = '<span class="shop-price">' + (show || 0) + ' 宝石</span>' +
+      (cut && cut > show ? '<span class="shop-old">' + cut + '</span>' : '');
+    var noGem = (gems || 0) < (show || 0);
     var quotaHtml = '';
     if (x.plan_id && x.quota > 0) {
       quotaHtml = '<span class="shop-quota">名额 ' + (x.used || 0) + '/' + x.quota +
@@ -11733,7 +11883,21 @@ window.__supaReady = new Promise(function (resolve) {
     } else {
       btn = '<button type="button" class="btn primary sm" data-shopbuy="' + esc(x.id) + '" data-once>购买</button>';
     }
-    return '<div class="shop-card' + (locked ? ' locked' : '') + '">' +
+    /* 现金支付：线下给钱，管理员确认后才算买成 */
+    var cashHtml = '';
+    var cashBtn = '';
+    if (x.cash_price > 0) {
+      var cs = (x.cash_show != null) ? x.cash_show : x.cash_price;
+      var cc = (x.cash_cut != null) ? x.cash_cut : x.cash_old;
+      cashHtml = '<div class="shop-prices"><span class="shop-cash">¥' + cs + '</span>' +
+        (cc > cs ? '<span class="shop-old">¥' + cc + '</span>' : '') + '</div>';
+      if (!locked && !soldout) {
+        if (x.cash_pending) cashBtn = '<button type="button" class="btn ghost sm" disabled>待确认收款</button>';
+        else cashBtn = '<button type="button" class="btn ghost sm" data-shopcash="' + esc(x.id) + '" data-once>现金买</button>';
+      }
+    }
+    return '<div class="shop-card' + (locked ? ' locked' : '') + '" data-shop-open="' + esc(x.id) + '"' +
+      ' style="cursor:pointer">' +
       (x.image_url
         ? '<img class="shop-img' + (locked ? ' dim' : '') + '" src="' + esc(x.image_url) + '" alt="" loading="lazy">'
         : '<div class="shop-img shop-noimg' + (locked ? ' dim' : '') + '">🛍</div>') +
@@ -11741,11 +11905,12 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="shop-name">' + esc(x.name) + '</div>' +
         (x.note ? '<div class="hint shop-note">' + esc(x.note) + '</div>' : '') +
         '<div class="shop-prices">' + priceHtml + '</div>' +
+        cashHtml +
         (quotaHtml || (x.owned ? '<span class="shop-quota">已拥有 ' + x.owned + ' 个</span>' : '')) +
       '</div>' +
       '<div class="shop-foot">' +
         '<span class="hint" style="font-size:11px">' + esc(x.plan_name || '免费') + '</span>' +
-        btn +
+        '<span style="display:flex;gap:6px;flex-wrap:wrap">' + btn + cashBtn + '</span>' +
       '</div>' +
     '</div>';
   }
@@ -14259,6 +14424,47 @@ window.__supaReady = new Promise(function (resolve) {
     if (shopTab && !shopTab.__bound) {
       shopTab.__bound = 1;
       shopTab.addEventListener('click', function (e) {
+        var camp = e.target.closest('[data-camp-save]');
+        if (camp) {
+          var nm = ($('scName') || {}).value || '';
+          var on = !!($('scOn') && $('scOn').checked);
+          var st = ($('scStart') || {}).value || '';
+          var en = ($('scEnd') || {}).value || '';
+          busy(camp, true, '保存中…');
+          api('api_admin_shop_campaign_save', {
+            p_token: S.token,
+            p_name: nm.trim(),
+            p_start: st ? new Date(st).toISOString() : null,
+            p_end: en ? new Date(en).toISOString() : null,
+            p_on: on
+          }).then(function () {
+            busy(camp, false);
+            toast('活动已保存', 'ok');
+            loadShopAdmin();
+          }, function (err) {
+            busy(camp, false);
+            toast(err.message || '保存失败', 'err', 3600);
+          });
+          return;
+        }
+        var sok = e.target.closest('[data-sho-ok]');
+        if (sok) {
+          var oid = sok.getAttribute('data-sho-ok');
+          confirmBox('确认收款', '确定已经收到这笔现金了吗？确认后会记成已购买。', '', '确认收款').then(function (yes) {
+            if (!yes) return;
+            api('api_admin_shop_order_decide', { p_token: S.token, p_id: oid, p_ok: true })
+              .then(function () { toast('已确认，商品已到账', 'ok'); loadShopAdmin(); },
+                function (err) { toast(err.message || '操作失败', 'err', 3200); });
+          });
+          return;
+        }
+        var scancel = e.target.closest('[data-sho-cancel]');
+        if (scancel) {
+          api('api_admin_shop_order_decide', { p_token: S.token, p_id: scancel.getAttribute('data-sho-cancel'), p_ok: false })
+            .then(function () { toast('已取消', 'ok'); loadShopAdmin(); },
+              function (err) { toast(err.message || '操作失败', 'err', 3200); });
+          return;
+        }
         var q = e.target.closest('[data-quota-save]');
         if (q) {
           var pid = q.getAttribute('data-quota-save');
@@ -16849,18 +17055,82 @@ window.__supaReady = new Promise(function (resolve) {
   function loadShopAdmin() {
     var q = $('shopQuotaBox');
     var l = $('shopAdminList');
+    var o = $('shopOrderBox');
     if (q) q.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     if (l) l.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    if (o) o.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     api('api_admin_shop_page', { p_token: S.token }).then(function (r) {
       SHOP_ADMIN.plans = r.plans || [];
       SHOP_ADMIN.items = r.items || [];
+      return api('api_admin_shop_cash', { p_token: S.token }).catch(function () { return { items: [] }; });
+    }).then(function (cr) {
+      var cashMap = {};
+      ((cr && cr.items) || []).forEach(function (c) { cashMap[String(c.id)] = c; });
+      (SHOP_ADMIN.items || []).forEach(function (x) {
+        var c = cashMap[String(x.id)];
+        if (!c) return;
+        x.cash_on = c.cash_on;
+        x.cash_price = c.cash_price;
+        x.cash_old = c.cash_old;
+        x.detail = c.detail;
+      });
       paintShopQuota();
       paintShopAdminList();
-    }, function (e) {
+      return api('api_admin_shop_orders', { p_token: S.token }).catch(function () { return { items: [] }; })
+        .then(function (or) { paintShopOrders((or && or.items) || []); })
+        .then(function () {
+          return api('api_admin_shop_campaign', { p_token: S.token }).catch(function () { return null; });
+        }).then(function (c) { if (c) paintShopCampaign(c); });
+    }).catch(function (e) {
       var msg = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
       if (q) q.innerHTML = msg;
       if (l) l.innerHTML = msg;
+      if (o) o.innerHTML = msg;
     });
+  }
+
+  function paintShopCampaign(c) {
+    var box = $('shopCampBox');
+    if (!box) return;
+    function dt(v) { return v ? String(v).slice(0, 16) : ''; }
+    box.innerHTML =
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">' +
+        '<input class="input" id="scName" maxlength="20" placeholder="活动名，如 双十二" ' +
+          'style="flex:1;min-width:150px;height:36px" value="' + esc(c.name || '') + '">' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px">' +
+          '<input type="checkbox" id="scOn"' + (c.enabled ? ' checked' : '') + '> 开启打折</label>' +
+      '</div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+        '<label style="font-size:12.5px;color:var(--muted)">开始 ' +
+          '<input class="input" id="scStart" type="datetime-local" style="height:34px" value="' + esc(dt(c.start_at)) + '"></label>' +
+        '<label style="font-size:12.5px;color:var(--muted)">结束 ' +
+          '<input class="input" id="scEnd" type="datetime-local" style="height:34px" value="' + esc(dt(c.end_at)) + '"></label>' +
+        '<button type="button" class="btn primary sm" data-camp-save="1" style="height:34px">保存活动</button>' +
+        (c.on ? '<span class="badge gold" style="height:20px">现在正在打折</span>' : '') +
+      '</div>' +
+      '<div class="hint" style="font-size:11.5px">开始/结束可以不填，只靠「开启打折」开关。开着显示现价，关着显示原价。</div>';
+  }
+
+  function paintShopOrders(items) {
+    var box = $('shopOrderBox');
+    if (!box) return;
+    if (!items.length) {
+      box.innerHTML = '<div class="hint">没有待确认的现金订单</div>';
+      return;
+    }
+    box.innerHTML = items.map(function (o) {
+      return '<div class="perm-row" style="padding:9px 0;gap:8px;align-items:flex-start">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div style="font-size:13.5px;color:var(--ink)">' + esc(o.who) + ' · ' + esc(o.name) + '</div>' +
+          '<div class="hint" style="font-size:11.5px">¥' + (o.price || 0) + ' · ' + esc(o.at || '') +
+            (o.username ? ' · ' + esc(o.username) : '') + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex:none">' +
+          '<button type="button" class="link" data-sho-cancel="' + esc(o.id) + '">取消</button>' +
+          '<button type="button" class="link" data-sho-ok="' + esc(o.id) + '">确认收款</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
   }
 
   function paintShopQuota() {
@@ -16899,6 +17169,7 @@ window.__supaReady = new Promise(function (resolve) {
             (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
           '<div class="hint" style="font-size:11.5px">' + esc(x.plan_name) + ' · ' +
             (x.price_old > x.price ? ('<s>' + x.price_old + '</s> → ') : '') + (x.price || 0) + ' 宝石' +
+            (x.cash_on ? ' · 现金 ¥' + (x.cash_price || 0) : '') +
             ' · 已卖 ' + (x.sold || 0) + (x.effect === 'protect' ? ' · 忘签到保护' : '') + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:10px;flex:none">' +
@@ -16938,6 +17209,17 @@ window.__supaReady = new Promise(function (resolve) {
       '</div>' +
       '<label class="field"><span>一句话说明（可不填）</span>' +
         '<input class="input" id="siNote" maxlength="40" value="' + esc(it.note || '') + '"></label>' +
+      '<div style="display:flex;gap:12px;align-items:flex-end">' +
+        '<label class="field" style="flex:1;margin-bottom:6px"><span>现金原价（元）</span>' +
+          '<input class="input" id="siCashOld" type="number" min="0" value="' + (it.cash_old || 0) + '"></label>' +
+        '<label class="field" style="flex:1;margin-bottom:6px"><span>现金现价（元）</span>' +
+          '<input class="input" id="siCash" type="number" min="0" value="' + (it.cash_price || 0) + '"></label>' +
+      '</div>' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0 10px">' +
+        '<input type="checkbox" id="siCashOn"' + (it.cash_on ? ' checked' : '') + '> 允许现金购买（线下给钱，管理员确认）</label>' +
+      '<label class="field"><span>详细说明（点进商品才看得到，可不填）</span>' +
+        '<textarea class="textarea" id="siDetail" rows="4" maxlength="1000" ' +
+          'style="min-height:80px">' + esc(it.detail || '') + '</textarea></label>' +
       '<label class="field"><span>买了之后</span>' +
         '<select class="input" id="siEffect">' +
           '<option value="">只是记录数量</option>' +
@@ -16987,7 +17269,11 @@ window.__supaReady = new Promise(function (resolve) {
         p_note: mo.querySelector('#siNote').value.trim(),
         p_effect: mo.querySelector('#siEffect').value,
         p_on_sale: !!mo.querySelector('#siOnSale').checked,
-        p_sort: Number(mo.querySelector('#siSort').value || 100)
+        p_sort: Number(mo.querySelector('#siSort').value || 100),
+        p_cash_on: !!mo.querySelector('#siCashOn').checked,
+        p_cash: Number(mo.querySelector('#siCash').value || 0),
+        p_cash_old: Number(mo.querySelector('#siCashOld').value || 0),
+        p_detail: mo.querySelector('#siDetail').value
       }).then(function () {
         busy(btn, false);
         closeModal();
