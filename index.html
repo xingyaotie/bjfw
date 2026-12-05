@@ -833,6 +833,9 @@ body.theme-heicheng .ci-d.on{background:#0E2418;color:#5FD79A;border-color:#1E4A
 /* 商城：按档分页的商品格子 */
 .shop-sec{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.5px}
 .shop-sec:first-child{margin-top:4px}
+.shop-sec.mine{color:var(--red)}
+.shop-mine-tag{display:inline-block;font-size:10px;font-weight:600;color:#fff;background:var(--red);
+  border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 .shop-card{border:1px solid var(--line);border-radius:14px;background:var(--card);
   overflow:hidden;display:flex;flex-direction:column}
@@ -11721,7 +11724,9 @@ window.__supaReady = new Promise(function (resolve) {
               return String(x.plan_id) === String(g.id);
             });
             if (!list.length) return '';
-            return '<div class="shop-sec">' + esc(g.name) +
+            var isMine = (g.idx === (d.my_idx == null ? -1 : d.my_idx));
+            return '<div class="shop-sec' + (isMine ? ' mine' : '') + '">' + esc(g.name) +
+              (isMine ? ' <span class="shop-mine-tag">我</span>' : '');
               (g.idx >= 0 && g.idx > (d.my_idx == null ? -1 : d.my_idx) ? ' <span class="hint" style="font-size:11px">需要这个档才能买</span>' : '') +
               '</div>' +
               '<div class="shop-grid">' +
@@ -11879,7 +11884,7 @@ window.__supaReady = new Promise(function (resolve) {
       (cut && cut > show ? '<span class="shop-old">' + cut + '</span>' : '');
     var noGem = (gems || 0) < (show || 0);
     var quotaHtml = '';
-    if (x.plan_id && x.quota > 0) {
+    if (x.plan_id && x.quota > 0 && x.plan_idx === myIdx) {
       quotaHtml = '<span class="shop-quota">名额 ' + (x.used || 0) + '/' + x.quota +
         (x.left != null && x.left >= 0 ? '（还剩 ' + x.left + '）' : '') + '</span>';
     }
