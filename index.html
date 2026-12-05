@@ -1052,14 +1052,17 @@ body.theme-heicheng{
   --line:#2B2118; --bg:#000; --card:#0C0B0A;
   background:#000;
 }
-body.theme-heicheng #appView,
-body.theme-heicheng #loginView{ background:#000; }
+body.theme-heicheng #appView{ background:#000; }
+/* 登录页永远纯白，不跟主题走（登出/过期回登录页时会清掉主题类，这里再兜一层） */
+body.theme-heicheng #loginView{ background:#fff; }
 body.theme-heicheng #appView::before{
   content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
   background-image:
-    linear-gradient(rgba(255,122,24,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,122,24,.055) 1px, transparent 1px);
-  background-size:30px 30px;
+    linear-gradient(rgba(255,122,24,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,122,24,.11) 1px, transparent 1px),
+    linear-gradient(rgba(255,122,24,.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,122,24,.24) 1px, transparent 1px);
+  background-size:32px 32px,32px 32px,160px 160px,160px 160px;
 }
 body.theme-heicheng .wrap,
 body.theme-heicheng #modView,
@@ -3577,6 +3580,8 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function showLogin() {
+    /* 登录页必须纯白：先把主题相关的 class 全清掉，防止登出后还留着黑橙/黑金 */
+    try { clearThemeClass(); } catch (e) {}
     $('appView').hidden = true;
     $('loginView').hidden = false;
     document.body.classList.remove('glass-nav');
@@ -16173,67 +16178,115 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* ---------- 异地登录 ---------- */
+  /* ---------- 登录地点检查 ----------
+     以前靠 IP 定位判断，运营商出口经常把北京算成重庆，误报一堆。
+     现在只在「设备定位（GPS）且精度够」时才比较，网络定位只记账、不报警。 */
   var geoTriedToken = '';
+
+  function geoUid() { return (S.me && S.me.id) || ''; }
+  function geoLast() {
+    try { return JSON.parse(localStorage.getItem('xbh_geo_' + geoUid()) || 'null'); } catch (e) { return null; }
+  }
+  function geoRemember(g) {
+    try { localStorage.setItem('xbh_geo_' + geoUid(), JSON.stringify(g)); } catch (e) {}
+  }
+  function geoDistM(a, b) {
+    var R = 6371000, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad;
+    var dLng = (b.lng - a.lng) * rad;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(s))));
+  }
+
   function geoCheckLogin() {
     try {
-      if (!S.token || !S.me) return;
+      if (!S.token || !S.me || !window.fetch) return;
       if (geoTriedToken === S.token) return;
       geoTriedToken = S.token;
-      if (!window.fetch) return;
+      /* 管理端 / 附属端是自己人在测，别来烦 */
+      if (S.me.role === 'admin' || S.me.role === 'staff') return;
 
-      var pick = function (d) {
-        if (!d || typeof d !== 'object') return null;
-        var lat = d.latitude != null ? d.latitude : d.lat;
-        var lng = d.longitude != null ? d.longitude : (d.lon != null ? d.lon : d.lng);
-        lat = parseFloat(lat);
-        lng = parseFloat(lng);
-        if (!isFinite(lat) || !isFinite(lng)) return null;
-        return {
-          lat: lat,
-          lng: lng,
-          city: String(d.city || d.region || d.region_name || '').slice(0, 40),
-          ip: String(d.ip || '').slice(0, 60)
+      function report(lat, lng, city, src, acc) {
+        api('api_geo_report_login', {
+          p_token: S.token, p_lat: lat, p_lng: lng, p_city: city || ''
+        }).catch(function () {});
+        if (src !== 'gps' || !isFinite(acc) || acc > 1200) return;   /* 不准的定位只记账 */
+        var prev = geoLast();
+        var now = { lat: lat, lng: lng, acc: Math.round(acc), t: Date.now(), src: 'gps' };
+        geoRemember(now);
+        if (!prev || prev.src !== 'gps' || !isFinite(prev.acc) || prev.acc > 1200) return;
+        var sec = Math.round((now.t - (Number(prev.t) || 0)) / 1000);
+        if (sec < 0 || sec > 1800) return;            /* 超过半小时，可能真的是走过去的 */
+        var dist = geoDistM(prev, now);
+        if (dist < 4000) return;
+        showGeoMoved(dist, sec);
+      }
+
+      function viaIp() {
+        var pick = function (d) {
+          if (!d || typeof d !== 'object') return null;
+          var lat = parseFloat(d.latitude != null ? d.latitude : d.lat);
+          var lng = parseFloat(d.longitude != null ? d.longitude : (d.lon != null ? d.lon : d.lng));
+          if (!isFinite(lat) || !isFinite(lng)) return null;
+          return { lat: lat, lng: lng, city: String(d.city || d.region || '').slice(0, 40) };
         };
-      };
-      var ask = function (url) {
-        return fetch(url, { cache: 'no-store' }).then(function (r) {
-          if (!r || !r.ok) throw new Error('geo http');
-          return r.json();
-        });
-      };
+        var ask = function (url) {
+          return fetch(url, { cache: 'no-store' }).then(function (r) {
+            if (!r || !r.ok) throw new Error('geo http');
+            return r.json();
+          });
+        };
+        ask('https://ipwho.is/').then(pick).catch(function () {
+          return ask('https://ipapi.co/json/').then(pick);
+        }).then(function (g) {
+          if (!g) return;
+          report(g.lat, g.lng, g.city, 'ip', 99999);
+        }).catch(function () {});
+      }
 
-      ask('https://ipwho.is/').then(function (d) {
-        var g = pick(d);
-        if (!g) throw new Error('geo empty');
-        return g;
-      }).catch(function () {
-        return ask('https://ipapi.co/json/').then(pick);
-      }).then(function (g) {
-        if (!g) return;
-        return api('api_geo_report_login', {
-          p_token: S.token, p_lat: g.lat, p_lng: g.lng, p_city: g.city, p_ip: g.ip
-        }).then(function (r) {
-          if (r && r.suspicious) showGeoAlert(r);
-        });
-      }).catch(function () {});
+      if (!navigator.geolocation) { viaIp(); return; }
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        viaIp();
+      }, 6000);
+      try {
+        navigator.geolocation.getCurrentPosition(function (p) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          var c = (p && p.coords) || {};
+          report(c.latitude, c.longitude, '', 'gps', c.accuracy);
+        }, function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          viaIp();
+        }, { enableHighAccuracy: true, timeout: 5000, maximumAge: 300000 });
+      } catch (e) {
+        if (!done) { done = true; clearTimeout(timer); viaIp(); }
+      }
     } catch (e) {}
   }
 
-  function showGeoAlert(r) {
+  /* 位置变化提醒：只写「差了多少公里」，不再瞎报城市名 */
+  function showGeoMoved(dist, sec) {
     try {
-      var to = String((r && r.to_city) || '').trim() || '异地';
-      var dist = (r && r.dist != null) ? r.dist : 0;
-      var sec = (r && r.seconds != null) ? r.seconds : 0;
-      var m = modal('异地登录提醒',
+      var km = dist < 10000 ? (dist / 1000).toFixed(1) : String(Math.round(dist / 1000));
+      var mins = Math.max(1, Math.round((sec || 0) / 60));
+      var mo = modal('位置变化提醒',
         '<div style="font-size:14.5px;line-height:1.9;color:var(--ink)">' +
-          '检测到你的账号刚刚在 <b>' + esc(to) + '</b> 地登录（距离约 ' +
-          esc(String(dist)) + ' 米、间隔 ' + esc(String(sec)) + ' 秒），<br>' +
-          '如不是本人操作请立即修改密码。' +
-        '</div>',
+          '你现在的位置，和 <b>' + mins + ' 分钟前</b>登录时差了约 <b>' + km + ' 公里</b>。<br>' +
+          '如果不是你本人，建议马上改密码。' +
+        '</div>' +
+        '<p class="hint" style="font-size:12px;margin-top:10px">' +
+          '只有手机定位比较准的时候才会提醒；靠网络猜的位置不准，不会拿来报警。' +
+        '</p>',
         '<button class="btn ghost" type="button" data-close>知道了</button>' +
         '<button class="btn primary" id="geoGoPwd" type="button">去改密码</button>', 460);
-      var go = m.querySelector('#geoGoPwd');
+      var go = mo.querySelector('#geoGoPwd');
       if (go) go.onclick = function () { closeModal(); openSecurityPage(); };
     } catch (e) {}
   }
