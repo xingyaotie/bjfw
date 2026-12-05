@@ -685,7 +685,11 @@ body.theme-heicheng .btn.torch-on{background:#2A1C05;border-color:#FFB05E;color:
 body.theme-heicheng .cache-tip{background:#12100E;border-color:#2B2118;color:#9BA1A8}
 body.theme-heicheng .cache-tip.is-off{background:#241505;border-color:#4A2A0C;color:#FFB05E}
 .cache-tip.is-done{color:#0E7B4F;background:#EAF8F1;border-color:#BFE8D3}
-/* 骨架屏：内容还没到，先铺几条灰条，比转圈稳，不跳 */
+/* 长列表折叠：先露几条，剩下的点开 */
+.list-more{width:100%;margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;
+  background:transparent;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
+.list-more:active{background:var(--bg)}
+body.theme-heicheng .list-more{border-color:#2B2118;color:#9BA1A8}
 .sk-wrap{padding:6px 2px}
 .sk-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
 .sk-av{width:34px;height:34px;border-radius:50%;flex:none}
@@ -1055,6 +1059,11 @@ body.theme-heicheng{
 body.theme-heicheng #appView{ background:#000; }
 /* 登录页永远纯白，不跟主题走（登出/过期回登录页时会清掉主题类，这里再兜一层） */
 body.theme-heicheng #loginView{ background:#fff; }
+/* 网格尺寸跟着屏幕走：手机 18–22px，平板/电脑最多 28px，粗线是 5 格一条 */
+body.theme-heicheng{
+  --grid: clamp(17px, 5.2vw, 28px);
+  --grid5: calc(var(--grid) * 5);
+}
 body.theme-heicheng #appView::before{
   content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
   background-image:
@@ -1062,7 +1071,9 @@ body.theme-heicheng #appView::before{
     linear-gradient(90deg, rgba(255,122,24,.11) 1px, transparent 1px),
     linear-gradient(rgba(255,122,24,.24) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,122,24,.24) 1px, transparent 1px);
-  background-size:32px 32px,32px 32px,160px 160px,160px 160px;
+  background-size:22px 22px, 22px 22px, 110px 110px, 110px 110px;   /* 老 WebView 兜底 */
+  background-size:var(--grid) var(--grid), var(--grid) var(--grid),
+    var(--grid5) var(--grid5), var(--grid5) var(--grid5);
 }
 body.theme-heicheng .wrap,
 body.theme-heicheng #modView,
@@ -1726,6 +1737,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         </div>
         <div style="display:flex;align-items:center;gap:12px">
           <span class="hint" id="userCount"></span>
+          <button class="btn ghost sm" id="btnGeoUsers" type="button" style="height:36px;padding:0 14px">查看登录地点</button>
           <button class="btn primary sm" id="btnAdd2" type="button" style="height:36px;padding:0 14px">＋ 新增用户</button>
         </div>
       </div>
@@ -4592,9 +4604,11 @@ window.__supaReady = new Promise(function (resolve) {
       var t = e.target.closest('[data-hot]');
       if (t) {
         var kw = t.getAttribute('data-hot');
-        input.value = kw;
         var f = matchFeatures(kw);
-        if (f.length === 1) { searchHistPush(kw); return goFeature(f[0].to); }
+        input.value = '';
+        if (f.length) { searchHistPush(kw); return goFeature(f[0].to); }
+        /* 没对上功能就老老实实当关键词搜 */
+        input.value = kw;
         dropKeyboard();
         suggest();
       }
@@ -5223,7 +5237,17 @@ window.__supaReady = new Promise(function (resolve) {
     { kw: '信箱 邮箱 邮件 站内信 收件箱',     to: 'mail',      name: '信箱',       desc: '班级公告和站内信' },
     { kw: '食堂 菜单 吃饭 午饭 晚饭 吃什么', to: 'canteen',   name: '本周食堂菜单', desc: '看看这几天吃什么' },
     { kw: '勋章 徽章 成就 荣誉',             to: 'medal',     name: '勋章',       desc: '我拿到的勋章' },
-    { kw: '加盟商 合作 象棋 围棋 音乐 平台', to: 'vendor',    name: '加盟商平台', desc: '象棋、音乐等' }
+    { kw: '加盟商 合作 象棋 围棋 音乐 平台', to: 'vendor',    name: '加盟商平台', desc: '象棋、音乐等' },
+    { kw: '签到 打卡 每日签到 日历',          to: 'checkin',   name: '签到',       desc: '签到、连胜、商城' },
+    { kw: '商城 道具 保护 买 宝石花掉',       to: 'shop',      name: '商城',       desc: '用宝石买道具' },
+    { kw: '排行榜 排名 名次 榜单 榜首',       to: 'rank',      name: '排行榜',     desc: '看看谁排在前面' },
+    { kw: '班级周报 周报 本周 统计',          to: 'weekly',    name: '班级周报',   desc: '本周发帖、签到和活跃' },
+    { kw: '收藏 我的收藏 收藏夹',             to: 'favs',      name: '我的收藏',   desc: '收藏过的帖子' },
+    { kw: '相册 班级相册 照片 图片',          to: 'album',     name: '班级相册',   desc: '大家传的照片' },
+    { kw: '好友 朋友 同学 私聊',              to: 'friends',   name: '好友',       desc: '好友和私聊' },
+    { kw: '消息中心 谁赞了我 回复我 私聊消息', to: 'msgs',      name: '消息中心',   desc: '赞、回复、@我、私聊' },
+    { kw: '账号安全 修改密码 登录设备 密码',  to: 'security',  name: '账号安全',   desc: '登录设备、改密码' },
+    { kw: '二维码 我的二维码',                to: 'qr',        name: '我的二维码', desc: '扫一下打开我的主页' }
   ];
 
   /* 输入里含某个关键词也算命中（比如「课程表」里含「课程」） */
@@ -5286,6 +5310,17 @@ window.__supaReady = new Promise(function (resolve) {
       if (to === 'fb') { openModule('more', '更多'); return openFeedback(); }
       if (to === 'promo') { openModule('more', '更多'); return openPromo(); }
       if (to === 'profile') return openProfileModule();
+      /* 常用功能那一排：直接进对应页面 */
+      if (to === 'checkin') return openCheckinPage();
+      if (to === 'shop') return openModule('shop', '商城');
+      if (to === 'rank') return openRankFromClass();
+      if (to === 'weekly') return openModule('weekly', '班级周报');
+      if (to === 'favs') return openModule('favs', '我的收藏');
+      if (to === 'album') return openAlbumPage();
+      if (to === 'friends') return openFriendsPage();
+      if (to === 'msgs') return openModule('msgs', '消息中心');
+      if (to === 'security') return openSecurityPage();
+      if (to === 'qr') return openQrCard();
     };
 
     if (to !== 'cube') { open(); return; }
@@ -6063,10 +6098,15 @@ window.__supaReady = new Promise(function (resolve) {
     function paint(el, n) {
       el.textContent = n + (el.getAttribute('data-suffix') || '');
     }
-    Array.prototype.forEach.call(nums, function (el) { paint(el, 0); });
+    /* 数字滚动时带一点动态模糊：滚得快时糊，停下来的最后一下变清楚 */
+    function blur(el, px) {
+      el.style.filter = px > 0.05 ? 'blur(' + px.toFixed(2) + 'px)' : '';
+    }
+    Array.prototype.forEach.call(nums, function (el) { paint(el, 0); blur(el, 0); });
     if (slow) {
       Array.prototype.forEach.call(nums, function (el) {
         paint(el, Number(el.getAttribute('data-count')) || 0);
+        blur(el, 0);
       });
       return;
     }
@@ -6082,12 +6122,15 @@ window.__supaReady = new Promise(function (resolve) {
           if (start === null) start = ts;
           var p = Math.min(1, (ts - start) / dur);
           var eased = 1 - Math.pow(1 - p, 3);
+          var speed = (1 - p) * (1 - p);          /* 越接近终点越慢，模糊跟着收 */
           paint(el, Math.round(target * eased));
+          blur(el, 1.15 * speed);
           if (p < 1) {
             if (window.requestAnimationFrame) window.requestAnimationFrame(step);
             else setTimeout(function () { step(Date.now()); }, 16);
           } else {
             paint(el, target);
+            blur(el, 0);
           }
         }
         setTimeout(function () {
@@ -6753,6 +6796,7 @@ window.__supaReady = new Promise(function (resolve) {
         Array.prototype.forEach.call(clone.querySelectorAll('[data-count]'), function (el) {
           el.textContent = (Number(el.getAttribute('data-count')) || 0) +
             (el.getAttribute('data-suffix') || '');
+          el.style.filter = '';
         });
         var html = clone.innerHTML;
         if (html.length < 200) return;
@@ -13867,6 +13911,7 @@ window.__supaReady = new Promise(function (resolve) {
     $('btnBan').addEventListener('click', openBanModal);
     $('btnDelete').addEventListener('click', delUser);
     $('btnReload').addEventListener('click', loadUsers);
+    if ($('btnGeoUsers')) $('btnGeoUsers').addEventListener('click', openGeoOverview);
     $('newsAppFold').addEventListener('click', function () {
       var wrap = $('newsAppBox');
       wrap.hidden = !wrap.hidden;
@@ -16151,25 +16196,47 @@ window.__supaReady = new Promise(function (resolve) {
     loadMySessions();
   }
 
+  var secSessItems = [];
+  var secSessOpen = false;
+
+  function paintSecSessions(box) {
+    var items = secSessItems;
+    var show = secSessOpen ? items : items.slice(0, 3);
+    box.innerHTML = show.map(function (s) {
+      return '<div class="sec-dev' + (s.current ? ' cur' : '') + '">' +
+        '<span style="flex:1;min-width:0">' +
+          (s.current ? '当前设备' : '其他设备') +
+          '<span class="ms" style="display:block">登录：' + esc(s.created_at || '—') +
+            '　到期：' + esc(s.expires_at || '—') + '</span>' +
+        '</span></div>';
+    }).join('') +
+      (items.length > 3
+        ? '<button type="button" class="list-more" data-sess-more="1">' +
+            (secSessOpen ? '收起来' : ('展开全部 ' + items.length + ' 台设备 ▾')) + '</button>'
+        : '');
+  }
+
   function loadMySessions() {
     var box = $('secSessions');
     if (!box) return;
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    if (!box.__bound) {
+      box.__bound = 1;
+      box.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-sess-more]')) return;
+        secSessOpen = !secSessOpen;
+        paintSecSessions(box);
+      });
+    }
     api('api_my_sessions', { p_token: S.token }).then(function (r) {
       if (!box.isConnected) return;
-      var items = r.items || [];
-      if (!items.length) {
+      secSessItems = r.items || [];
+      secSessOpen = false;
+      if (!secSessItems.length) {
         box.innerHTML = '<div class="hint">没有查到登录记录</div>';
         return;
       }
-      box.innerHTML = items.map(function (s) {
-        return '<div class="sec-dev' + (s.current ? ' cur' : '') + '">' +
-          '<span style="flex:1;min-width:0">' +
-            (s.current ? '当前设备' : '其他设备') +
-            '<span class="ms" style="display:block">登录：' + esc(s.created_at || '—') +
-              '　到期：' + esc(s.expires_at || '—') + '</span>' +
-          '</span></div>';
-      }).join('');
+      paintSecSessions(box);
     }, function (e) {
       if (box.isConnected) {
         box.innerHTML = '<div class="empty" style="padding:8px"><strong>加载失败</strong>' +
@@ -16291,7 +16358,113 @@ window.__supaReady = new Promise(function (resolve) {
     } catch (e) {}
   }
 
+  /* ---------- 管理端：查看每个人登录时的位置 ---------- */
+  function geoPosText(lat, lng) {
+    var a = parseFloat(lat), b = parseFloat(lng);
+    if (!isFinite(a) || !isFinite(b)) return '';
+    return a.toFixed(4) + ', ' + b.toFixed(4);
+  }
+  function geoMapUrl(lat, lng) {
+    var a = parseFloat(lat), b = parseFloat(lng);
+    if (!isFinite(a) || !isFinite(b)) return '';
+    return 'https://uri.amap.com/marker?position=' + b + ',' + a + '&name=' + encodeURIComponent('登录位置');
+  }
+
+  function openGeoOverview() {
+    var mo = modal('登录地点', '<div class="loading"><span class="spinner"></span>加载中…</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 640);
+    var body = mo.querySelector('.modal-body');
+    api('api_admin_geo_overview', { p_token: S.token }).then(function (r) {
+      if (!document.body.contains(body)) return;
+      var items = r.items || [];
+      if (!items.length) {
+        body.innerHTML = '<div class="empty"><strong>还没有位置记录</strong>' +
+          '学生下次登录后就会出现在这里</div>';
+        return;
+      }
+      var open = false;
+      function paint() {
+        var show = open ? items : items.slice(0, 12);
+        body.innerHTML =
+          '<p class="hint" style="margin-bottom:10px;font-size:12px">' +
+            '点一行看这个人登录过的所有位置。带「GPS」的是手机定位，最准；写城市的是网络定位，只能参考。' +
+          '</p>' +
+          show.map(function (x) {
+            var pos = x.city ? esc(x.city) : geoPosText(x.lat, x.lng);
+            return '<button type="button" class="me-row" data-geouid="' + esc(x.uid) + '"' +
+              ' data-geouname="' + esc(x.name || '') + '">' +
+              '<span class="mi" style="font-size:11px;font-weight:600">' + (x.city ? '网络' : 'GPS') + '</span>' +
+              '<span style="flex:1;min-width:0;text-align:left">' + esc(x.name || '同学') +
+                '<span class="ms" style="display:block">' + (pos || '没有坐标') + ' · ' + esc(x.at || '') + '</span>' +
+              '</span><span class="arrow">›</span></button>';
+          }).join('') +
+          (items.length > 12
+            ? '<button type="button" class="list-more" data-geo-all="1">' +
+                (open ? '收起来' : ('展开全部 ' + items.length + ' 人 ▾')) + '</button>'
+            : '');
+      }
+      paint();
+      body.addEventListener('click', function (e) {
+        if (e.target.closest('[data-geo-all]')) { open = !open; paint(); return; }
+        var b = e.target.closest('[data-geouid]');
+        if (!b) return;
+        openUserGeo(b.getAttribute('data-geouid'), b.getAttribute('data-geouname'));
+      });
+    }, function (e) {
+      if (!document.body.contains(body)) return;
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) +
+        '<br><span class="hint">数据库没升级的话，先跑最新的 SQL</span></div>';
+    });
+  }
+
+  function openUserGeo(uid, name) {
+    var mo = modal((name ? name + ' ' : '') + '登录地点',
+      '<div class="loading"><span class="spinner"></span>加载中…</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 560);
+    var body = mo.querySelector('.modal-body');
+    api('api_admin_user_geo', { p_token: S.token, p_user_id: uid, p_limit: 40 }).then(function (r) {
+      if (!document.body.contains(body)) return;
+      var items = r.items || [];
+      if (!items.length) {
+        body.innerHTML = '<div class="empty"><strong>还没有记录</strong>这个人下次登录就会记下位置</div>';
+        return;
+      }
+      var open = false;
+      function paint() {
+        var show = open ? items : items.slice(0, 8);
+        body.innerHTML = show.map(function (x) {
+          var url = geoMapUrl(x.lat, x.lng);
+          var pos = x.city ? (esc(x.city) + ' <span class="hint">· 网络定位</span>') : geoPosText(x.lat, x.lng);
+          return '<div class="perm-row" style="padding:9px 0;align-items:flex-start">' +
+            '<div style="flex:1;min-width:0">' +
+              '<div style="font-size:13.5px;color:var(--ink)">' + (pos || '没有坐标') + '</div>' +
+              '<div class="hint" style="font-size:11.5px">' + esc(x.at || '') +
+                (x.ip ? ' · ' + esc(x.ip) : '') + '</div>' +
+            '</div>' +
+            (url ? '<button type="button" class="link" data-geomap="' + esc(url) + '">地图</button>' : '') +
+          '</div>';
+        }).join('') +
+          (items.length > 8
+            ? '<button type="button" class="list-more" data-geo-more="1">' +
+                (open ? '收起来' : ('展开全部 ' + items.length + ' 条 ▾')) + '</button>'
+            : '');
+      }
+      paint();
+      body.addEventListener('click', function (e) {
+        var m = e.target.closest('[data-geomap]');
+        if (m) { openVideoLink(m.getAttribute('data-geomap'), '高德地图'); return; }
+        if (e.target.closest('[data-geo-more]')) { open = !open; paint(); }
+      });
+    }, function (e) {
+      if (!document.body.contains(body)) return;
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
+
   /* ---------- 管理端：异地登录告警 ---------- */
+  var geoAlertItems = [];
+  var geoAlertOpen = false;
+
   function loadGeoAdmin() {
     var box = $('geoAlertList');
     if (!box) return;
@@ -16302,6 +16475,11 @@ window.__supaReady = new Promise(function (resolve) {
     if (!box.__bound) {
       box.__bound = 1;
       box.addEventListener('click', function (e) {
+        if (e.target.closest('[data-geo-more]')) {
+          geoAlertOpen = !geoAlertOpen;
+          paintGeoAlerts(box);
+          return;
+        }
         var b = e.target.closest('[data-geo-clear]');
         if (!b) return;
         var id = b.getAttribute('data-geo-clear');
@@ -16319,12 +16497,26 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     api('api_admin_geo_alerts', { p_token: S.token }).then(function (r) {
       if (!box.isConnected) return;
-      var items = r.items || [];
-      if (!items.length) {
+      geoAlertItems = r.items || [];
+      geoAlertOpen = false;
+      if (!geoAlertItems.length) {
         box.innerHTML = '<div class="empty"><strong>没有异地登录记录</strong>一切正常</div>';
         return;
       }
-      box.innerHTML = items.map(function (x) {
+      paintGeoAlerts(box);
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      }
+    });
+  }
+
+  /* 告警多的时候先露出 5 条，其余折起来 */
+  function paintGeoAlerts(box) {
+    var items = geoAlertItems;
+    var show = geoAlertOpen ? items : items.slice(0, 5);
+    box.innerHTML = '<div class="hint" style="margin-bottom:8px;font-size:12px">共 ' + items.length + ' 条</div>' +
+      show.map(function (x) {
         return '<div class="news-item">' +
           '<div class="hd"><b>' + esc(x.name || '同学') + '</b>' +
             '<span class="badge" style="height:18px;font-size:11px">' +
@@ -16337,12 +16529,11 @@ window.__supaReady = new Promise(function (resolve) {
             '<button class="link danger" type="button" data-geo-clear="' + esc(x.id) + '">清除</button>' +
           '</div>' +
         '</div>';
-      }).join('');
-    }, function (e) {
-      if (box.isConnected) {
-        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
-      }
-    });
+      }).join('') +
+      (items.length > 5
+        ? '<button type="button" class="list-more" data-geo-more="1">' +
+            (geoAlertOpen ? '收起来' : ('展开全部 ' + items.length + ' 条 ▾')) + '</button>'
+        : '');
   }
 
   /* ---------- 管理端：短信验证码设置 ---------- */
