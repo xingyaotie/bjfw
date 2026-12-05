@@ -831,6 +831,8 @@ body.theme-heicheng .ci-d.on{background:#0E2418;color:#5FD79A;border-color:#1E4A
 .ci-shop-item .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .ci-empty{font-size:13px;color:var(--muted);padding:6px 0}
 /* 商城：按档分页的商品格子 */
+.shop-sec{margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.5px}
+.shop-sec:first-child{margin-top:4px}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 .shop-card{border:1px solid var(--line);border-radius:14px;background:var(--card);
   overflow:hidden;display:flex;flex-direction:column}
@@ -11695,6 +11697,8 @@ window.__supaReady = new Promise(function (resolve) {
       if (tier === 'free') return !x.plan_id;
       return String(x.plan_id) === String(tier);
     });
+    /* 只有最高档会员能用宝石买，其它档（含免费）只能现金 */
+    var gemAllowed = !!(d.my_plan_id && d.my_idx === 0);
 
     body.innerHTML =
       '<div style="max-width:620px;margin:0 auto">' +
@@ -11707,30 +11711,29 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">去签到</button>' +
         '</div>' +
-        '<div class="chips" id="shopTiers" style="margin:12px 0 4px">' +
-          tabs.map(function (t) {
-            // tabs 里「我这一档」及更低档可点；更高档也能看，只是商品灰
-            return '<button type="button" class="chip-btn' + (String(t.id) === String(tier) ? ' on' : '') +
-              '" data-tier="' + esc(String(t.id)) + '">' + esc(t.name) + '</button>';
-          }).join('') +
-        '</div>' +
+        (function () {
+          var groups = [{ id: 'free', name: '免费档', idx: -1 }].concat(plans.map(function (p) {
+            return { id: p.id, name: p.name, idx: p.idx };
+          }));
+          return groups.map(function (g) {
+            var list = items.filter(function (x) {
+              if (g.id === 'free') return !x.plan_id;
+              return String(x.plan_id) === String(g.id);
+            });
+            if (!list.length) return '';
+            return '<div class="shop-sec">' + esc(g.name) +
+              (g.idx >= 0 && g.idx > (d.my_idx == null ? -1 : d.my_idx) ? ' <span class="hint" style="font-size:11px">需要这个档才能买</span>' : '') +
+              '</div>' +
+              '<div class="shop-grid">' +
+              list.map(function (x) { return shopCardHtml(x, myIdx, d.gems || 0, gemAllowed); }).join('') +
+              '</div>';
+          }).join('');
+        })() +
         '<p class="hint" style="font-size:12px;margin:2px 0 10px">' +
-          '只能买自己这一档和更低档的商品；想看更高档的东西点上面的档位，价格和图片都能看，但买不了。' +
+          '只能买自己这一档和更低档；更高档的商品能看见，但是灰的。' +
         '</p>' +
-        '<div class="shop-grid">' +
-          (inTier.length ? inTier.map(function (x) { return shopCardHtml(x, myIdx, d.gems || 0); }).join('')
-            : '<div class="empty" style="grid-column:1/-1"><strong>这一档还没有商品</strong>等管理员上新</div>') +
-        '</div>' +
         '<div id="shopProtect" style="margin-top:12px"></div>' +
       '</div>';
-
-    var tierBox = $('shopTiers');
-    if (tierBox) tierBox.onclick = function (e) {
-      var b = e.target.closest('[data-tier]');
-      if (!b) return;
-      shopState.tier = b.getAttribute('data-tier');
-      paintShopPage();
-    };
     if ($('shopGoSign')) $('shopGoSign').onclick = function () { openModule('checkin', '签到'); };
 
     Array.prototype.forEach.call(body.querySelectorAll('[data-shopbuy]'), function (btn) {
@@ -11759,6 +11762,7 @@ window.__supaReady = new Promise(function (resolve) {
         body.innerHTML = '<div class="empty"><strong>打不开</strong>' + esc((r && r.error) || '') + '</div>';
         return;
       }
+      var gemAllowed = !!(shopState.data && shopState.data.my_plan_id && shopState.data.my_idx === 0);
       var x = r.item || {};
       var saleOn = !!shopState.saleOn;
       var gemShow = saleOn ? (x.price || 0) : ((x.price_old > 0) ? x.price_old : (x.price || 0));
@@ -11768,8 +11772,8 @@ window.__supaReady = new Promise(function (resolve) {
       var priceRows = '<div class="shop-prices"><span class="shop-price">' + gemShow + ' 宝石</span>' +
         (gemCut > gemShow ? '<span class="shop-old">' + gemCut + '</span>' : '') + '</div>';
       if (x.cash_price > 0) {
-        priceRows += '<div class="shop-prices"><span class="shop-cash">¥' + cashPrice + '</span>' +
-          (cashCut > cashPrice ? '<span class="shop-old">¥' + cashCut + '</span>' : '') +
+        priceRows += '<div class="shop-prices"><span class="shop-cash">¥' + moneyText(cashPrice) + '</span>' +
+          (cashCut > cashPrice ? '<span class="shop-old">¥' + moneyText(cashCut) + '</span>' : '') +
           '<span class="hint" style="font-size:11.5px">现金 · 线下给管理员</span></div>';
       }
       var status = '';
@@ -11780,7 +11784,7 @@ window.__supaReady = new Promise(function (resolve) {
 
       var btns = [];
       if (!r.locked && !r.soldout) {
-        if ((r.gems || 0) >= gemShow) {
+        if (gemAllowed && (r.gems || 0) >= gemShow) {
           btns.push('<button type="button" class="btn primary" data-sd-buy="' + esc(x.id) + '">宝石买（' + gemShow + '）</button>');
         }
         if (x.cash_on && cashPrice > 0 && !r.pending) {
@@ -11819,7 +11823,8 @@ window.__supaReady = new Promise(function (resolve) {
     var d = shopState.data || {};
     var x = (d.items || []).filter(function (i) { return String(i.id) === String(itemId); })[0];
     if (!x) return;
-    confirmBox('现金购买', '「' + x.name + '」现金 ¥' + x.cash_price + '。',
+    var cashShow = (x.cash_show != null) ? x.cash_show : x.cash_price;
+    confirmBox('现金购买', '「' + x.name + '」现金 ¥' + moneyText(cashShow) + '。',
       '下单后把钱交给管理员，他点「确认收款」才算买成；没确认之前可以取消。', '下单').then(function (yes) {
       if (!yes) return;
       if (btn) busy(btn, true, '下单中…');
@@ -11859,7 +11864,12 @@ window.__supaReady = new Promise(function (resolve) {
     }, function () {});
   }
 
-  function shopCardHtml(x, myIdx, gems) {
+  function moneyText(v) {
+    var n = Math.round((Number(v) || 0) * 100) / 100;
+    return String(n);
+  }
+
+  function shopCardHtml(x, myIdx, gems, gemAllowed) {
     var locked = !!x.locked;
     var soldout = !!x.soldout;
     var noGem = (gems || 0) < (x.price || 0);
@@ -11878,6 +11888,8 @@ window.__supaReady = new Promise(function (resolve) {
       btn = '<button type="button" class="btn ghost sm" disabled>需要更高档会员</button>';
     } else if (soldout) {
       btn = '<button type="button" class="btn ghost sm" disabled>名额已用完</button>';
+    } else if (!gemAllowed) {
+      btn = '';                                  /* 非最高档：宝石按钮不出现 */
     } else if (noGem) {
       btn = '<button type="button" class="btn ghost sm" disabled>宝石不够</button>';
     } else {
@@ -11889,8 +11901,8 @@ window.__supaReady = new Promise(function (resolve) {
     if (x.cash_price > 0) {
       var cs = (x.cash_show != null) ? x.cash_show : x.cash_price;
       var cc = (x.cash_cut != null) ? x.cash_cut : x.cash_old;
-      cashHtml = '<div class="shop-prices"><span class="shop-cash">¥' + cs + '</span>' +
-        (cc > cs ? '<span class="shop-old">¥' + cc + '</span>' : '') + '</div>';
+      cashHtml = '<div class="shop-prices"><span class="shop-cash">¥' + moneyText(cs) + '</span>' +
+        (cc > cs ? '<span class="shop-old">¥' + moneyText(cc) + '</span>' : '') + '</div>';
       if (!locked && !soldout) {
         if (x.cash_pending) cashBtn = '<button type="button" class="btn ghost sm" disabled>待确认收款</button>';
         else cashBtn = '<button type="button" class="btn ghost sm" data-shopcash="' + esc(x.id) + '" data-once>现金买</button>';
@@ -11919,7 +11931,9 @@ window.__supaReady = new Promise(function (resolve) {
     var d = shopState.data || {};
     var x = (d.items || []).filter(function (i) { return String(i.id) === String(itemId); })[0];
     if (!x) return;
-    confirmBox('购买商品', '用 ' + (x.price || 0) + ' 宝石买「' + x.name + '」？',
+    /* 确认框里的价格要和卡片上看到的完全一致（没打折就是原价） */
+    var showPrice = (x.price_show != null) ? x.price_show : x.price;
+    confirmBox('购买商品', '用 ' + (showPrice || 0) + ' 宝石买「' + x.name + '」？',
       (x.plan_id && x.quota > 0)
         ? ('这个方案一共能买 ' + x.quota + ' 件，你已经买了 ' + (x.used || 0) + ' 件。')
         : '', '买').then(function (yes) {
@@ -17169,7 +17183,7 @@ window.__supaReady = new Promise(function (resolve) {
             (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
           '<div class="hint" style="font-size:11.5px">' + esc(x.plan_name) + ' · ' +
             (x.price_old > x.price ? ('<s>' + x.price_old + '</s> → ') : '') + (x.price || 0) + ' 宝石' +
-            (x.cash_on ? ' · 现金 ¥' + (x.cash_price || 0) : '') +
+            (x.cash_on ? ' · 现金 ¥' + moneyText(x.cash_price) : '') +
             ' · 已卖 ' + (x.sold || 0) + (x.effect === 'protect' ? ' · 忘签到保护' : '') + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:10px;flex:none">' +
@@ -17211,9 +17225,9 @@ window.__supaReady = new Promise(function (resolve) {
         '<input class="input" id="siNote" maxlength="40" value="' + esc(it.note || '') + '"></label>' +
       '<div style="display:flex;gap:12px;align-items:flex-end">' +
         '<label class="field" style="flex:1;margin-bottom:6px"><span>现金原价（元）</span>' +
-          '<input class="input" id="siCashOld" type="number" min="0" value="' + (it.cash_old || 0) + '"></label>' +
+          '<input class="input" id="siCashOld" type="number" min="0" step="0.01" value="' + (it.cash_old || 0) + '"></label>' +
         '<label class="field" style="flex:1;margin-bottom:6px"><span>现金现价（元）</span>' +
-          '<input class="input" id="siCash" type="number" min="0" value="' + (it.cash_price || 0) + '"></label>' +
+          '<input class="input" id="siCash" type="number" min="0" step="0.01" value="' + (it.cash_price || 0) + '"></label>' +
       '</div>' +
       '<label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0 10px">' +
         '<input type="checkbox" id="siCashOn"' + (it.cash_on ? ' checked' : '') + '> 允许现金购买（线下给钱，管理员确认）</label>' +
