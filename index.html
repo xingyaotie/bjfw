@@ -670,6 +670,36 @@ body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba
 .scan-line{position:absolute;left:6%;right:6%;top:6%;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:scanMove 2s linear infinite}
 @keyframes scanMove{0%{top:6%}100%{top:92%}}
+/* 全屏扫码：黑底、白色控件，左上角 ✕ 退出 */
+.scan-full{position:fixed;inset:0;z-index:9600;background:#000;
+  display:flex;align-items:center;justify-content:center}
+.scan-full video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.scan-full .scan-frame{position:absolute;left:50%;top:46%;width:66%;max-width:270px;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);border-radius:16px;z-index:2;
+  box-shadow:0 0 0 2000px rgba(0,0,0,.42), inset 0 0 0 2px rgba(255,255,255,.92)}
+.scan-full .scan-line{position:absolute;left:6%;right:6%;top:6%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);animation:scanMove 2s linear infinite}
+.scan-x{position:absolute;left:16px;top:calc(16px + env(safe-area-inset-top));z-index:5;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.scan-x svg{width:20px;height:20px}
+.scan-x:active{transform:scale(.94);background:rgba(255,255,255,.32)}
+.scan-bottom{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));z-index:5;
+  display:flex;justify-content:center;gap:12px}
+.scan-hint-b{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;
+  text-align:center;font-size:12.5px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.btn.scan-torch{height:40px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid #fff;
+  color:#111;font-size:13.5px;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.btn.scan-torch:hover{background:#fff;color:#111}
+.btn.scan-torch:active{transform:scale(.96)}
+.btn.scan-torch>svg.ln{stroke:currentColor;width:16px;height:16px}
+.btn.scan-torch[disabled]{opacity:.55;background:#fff;color:#111}
+.btn.scan-torch.torch-on{background:#FFE0A3;border-color:#FFE0A3;color:#111}
+body.theme-heicheng .btn.scan-torch.torch-on{background:#FFD18A;border-color:#FFD18A;color:#111}
+.btn.scan-torch.torch-on{background:#FFE9B8;border-color:#E8B93B;color:#5A3A00}
+body.theme-wujin .btn.scan-torch.torch-on{background:#3A2E12;border-color:#B8860B;color:#E8C46A}
+body.theme-heicheng .btn.scan-torch.torch-on{background:#3A2708;border-color:#FFB05E;color:#FFC46B}
 /* 手电筒开着时按钮标黄（不闪红） */
 .btn.torch-on{background:#FFF6E0;border-color:#E8B93B;color:#8A5A00;box-shadow:0 0 0 3px rgba(232,185,59,.22)}
 .btn.torch-on:hover{background:#FFF1CF;border-color:#D9A72A;color:#7A4E00}
@@ -690,8 +720,9 @@ body.theme-heicheng .cache-tip.is-off{background:#241505;border-color:#4A2A0C;co
   background:transparent;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer}
 .list-more:active{background:var(--bg)}
 body.theme-heicheng .list-more{border-color:#2B2118;color:#9BA1A8}
-.sk-wrap{padding:6px 2px}
-.sk-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+/* 管理端：合并标签内部的小切换条 */
+.adm-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.sk-wrap{padding:6px 2px}.sk-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
 .sk-av{width:34px;height:34px;border-radius:50%;flex:none}
 .sk-lines{flex:1;min-width:0}
 .sk-l{display:block;height:11px;border-radius:6px;margin-bottom:8px}
@@ -799,6 +830,24 @@ body.theme-heicheng .ci-d.on{background:#0E2418;color:#5FD79A;border-color:#1E4A
 .ci-shop-item .nm{flex:1;min-width:0;font-size:14px;color:var(--ink)}
 .ci-shop-item .sub{font-size:12px;color:var(--muted);margin-top:2px}
 .ci-empty{font-size:13px;color:var(--muted);padding:6px 0}
+/* 商城：按档分页的商品格子 */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.shop-card{border:1px solid var(--line);border-radius:14px;background:var(--card);
+  overflow:hidden;display:flex;flex-direction:column}
+.shop-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg)}
+.shop-noimg{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--muted)}
+.shop-img.dim{filter:grayscale(1) brightness(.6);opacity:.75}
+.shop-body{padding:9px 10px;flex:1;min-width:0}
+.shop-name{font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5}
+.shop-note{font-size:11.5px;margin-top:3px}
+.shop-prices{margin-top:6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.shop-price{color:var(--red);font-weight:700;font-size:14px}
+.shop-old{color:var(--muted);text-decoration:line-through;font-size:11.5px}
+.shop-quota{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.shop-foot{padding:8px 10px;border-top:1px solid var(--line);display:flex;align-items:center;
+  justify-content:space-between;gap:6px;flex-wrap:wrap}
+body.theme-heicheng .shop-card{background:#0E0D0C;border-color:#2B2118}
+body.theme-wujin .shop-card{background:#1B1710;border-color:#3A3122}
 .ci-sign{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
   border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .ci-sign .t1{font-size:15px;font-weight:700;color:var(--ink)}
@@ -1705,19 +1754,15 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
       <button class="tab active" data-tab="users" type="button">用户管理</button>
       <button class="tab" data-tab="identity" type="button">身份管理</button>
       <button class="tab" data-tab="hw" type="button">班级</button>
-      <button class="tab" data-tab="cube" type="button">魔方教程</button>
-      <button class="tab" data-tab="debug" type="button">魔方调试</button>
-      <button class="tab" data-tab="hwlib" type="button">参考答案</button>
+      <button class="tab" data-tab="cube" type="button">魔方</button>
       <button class="tab" data-tab="mail" type="button">邮箱发送</button>
       <button class="tab" data-tab="feedback" type="button">反馈管理</button>
       <button class="tab" data-tab="forum" type="button">论坛</button>
       <button class="tab" data-tab="medal" type="button">勋章设置</button>
       <button class="tab" data-tab="vendor" type="button">加盟商</button>
       <button class="tab" data-tab="member" type="button">会员</button>
-      <button class="tab" data-tab="coupon" type="button">兑换券</button>
-      <button class="tab" data-tab="orders" type="button">订单</button>
+      <button class="tab" data-tab="shop" type="button">商城</button>
       <button class="tab" data-tab="security" type="button">安全</button>
-      <button class="tab" data-tab="reports" type="button">举报</button>
       <button class="tab" data-tab="dash" type="button">看板</button>
       <button class="tab" data-tab="checkin" type="button">签到</button>
       <button class="tab" data-tab="ad" type="button">广告推销</button>
@@ -1785,6 +1830,16 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
           <button class="cube-opt" type="button" data-hwpane="hw">
             <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.3A1.3 1.3 0 0 1 6.3 3H19v18H6.3A1.3 1.3 0 0 1 5 19.7z"/><path d="M9 3v18"/></svg></span>
             <span><b>班级事项</b><small>作业、课表、食堂菜单</small></span>
+            <span class="arrow">›</span>
+          </button>
+          <button class="cube-opt" type="button" data-hwpane="hwlib">
+            <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span>
+            <span><b>参考答案</b><small>作业答案库，分总名称和分支</small></span>
+            <span class="arrow">›</span>
+          </button>
+          <button class="cube-opt" type="button" data-hwpane="albumadmin">
+            <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2.6"/><circle cx="8.4" cy="9.6" r="1.5"/><path d="M3.6 16.8l4.4-4.3a1.9 1.9 0 0 1 2.7 0l3.2 3.2"/></svg></span>
+            <span><b>班级相册</b><small>看大家传的照片，可以删</small></span>
             <span class="arrow">›</span>
           </button>
         </div>
@@ -1962,6 +2017,39 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         </div>
       </div>
       <div class="card"><div class="news" id="hwlibList"><div class="loading"><span class="spinner"></span>加载中…</div></div></div>
+    </section>
+
+    <!-- 班级相册（管理端） -->
+    <section id="tab-albumadmin" hidden>
+      <div class="panel-head">
+        <div><h2>班级相册</h2>
+          <div class="hint">学生传的照片都在这里，点「删除」可以撤掉</div></div>
+        <button class="btn ghost sm" id="btnAlbumAdminReload" type="button" style="height:34px">刷新</button>
+      </div>
+      <div class="card"><div id="albumAdminBox" style="padding:12px">
+        <div class="loading"><span class="spinner"></span>加载中…</div>
+      </div></div>
+    </section>
+
+    <!-- 商城 -->
+    <section id="tab-shop" hidden>
+      <div class="panel-head">
+        <div><h2>商城</h2>
+          <div class="hint">商品按会员方案分档；档位顺序跟「会员」里的方案顺序一致，越靠前越高档</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost sm" id="btnShopReset" type="button" style="height:34px">重置额度</button>
+          <button class="btn ghost sm" id="btnShopReload" type="button" style="height:34px">刷新</button>
+          <button class="btn primary sm" id="btnShopNew" type="button" style="height:34px;padding:0 14px">＋ 新建商品</button>
+        </div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:16px">
+        <div class="pf-label" style="margin-bottom:8px">每个方案最多买几件（0 = 不限，买满后这个方案的商品会对该同学变灰）</div>
+        <div id="shopQuotaBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="pf-label" style="margin-bottom:8px">商品</div>
+        <div id="shopAdminList"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
     </section>
 
     <!-- 身份管理 -->
@@ -3302,7 +3390,8 @@ window.__supaReady = new Promise(function (resolve) {
     logout:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3.2A1.8 1.8 0 0 1 20 5.8v12.4A1.8 1.8 0 0 1 18.2 20H15"/><path d="m10 8-4 4 4 4"/><path d="M6 12h9"/></svg>',
     update:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9"/><path d="M20.4 4.2v4.4h-4.4"/></svg>',
     checkin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="15.8" rx="2.4"/><path d="M8 3v4M16 3v4M3.4 10h17.2"/><path d="m8.4 15.4 2.2 2.2 4.6-4.6"/></svg>',
-    friend:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="3.2"/><path d="M3.4 19a5.4 5.4 0 0 1 10.4 0"/><circle cx="17.2" cy="9.6" r="2.5"/><path d="M15.6 18.8a4.6 4.6 0 0 1 4.9-3.5"/></svg>'
+    friend:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.6" cy="8.6" r="3.2"/><path d="M3.4 19a5.4 5.4 0 0 1 10.4 0"/><circle cx="17.2" cy="9.6" r="2.5"/><path d="M15.6 18.8a4.6 4.6 0 0 1 4.9-3.5"/></svg>',
+    shop:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 8h11.2l1 12.4H5.4z"/><path d="M9 8V6.3a3 3 0 0 1 6 0V8"/></svg>'
   };
 
   function appMeRow(icon, title, sub, act, cls, dot) {
@@ -3371,6 +3460,7 @@ window.__supaReady = new Promise(function (resolve) {
           appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
           '<div class="me-sec">班级</div>' +
           appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
+          appMeRow(MI_ICON.shop, '商城', '用宝石买道具，按会员档位', 'shop') +
           '<div class="me-sec">其它</div>' +
           (isAdmin ? appMeRow(MI_ICON.aid, '急救箱', '强制退出、维护工具', 'aid') : '') +
           appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
@@ -3402,6 +3492,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (act === 'album')   return openAlbumPage();
       if (act === 'member')  return openMemberModule();
       if (act === 'checkin') return openCheckinPage();
+      if (act === 'shop') return openModule('shop', '商城');
       if (act === 'friends') return openFriendsPage();
       if (act === 'mail')    return openMailbox();
       if (act === 'orders')  return openMyOrders();
@@ -6220,7 +6311,7 @@ window.__supaReady = new Promise(function (resolve) {
     var p = parseQrPayload(text);
     if (!p) { toast('这不是班级平台的二维码', 'err', 2600); return false; }
     try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
-    stopUserScan();
+    closeUserScan();
     closeModal();
     if (p.kind === 'coupon') {
       openRedeemPage('search', true);
@@ -6283,39 +6374,58 @@ window.__supaReady = new Promise(function (resolve) {
     try { inp.click(); } catch (e) { toast('打不开相册', 'err', 2400); }
   }
 
+  var scanOverlay = null;
+
+  function closeUserScan() {
+    stopUserScan();
+    if (scanOverlay && scanOverlay.parentNode) scanOverlay.parentNode.removeChild(scanOverlay);
+    scanOverlay = null;
+    document.body.style.overflow = '';
+    document.body.classList.remove('scan-open');
+  }
+
+  /* 扫一扫：全屏，左上角 ✕ 退出，手电筒在框里贴底 */
   function openUserScan() {
-    var mo = modal('扫一扫',
-      '<div class="scan-wrap">' +
-        '<video id="scanVideo" playsinline muted></video>' +
-        '<div class="scan-frame"><i class="scan-line"></i></div>' +
-      '</div>' +
-      '<div class="row" style="margin-top:10px;align-items:center">' +
-        '<button class="btn ghost sm" id="scanPick" type="button" style="height:34px">' +
-          LN_ICON.album + '相册选图</button>' +
-        '<button class="btn ghost sm" id="scanTorch" type="button" style="height:34px" disabled>' +
+    closeUserScan();
+    var ov = document.createElement('div');
+    ov.className = 'scan-full';
+    ov.innerHTML =
+      '<video id="scanVideo" playsinline muted autoplay></video>' +
+      '<button type="button" class="scan-x" id="scanX" aria-label="退出">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+          'stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+      '</button>' +
+      '<div class="scan-frame"><i class="scan-line"></i></div>' +
+      '<div class="scan-bottom">' +
+        '<button type="button" class="btn sm scan-torch" id="scanTorch" disabled>' +
           LN_ICON.torch + '手电筒</button>' +
-        '<span class="hint" id="scanHint" style="font-size:12px">扫同学的个人码，或从相册选一张</span>' +
-      '</div>',
-      '<button class="btn ghost" type="button" data-close>关闭</button>', 460);
+        '<button type="button" class="btn sm scan-torch" id="scanPick">' +
+          LN_ICON.album + '相册</button>' +
+      '</div>' +
+      '<div class="scan-hint-b" id="scanHint">把二维码放进方框里</div>';
+    document.body.appendChild(ov);
+    document.body.classList.add('scan-open');
+    document.body.style.overflow = 'hidden';
+    scanOverlay = ov;
 
-    mo.querySelector('#scanPick').onclick = pickScanImage;
-
-    /* 摄像头起不来时：把「相册选图」变成主按钮，别让人愣在那儿 */
+    var mo = ov;
     var pickBtn = mo.querySelector('#scanPick');
     var hintEl = mo.querySelector('#scanHint');
+    mo.querySelector('#scanX').onclick = closeUserScan;
+    pickBtn.onclick = pickScanImage;
+
     function scanCamFail(msg) {
       toast(msg, 'err', 3400);
-      if (pickBtn) { pickBtn.classList.remove('ghost'); pickBtn.classList.add('primary'); }
-      if (hintEl) hintEl.textContent = '摄像头打不开，点「相册选图」';
+      if (hintEl) hintEl.textContent = '摄像头打不开，点下面「相册」选一张';
     }
 
-    /* 手电筒：点一下开，再点关；开着时按钮高亮，不弹「已打开」 */
+    /* 手电筒：点一下开，再点关；开着时按钮标黄，不弹「已打开」 */
     var torchOn = false;
     var torchBtn = mo.querySelector('#scanTorch');
     if (torchBtn) torchBtn.onclick = function () {
       var track = userScan.stream && userScan.stream.getVideoTracks
         ? userScan.stream.getVideoTracks()[0] : null;
-      if (!track) return;                     /* 摄像头还没起来，按了也没用 */
+      if (!track) return;
       torchOn = !torchOn;
       try {
         var p = track.applyConstraints({ advanced: [{ torch: torchOn }] });
@@ -6358,7 +6468,7 @@ window.__supaReady = new Promise(function (resolve) {
           /* 12 秒还扫不出来，给一句提示，别让人一直举着手机 */
           setTimeout(function () {
             if (!document.body.contains(hintEl)) return;
-            hintEl.textContent = '一直扫不出来？点「相册选图」';
+            hintEl.textContent = '一直扫不出来？点下面「相册」';
           }, 12000);
           var canvas = document.createElement('canvas');
           var ctx = canvas.getContext('2d');
@@ -8714,9 +8824,88 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* ---------- 用户端 ---------- */
   /* ---------- 管理端：标签 ---------- */
+  /* ---------- 管理端：菜单合并（一个标签里分几块） ---------- */
+  var ADMIN_PANES = {
+    member: { plan: ['plan', '方案', 'tab-member'], coupon: ['coupon', '兑换券', 'tab-coupon'], orders: ['orders', '订单', 'tab-orders'] },
+    forum: { posts: ['posts', '帖子', 'tab-forum'], reports: ['reports', '举报', 'tab-reports'] },
+    cube: { tut: ['tut', '教程', 'tab-cube'], debug: ['debug', '调试', 'tab-debug'] }
+  };
+  var ADMIN_PANE = { member: 'plan', forum: 'posts', cube: 'tut' };
+
+  function adminPaneLoad(host, key) {
+    if (host === 'member') {
+      if (key === 'plan') return loadMemberAdmin();
+      if (key === 'coupon') return loadCouponAdmin();
+      if (key === 'orders') return loadOrderAdmin();
+    }
+    if (host === 'forum') {
+      if (key === 'posts') { loadForumAdmin(); loadMutePanel(); loadForumCatsAdmin(); loadBannedWordsAdmin(); return; }
+      if (key === 'reports') return loadReportAdmin();
+    }
+    if (host === 'cube') {
+      if (key === 'tut') return loadCubeAdmin();
+      if (key === 'debug') { loadDebugAdmin(); loadPayAdmin(); return; }
+    }
+  }
+
+  function adminShowPane(host, key) {
+    var group = ADMIN_PANES[host];
+    if (!group || !group[key]) return;
+    ADMIN_PANE[host] = key;
+    Object.keys(group).forEach(function (k) {
+      var el = $(group[k][2]);
+      if (el) el.hidden = (k !== key);
+    });
+    var bar = document.querySelector('[data-admsub="' + host + '"]');
+    if (bar) Array.prototype.forEach.call(bar.children, function (b) {
+      b.classList.toggle('on', b.getAttribute('data-sub') === key);
+    });
+    adminPaneLoad(host, key);
+  }
+
+  function buildAdminSubtabs() {
+    Object.keys(ADMIN_PANES).forEach(function (host) {
+      var group = ADMIN_PANES[host];
+      var hostEl = $(group[Object.keys(group)[0]][2]);
+      if (!hostEl || hostEl.__subbed) return;
+      hostEl.__subbed = 1;
+
+      /* 原本的内容包成第一块 */
+      var firstKey = Object.keys(group)[0];
+      var first = document.createElement('div');
+      first.className = 'adm-pane';
+      first.id = 'pane-' + firstKey;
+      while (hostEl.firstChild) first.appendChild(hostEl.firstChild);
+      hostEl.appendChild(first);
+
+      /* 其它 section 整个搬进来当块 */
+      Object.keys(group).slice(1).forEach(function (k) {
+        var sec = $(group[k][2]);
+        if (!sec) return;
+        sec.hidden = true;
+        hostEl.appendChild(sec);
+      });
+
+      var bar = document.createElement('div');
+      bar.className = 'adm-subtabs';
+      bar.setAttribute('data-admsub', host);
+      bar.innerHTML = Object.keys(group).map(function (k) {
+        return '<button type="button" class="chip-btn' + (k === ADMIN_PANE[host] ? ' on' : '') +
+          '" data-sub="' + k + '">' + group[k][1] + '</button>';
+      }).join('');
+      hostEl.insertBefore(bar, hostEl.firstChild);
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sub]');
+        if (!b) return;
+        adminShowPane(host, b.getAttribute('data-sub'));
+      });
+    });
+  }
+
   function switchTab(name) {
-    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me'].forEach(function (k) {
-      $('tab-' + k).hidden = (k !== name);
+    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin'].forEach(function (k) {
+      var el = $('tab-' + k);
+      if (el) el.hidden = (k !== name);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
       b.classList.toggle('active', b.dataset.tab === name);
@@ -8725,19 +8914,20 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'users') loadUsers();
     if (name === 'identity') loadIdentity();
     if (name === 'hw') adminClassPane('');
-    if (name === 'cube') loadCubeAdmin();
-    if (name === 'debug') { loadDebugAdmin(); loadPayAdmin(); }
-    if (name === 'hwlib') { S.hwOpen = S.hwOpen || {}; loadHwLibAdmin(); }
+    if (name === 'cube') adminShowPane('cube', 'tut');
+    if (name === 'debug') adminShowPane('cube', 'debug');
+    if (name === 'hwlib') adminClassPane('hwlib');
     if (name === 'mail') loadMailTab();
     if (name === 'feedback') loadFeedbackAdmin();
-    if (name === 'forum') { loadForumAdmin(); loadMutePanel(); loadForumCatsAdmin(); loadBannedWordsAdmin(); }
+    if (name === 'forum') adminShowPane('forum', 'posts');
     if (name === 'medal') loadMedalAdmin();
     if (name === 'vendor') loadVendorAdmin();
-    if (name === 'member') loadMemberAdmin();
-    if (name === 'coupon') loadCouponAdmin();
-    if (name === 'orders') loadOrderAdmin();
+    if (name === 'member') adminShowPane('member', 'plan');
+    if (name === 'coupon') adminShowPane('member', 'coupon');
+    if (name === 'orders') adminShowPane('member', 'orders');
     if (name === 'security') { loadGeoAdmin(); loadSmsAdmin(); loadAdminNotes(); }
-    if (name === 'reports') loadReportAdmin();
+    if (name === 'reports') adminShowPane('forum', 'reports');
+    if (name === 'shop') loadShopAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
     if (name === 'ad') { loadAdAdmin(); loadAdFreeList(); }
@@ -8778,13 +8968,55 @@ window.__supaReady = new Promise(function (resolve) {
     });
     Array.prototype.forEach.call(hw.children, function (el) {
       if (el.id === 'hwChooser' || el.hasAttribute('data-hwback')) return;
+      if (el.id === 'tab-hwlib' || el.id === 'tab-albumadmin') return;   /* 这两块单独控制 */
       el.hidden = (which !== 'hw');
     });
+    if ($('tab-hwlib')) $('tab-hwlib').hidden = (which !== 'hwlib');
+    if ($('tab-albumadmin')) $('tab-albumadmin').hidden = (which !== 'albumadmin');
 
     $('tab-news').hidden = (which !== 'news');
 
     if (which === 'hw') { loadHwAdmin(); loadTtAdmin(); loadCanteenAdmin(); }
     if (which === 'news') { loadNews(); loadNewsApplies(); }
+    if (which === 'hwlib') { S.hwOpen = S.hwOpen || {}; loadHwLibAdmin(); }
+    if (which === 'albumadmin') loadAdminAlbum();
+  }
+
+  /* 管理端：把参考答案和相册这两块塞进「班级」标签里 */
+  function nestAdminClassPanes() {
+    var hw = $('tab-hw');
+    if (!hw || hw.__nested) return;
+    hw.__nested = 1;
+    ['tab-hwlib', 'tab-albumadmin'].forEach(function (id) {
+      var sec = $(id);
+      if (sec) { sec.hidden = true; hw.appendChild(sec); }
+    });
+  }
+
+  /* 管理端：班级相册（能删） */
+  function loadAdminAlbum() {
+    var box = $('albumAdminBox');
+    if (!box) return;
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_album_list', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      var items = r.items || [];
+      if (!items.length) {
+        box.innerHTML = '<div class="empty"><strong>还没有照片</strong></div>';
+        return;
+      }
+      box.innerHTML = '<div class="album-grid">' + items.map(function (x) {
+        return '<div class="album-cell" data-imgview="' + esc(x.url) + '">' +
+          '<img src="' + esc(x.url) + '" alt="" loading="lazy">' +
+          '<button type="button" class="del" data-albumadmin-del="' + esc(x.id) + '">删除</button>' +
+          (x.caption ? '<span class="album-cap">' + esc(x.caption) + '</span>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+    }, function (e) {
+      if (box.isConnected) {
+        box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      }
+    });
   }
 
   /* ---------- 管理端：排行榜 ---------- */
@@ -11366,77 +11598,179 @@ window.__supaReady = new Promise(function (resolve) {
     if (sv) sv.onclick = function () { saveImageFile(url, '签到卡.png'); };
   }
 
-  /* ---------- 商城（整页，后面要扩商品，先按页面形态立住） ---------- */
+  /* ---------- 商城（按方案分档；只能买自己这一档和更低档） ---------- */
+  var shopState = { tier: '', data: null };
+
+  function shopTierName(data, tid) {
+    if (!tid || tid === 'free') return '免费档';
+    var p = (data.plans || []).filter(function (x) { return String(x.id) === String(tid); })[0];
+    return p ? p.name : '会员';
+  }
+
   function renderShopPage() {
     var body = $('modBody');
     body.innerHTML = skeletonHtml(4);
+    api('api_shop_page', { p_token: S.token }).then(function (r) {
+      if (currentMod !== 'shop') return;
+      if (!r || r.ok === false) {
+        body.innerHTML = '<div class="empty"><strong>商城打不开</strong>' +
+          esc((r && r.error) || '数据库没升级的话，先跑最新的 SQL') + '</div>';
+        return;
+      }
+      shopState.data = r;
+      if (!shopState.tier) shopState.tier = r.my_plan_id || 'free';
+      paintShopPage();
+    }, function (e) {
+      if (currentMod !== 'shop') return;
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
 
-    function paintShop() {
-      loadCheckinInfo().then(function (d) {
-        if (currentMod !== 'shop') return;
-        var prot = d.protect || {};
-        var owned = prot.owned || 0;
-        var equipped = prot.equipped || 0;
-        var gems = d.gems || 0;
-        body.innerHTML =
-          '<div style="max-width:560px;margin:0 auto">' +
-            '<div class="card" style="padding:14px;display:flex;align-items:center;gap:10px">' +
-              '<span style="font-size:20px">💎</span>' +
-              '<div style="flex:1;min-width:0">' +
-                '<div style="font-size:15px;font-weight:600;color:var(--ink)">' + gems + ' 宝石</div>' +
-                '<div class="hint" style="font-size:12px">发帖 +10 宝石，跟评不加宝石</div>' +
-              '</div>' +
-              '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">去签到</button>' +
-            '</div>' +
-            '<div id="shopList" style="margin-top:12px">' +
-              '<div class="ci-shop-item">' +
-                '<span class="ic">🛡</span>' +
-                '<div class="nm"><div>忘签到保护 · 400</div>' +
-                  '<div class="sub">漏签那天自动消耗 1 个，连胜不断 · 已拥有 ' + owned + ' 个</div></div>' +
-                '<button type="button" class="btn primary sm" id="shopBuy" data-once ' +
-                  (gems < 400 ? 'disabled' : '') + '>购买</button>' +
-              '</div>' +
-              '<div class="ci-shop-item">' +
-                '<span class="ic">🎒</span>' +
-                '<div class="nm"><div>已装备：' + equipped + ' / 6</div>' +
-                  '<div class="sub">最多装备 6 个（最多保护 6 天连胜）</div></div>' +
-                '<div style="display:flex;gap:6px;flex:none">' +
-                  '<button type="button" class="btn ghost sm" id="shopMinus" ' + (equipped <= 0 ? 'disabled' : '') + '>−</button>' +
-                  '<button type="button" class="btn ghost sm" id="shopPlus" ' +
-                    (equipped >= Math.min(owned, 6) ? 'disabled' : '') + '>＋</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="hint" style="font-size:12px;margin-top:10px">' +
-              '帖子置顶在论坛里自己帖子下面「置顶 200/天」买。</div>' +
-          '</div>';
+  function paintShopPage() {
+    var body = $('modBody');
+    var d = shopState.data || {};
+    var plans = d.plans || [];
+    var items = d.items || [];
+    var myIdx = (d.my_idx == null) ? -1 : d.my_idx;
+    var tier = shopState.tier || 'free';
 
-        var buyBtn = $('shopBuy');
-        if (buyBtn) buyBtn.onclick = function () {
-          busy(buyBtn, true, '购买中…');
-          api('api_shop_buy', { p_token: S.token }).then(function (r2) {
-            busy(buyBtn, false);
-            if (S.me && r2 && r2.gems != null) S.me.gems = r2.gems;
-            toast('买好了，记得在下面装备', 'ok', 2600);
-            paintShop();
-          }, function (e2) {
-            busy(buyBtn, false);
-            toast(e2.message || '购买失败', 'err', 3200);
-          });
-        };
+    var tabs = [{ id: 'free', name: '免费', idx: -1 }].concat(plans.map(function (p) {
+      return { id: p.id, name: p.name, idx: p.idx, quota: p.quota };
+    }));
 
-        var minus = $('shopMinus');
-        if (minus) minus.onclick = function () { ciEquip(equipped - 1, paintShop); };
-        var plus = $('shopPlus');
-        if (plus) plus.onclick = function () { ciEquip(equipped + 1, paintShop); };
-        if ($('shopGoSign')) $('shopGoSign').onclick = function () { openModule('checkin', '签到'); };
-      }, function (e) {
-        if (currentMod !== 'shop') return;
-        body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
-      });
+    var inTier = items.filter(function (x) {
+      if (tier === 'free') return !x.plan_id;
+      return String(x.plan_id) === String(tier);
+    });
+
+    body.innerHTML =
+      '<div style="max-width:620px;margin:0 auto">' +
+        '<div class="card" style="padding:14px;display:flex;align-items:center;gap:10px">' +
+          '<span style="font-size:20px">💎</span>' +
+          '<div style="flex:1;min-width:0">' +
+            '<div style="font-size:15px;font-weight:600;color:var(--ink)">' + (d.gems || 0) + ' 宝石</div>' +
+            '<div class="hint" style="font-size:12px">我现在是：' +
+              esc(tier === 'free' ? '免费用户' : shopTierName(d, d.my_plan_id)) + '</div>' +
+          '</div>' +
+          '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">去签到</button>' +
+        '</div>' +
+        '<div class="chips" id="shopTiers" style="margin:12px 0 4px">' +
+          tabs.map(function (t) {
+            // tabs 里「我这一档」及更低档可点；更高档也能看，只是商品灰
+            return '<button type="button" class="chip-btn' + (String(t.id) === String(tier) ? ' on' : '') +
+              '" data-tier="' + esc(String(t.id)) + '">' + esc(t.name) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<p class="hint" style="font-size:12px;margin:2px 0 10px">' +
+          '只能买自己这一档和更低档的商品；想看更高档的东西点上面的档位，价格和图片都能看，但买不了。' +
+        '</p>' +
+        '<div class="shop-grid">' +
+          (inTier.length ? inTier.map(function (x) { return shopCardHtml(x, myIdx, d.gems || 0); }).join('')
+            : '<div class="empty" style="grid-column:1/-1"><strong>这一档还没有商品</strong>等管理员上新</div>') +
+        '</div>' +
+        '<div id="shopProtect" style="margin-top:12px"></div>' +
+      '</div>';
+
+    var tierBox = $('shopTiers');
+    if (tierBox) tierBox.onclick = function (e) {
+      var b = e.target.closest('[data-tier]');
+      if (!b) return;
+      shopState.tier = b.getAttribute('data-tier');
+      paintShopPage();
+    };
+    if ($('shopGoSign')) $('shopGoSign').onclick = function () { openModule('checkin', '签到'); };
+
+    Array.prototype.forEach.call(body.querySelectorAll('[data-shopbuy]'), function (btn) {
+      btn.onclick = function () { shopConfirmBuy(btn.getAttribute('data-shopbuy'), btn); };
+    });
+    paintShopProtect();
+  }
+
+  /* 忘签到保护的装备（买是买，装是装，这里还能调 0-6） */
+  function paintShopProtect() {
+    var box = $('shopProtect');
+    if (!box) return;
+    loadCheckinInfo().then(function (d) {
+      if (!document.body.contains(box)) return;
+      var prot = d.protect || {};
+      var owned = prot.owned || 0;
+      var equipped = prot.equipped || 0;
+      box.innerHTML = '<div class="ci-shop-item">' +
+        '<span class="ic">🎒</span>' +
+        '<div class="nm"><div>忘签到保护 已装备：' + equipped + ' / 6</div>' +
+          '<div class="sub">最多装备 6 个；漏签那天自动用 1 个，连胜不断</div></div>' +
+        '<div style="display:flex;gap:6px;flex:none">' +
+          '<button type="button" class="btn ghost sm" id="shopMinus" ' + (equipped <= 0 ? 'disabled' : '') + '>−</button>' +
+          '<button type="button" class="btn ghost sm" id="shopPlus" ' +
+            (equipped >= Math.min(owned, 6) ? 'disabled' : '') + '>＋</button>' +
+        '</div></div>';
+      var minus = $('shopMinus');
+      if (minus) minus.onclick = function () { ciEquip(equipped - 1, paintShopProtect); };
+      var plus = $('shopPlus');
+      if (plus) plus.onclick = function () { ciEquip(equipped + 1, paintShopProtect); };
+    }, function () {});
+  }
+
+  function shopCardHtml(x, myIdx, gems) {
+    var locked = !!x.locked;
+    var soldout = !!x.soldout;
+    var noGem = (gems || 0) < (x.price || 0);
+    var priceHtml = '<span class="shop-price">' + (x.price || 0) + ' 宝石</span>' +
+      (x.price_old && x.price_old > x.price
+        ? '<span class="shop-old">' + x.price_old + '</span>' : '');
+    var quotaHtml = '';
+    if (x.plan_id && x.quota > 0) {
+      quotaHtml = '<span class="shop-quota">名额 ' + (x.used || 0) + '/' + x.quota +
+        (x.left != null && x.left >= 0 ? '（还剩 ' + x.left + '）' : '') + '</span>';
     }
+    var btn;
+    if (locked) {
+      btn = '<button type="button" class="btn ghost sm" disabled>需要更高档会员</button>';
+    } else if (soldout) {
+      btn = '<button type="button" class="btn ghost sm" disabled>名额已用完</button>';
+    } else if (noGem) {
+      btn = '<button type="button" class="btn ghost sm" disabled>宝石不够</button>';
+    } else {
+      btn = '<button type="button" class="btn primary sm" data-shopbuy="' + esc(x.id) + '" data-once>购买</button>';
+    }
+    return '<div class="shop-card' + (locked ? ' locked' : '') + '">' +
+      (x.image_url
+        ? '<img class="shop-img' + (locked ? ' dim' : '') + '" src="' + esc(x.image_url) + '" alt="" loading="lazy">'
+        : '<div class="shop-img shop-noimg' + (locked ? ' dim' : '') + '">🛍</div>') +
+      '<div class="shop-body">' +
+        '<div class="shop-name">' + esc(x.name) + '</div>' +
+        (x.note ? '<div class="hint shop-note">' + esc(x.note) + '</div>' : '') +
+        '<div class="shop-prices">' + priceHtml + '</div>' +
+        (quotaHtml || (x.owned ? '<span class="shop-quota">已拥有 ' + x.owned + ' 个</span>' : '')) +
+      '</div>' +
+      '<div class="shop-foot">' +
+        '<span class="hint" style="font-size:11px">' + esc(x.plan_name || '免费') + '</span>' +
+        btn +
+      '</div>' +
+    '</div>';
+  }
 
-    paintShop();
+  function shopConfirmBuy(itemId, btn) {
+    var d = shopState.data || {};
+    var x = (d.items || []).filter(function (i) { return String(i.id) === String(itemId); })[0];
+    if (!x) return;
+    confirmBox('购买商品', '用 ' + (x.price || 0) + ' 宝石买「' + x.name + '」？',
+      (x.plan_id && x.quota > 0)
+        ? ('这个方案一共能买 ' + x.quota + ' 件，你已经买了 ' + (x.used || 0) + ' 件。')
+        : '', '买').then(function (yes) {
+      if (!yes) return;
+      if (btn) busy(btn, true, '购买中…');
+      api('api_shop_buy_item', { p_token: S.token, p_item_id: itemId }).then(function (r) {
+        if (btn) busy(btn, false);
+        if (S.me && r && r.gems != null) S.me.gems = r.gems;
+        toast('买到了' + (r && r.effect === 'protect' ? '，可以去装备忘签到保护' : ''), 'ok', 2600);
+        renderShopPage();
+      }, function (e) {
+        if (btn) busy(btn, false);
+        toast(e.message || '购买失败', 'err', 3600);
+        renderShopPage();
+      });
+    });
   }
 
   function ciEquip(n, cb) {
@@ -12147,10 +12481,12 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="scan-wrap">' +
             '<video id="redeemVideo" playsinline muted></video>' +
             '<div class="scan-frame"><i class="scan-line"></i></div>' +
+            '<div class="scan-tools">' +
+              '<button class="btn sm scan-torch" id="torchBtn" type="button" disabled>' +
+                LN_ICON.torch + '手电筒</button>' +
+            '</div>' +
           '</div>' +
           '<div class="row" style="margin-top:10px;align-items:center">' +
-            '<button class="btn ghost sm" id="torchBtn" type="button" style="height:34px" disabled>' +
-              LN_ICON.torch + '手电筒</button>' +
             '<button class="btn ghost sm" id="redeemPickImg" type="button" style="height:34px">' +
               LN_ICON.album + '相册选图</button>' +
             '<span class="hint" style="font-size:12px">把二维码放进方框里</span>' +
@@ -13911,6 +14247,52 @@ window.__supaReady = new Promise(function (resolve) {
     $('btnBan').addEventListener('click', openBanModal);
     $('btnDelete').addEventListener('click', delUser);
     $('btnReload').addEventListener('click', loadUsers);
+
+    /* 菜单合并 + 商城 + 相册管理 */
+    buildAdminSubtabs();
+    nestAdminClassPanes();
+    if ($('btnShopReload')) $('btnShopReload').onclick = loadShopAdmin;
+    if ($('btnShopNew')) $('btnShopNew').onclick = function () { openShopItemForm(null); };
+    if ($('btnShopReset')) $('btnShopReset').onclick = openShopResetModal;
+    if ($('btnAlbumAdminReload')) $('btnAlbumAdminReload').onclick = loadAdminAlbum;
+    var shopTab = $('tab-shop');
+    if (shopTab && !shopTab.__bound) {
+      shopTab.__bound = 1;
+      shopTab.addEventListener('click', function (e) {
+        var q = e.target.closest('[data-quota-save]');
+        if (q) {
+          var pid = q.getAttribute('data-quota-save');
+          var inp = shopTab.querySelector('[data-quota="' + pid + '"]');
+          if (!inp) return;
+          busy(q, true, '保存中…');
+          api('api_admin_shop_quota', { p_token: S.token, p_plan_id: pid, p_quota: Number(inp.value || 0) })
+            .then(function () {
+              busy(q, false);
+              toast('额度已保存', 'ok');
+              loadShopAdmin();
+            }, function (err) {
+              busy(q, false);
+              toast(err.message || '保存失败', 'err', 3200);
+            });
+          return;
+        }
+        var ed = e.target.closest('[data-shopedit]');
+        if (ed) {
+          var it = (SHOP_ADMIN.items || []).filter(function (x) { return String(x.id) === ed.getAttribute('data-shopedit'); })[0];
+          if (it) openShopItemForm(it);
+          return;
+        }
+        var del = e.target.closest('[data-shopdel]');
+        if (del) {
+          confirmBox('删除商品', '删掉后商城就看不到了，已经买过的人不受影响。', '', '删除').then(function (yes) {
+            if (!yes) return;
+            api('api_admin_shop_item_delete', { p_token: S.token, p_id: del.getAttribute('data-shopdel') })
+              .then(function () { toast('已删除', 'ok'); loadShopAdmin(); },
+                function (err) { toast(err.message || '删除失败', 'err', 3200); });
+          });
+        }
+      });
+    }
     if ($('btnGeoUsers')) $('btnGeoUsers').addEventListener('click', openGeoOverview);
     $('newsAppFold').addEventListener('click', function () {
       var wrap = $('newsAppBox');
@@ -16461,6 +16843,225 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* ---------- 管理端：商城 ---------- */
+  var SHOP_ADMIN = { plans: [], items: [] };
+
+  function loadShopAdmin() {
+    var q = $('shopQuotaBox');
+    var l = $('shopAdminList');
+    if (q) q.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    if (l) l.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_admin_shop_page', { p_token: S.token }).then(function (r) {
+      SHOP_ADMIN.plans = r.plans || [];
+      SHOP_ADMIN.items = r.items || [];
+      paintShopQuota();
+      paintShopAdminList();
+    }, function (e) {
+      var msg = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      if (q) q.innerHTML = msg;
+      if (l) l.innerHTML = msg;
+    });
+  }
+
+  function paintShopQuota() {
+    var box = $('shopQuotaBox');
+    if (!box) return;
+    var plans = SHOP_ADMIN.plans || [];
+    if (!plans.length) {
+      box.innerHTML = '<div class="hint">还没有会员方案，先去「会员」里建一个</div>';
+      return;
+    }
+    box.innerHTML = plans.map(function (p) {
+      return '<div class="perm-row" style="padding:8px 0;gap:8px">' +
+        '<span style="flex:1;min-width:0;font-size:13.5px;color:var(--ink)">' + esc(p.name) + '</span>' +
+        '<input class="input" type="number" min="0" max="999" style="width:92px;height:34px;flex:none" ' +
+          'data-quota="' + esc(p.id) + '" value="' + (p.quota || 0) + '">' +
+        '<button type="button" class="btn ghost sm" data-quota-save="' + esc(p.id) + '">保存</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function paintShopAdminList() {
+    var box = $('shopAdminList');
+    if (!box) return;
+    var items = SHOP_ADMIN.items || [];
+    if (!items.length) {
+      box.innerHTML = '<div class="empty"><strong>还没有商品</strong>点右上角「新建商品」加一个</div>';
+      return;
+    }
+    box.innerHTML = items.map(function (x) {
+      return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
+        (x.image_url
+          ? '<img src="' + esc(x.image_url) + '" alt="" style="width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none">'
+          : '<span style="width:46px;height:46px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">🛍</span>') +
+        '<div style="flex:1;min-width:0">' +
+          '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(x.name) +
+            (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
+          '<div class="hint" style="font-size:11.5px">' + esc(x.plan_name) + ' · ' +
+            (x.price_old > x.price ? ('<s>' + x.price_old + '</s> → ') : '') + (x.price || 0) + ' 宝石' +
+            ' · 已卖 ' + (x.sold || 0) + (x.effect === 'protect' ? ' · 忘签到保护' : '') + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex:none">' +
+          '<button type="button" class="link" data-shopedit="' + esc(x.id) + '">编辑</button>' +
+          '<button type="button" class="link danger" data-shopdel="' + esc(x.id) + '">删除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function openShopItemForm(item) {
+    var plans = SHOP_ADMIN.plans || [];
+    var it = item || {};
+    var mo = modal(item ? '编辑商品' : '新建商品',
+      '<label class="field"><span>商品名字</span>' +
+        '<input class="input" id="siName" maxlength="40" value="' + esc(it.name || '') + '"></label>' +
+      '<label class="field"><span>图片</span>' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+          '<img id="siPrev" alt="" style="width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--bg);' +
+            (it.image_url ? '' : 'display:none') + '" src="' + esc(it.image_url || '') + '">' +
+          '<button type="button" class="btn ghost sm" id="siPick">上传图片</button>' +
+          '<span class="hint" style="font-size:11.5px">方形图最好看</span>' +
+        '</div></label>' +
+      '<label class="field"><span>放在哪一档</span>' +
+        '<select class="input" id="siPlan">' +
+          '<option value="">免费档（所有人都能买）</option>' +
+          plans.map(function (p) {
+            return '<option value="' + esc(p.id) + '"' + (String(it.plan_id) === String(p.id) ? ' selected' : '') +
+              '>' + esc(p.name) + '</option>';
+          }).join('') +
+        '</select></label>' +
+      '<div style="display:flex;gap:12px">' +
+        '<label class="field" style="flex:1"><span>原价（宝石）</span>' +
+          '<input class="input" id="siOld" type="number" min="0" value="' + (it.price_old || 0) + '"></label>' +
+        '<label class="field" style="flex:1"><span>现价（宝石）</span>' +
+          '<input class="input" id="siPrice" type="number" min="0" value="' + (it.price || 0) + '"></label>' +
+      '</div>' +
+      '<label class="field"><span>一句话说明（可不填）</span>' +
+        '<input class="input" id="siNote" maxlength="40" value="' + esc(it.note || '') + '"></label>' +
+      '<label class="field"><span>买了之后</span>' +
+        '<select class="input" id="siEffect">' +
+          '<option value="">只是记录数量</option>' +
+          '<option value="protect"' + (it.effect === 'protect' ? ' selected' : '') + '>加 1 个忘签到保护</option>' +
+        '</select></label>' +
+      '<div style="display:flex;gap:16px;align-items:center;margin-bottom:6px">' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px">' +
+          '<input type="checkbox" id="siOnSale"' + (it.on_sale === false ? '' : ' checked') + '> 上架</label>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px">排序' +
+          '<input class="input" id="siSort" type="number" style="width:80px;height:32px" value="' + (it.sort || 100) + '"></label>' +
+      '</div>' +
+      '<input type="file" id="siFile" accept="image/*" style="display:none">',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" id="siSave" type="button">保存</button>', 520);
+
+    var imgUrl = it.image_url || '';
+    var prev = mo.querySelector('#siPrev');
+    mo.querySelector('#siPick').onclick = function () { mo.querySelector('#siFile').click(); };
+    mo.querySelector('#siFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (!f) return;
+      toast('上传中…', 'ok', 1200);
+      compressForumImg(f, function (out) {
+        uploadToStorage(out, 'shop', function (err, url) {
+          if (err) return toast('上传失败：' + storageErrText(err), 'err', 3600);
+          imgUrl = url;
+          if (prev) { prev.src = url; prev.style.display = 'block'; }
+          toast('图片已上传', 'ok', 1500);
+        });
+      });
+    });
+
+    mo.querySelector('#siSave').onclick = function () {
+      var btn = this;
+      var name = mo.querySelector('#siName').value.trim();
+      if (!name) return toast('商品名字要填', 'err');
+      busy(btn, true, '保存中…');
+      api('api_admin_shop_item_save', {
+        p_token: S.token,
+        p_id: item ? item.id : null,
+        p_plan_id: mo.querySelector('#siPlan').value || null,
+        p_name: name,
+        p_image: imgUrl,
+        p_price: Number(mo.querySelector('#siPrice').value || 0),
+        p_old: Number(mo.querySelector('#siOld').value || 0),
+        p_note: mo.querySelector('#siNote').value.trim(),
+        p_effect: mo.querySelector('#siEffect').value,
+        p_on_sale: !!mo.querySelector('#siOnSale').checked,
+        p_sort: Number(mo.querySelector('#siSort').value || 100)
+      }).then(function () {
+        busy(btn, false);
+        closeModal();
+        toast('已保存', 'ok');
+        loadShopAdmin();
+      }, function (e) {
+        busy(btn, false);
+        toast(e.message || '保存失败', 'err', 3600);
+      });
+    };
+  }
+
+  function openShopResetModal() {
+    var mo = modal('重置购买额度',
+      '<p class="hint" style="margin-bottom:10px;font-size:12px">' +
+        '清掉某个人在某个方案下的已购记录，额度就回来了（已买的东西不会收回）。</p>' +
+      '<label class="field"><span>找同学</span>' +
+        '<input class="input" id="srUser" placeholder="输入名字或登录名" autocomplete="off"></label>' +
+      '<div id="srList" style="max-height:34vh;overflow:auto"></div>' +
+      '<label class="field" style="margin-top:12px"><span>哪个方案</span>' +
+        '<select class="input" id="srPlan">' +
+          (SHOP_ADMIN.plans || []).map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+          }).join('') +
+        '</select></label>',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn danger" id="srGo" type="button">重置</button>', 500);
+
+    var picked = null;
+    var list = mo.querySelector('#srList');
+    var timer = null;
+    mo.querySelector('#srUser').addEventListener('input', function () {
+      var kw = this.value.trim();
+      clearTimeout(timer);
+      if (!kw) { list.innerHTML = ''; return; }
+      timer = setTimeout(function () {
+        api('api_find_user', { p_token: S.token, p_name: kw }).then(function (r) {
+          var items = (r.items || []).slice(0, 8);
+          list.innerHTML = items.map(function (u) {
+            return '<button type="button" class="me-row" data-pick="' + esc(u.id) + '"' +
+              ' data-name="' + esc(u.name || '') + '">' +
+              '<span style="flex:1;text-align:left">' + esc(u.name || '') +
+                '<span class="ms" style="display:block">' + esc(u.username || '') + '</span></span>' +
+              '<span class="arrow">›</span></button>';
+          }).join('') || '<div class="hint">没找到这个人</div>';
+        }, function () {});
+      }, 260);
+    });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      picked = { id: b.getAttribute('data-pick'), name: b.getAttribute('data-name') };
+      Array.prototype.forEach.call(list.querySelectorAll('[data-pick]'), function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      toast('选中：' + picked.name, 'ok', 1400);
+    });
+    mo.querySelector('#srGo').onclick = function () {
+      if (!picked) return toast('先选一个人', 'err');
+      var planId = mo.querySelector('#srPlan').value;
+      var btn = this;
+      busy(btn, true, '重置中…');
+      api('api_admin_shop_reset', { p_token: S.token, p_user_id: picked.id, p_plan_id: planId || null })
+        .then(function (r) {
+          busy(btn, false);
+          closeModal();
+          toast('已重置，清掉 ' + ((r && r.cleared) || 0) + ' 条购买记录', 'ok', 2800);
+        }, function (e) {
+          busy(btn, false);
+          toast(e.message || '重置失败', 'err', 3600);
+        });
+    };
+  }
+
   /* ---------- 管理端：异地登录告警 ---------- */
   var geoAlertItems = [];
   var geoAlertOpen = false;
@@ -16732,6 +17333,20 @@ window.__supaReady = new Promise(function (resolve) {
       }
     });
   }
+
+  /* 管理端删相册照片：抢在「点图放大」之前处理 */
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-albumadmin-del]');
+    if (!d) return;
+    e.preventDefault();
+    e.stopPropagation();
+    confirmBox('删除这张照片', '删了相册里就看不到了，确定吗？', '', '删除').then(function (yes) {
+      if (!yes) return;
+      api('api_admin_album_delete', { p_token: S.token, p_id: Number(d.getAttribute('data-albumadmin-del')) })
+        .then(function () { toast('已删除', 'ok'); loadAdminAlbum(); },
+          function (err) { toast(err.message || '删除失败', 'err', 3200); });
+    });
+  }, true);
 
   /* 删除按钮要抢在「点图放大」之前处理 */
   document.addEventListener('click', function (e) {
