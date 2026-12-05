@@ -11893,8 +11893,8 @@ window.__supaReady = new Promise(function (resolve) {
       btn = '<button type="button" class="btn ghost sm" disabled>需要更高档会员</button>';
     } else if (soldout) {
       btn = '<button type="button" class="btn ghost sm" disabled>名额已用完</button>';
-    } else if (!gemAllowed) {
-      btn = '';                                  /* 非最高档：宝石按钮不出现 */
+    } else if (!gemAllowed && x.plan_id) {
+      btn = '';                                  /* 非最高档：会员档商品的宝石按钮不出现 */
     } else if (noGem) {
       btn = '<button type="button" class="btn ghost sm" disabled>宝石不够</button>';
     } else {
