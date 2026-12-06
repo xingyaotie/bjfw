@@ -9457,7 +9457,11 @@ window.__supaReady = new Promise(function (resolve) {
       '</div>' +
       '<div class="pf-row"><div class="pf-main">' +
         '<div class="pf-label">生日</div>' +
-        '<div class="pf-val">' + esc(birthdayText(u)) + '</div>' +
+        '<div class="pf-val">' + esc(birthdayText(u)) +
+          (isAdmin && u.id ? ' <button type="button" class="link" data-setbirth="' + esc(u.id) + '"' +
+            ' data-by="' + (u.birth_year || '') + '" data-bm="' + (u.birth_month || '') + '"' +
+            ' data-bd="' + (u.birth_day || '') + '">改</button>' : '') +
+        '</div>' +
       '</div></div>' +
       '<div class="pf-row"><div class="pf-main">' +
         '<div class="pf-label">个性签名</div>' +
@@ -15302,6 +15306,27 @@ window.__supaReady = new Promise(function (resolve) {
     });
 
     document.addEventListener('click', function (e) {
+      var sb = e.target.closest('[data-setbirth]');
+      if (sb) {
+        e.preventDefault();
+        var uid2 = sb.getAttribute('data-setbirth');
+        openBirthdayPicker({
+          y: Number(sb.getAttribute('data-by')) || null,
+          m: Number(sb.getAttribute('data-bm')) || null,
+          d: Number(sb.getAttribute('data-bd')) || null
+        }, function (pick) {
+          api('api_admin_set_birthday', {
+            p_token: S.token, p_user_id: uid2,
+            p_year: pick.y || 0, p_month: pick.m || 0, p_day: pick.d || 0
+          }).then(function () {
+            toast('生日已改', 'ok');
+            showUserDetail(uid2);
+            loadUsers();
+          }, function (err) { toast(err.message || '改不了', 'err', 3200); });
+        });
+        return;
+      }
+
       var rb = e.target.closest('[data-resetprofile]');
       if (!rb) return;
       e.preventDefault();
