@@ -194,7 +194,7 @@ body.kb-open.kb-search #userSearchWrap{opacity:1;pointer-events:auto}
 .pk-wrap{display:flex;gap:8px;justify-content:center;margin:6px 0}
 .pk-col{flex:1;max-width:120px;height:190px;overflow-y:auto;scroll-snap-type:y mandatory;
   border:1px solid var(--line);border-radius:10px;background:#FBFCFD}
-.pk-item{height:38px;line-height:38px;text-align:center;font-size:14px;color:var(--ink2);
+.pk-item{min-height:38px;display:flex;align-items:center;justify-content:center;height:38px;line-height:38px;text-align:center;font-size:14px;color:var(--ink2);
   scroll-snap-align:center;cursor:pointer;border-radius:8px;margin:2px 6px}
 .pk-item:hover{background:#F3F4F6}
 .pk-item.on{background:var(--red);color:#fff;font-weight:600}
@@ -1843,6 +1843,11 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
             <span><b>参考答案</b><small>作业答案库，分总名称和分支</small></span>
             <span class="arrow">›</span>
           </button>
+          <button class="cube-opt" type="button" data-hwpane="adminguide">
+            <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg></span>
+            <span><b>使用教程</b><small>管理端每个按钮在哪、干什么</small></span>
+            <span class="arrow">›</span>
+          </button>
           <button class="cube-opt" type="button" data-hwpane="albumadmin">
             <span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2.6"/><circle cx="8.4" cy="9.6" r="1.5"/><path d="M3.6 16.8l4.4-4.3a1.9 1.9 0 0 1 2.7 0l3.2 3.2"/></svg></span>
             <span><b>班级相册</b><small>看大家传的照片，可以删</small></span>
@@ -2063,6 +2068,52 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
       <div class="card" style="padding:14px">
         <div class="pf-label" style="margin-bottom:8px">商品</div>
         <div id="shopAdminList"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 管理端使用教程 -->
+    <section id="tab-adminguide" hidden>
+      <div class="panel-head">
+        <div><h2>管理端使用教程</h2>
+          <div class="hint">按「标签 → 里面哪一块 → 干什么」写，找不到时照着点</div></div>
+      </div>
+      <div class="card" style="padding:16px">
+        <div class="tut-sec">用户管理</div>
+        <div class="tut-row"><b>改身份</b><span>点一行选中账号 → 右下角「身份」→ 选普通/高级/管理员</span></div>
+        <div class="tut-row"><b>重置密码</b><span>选中账号 → 右下角「重置密码」，新密码只显示一次，记得复制</span></div>
+        <div class="tut-row"><b>封禁 / 禁言</b><span>选中账号 → 右下角对应按钮，可以填时长和原因</span></div>
+        <div class="tut-row"><b>重置资料</b><span>用户列表最右边「重置资料」小字：清生日、性别、签名、头像、背景图</span></div>
+        <div class="tut-row"><b>看登录地点</b><span>右上角「查看登录地点」：先看每个人最近位置，点一行看历史，可跳地图</span></div>
+        <div class="tut-sec">班级</div>
+        <div class="tut-row"><b>班级热点</b><span>发公告、审学生投稿（每条 +299 宝石，每周 30 条上限）</span></div>
+        <div class="tut-row"><b>班级事项</b><span>作业、课表、食堂菜单都在这里改</span></div>
+        <div class="tut-row"><b>参考答案</b><span>新建总名称 → 里面加分支（文字/图片），按会员方案放行</span></div>
+        <div class="tut-row"><b>班级相册</b><span>看学生传的照片，每张右上角「删除」</span></div>
+        <div class="tut-sec">论坛</div>
+        <div class="tut-row"><b>帖子</b><span>删帖、置顶、看被举报内容；禁言和屏蔽词也在这块</span></div>
+        <div class="tut-row"><b>举报</b><span>处理学生举报的帖子和跟评，删内容会连带清掉举报</span></div>
+        <div class="tut-sec">会员</div>
+        <div class="tut-row"><b>方案</b><span>新建方案（名字 + 排序），排序越靠前档位越高；里面加权益文字</span></div>
+        <div class="tut-row"><b>兑换券</b><span>建 VIP 券或宝石券，学生扫码兑换</span></div>
+        <div class="tut-row"><b>订单</b><span>会员订单在这里确认收款，确认后自动加会员天数</span></div>
+        <div class="tut-sec">商城</div>
+        <div class="tut-row"><b>新建商品</b><span>填名字、上传图、选档位、原价/现价（宝石）、现金原价/现价、详细说明</span></div>
+        <div class="tut-row"><b>买了给什么</b><span>「加 1 个忘签到保护」要选上，否则只记数量不生效</span></div>
+        <div class="tut-row"><b>名额</b><span>每个方案最多买几件，0 = 不限；买满后该档商品对该同学变灰</span></div>
+        <div class="tut-row"><b>重置额度</b><span>「重置额度」搜人 → 选方案 → 清掉他的已购记录</span></div>
+        <div class="tut-row"><b>现金订单</b><span>学生下单后在这里「确认收款」，确认才真正到账</span></div>
+        <div class="tut-row"><b>打折活动</b><span>填活动名 → 开启开关 → 商品显示现价；关掉恢复原价</span></div>
+        <div class="tut-row"><b>排序</b><span>同一档里数字越小越靠前，默认 100</span></div>
+        <div class="tut-sec">魔方 / 其他</div>
+        <div class="tut-row"><b>魔方教程</b><span>建类别、建教程、放分支内容</span></div>
+        <div class="tut-row"><b>魔方调试</b><span>手感参数和付费申请处理</span></div>
+        <div class="tut-row"><b>勋章设置</b><span>建勋章，给用户加减分</span></div>
+        <div class="tut-row"><b>签到</b><span>看所有人签到、改宝石、设连续奖励</span></div>
+        <div class="tut-row"><b>安全</b><span>短信模板、密码修改通知、异地登录告警</span></div>
+        <div class="tut-row"><b>广告推销</b><span>价格、广告内容、排期；免广告名单</span></div>
+        <div class="tut-row"><b>看板</b><span>今天多少人上线、签到、发帖</span></div>
+        <div class="tut-row"><b>平台状态</b><span>各页面运行/维护/下架，攻击日志</span></div>
+        <div class="tut-row"><b>公告</b><span>登录公告、弹窗公告、登录后公告</span></div>
       </div>
     </section>
 
@@ -8982,11 +9033,12 @@ window.__supaReady = new Promise(function (resolve) {
     });
     Array.prototype.forEach.call(hw.children, function (el) {
       if (el.id === 'hwChooser' || el.hasAttribute('data-hwback')) return;
-      if (el.id === 'tab-hwlib' || el.id === 'tab-albumadmin') return;   /* 这两块单独控制 */
+      if (el.id === 'tab-hwlib' || el.id === 'tab-albumadmin' || el.id === 'tab-adminguide') return;   /* 这两块单独控制 */
       el.hidden = (which !== 'hw');
     });
     if ($('tab-hwlib')) $('tab-hwlib').hidden = (which !== 'hwlib');
     if ($('tab-albumadmin')) $('tab-albumadmin').hidden = (which !== 'albumadmin');
+    if ($('tab-adminguide')) $('tab-adminguide').hidden = (which !== 'adminguide');
 
     $('tab-news').hidden = (which !== 'news');
 
@@ -9001,7 +9053,7 @@ window.__supaReady = new Promise(function (resolve) {
     var hw = $('tab-hw');
     if (!hw || hw.__nested) return;
     hw.__nested = 1;
-    ['tab-hwlib', 'tab-albumadmin'].forEach(function (id) {
+    ['tab-hwlib', 'tab-albumadmin', 'tab-adminguide'].forEach(function (id) {
       var sec = $(id);
       if (sec) { sec.hidden = true; hw.appendChild(sec); }
     });
@@ -9893,7 +9945,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="pk-col" id="pkM"></div>' +
         '<div class="pk-col" id="pkD"></div>' +
       '</div>' +
-      '<p class="hint" style="text-align:center;font-size:12px">年和月都可以选「不填」；只填年份也可以。</p>',
+      '<p class="hint" style="text-align:center;font-size:12px">年份可以选「不填」；月、日可以只填一部分，怎么填都保存。</p>',
       '<button class="btn ghost" type="button" data-close>取消</button>' +
       '<button class="btn primary" id="pkOk" type="button">确定</button>', 420);
 
@@ -9917,11 +9969,8 @@ window.__supaReady = new Promise(function (resolve) {
 
     function fillDay() {
       var box = m.querySelector('#pkD');
-      if (state.m === null) {
-        box.innerHTML = '<div class="pk-item" style="opacity:.4">先选月份</div>';
-        return;
-      }
-      var max = new Date(state.y || 2020, state.m, 0).getDate();
+      /* 不要求先选月份：1-31 都能选，选了不存在的日期后端会按当月天数收 */
+      var max = 31;
       var html = '<div class="pk-item' + (state.d === null ? ' on' : '') + '" data-d="0">不填</div>';
       for (var i = 1; i <= max; i++) {
         html += '<div class="pk-item' + (state.d === i ? ' on' : '') + '" data-d="' + i + '">' + i + ' 日</div>';
@@ -9935,14 +9984,12 @@ window.__supaReady = new Promise(function (resolve) {
       var it = e.target.closest('[data-y]');
       if (!it) return;
       state.y = Number(it.dataset.y) || null;
-      if (!state.y) { state.m = null; state.d = null; }
       fillYear(); fillMonth(); fillDay();
     });
     m.querySelector('#pkM').addEventListener('click', function (e) {
       var it = e.target.closest('[data-m]');
       if (!it) return;
       state.m = Number(it.dataset.m) || null;
-      if (!state.m) state.d = null;
       fillMonth(); fillDay();
     });
     m.querySelector('#pkD').addEventListener('click', function (e) {
@@ -9953,9 +10000,6 @@ window.__supaReady = new Promise(function (resolve) {
     });
 
     m.querySelector('#pkOk').onclick = function () {
-      if (state.y === null && (state.m || state.d)) {
-        state.m = null; state.d = null;
-      }
       closeModal();
       cb({ y: state.y, m: state.m, d: state.d });
     };
@@ -11710,7 +11754,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:15px;font-weight:600;color:var(--ink)">' + (d.gems || 0) + ' 宝石</div>' +
             '<div class="hint" style="font-size:12px">我现在是：' +
-              esc(tier === 'free' ? '免费用户' : shopTierName(d, d.my_plan_id)) + '</div>' +
+              esc(d.my_plan_id ? shopTierName(d, d.my_plan_id) : '免费用户') + '</div>' +
           '</div>' +
           '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">去签到</button>' +
         '</div>' +
@@ -11725,9 +11769,10 @@ window.__supaReady = new Promise(function (resolve) {
             });
             if (!list.length) return '';
             var isMine = (g.idx === (d.my_idx == null ? -1 : d.my_idx));
+            var needTip = (g.idx >= 0 && g.idx > (d.my_idx == null ? -1 : d.my_idx))
+              ? ' <span class="hint" style="font-size:11px">需要这个档才能买</span>' : '';
             return '<div class="shop-sec' + (isMine ? ' mine' : '') + '">' + esc(g.name) +
-              (isMine ? ' <span class="shop-mine-tag">我</span>' : '');
-              (g.idx >= 0 && g.idx > (d.my_idx == null ? -1 : d.my_idx) ? ' <span class="hint" style="font-size:11px">需要这个档才能买</span>' : '') +
+              (isMine ? ' <span class="shop-mine-tag">我</span>' : '') + needTip +
               '</div>' +
               '<div class="shop-grid">' +
               list.map(function (x) { return shopCardHtml(x, myIdx, d.gems || 0, gemAllowed); }).join('') +
