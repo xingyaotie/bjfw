@@ -676,9 +676,12 @@ body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba
 /* 全屏扫码：黑底、白色控件，左上角 ✕ 退出 */
 .scan-full{position:fixed;inset:0;z-index:9600;background:#000;
   display:flex;align-items:center;justify-content:center}
+body.scan-open #appView,
+body.scan-open #loginView,
+body.scan-open #staffPanel,
+body.scan-open #userPanel,
 body.scan-open #appTabbar,
-body.scan-open #appChrome,
-body.scan-open .app-tabbar{display:none!important}
+body.scan-open .app-tabbar{visibility:hidden!important}
 .scan-full video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .scan-mid{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:20px;pointer-events:none}
@@ -978,6 +981,8 @@ body.s-down #downBar{display:block}
   color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
 .fb-act svg{width:19px;height:19px;display:block}
 .fb-act.on{color:var(--red)}
+.fb-act.fb-names{font-size:11.5px;color:var(--muted);max-width:46vw;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;display:inline-block}
 .fb-act:active{transform:scale(.9)}
 .fb-imgs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .fb-imgs img{width:86px;height:86px;object-fit:cover;border-radius:9px;border:1px solid var(--line);cursor:pointer}
@@ -3735,19 +3740,40 @@ window.__supaReady = new Promise(function (resolve) {
   var homeNoticeW = -1;
   function renderHomeNotice(text) {
     var t = String(text || '').trim();
-    /* 生日当天：公告最前面加一句生日快乐 */
     var me = S.me || {};
-    if (me.birth_month && me.birth_day) {
-      var now = new Date();
-      if (Number(me.birth_month) === (now.getMonth() + 1) && Number(me.birth_day) === now.getDate()) {
-        var nm = me.display_name || me.username || '同学';
-        t = '🎂 ' + nm + ' 生日快乐！　　' + t;
-      }
+    var now = new Date();
+    var mm = now.getMonth() + 1, dd = now.getDate();
+    var mine = (me.birth_month && me.birth_day &&
+      Number(me.birth_month) === mm && Number(me.birth_day) === dd);
+
+    function paint(prefix) {
+      homeNoticeText = prefix + t;
+      homeNoticeW = -1;
+      renderMarquee('homeNotice', 'homeNoticeText', homeNoticeText);
+      syncNoticeWidth();
     }
-    homeNoticeText = t;
-    homeNoticeW = -1;
-    renderMarquee('homeNotice', 'homeNoticeText', homeNoticeText);
-    syncNoticeWidth();
+    paint('');
+    if (!S.token) return;
+    if (mine) paint('🎂 今天是你生日，祝你生日快乐！　　');
+
+    /* 今天过生日的其他人：公告里一起祝福 */
+    api('api_extra_ranks', { p_token: S.token }).then(function (r) {
+      var list = (r && r.birthday) || [];
+      var names = [];
+      list.forEach(function (x) {
+        var p = String(x.birth || '').split('-');
+        if (p.length < 3) return;
+        if (Number(p[1]) !== mm || Number(p[2]) !== dd) return;
+        var nm = String(x.name || '').trim();
+        if (!nm) return;
+        if (mine && nm === (me.display_name || me.username)) return;
+        if (names.indexOf(nm) < 0) names.push(nm);
+      });
+      if (!names.length) return;
+      var line = '🎂 今天是 ' + names.slice(0, 6).join('、') +
+        (names.length > 6 ? ' 等 ' + names.length + ' 位同学' : '') + ' 的生日，祝生日快乐！　　';
+      paint((mine ? '🎂 今天是你生日，祝你生日快乐！　　' : '') + line);
+    }, function () {});
   }
   function syncNoticeWidth() {
     var bar = $('homeNotice');
@@ -5767,9 +5793,6 @@ window.__supaReady = new Promise(function (resolve) {
         (p.is_mine
           ? '<button type="button" class="link" data-once data-pin="' + esc(p.id) + '">置顶 200</button>'
           : '') +
-        (likeNames
-          ? '<button type="button" class="link like-names" data-likers="' + esc(p.id) + '">' + esc(likeNames) + '</button>'
-          : '') +
         (p.is_mine ? '' :
           '<button type="button" class="link" data-report="' + esc(p.id) + '">举报</button>') +
         (isAdmin ? '<button type="button" class="link danger" data-postdel="' + esc(p.id) + '">删除帖子</button>' : '') +
@@ -5787,6 +5810,9 @@ window.__supaReady = new Promise(function (resolve) {
             ' stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.2s-7.4-4.6-7.4-9.6a4.2 4.2 0 0 1 7.4-2.7 4.2 4.2 0 0 1 7.4 2.7c0 5-7.4 9.6-7.4 9.6z"/></svg>' +
           '<span>' + (p.like_count || 0) + '</span>' +
         '</button>' +
+        (likeNames
+          ? '<button type="button" class="fb-act fb-names" data-likers="' + esc(p.id) + '">' + esc(likeNames) + '</button>'
+          : '') +
       '</div>' +
       '<div data-replies="' + esc(p.id) + '" hidden style="margin-top:10px"></div>' +
     '</div>';
