@@ -985,6 +985,12 @@ body.s-down #downBar{display:block}
 .app-intro{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .app-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .app-kind{font-size:10.5px;color:#8A5A00;background:#FFF6E0;border:1px solid #F3DCB8;border-radius:999px;padding:1px 7px}
+.app-shots{display:flex;gap:8px;flex-wrap:wrap}
+.app-shot{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.app-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.app-shot button{position:absolute;top:0;right:0;width:20px;height:20px;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;border-radius:0 0 0 8px;cursor:pointer}
+.app-shots-view{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.app-shots-view img{height:150px;border-radius:10px;border:1px solid var(--line);flex:none}
 .app-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .app-row:last-child{border-bottom:0}
 .app-row-k{font-size:13.5px;color:var(--ink);font-weight:600}
@@ -1436,6 +1442,8 @@ body.theme-wujin .promo-tl-today{border-color:#B8860B}
 .cube-opt{display:flex;align-items:center;gap:14px;width:100%;padding:18px 20px;border-radius:16px;border:1px solid var(--line);
   background:#fff;text-align:left;box-shadow:0 6px 18px rgba(17,24,39,.06);transition:.15s}
 .cube-opt:hover{border-color:#F3C3CB;box-shadow:0 10px 24px rgba(200,16,46,.12);transform:translateY(-2px)}
+.cube-opt .ico svg.ln{stroke:#111}
+body.theme-wujin .cube-opt .ico svg.ln,body.theme-heicheng .cube-opt .ico svg.ln{stroke:currentColor}
 .cube-opt .ico{width:44px;height:44px;border-radius:12px;background:rgba(17,24,39,.05);color:var(--ink);display:flex;
   align-items:center;justify-content:center;font-size:20px;flex:none}
 .cube-opt .ico svg{display:block;width:22px;height:22px}
@@ -3121,6 +3129,34 @@ window.__supaReady = new Promise(function (resolve) {
       m.addEventListener('click', function (e) { if (e.target === m) fin(false); });
     });
   }
+  /* 复制文本：App 的 WebView 里 navigator.clipboard 常常没有，用 execCommand 兜底 */
+  function copyText(text, okMsg) {
+    var t = String(text == null ? '' : text);
+    function done() { toast(okMsg || '已复制', 'ok', 1600); }
+    function fail() { toast('复制失败，长按文字手动复制', 'err', 2800); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, t.length);
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
   function busy(btn, on, txt) {
     if (!btn) return;
     if (on) {
@@ -5156,6 +5192,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* 卡片图标：统一细线条，白天黑、乌金白 */
   var LINE_ICON = {
+    apps:    '<svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.6" width="17.6" height="14.8" rx="2.6"/><path d="M3.4 8.8h17.2"/><path d="M6.5 6.7h.01M9.2 6.7h.01M11.9 6.7h.01"/></svg>',
     fb:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.5a2.2 2.2 0 0 1-2.2 2.2H8.6L4 20.2V6.1a2.2 2.2 0 0 1 2.2-2.2h11.8a2.2 2.2 0 0 1 2.2 2.2z"/></svg>',
     promo:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H7l3.6 3.2V6.3L7 9.5H5.5A1.5 1.5 0 0 0 4 11z"/><path d="M14.5 8.6a5 5 0 0 1 0 6.8M17.4 6a9 9 0 0 1 0 12"/></svg>',
     cube:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6z"/><path d="M4 7.6 12 12l8-4.4M12 12v8.8"/></svg>',
@@ -5431,6 +5468,11 @@ window.__supaReady = new Promise(function (resolve) {
         ? '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);white-space:pre-wrap;' +
           'max-height:34vh;overflow:auto">' + esc(app.intro) + '</div>'
         : '') +
+      ((app.shots && app.shots.length)
+        ? '<div class="app-shots-view">' + app.shots.map(function (u) {
+            return '<img src="' + esc(u) + '" alt="" data-imgview="' + esc(u) + '">';
+          }).join('') + '</div>'
+        : '') +
       '<div style="margin-top:12px">' + rows + '</div>';
   }
 
@@ -5443,7 +5485,7 @@ window.__supaReady = new Promise(function (resolve) {
         moreBtn(LINE_ICON.promo, '推广信息', '价格和档期都在这儿', 'promo') +
         moreBtn(LINE_ICON.cube, '魔方', '教程和调试都在里面', 'cube') +
         moreBtn(LINE_ICON.hw, '参考答案', '作业讲解和参考答案', 'hwlib') +
-        moreBtn(LINE_ICON.update, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
+        moreBtn(LINE_ICON.apps, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
         moreBtn(LINE_ICON.ver, '版本信息', '版本号、更新日志、赞赏', 'ver') +
 
         '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px">' +
@@ -5915,8 +5957,7 @@ window.__supaReady = new Promise(function (resolve) {
       try { shell.openExternal(u); return; } catch (e) {}
     }
     if (IS_APP) {
-      try { if (navigator.clipboard) navigator.clipboard.writeText(u); } catch (e) {}
-      toast('链接已复制，去' + (name || '浏览器') + '打开', 'ok', 3200);
+      copyText(u, '链接已复制，去' + (name || '浏览器') + '打开');
       return;
     }
     try { window.open(u, '_blank', 'noopener'); } catch (e) {}
@@ -9044,9 +9085,7 @@ window.__supaReady = new Promise(function (resolve) {
         var d = new Date(String(h.created_at || '').replace(' ', 'T'));
         var ds = isNaN(d) ? '' : (d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
         var text = 'xkyctp班级平台·作业·' + ds + '·' + String(h.content || '').trim();
-        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-          .then(function () { toast('已复制', 'ok', 1600); },
-            function () { toast('复制失败，长按手动复制', 'err', 2600); });
+        copyText(text, '已复制');
       });
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
@@ -10717,8 +10756,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<button class="btn ghost" type="button" data-close>关闭</button>' +
       '<button class="btn primary" id="cCopy" type="button">复制账号信息</button>', 460);
     m.querySelector('#cCopy').onclick = function () {
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-        .then(function () { toast('已复制', 'ok'); }, function () { toast('复制失败，请手动选择', 'err'); });
+      copyText(text, '已复制');
     };
   }
 
@@ -17562,6 +17600,13 @@ window.__supaReady = new Promise(function (resolve) {
           '<button type="button" class="btn ghost sm" id="apPick">上传图标</button>' +
           '<input type="file" id="apFile" accept="image/*" style="display:none">' +
         '</div></label>' +
+      '<div class="field"><span>应用截图（最多 6 张，可多选）</span>' +
+        '<div id="apShots" class="app-shots"></div>' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:8px">' +
+          '<button type="button" class="btn ghost sm" id="apShotPick">＋ 加截图</button>' +
+          '<span class="hint" style="font-size:11.5px">学生看截图才敢买</span>' +
+          '<input type="file" id="apShotFile" accept="image/*" multiple style="display:none">' +
+        '</div></div>' +
       '<div class="field"><span>类型（可多选）</span>' +
         '<div class="chips" id="apKinds">' + kinds.map(function (k) {
           return '<button type="button" class="chip-btn' + (chosen[k] ? ' on' : '') + '" data-kind="' + k + '">' +
@@ -17594,6 +17639,42 @@ window.__supaReady = new Promise(function (resolve) {
           p.src = url; p.style.display = 'block';
         });
       });
+    });
+
+    var shots = (a.shots || []).slice(0, 6);
+    function paintShots() {
+      var box = mo.querySelector('#apShots');
+      if (!box) return;
+      box.innerHTML = shots.map(function (u, i) {
+        return '<span class="app-shot"><img src="' + esc(u) + '" alt="">' +
+          '<button type="button" data-shotdel="' + i + '" aria-label="删除">×</button></span>';
+      }).join('') || '<span class="hint" style="font-size:12px">还没有截图</span>';
+    }
+    paintShots();
+    mo.querySelector('#apShotPick').onclick = function () { mo.querySelector('#apShotFile').click(); };
+    mo.querySelector('#apShotFile').addEventListener('change', function () {
+      var files = Array.prototype.slice.call(this.files || []);
+      try { this.value = ''; } catch (e) {}
+      if (!files.length) return;
+      var left = 6 - shots.length;
+      if (left <= 0) return toast('最多 6 张', 'err');
+      files = files.slice(0, left);
+      toast('上传中…', 'ok', 1200);
+      files.forEach(function (f) {
+        compressForumImg(f, function (out) {
+          uploadToStorage(out, 'apps', function (err, url) {
+            if (err) return toast('上传失败：' + storageErrText(err), 'err', 3600);
+            shots.push(url);
+            paintShots();
+          });
+        });
+      });
+    });
+    mo.querySelector('#apShots').addEventListener('click', function (e) {
+      var d = e.target.closest('[data-shotdel]');
+      if (!d) return;
+      shots.splice(Number(d.getAttribute('data-shotdel')), 1);
+      paintShots();
     });
 
     mo.querySelector('#apKinds').addEventListener('click', function (e) {
@@ -17664,7 +17745,8 @@ window.__supaReady = new Promise(function (resolve) {
         p_cover: cover,
         p_on_sale: !!mo.querySelector('#apOn').checked,
         p_sort: Number(mo.querySelector('#apSort').value || 100),
-        p_variants: vs
+        p_variants: vs,
+        p_shots: shots
       }).then(function () {
         busy(btn, false);
         closeModal();
