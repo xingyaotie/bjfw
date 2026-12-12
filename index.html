@@ -978,6 +978,8 @@ body.s-down #downBar{display:block}
 .app-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:10px;
   border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
 .app-card:active{transform:scale(.995)}
+.app-card.bought{border-color:var(--red);box-shadow:0 0 0 2px rgba(225,29,46,.10)}
+.app-card.bought .app-name{color:var(--red)}
 .app-cover{width:60px;height:60px;border-radius:14px;object-fit:cover;flex:none;background:var(--bg)}
 .app-noimg{display:flex;align-items:center;justify-content:center;font-size:24px}
 .app-main{flex:1;min-width:0;display:block}
@@ -3099,16 +3101,25 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   var modalEl = null;
-  function closeModal() {
-    if (!modalEl) return;
-    /* 扫码弹窗关掉时一定要把摄像头关掉，不然灯一直亮 */
-    try { stopUserScan(); } catch (e) {}
-    var m = modalEl; modalEl = null;
+  var modalStack = [];
+
+  function dropModal(m) {
     m.classList.remove('show');
     setTimeout(function () { m.remove(); }, 200);
   }
-  function modal(title, body, foot, width) {
-    closeModal();
+  function closeModal() {
+    var m = modalStack.pop();
+    if (!m) { modalEl = null; return; }
+    /* 扫码弹窗关掉时一定要把摄像头关掉，不然灯一直亮 */
+    try { stopUserScan(); } catch (e) {}
+    dropModal(m);
+    modalEl = modalStack.length ? modalStack[modalStack.length - 1] : null;
+  }
+  function modal(title, body, foot, width, opts) {
+    /* 默认一个换一个；opts.stack = true 时叠在上面（看图时别把详情页关掉） */
+    if (!(opts && opts.stack)) {
+      while (modalStack.length) dropModal(modalStack.pop());
+    }
     var mask = document.createElement('div');
     mask.className = 'mask';
     mask.innerHTML =
@@ -3119,6 +3130,7 @@ window.__supaReady = new Promise(function (resolve) {
         (foot ? '<div class="modal-foot">' + foot + '</div>' : '') +
       '</div>';
     document.body.appendChild(mask);
+    modalStack.push(mask);
     modalEl = mask;
     mask.addEventListener('click', function (e) {
       if (e.target === mask || e.target.hasAttribute('data-close')) closeModal();
@@ -3622,7 +3634,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="me-sec">个人</div>' +
           appMeRow(MI_ICON.profile, '设置', '资料、勋章、二维码、清除缓存', 'profile') +
           appMeRow(MI_ICON.profile, '账号安全',
-            me.phone ? '手机号、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
+            me.phone ? '手机号、邮箱、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
           appMeRow(MI_ICON.friend, '班级相册', '大家传的照片', 'album') +
           '<div class="me-sec">消息</div>' +
           appMeRow(MI_ICON.mail, '消息中心',
@@ -4582,6 +4594,7 @@ window.__supaReady = new Promise(function (resolve) {
     currentMod = mod;
     if (mod === 'cube') { S.cubeLoaded = false; cubeState = { view: 'home', type: cubeState.type || 'top' }; }
     if (mod === 'homework') { hwState.view = 'home'; }
+    if (mod === 'shop') { shopState.detailId = ''; }   /* 从外面进商城永远先看列表 */
     if (mod === 'forum') forumPage = 1;
     $('modTitle').textContent = name;
     $('modBody').innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
@@ -4701,6 +4714,13 @@ window.__supaReady = new Promise(function (resolve) {
     }
     if (currentMod === 'couponDetail') { leaveCouponDetail(); return; }
     if (currentMod === 'shop') {            /* 商城是从签到里进的，退回签到 */
+      if (shopState.detailId) {             /* 商品详情退回商品列表 */
+        shopState.detailId = '';
+        $('modTitle').textContent = '商城';
+        renderShopPage();
+        syncAppChrome();
+        return;
+      }
       currentMod = 'checkin';
       $('modTitle').textContent = '签到';
       renderCheckinPage();
@@ -5373,16 +5393,25 @@ window.__supaReady = new Promise(function (resolve) {
       }
       body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
         appsState.items.map(function (a) {
-          var kinds = (a.variants || []).map(function (v) {
+          var seenKind = {};
+          var kinds = (a.variants || []).filter(function (v) {
+            if (seenKind[v.kind]) return false;
+            seenKind[v.kind] = 1;
+            return true;
+          }).map(function (v) {
             return '<span class="app-kind">' + esc(APP_KIND_NAME[v.kind] || v.kind) +
               (Number(v.price) > 0 ? ' ¥' + moneyText(v.price) : ' 免费') + '</span>';
           }).join('');
-          return '<button type="button" class="app-card" data-app="' + esc(a.id) + '">' +
+          /* 管理员确认过收款（有已付款的类型）就高亮，提醒可以下载了 */
+          var bought = (a.variants || []).some(function (v) { return !!(v.paid && v.pkg_url); });
+          return '<button type="button" class="app-card' + (bought ? ' bought' : '') + '" data-app="' + esc(a.id) + '">' +
             (a.cover_url
               ? '<img class="app-cover" src="' + esc(a.cover_url) + '" alt="" loading="lazy">'
               : '<span class="app-cover app-noimg">📦</span>') +
             '<span class="app-main">' +
-              '<span class="app-name">' + esc(a.name) + '</span>' +
+              '<span class="app-name">' + esc(a.name) +
+                (bought ? ' <span class="badge gold" style="height:17px;font-size:10px">已购买 · 可下载</span>' : '') +
+              '</span>' +
               '<span class="app-intro">' + esc(String(a.intro || '').replace(/\s+/g, ' ').slice(0, 20)) +
                 (String(a.intro || '').length > 20 ? '…' : '') + '</span>' +
               '<span class="app-kinds">' + kinds + '</span>' +
@@ -5392,12 +5421,12 @@ window.__supaReady = new Promise(function (resolve) {
         }).join('') +
       '</div>';
 
-      body.addEventListener('click', function (e) {
+      body.onclick = function (e) {
         var b = e.target.closest('[data-app]');
         if (!b) return;
         var app = appsState.items.filter(function (x) { return String(x.id) === b.getAttribute('data-app'); })[0];
         if (app) openAppDetail(app);
-      });
+      };
     }, function (e) {
       if (currentMod !== 'apps') return;
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
@@ -5465,8 +5494,8 @@ window.__supaReady = new Promise(function (resolve) {
       }
       return '<div class="app-row">' +
         '<div style="flex:1;min-width:0">' +
-          '<div class="app-row-k">' + esc(APP_KIND_NAME[v.kind] || v.kind) + '</div>' +
-          (v.note ? '<div class="hint" style="font-size:11.5px">' + esc(v.note) + '</div>' : '') +
+          '<div class="app-row-k">' + esc(APP_KIND_NAME[v.kind] || v.kind) +
+            (v.note ? ' · ' + esc(v.note) : '') + '</div>' +
         '</div>' +
         '<span class="app-price">' + price + '</span>' +
         btn +
@@ -5481,7 +5510,8 @@ window.__supaReady = new Promise(function (resolve) {
           'max-height:34vh;overflow:auto">' + esc(app.intro) + '</div>'
         : '') +
       ((app.shots && app.shots.length)
-        ? '<div class="app-shots-view">' + app.shots.map(function (u) {
+        ? '<div style="height:1px;background:var(--line);margin:14px 0 12px"></div>' +
+          '<div class="app-shots-view">' + app.shots.map(function (u) {
             return '<img src="' + esc(u) + '" alt="" data-imgview="' + esc(u) + '">';
           }).join('') + '</div>'
         : '') +
@@ -5671,7 +5701,7 @@ window.__supaReady = new Promise(function (resolve) {
     { kw: '相册 班级相册 照片 图片',          to: 'album',     name: '班级相册',   desc: '大家传的照片' },
     { kw: '好友 朋友 同学 私聊',              to: 'friends',   name: '好友',       desc: '好友和私聊' },
     { kw: '消息中心 谁赞了我 回复我 私聊消息', to: 'msgs',      name: '消息中心',   desc: '赞、回复、@我、私聊' },
-    { kw: '账号安全 修改密码 登录设备 密码',  to: 'security',  name: '账号安全',   desc: '登录设备、改密码' },
+    { kw: '账号安全 修改密码 登录设备 密码 邮箱 邮件 绑定邮箱 邮箱验证码', to: 'security', name: '账号安全', desc: '手机号、邮箱、改密码' },
     { kw: '二维码 我的二维码',                to: 'qr',        name: '我的二维码', desc: '扫一下打开我的主页' }
   ];
 
@@ -7459,7 +7489,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<button class="btn ghost sm" type="button" id="ivNext">下一张 ›</button>' +
       '</div>',
       '<button class="btn ghost" type="button" data-close>关闭</button>' +
-      '<button class="btn primary" type="button" id="ivSave">保存图片</button>', 860);
+      '<button class="btn primary" type="button" id="ivSave">保存图片</button>', 860, { stack: true });
 
     var wrap = mo.querySelector('#ivWrap');
     var img = mo.querySelector('#ivImg');
@@ -7530,15 +7560,26 @@ window.__supaReady = new Promise(function (resolve) {
     var touchStart = null;
     var pan = null;
     var wasPinch = false;
+    var lastTap = 0;
 
-    /* 拖动时别把图拖到看不见，留一点边 */
+    /* 拖动时别把图拖到看不见；图比框小的时候也留一点活动余地 */
     function clampPan() {
-      var maxX = Math.max(0, img.offsetWidth * sc / 2 - wrap.clientWidth / 2);
-      var maxY = Math.max(0, img.offsetHeight * sc / 2 - wrap.clientHeight / 2);
+      var w = img.offsetWidth, h = img.offsetHeight;
+      var cw = wrap.clientWidth, ch = wrap.clientHeight;
+      if (!w || !h || !cw || !ch) return;   /* 还没排版好，先不限制 */
+      var mx = w * sc / 2 - cw / 2;
+      var my = h * sc / 2 - ch / 2;
+      var maxX = mx > 0 ? mx + 10 : Math.min(cw * 0.3, 110);
+      var maxY = my > 0 ? my + 10 : Math.min(ch * 0.3, 150);
       if (tx > maxX) tx = maxX;
       if (tx < -maxX) tx = -maxX;
       if (ty > maxY) ty = maxY;
       if (ty < -maxY) ty = -maxY;
+    }
+
+    function startPan(t, moved) {
+      pan = { x: t.clientX, y: t.clientY, tx: tx, ty: ty, moved: !!moved };
+      img.style.transition = 'none';
     }
 
     wrap.addEventListener('touchstart', function (e) {
@@ -7551,17 +7592,19 @@ window.__supaReady = new Promise(function (resolve) {
         wasPinch = true;
         pan = null;
         touchStart = null;
+        img.style.transition = 'none';
+        e.preventDefault();
       } else if (e.touches.length === 1) {
         var t0 = e.touches[0];
         touchStart = { x: t0.clientX, y: t0.clientY, t: Date.now() };
         if (sc > 1.02) {
-          pan = { x: t0.clientX, y: t0.clientY, tx: tx, ty: ty, moved: false };
-          img.style.transition = 'none';
+          startPan(t0, false);
+          e.preventDefault();
         } else {
           pan = null;
         }
       }
-    }, { passive: true });
+    }, { passive: false });
 
     wrap.addEventListener('touchmove', function (e) {
       if (e.touches.length === 2 && pinch) {
@@ -7571,11 +7614,13 @@ window.__supaReady = new Promise(function (resolve) {
         clampPan();
         apply();
         e.preventDefault();
-      } else if (e.touches.length === 1 && pan && sc > 1.02) {
+      } else if (e.touches.length === 1 && sc > 1.02) {
         var t0 = e.touches[0];
+        /* 双指缩放到一半松了一根：剩下那根直接接着拖 */
+        if (!pan) startPan(t0, true);
         tx = pan.tx + (t0.clientX - pan.x);
         ty = pan.ty + (t0.clientY - pan.y);
-        if (Math.abs(t0.clientX - pan.x) > 4 || Math.abs(t0.clientY - pan.y) > 4) pan.moved = true;
+        if (Math.abs(t0.clientX - pan.x) > 3 || Math.abs(t0.clientY - pan.y) > 3) pan.moved = true;
         clampPan();
         apply();
         e.preventDefault();
@@ -7584,12 +7629,16 @@ window.__supaReady = new Promise(function (resolve) {
 
     wrap.addEventListener('touchend', function (e) {
       img.style.transition = '';
-      /* 双指缩放结束：别把最后一根手指当成点击 */
+      /* 双指缩放结束：还剩一根手指就继续当拖动，别把图卡住 */
       if (wasPinch) {
         wasPinch = false;
         pinch = null;
-        pan = null;
         touchStart = null;
+        if (e.touches.length === 1) {
+          startPan(e.touches[0], true);
+        } else {
+          pan = null;
+        }
         return;
       }
       pinch = null;
@@ -7604,12 +7653,17 @@ window.__supaReady = new Promise(function (resolve) {
       var dt = Date.now() - touchStart.t;
       var dx = (e.changedTouches[0].clientX - touchStart.x);
       var dy = (e.changedTouches[0].clientY - touchStart.y);
-      /* 双击放大 / 还原 */
+      /* 双击放大 / 还原（单击不缩放，等第二下） */
       if (dt < 260 && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-        if (sc > 1.05) reset();
-        else zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 2.4);
-        touchStart = null;
-        return;
+        var now = Date.now();
+        if (now - lastTap < 320) {
+          lastTap = 0;
+          if (sc > 1.05) reset();
+          else zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 2.4);
+          touchStart = null;
+          return;
+        }
+        lastTap = now;
       }
       /* 没放大时左右滑换图 */
       if (sc <= 1.02 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -12060,7 +12114,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* ---------- 商城（按方案分档；只能买自己这一档和更低档） ---------- */
-  var shopState = { tier: '', data: null };
+  var shopState = { tier: '', data: null, detailId: '' };
 
   function shopTierName(data, tid) {
     if (!tid || tid === 'free') return '免费档';
@@ -12070,6 +12124,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   function renderShopPage() {
     var body = $('modBody');
+    if (shopState.detailId) return renderShopDetailPage();
     body.innerHTML = skeletonHtml(4);
     Promise.all([
       api('api_shop_page', { p_token: S.token }),
@@ -12195,27 +12250,40 @@ window.__supaReady = new Promise(function (resolve) {
     Array.prototype.forEach.call(body.querySelectorAll('[data-shopcash]'), function (btn) {
       btn.onclick = function () { shopCashOrder(btn.getAttribute('data-shopcash'), btn); };
     });
-    body.addEventListener('click', function (e) {
+    body.onclick = function (e) {
       if (e.target.closest('button')) return;
       var card = e.target.closest('[data-shop-open]');
       if (card) openShopDetail(card.getAttribute('data-shop-open'));
-    });
+    };
     paintShopProtect();
   }
 
-  /* 商品详情：点商品卡才看得到长说明 */
+  /* 商品详情：整页打开（不弹窗），返回键回商城列表 */
   function openShopDetail(itemId) {
-    var mo = modal('商品详情',
-      '<div class="loading"><span class="spinner"></span>加载中…</div>',
-      '<button class="btn ghost" type="button" data-close>关闭</button>', 520);
-    var body = mo.querySelector('.modal-body');
+    shopState.detailId = String(itemId);
+    var t = $('modTitle');
+    if (t) t.textContent = '商品详情';
+    renderShopDetailPage();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function renderShopDetailPage() {
+    var body = $('modBody');
+    var itemId = shopState.detailId;
+    if (!itemId) return renderShopPage();
+    body.innerHTML = skeletonHtml(3);
     api('api_shop_detail', { p_token: S.token, p_item_id: itemId }).then(function (r) {
-      if (!document.body.contains(body)) return;
+      if (currentMod !== 'shop' || String(shopState.detailId) !== String(itemId)) return;
       if (!r || r.ok === false) {
-        body.innerHTML = '<div class="empty"><strong>打不开</strong>' + esc((r && r.error) || '') + '</div>';
+        body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
+          '<button type="button" class="btn ghost sm" id="shopDetailBack" style="margin-bottom:12px">‹ 返回商城</button>' +
+          '<div class="empty"><strong>打不开</strong>' + esc((r && r.error) || '') + '</div></div>';
+        var bk0 = $('shopDetailBack');
+        if (bk0) bk0.onclick = modBack;
         return;
       }
-      var gemAllowed = !!(shopState.data && shopState.data.my_plan_id && shopState.data.my_idx === 0);
+      var d = shopState.data || {};
+      var gemAllowed = !!(d.my_plan_id && d.my_idx === 0);
       var x = r.item || {};
       var saleOn = !!shopState.saleOn;
       var gemShow = saleOn ? (x.price || 0) : ((x.price_old > 0) ? x.price_old : (x.price || 0));
@@ -12245,29 +12313,39 @@ window.__supaReady = new Promise(function (resolve) {
         }
       }
 
-      body.innerHTML =
-        (x.image_url
-          ? '<img src="' + esc(x.image_url) + '" alt="" style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;display:block">'
-          : '') +
-        '<div style="font-size:17px;font-weight:700;color:var(--ink);margin:12px 0 4px">' + esc(x.name) + '</div>' +
-        (x.note ? '<div class="hint" style="font-size:12.5px">' + esc(x.note) + '</div>' : '') +
-        '<div style="margin-top:10px">' + priceRows + '</div>' +
-        (status ? '<div style="margin-top:10px">' + status + '</div>' : '') +
-        (x.detail
-          ? '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);' +
-            'font-size:13.5px;line-height:1.9;color:var(--ink2);white-space:pre-wrap">' + esc(x.detail) + '</div>'
-          : '') +
-        (btns.length
-          ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' + btns.join('') + '</div>'
-          : '');
+      body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
+        '<button type="button" class="btn ghost sm" id="shopDetailBack" style="margin-bottom:12px">‹ 返回商城</button>' +
+        '<div class="card" style="padding:14px">' +
+          (x.image_url
+            ? '<img src="' + esc(x.image_url) + '" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:block">'
+            : '') +
+          '<div style="font-size:17px;font-weight:700;color:var(--ink);margin:12px 0 4px">' + esc(x.name) + '</div>' +
+          (x.note ? '<div class="hint" style="font-size:12.5px">' + esc(x.note) + '</div>' : '') +
+          '<div style="margin-top:10px">' + priceRows + '</div>' +
+          (status ? '<div style="margin-top:10px">' + status + '</div>' : '') +
+          (x.detail
+            ? '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);' +
+              'font-size:13.5px;line-height:1.9;color:var(--ink2);white-space:pre-wrap">' + esc(x.detail) + '</div>'
+            : '') +
+          (btns.length
+            ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">' + btns.join('') + '</div>'
+            : '') +
+        '</div>' +
+      '</div>';
 
+      var bk = $('shopDetailBack');
+      if (bk) bk.onclick = modBack;
       var b1 = body.querySelector('[data-sd-buy]');
-      if (b1) b1.onclick = function () { closeModal(); shopConfirmBuy(x.id, null); };
+      if (b1) b1.onclick = function () { shopConfirmBuy(x.id, b1); };
       var b2 = body.querySelector('[data-sd-cash]');
-      if (b2) b2.onclick = function () { closeModal(); shopCashOrder(x.id, null); };
+      if (b2) b2.onclick = function () { shopCashOrder(x.id, b2); };
     }, function (e) {
-      if (!document.body.contains(body)) return;
-      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      if (currentMod !== 'shop' || String(shopState.detailId) !== String(itemId)) return;
+      body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
+        '<button type="button" class="btn ghost sm" id="shopDetailBack" style="margin-bottom:12px">‹ 返回商城</button>' +
+        '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div></div>';
+      var bk2 = $('shopDetailBack');
+      if (bk2) bk2.onclick = modBack;
     });
   }
 
@@ -12284,7 +12362,7 @@ window.__supaReady = new Promise(function (resolve) {
       api('api_shop_cash_order', { p_token: S.token, p_item_id: itemId }).then(function () {
         if (btn) busy(btn, false);
         toast('已下单，把钱给管理员后等他确认', 'ok', 3600);
-        renderShopPage();
+        if (shopState.detailId) renderShopDetailPage(); else renderShopPage();
       }, function (e) {
         if (btn) busy(btn, false);
         toast(e.message || '下单失败', 'err', 3600);
@@ -12396,11 +12474,11 @@ window.__supaReady = new Promise(function (resolve) {
         if (btn) busy(btn, false);
         if (S.me && r && r.gems != null) S.me.gems = r.gems;
         toast('买到了' + (r && r.effect === 'protect' ? '，可以去装备忘签到保护' : ''), 'ok', 2600);
-        renderShopPage();
+        if (shopState.detailId) renderShopDetailPage(); else renderShopPage();
       }, function (e) {
         if (btn) busy(btn, false);
         toast(e.message || '购买失败', 'err', 3600);
-        renderShopPage();
+        if (shopState.detailId) renderShopDetailPage(); else renderShopPage();
       });
     });
   }
@@ -17216,6 +17294,148 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* ---------- 邮箱绑定 ---------- */
+  var EMAIL_PUSH_URL = 'https://push.spug.cc/mail/WvZnxjo4JNrgd49X';
+  var emailTimer = null;
+  var emailState = { email: '', at: '' };
+
+  function clearEmailTimer() {
+    if (emailTimer) { clearInterval(emailTimer); emailTimer = null; }
+  }
+  function emailVal() {
+    var el = $('secEmail');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function emailCodeVal() {
+    var el = $('secEmailCode');
+    return el ? String(el.value || '').trim() : '';
+  }
+  function emailOk(v) {
+    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) && v.length <= 120;
+  }
+  function startEmailCountdown(btn) {
+    if (!btn) return;
+    clearEmailTimer();
+    var left = 59;
+    btn.disabled = true;
+    btn.textContent = '重新获取(' + left + 's)';
+    emailTimer = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        clearEmailTimer();
+        btn.disabled = false;
+        btn.textContent = '获取验证码';
+        return;
+      }
+      btn.textContent = '重新获取(' + left + 's)';
+    }, 1000);
+  }
+  /* 邮件由 push.spug.cc 的模板发；用 Image 发 GET，绕开跨域限制，不需要等回包 */
+  function emailBeacon(to, code, scene) {
+    var q = '?to=' + encodeURIComponent(to) +
+      '&scene=' + encodeURIComponent(scene) +
+      '&code=' + encodeURIComponent(code) +
+      '&minute=15' +
+      '&unsubscribe_url=' + encodeURIComponent('https://xingyaotie.cn');
+    try {
+      var im = new Image();
+      im.onerror = im.onload = function () { im.onerror = im.onload = null; };
+      im.src = EMAIL_PUSH_URL + q;
+    } catch (e) {}
+  }
+
+  function renderEmailForm() {
+    var box = $('secEmailBox');
+    if (!box) return;
+    clearEmailTimer();
+    box.innerHTML = '<h3>邮箱</h3>' +
+      '<p class="hint" style="margin-bottom:10px">验证码 15 分钟内有效；没收到就看看垃圾邮件。</p>' +
+      '<label class="field"><span>邮箱地址</span>' +
+        '<input class="input" id="secEmail" type="email" maxlength="120" inputmode="email" ' +
+          'autocomplete="email" placeholder="name@example.com" value="' + esc(emailState.email || '') + '"></label>' +
+      '<div style="margin:-4px 0 12px">' +
+        '<button class="btn ghost sm" id="secEmailSend" type="button">获取验证码</button></div>' +
+      '<label class="field"><span>验证码（6 位）</span>' +
+        '<input class="input" id="secEmailCode" type="text" maxlength="6" inputmode="numeric" ' +
+          'autocomplete="one-time-code" placeholder="6 位邮箱验证码"></label>' +
+      '<button class="btn primary sm" id="secEmailBind" type="button">验证并绑定</button>' +
+      '<p class="hint" id="secEmailHint" style="font-size:11.5px;margin-top:8px"></p>';
+
+    var send = $('secEmailSend');
+    if (send) send.onclick = function () {
+      var b = this;
+      var v = emailVal();
+      if (!emailOk(v)) return toast('邮箱格式不对', 'err', 3200);
+      busy(b, true, '发送中…');
+      api('api_email_send_code', { p_token: S.token, p_email: v }).then(function (r) {
+        busy(b, false);
+        var to = (r && r.email) || v;
+        var scene = emailState.email ? 'xkyctp 班级平台 · 更换邮箱' : 'xkyctp 班级平台 · 绑定邮箱';
+        emailBeacon(to, (r && r.code) || '', scene);
+        toast('验证码已发到 ' + to + '，15 分钟内有效', 'ok', 4200);
+        var hint = $('secEmailHint');
+        if (hint) hint.textContent = '没收到？等 60 秒后点「重新获取」，或看看垃圾邮件。';
+        startEmailCountdown(b);
+      }, function (e) {
+        busy(b, false);
+        toast(e.message || '发送失败', 'err', 4200);
+      });
+    };
+
+    var bind = $('secEmailBind');
+    if (bind) bind.onclick = function () {
+      var b = this;
+      var v = emailVal();
+      var code = emailCodeVal();
+      if (!emailOk(v)) return toast('邮箱格式不对', 'err', 3200);
+      if (!/^[0-9]{6}$/.test(code)) return toast('请输入 6 位验证码', 'err', 3200);
+      busy(b, true, '验证中…');
+      api('api_email_bind', { p_token: S.token, p_email: v, p_code: code }).then(function (r) {
+        busy(b, false);
+        emailState.email = (r && r.email) || v;
+        emailState.at = '';
+        toast('邮箱绑定成功', 'ok');
+        clearEmailTimer();
+        renderEmailBox();
+      }, function (e) {
+        busy(b, false);
+        toast(e.message || '验证失败', 'err', 4200);
+      });
+    };
+  }
+
+  function renderEmailBox() {
+    var box = $('secEmailBox');
+    if (!box) return;
+    clearEmailTimer();
+    var email = emailState.email || '';
+    if (!email) { renderEmailForm(); return; }
+    box.innerHTML = '<h3>邮箱</h3>' +
+      '<p class="hint" style="margin-bottom:10px">已绑定：<b id="secEmailNow">' + esc(email) + '</b></p>' +
+      (emailState.at ? '<p class="hint" style="margin-bottom:10px">绑定时间：' + esc(emailState.at) + '</p>' : '') +
+      '<p class="hint" style="margin-bottom:10px">换邮箱需要重新验证新邮箱。</p>' +
+      '<button class="btn ghost sm" id="secEmailChange" type="button">更换邮箱</button>';
+    var chg = $('secEmailChange');
+    if (chg) chg.onclick = function () { renderEmailForm(); };
+  }
+
+  function loadEmailBox() {
+    var box = $('secEmailBox');
+    if (!box) return;
+    api('api_email_status', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      emailState.email = (r && r.email) || '';
+      emailState.at = (r && r.email_at) || '';
+      renderEmailBox();
+    }, function (e) {
+      if (!box.isConnected) return;
+      box.innerHTML = '<h3>邮箱</h3><p class="hint" style="color:var(--red)">' +
+        esc(/could not find|schema cache|不存在/i.test(e.message || '')
+          ? '数据库还没升级，先跑 v72 邮箱绑定.sql'
+          : (e.message || '加载失败')) + '</p>';
+    });
+  }
+
   /* ---------- 账号安全 ---------- */
   /* 登录与设备 / 修改密码 / 手机号 分三块，默认先看登录 */
   var secTab = 'login';
@@ -17236,10 +17456,16 @@ window.__supaReady = new Promise(function (resolve) {
           '<button type="button" data-sectab="login" class="' + (secTab === 'login' ? 'on' : '') + '">登录与设备</button>' +
           '<button type="button" data-sectab="pwd" class="' + (secTab === 'pwd' ? 'on' : '') + '">修改密码</button>' +
           '<button type="button" data-sectab="phone" class="' + (secTab === 'phone' ? 'on' : '') + '">手机号</button>' +
+          '<button type="button" data-sectab="email" class="' + (secTab === 'email' ? 'on' : '') + '">邮箱</button>' +
         '</div>' +
         '<div class="ci-sec" id="secPhoneBox" data-secpane="phone"' +
           (secTab === 'phone' ? '' : ' hidden') + '>' +
           '<h3>手机号</h3>' +
+          '<div class="loading"><span class="spinner"></span>加载中…</div>' +
+        '</div>' +
+        '<div class="ci-sec" id="secEmailBox" data-secpane="email"' +
+          (secTab === 'email' ? '' : ' hidden') + '>' +
+          '<h3>邮箱</h3>' +
           '<div class="loading"><span class="spinner"></span>加载中…</div>' +
         '</div>' +
         '<div class="ci-sec" data-secpane="pwd"' + (secTab === 'pwd' ? '' : ' hidden') + '>' +
@@ -17282,6 +17508,7 @@ window.__supaReady = new Promise(function (resolve) {
     });
 
     loadPhoneBox();
+    loadEmailBox();
 
     var savePwd = $('secPwdSave');
     if (savePwd) savePwd.onclick = function () {
@@ -17698,7 +17925,8 @@ window.__supaReady = new Promise(function (resolve) {
     }
     box.innerHTML = items.map(function (a, i) {
       var vs = (a.variants || []).map(function (v) {
-        return esc(APP_KIND_NAME[v.kind] || v.kind) + ' ¥' + moneyText(v.price) +
+        return esc(APP_KIND_NAME[v.kind] || v.kind) +
+          (v.note ? '（' + esc(v.note) + '）' : '') + ' ¥' + moneyText(v.price) +
           (v.sold ? '（已卖 ' + v.sold + '）' : '');
       }).join(' · ');
       return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
@@ -17743,31 +17971,52 @@ window.__supaReady = new Promise(function (resolve) {
   function openAppForm(app) {
     var a = app || { variants: [] };
     var kinds = ['apk', 'ios', 'harmony', 'mac', 'win', 'linux'];
-    var chosen = {};
-    (a.variants || []).forEach(function (v) { chosen[v.kind] = v; });
+    var chosen = {};          /* kind -> [ {price, note, pkg_url} ]，一种类型可以有多条下载链接 */
+    (a.variants || []).forEach(function (v) {
+      if (!chosen[v.kind]) chosen[v.kind] = [];
+      chosen[v.kind].push({
+        price: v.price || 0,
+        note: v.note || '',
+        pkg_url: v.pkg_url || '',
+        is_link: !!v.is_link
+      });
+    });
+
+    /* 一条下载链接：版本说明 + 链接 + 传小包 */
+    function kindRowHtml(k, r) {
+      return '<div data-krow="' + k + '" style="border-top:1px dashed var(--line);margin-top:8px;padding-top:8px">' +
+        '<div style="display:flex;gap:8px;align-items:center">' +
+          '<input class="input" data-knote="' + k + '" maxlength="60" ' +
+            'placeholder="版本说明（可选），如 64 位 / v2.1" style="flex:1;min-width:120px;height:34px" ' +
+            'value="' + esc((r && r.note) || '') + '">' +
+          '<button type="button" class="link danger" data-kdel="' + k + '" style="flex:none">删除</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
+          '<input class="input" data-kurl="' + k + '" placeholder="安装包链接（网盘/直链）" ' +
+            'style="flex:1;min-width:170px;height:34px" value="' + esc((r && r.pkg_url) || '') + '">' +
+          '<button type="button" class="btn ghost sm" data-kpick="' + k + '">传小包</button>' +
+          '<input type="file" data-kfile="' + k + '" style="display:none">' +
+        '</div>' +
+        '<div class="hint" data-kst="' + k + '" style="font-size:11px;margin-top:4px">' +
+          (r && r.pkg_url ? ('已设置：' + esc(r.pkg_url.slice(0, 60))) : '还没有安装包') + '</div>' +
+      '</div>';
+    }
 
     function kindBox(k) {
-      var v = chosen[k] || { price: 0, note: '', pkg_url: '', is_link: false };
+      var rows = chosen[k] || [];
       var on = !!chosen[k];
       return '<div class="appk" data-kindbox="' + k + '"' + (on ? '' : ' hidden') +
         ' style="border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px">' +
         '<div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px">' +
           APP_KIND_NAME[k] + '</div>' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-          '<label class="field" style="flex:1;min-width:110px;margin-bottom:8px"><span>价格（元）</span>' +
-            '<input class="input" type="number" min="0" step="0.01" data-kprice="' + k + '" value="' + moneyText(v.price) + '"></label>' +
-          '<label class="field" style="flex:2;min-width:160px;margin-bottom:8px"><span>小字（可选）</span>' +
-            '<input class="input" maxlength="60" data-knote="' + k + '" value="' + esc(v.note || '') + '"></label>' +
+        '<label class="field" style="max-width:160px;margin-bottom:4px"><span>价格（元）</span>' +
+          '<input class="input" type="number" min="0" step="0.01" data-kprice="' + k + '" value="' +
+            moneyText((rows[0] && rows[0].price) || 0) + '"></label>' +
+        '<div class="hint" style="font-size:11.5px;margin-bottom:2px">安装包：小于 1M 可以直接传；更大的传到网盘，把链接粘进来。</div>' +
+        '<div data-krows="' + k + '">' +
+          (rows.length ? rows.map(function (r) { return kindRowHtml(k, r); }).join('') : '') +
         '</div>' +
-        '<div class="hint" style="font-size:11.5px;margin-bottom:6px">安装包：小于 1M 可以直接传；更大的传到网盘，把链接粘进来。</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-          '<input class="input" data-kurl="' + k + '" placeholder="安装包链接（网盘/直链）" ' +
-            'style="flex:1;min-width:180px;height:36px" value="' + esc(v.pkg_url || '') + '">' +
-          '<button type="button" class="btn ghost sm" data-kpick="' + k + '">传小包</button>' +
-          '<input type="file" data-kfile="' + k + '" style="display:none">' +
-        '</div>' +
-        '<div class="hint" data-kst="' + k + '" style="font-size:11px;margin-top:4px">' +
-          (v.pkg_url ? ('已设置：' + esc(v.pkg_url.slice(0, 60))) : '还没有安装包') + '</div>' +
+        '<button type="button" class="btn ghost sm" data-kadd="' + k + '" style="margin-top:10px">＋ 再加一条下载链接</button>' +
       '</div>';
     }
 
@@ -17863,41 +18112,74 @@ window.__supaReady = new Promise(function (resolve) {
       var b = e.target.closest('[data-kind]');
       if (!b) return;
       var k = b.getAttribute('data-kind');
-      if (chosen[k]) { delete chosen[k]; b.classList.remove('on'); }
-      else { chosen[k] = { price: 0, note: '', pkg_url: '', is_link: false }; b.classList.add('on'); }
       var bx = mo.querySelector('[data-kindbox="' + k + '"]');
-      if (bx) bx.hidden = !chosen[k];
+      if (chosen[k]) {
+        delete chosen[k];
+        b.classList.remove('on');
+        if (bx) bx.hidden = true;
+      } else {
+        chosen[k] = [{ price: 0, note: '', pkg_url: '', is_link: false }];
+        b.classList.add('on');
+        if (bx) {
+          bx.hidden = false;
+          var rows = bx.querySelector('[data-krows="' + k + '"]');
+          if (rows) rows.innerHTML = kindRowHtml(k, chosen[k][0]);
+        }
+      }
     });
 
-    /* 传小包（<1M） */
-    Array.prototype.forEach.call(mo.querySelectorAll('[data-kpick]'), function (btn) {
-      btn.onclick = function () {
-        var k = btn.getAttribute('data-kpick');
-        mo.querySelector('[data-kfile="' + k + '"]').click();
-      };
+    /* 加一条 / 删一条下载链接（事件代理，动态加的也会生效） */
+    mo.addEventListener('click', function (e) {
+      var add = e.target.closest('[data-kadd]');
+      if (add) {
+        var k = add.getAttribute('data-kadd');
+        var rows = mo.querySelector('[data-krows="' + k + '"]');
+        if (!rows) return;
+        rows.insertAdjacentHTML('beforeend', kindRowHtml(k, { note: '', pkg_url: '' }));
+        return;
+      }
+      var del = e.target.closest('[data-kdel]');
+      if (del) {
+        var row = del.closest('[data-krow]');
+        var box = del.closest('[data-kindbox]');
+        if (!row || !box) return;
+        var n = box.querySelectorAll('[data-krow]').length;
+        if (n <= 1) { toast('至少留一条下载链接', 'err', 2400); return; }
+        row.remove();
+        return;
+      }
+      var pick = e.target.closest('[data-kpick]');
+      if (pick) {
+        var rowp = pick.closest('[data-krow]');
+        var finp = rowp && rowp.querySelector('[data-kfile]');
+        if (finp) finp.click();
+      }
     });
-    Array.prototype.forEach.call(mo.querySelectorAll('[data-kfile]'), function (inp) {
-      inp.addEventListener('change', function () {
-        var k = inp.getAttribute('data-kfile');
-        var f = inp.files && inp.files[0];
-        try { inp.value = ''; } catch (e) {}
-        if (!f) return;
-        if (f.size > 1024 * 1024) {
-          toast('超过 1M，请传到网盘后把链接粘进来', 'err', 4200);
+
+    /* 传小包（<1M）：放在哪一行的文件框就填哪一行 */
+    mo.addEventListener('change', function (e) {
+      var inp = e.target.closest && e.target.closest('[data-kfile]');
+      if (!inp) return;
+      var row = inp.closest('[data-krow]');
+      var f = inp.files && inp.files[0];
+      try { inp.value = ''; } catch (err) {}
+      if (!f || !row) return;
+      if (f.size > 1024 * 1024) {
+        toast('超过 1M，请传到网盘后把链接粘进来', 'err', 4200);
+        return;
+      }
+      var k = inp.getAttribute('data-kfile');
+      toast('上传中…', 'ok', 1200);
+      uploadToStorage(f, 'apps', function (err, url) {
+        var st = row.querySelector('[data-kst="' + k + '"]');
+        if (err) {
+          if (st) st.textContent = '上传失败：' + storageErrText(err);
           return;
         }
-        toast('上传中…', 'ok', 1200);
-        uploadToStorage(f, 'apps', function (err, url) {
-          var st = mo.querySelector('[data-kst="' + k + '"]');
-          if (err) {
-            if (st) st.textContent = '上传失败：' + storageErrText(err);
-            return;
-          }
-          var urlInp = mo.querySelector('[data-kurl="' + k + '"]');
-          if (urlInp) urlInp.value = url;
-          if (st) st.textContent = '已上传：' + url.slice(0, 60);
-        }, 'app_' + k + '_' + Date.now());
-      });
+        var urlInp = row.querySelector('[data-kurl="' + k + '"]');
+        if (urlInp) urlInp.value = url;
+        if (st) st.textContent = '已上传：' + url.slice(0, 60);
+      }, 'app_' + k + '_' + Date.now());
     });
 
     mo.querySelector('#apSave').onclick = function () {
@@ -17905,17 +18187,26 @@ window.__supaReady = new Promise(function (resolve) {
       var name = mo.querySelector('#apName').value.trim();
       if (!name) return toast('名称要填', 'err');
       var vs = [];
+      var sortSeq = 0;
       for (var k in chosen) {
         if (!Object.prototype.hasOwnProperty.call(chosen, k)) continue;
-        var url = mo.querySelector('[data-kurl="' + k + '"]').value.trim();
-        vs.push({
-          kind: k,
-          price: Number(mo.querySelector('[data-kprice="' + k + '"]').value || 0),
-          note: mo.querySelector('[data-knote="' + k + '"]').value.trim(),
-          pkg_url: url,
-          is_link: !/supabase.co/i.test(url),
-          sort: 100
-        });
+        var priceEl = mo.querySelector('[data-kprice="' + k + '"]');
+        var price = Number((priceEl && priceEl.value) || 0);
+        var rowEls = mo.querySelectorAll('[data-krows="' + k + '"] [data-krow]');
+        for (var ri = 0; ri < rowEls.length; ri++) {
+          var rowEl = rowEls[ri];
+          var url = rowEl.querySelector('[data-kurl="' + k + '"]').value.trim();
+          var note = rowEl.querySelector('[data-knote="' + k + '"]').value.trim();
+          sortSeq += 10;
+          vs.push({
+            kind: k,
+            price: price,
+            note: note,
+            pkg_url: url,
+            is_link: !/supabase.co/i.test(url),
+            sort: sortSeq
+          });
+        }
       }
       if (!vs.length) return toast('至少选一个类型', 'err');
       busy(btn, true, '保存中…');
