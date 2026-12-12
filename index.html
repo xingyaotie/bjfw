@@ -524,8 +524,7 @@ body.theme-wujin .app-search-sec,
 body.theme-wujin .app-search-tip{color:#9A7B2E}
 
 /* 管理端 */
-.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px 0 6px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
 .tabs::-webkit-scrollbar{display:none}
 .tabs::-webkit-scrollbar-thumb{display:none}
 .tab{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
@@ -976,6 +975,20 @@ body.s-down #downBar{display:block}
 .fb-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:6px}
 .me-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .me-avatar{cursor:pointer;overflow:hidden}
+.app-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:10px;
+  border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
+.app-card:active{transform:scale(.995)}
+.app-cover{width:60px;height:60px;border-radius:14px;object-fit:cover;flex:none;background:var(--bg)}
+.app-noimg{display:flex;align-items:center;justify-content:center;font-size:24px}
+.app-main{flex:1;min-width:0;display:block}
+.app-name{display:block;font-size:14.5px;font-weight:600}
+.app-intro{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.app-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.app-kind{font-size:10.5px;color:#8A5A00;background:#FFF6E0;border:1px solid #F3DCB8;border-radius:999px;padding:1px 7px}
+.app-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.app-row:last-child{border-bottom:0}
+.app-row-k{font-size:13.5px;color:var(--ink);font-weight:600}
+.app-price{font-size:13px;color:var(--red);font-weight:700;flex:none}
 .fb-acts{display:flex;align-items:center;gap:20px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .fb-act{display:inline-flex;align-items:center;gap:5px;background:none;border:none;padding:2px 2px;
   color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
@@ -1793,6 +1806,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
       <button class="tab" data-tab="vendor" type="button">加盟商</button>
       <button class="tab" data-tab="member" type="button">会员</button>
       <button class="tab" data-tab="shop" type="button">商城</button>
+      <button class="tab" data-tab="apps" type="button">应用</button>
       <button class="tab" data-tab="security" type="button">安全</button>
       <button class="tab" data-tab="dash" type="button">看板</button>
       <button class="tab" data-tab="checkin" type="button">签到</button>
@@ -2139,6 +2153,26 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         <div class="tut-row"><b>看板</b><span>今天多少人上线、签到、发帖</span></div>
         <div class="tut-row"><b>平台状态</b><span>各页面运行/维护/下架，攻击日志</span></div>
         <div class="tut-row"><b>公告</b><span>登录公告、弹窗公告、登录后公告</span></div>
+      </div>
+    </section>
+
+    <!-- 应用（其他 xkyctp 软件） -->
+    <section id="tab-apps" hidden>
+      <div class="panel-head">
+        <div><h2>应用</h2>
+          <div class="hint">你自己的其他软件：学生按类型付费，确认收款后给安装包</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost sm" id="btnAppsReload" type="button" style="height:34px">刷新</button>
+          <button class="btn primary sm" id="btnAppsNew" type="button" style="height:34px;padding:0 14px">＋ 新建应用</button>
+        </div>
+      </div>
+      <div class="card" style="padding:14px;margin-bottom:16px">
+        <div class="pf-label" style="margin-bottom:8px">待确认订单（收到钱再点确认）</div>
+        <div id="appOrderBox"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div class="pf-label" style="margin-bottom:8px">应用列表</div>
+        <div id="appAdminList"><div class="loading"><span class="spinner"></span>加载中…</div></div>
       </div>
     </section>
 
@@ -3237,7 +3271,7 @@ window.__supaReady = new Promise(function (resolve) {
     }
   };
 
-  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换 VIP', weekly: '班级周报', msgs: '消息中心', favs: '我的收藏', shop: '商城' };
+  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换 VIP', weekly: '班级周报', apps: '其他 xkyctp 软件', msgs: '消息中心', favs: '我的收藏', shop: '商城' };
   /* 底栏布局：网页和 App 用同一套，不再分两边 */
   var TAB_UI = true;
 
@@ -4692,6 +4726,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'msgs') return renderMsgCenterPage();
     if (currentMod === 'favs') return renderFavsPage();
     if (currentMod === 'shop') return renderShopPage();
+    if (currentMod === 'apps') return renderAppsPage();
   }
 
   /* ================= 搜索页 ================= */
@@ -5268,6 +5303,137 @@ window.__supaReady = new Promise(function (resolve) {
     '</button>';
   }
 
+
+  /* ---------- 其他 xkyctp 软件 ---------- */
+  var APP_KIND_NAME = { apk: '安卓 APK', ios: '苹果 iOS', harmony: '鸿蒙', mac: 'Mac', win: 'Windows' };
+  var appsState = { items: [] };
+
+  function renderAppsPage() {
+    var body = $('modBody');
+    body.innerHTML = skeletonHtml(4);
+    api('api_apps_list', { p_token: S.token }).then(function (r) {
+      if (currentMod !== 'apps') return;
+      if (!r || r.ok === false) {
+        body.innerHTML = '<div class="empty"><strong>打不开</strong>' +
+          esc((r && r.error) || '数据库没升级就先跑 v66') + '</div>';
+        return;
+      }
+      appsState.items = r.items || [];
+      if (!appsState.items.length) {
+        body.innerHTML = '<div class="empty"><strong>还没有软件</strong>等管理员上新</div>';
+        return;
+      }
+      body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
+        appsState.items.map(function (a) {
+          var kinds = (a.variants || []).map(function (v) {
+            return '<span class="app-kind">' + esc(APP_KIND_NAME[v.kind] || v.kind) +
+              (Number(v.price) > 0 ? ' ¥' + moneyText(v.price) : ' 免费') + '</span>';
+          }).join('');
+          return '<button type="button" class="app-card" data-app="' + esc(a.id) + '">' +
+            (a.cover_url
+              ? '<img class="app-cover" src="' + esc(a.cover_url) + '" alt="" loading="lazy">'
+              : '<span class="app-cover app-noimg">📦</span>') +
+            '<span class="app-main">' +
+              '<span class="app-name">' + esc(a.name) + '</span>' +
+              '<span class="app-intro">' + esc(String(a.intro || '').slice(0, 46)) + '</span>' +
+              '<span class="app-kinds">' + kinds + '</span>' +
+            '</span>' +
+            '<span class="arrow">›</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
+
+      body.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-app]');
+        if (!b) return;
+        var app = appsState.items.filter(function (x) { return String(x.id) === b.getAttribute('data-app'); })[0];
+        if (app) openAppDetail(app);
+      });
+    }, function (e) {
+      if (currentMod !== 'apps') return;
+      body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+    });
+  }
+
+  function openAppDetail(app) {
+    var mo = modal(app.name,
+      '<div id="appDBox">' + appDetailHtml(app) + '</div>',
+      '<button class="btn ghost" type="button" data-close>关闭</button>', 540);
+
+    function paint() {
+      var box = mo.querySelector('#appDBox');
+      if (box) box.innerHTML = appDetailHtml(app);
+    }
+    mo.addEventListener('click', function (e) {
+      var buy = e.target.closest('[data-appbuy]');
+      if (buy) {
+        var vid = buy.getAttribute('data-appbuy');
+        var v = (app.variants || []).filter(function (x) { return String(x.id) === vid; })[0];
+        if (!v) return;
+        confirmBox('购买 ' + (APP_KIND_NAME[v.kind] || v.kind),
+          '价格 ¥' + moneyText(v.price) + '。下单后线下付款给管理员，他确认后就能下载。', '', '下单')
+          .then(function (yes) {
+            if (!yes) return;
+            busy(buy, true, '下单中…');
+            api('api_app_order', { p_token: S.token, p_variant_id: vid }).then(function () {
+              busy(buy, false);
+              toast('已下单，付完款等管理员确认', 'ok', 3600);
+              v.pending = true;
+              paint();
+            }, function (err) {
+              busy(buy, false);
+              toast(err.message || '下单失败', 'err', 3600);
+            });
+          });
+        return;
+      }
+      var dl = e.target.closest('[data-appdl]');
+      if (dl) {
+        var url = dl.getAttribute('data-appdl');
+        var isLink = dl.getAttribute('data-applink') === '1';
+        if (isLink) { openVideoLink(url, '浏览器'); return; }
+        try {
+          var a = document.createElement('a');
+          a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (err) { toast('下载失败', 'err'); }
+      }
+    });
+  }
+
+  function appDetailHtml(app) {
+    var rows = (app.variants || []).map(function (v) {
+      var price = Number(v.price) > 0 ? '¥' + moneyText(v.price) : '免费';
+      var btn;
+      if (v.paid && v.pkg_url) {
+        btn = '<button type="button" class="btn primary sm" data-appdl="' + esc(v.pkg_url) + '"' +
+          ' data-applink="' + (v.is_link ? '1' : '0') + '">下载</button>';
+      } else if (v.pending) {
+        btn = '<button type="button" class="btn ghost sm" disabled>等管理员确认</button>';
+      } else {
+        btn = '<button type="button" class="btn primary sm" data-appbuy="' + esc(v.id) + '" data-once>' +
+          (Number(v.price) > 0 ? '购买' : '领取') + '</button>';
+      }
+      return '<div class="app-row">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="app-row-k">' + esc(APP_KIND_NAME[v.kind] || v.kind) + '</div>' +
+          (v.note ? '<div class="hint" style="font-size:11.5px">' + esc(v.note) + '</div>' : '') +
+        '</div>' +
+        '<span class="app-price">' + price + '</span>' +
+        btn +
+      '</div>';
+    }).join('');
+    return (app.cover_url
+        ? '<img src="' + esc(app.cover_url) + '" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px">'
+        : '') +
+      '<div style="font-size:16px;font-weight:700;color:var(--ink);margin:10px 0 6px">' + esc(app.name) + '</div>' +
+      (app.intro
+        ? '<div style="font-size:13.5px;line-height:1.9;color:var(--ink2);white-space:pre-wrap;' +
+          'max-height:34vh;overflow:auto">' + esc(app.intro) + '</div>'
+        : '') +
+      '<div style="margin-top:12px">' + rows + '</div>';
+  }
+
   function renderMore() {
     moreState.view = 'info';
 
@@ -5277,6 +5443,7 @@ window.__supaReady = new Promise(function (resolve) {
         moreBtn(LINE_ICON.promo, '推广信息', '价格和档期都在这儿', 'promo') +
         moreBtn(LINE_ICON.cube, '魔方', '教程和调试都在里面', 'cube') +
         moreBtn(LINE_ICON.hw, '参考答案', '作业讲解和参考答案', 'hwlib') +
+        moreBtn(LINE_ICON.update, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
         moreBtn(LINE_ICON.ver, '版本信息', '版本号、更新日志、赞赏', 'ver') +
 
         '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px">' +
@@ -7144,9 +7311,12 @@ window.__supaReady = new Promise(function (resolve) {
     if (!db || !db.storage) return cb(new Error('平台还没配置图片存储（Storage），请找管理员'));
     var ext = 'jpg';
     var t = String(file.type || '').toLowerCase();
+    var fn = String(file.name || '').toLowerCase();
+    var mExt = /\.([a-z0-9]{2,5})$/.exec(fn);
     if (t.indexOf('png') >= 0) ext = 'png';
     else if (t.indexOf('webp') >= 0) ext = 'webp';
     else if (t.indexOf('gif') >= 0) ext = 'gif';
+    else if (mExt && /^(apk|ipa|hap|app|dmg|pkg|exe|msi|zip|rar|7z)$/.test(mExt[1])) ext = mExt[1];
     var name = baseName || (Date.now() + '_' + (uploadSeq++));
     var dir = String(prefix || '').replace(/\/+$/, '');
     var p = (dir ? dir + '/' : '') + name + '.' + ext;
@@ -8861,8 +9031,23 @@ window.__supaReady = new Promise(function (resolve) {
             '<span class="time">' + fmt(h.created_at) + '</span>' +
           '</div>' +
           '<p>' + esc(h.content) + '</p>' +
+          '<div style="margin-top:8px">' +
+            '<button type="button" class="link" data-hwcopy="' + i + '">复制作业</button>' +
+          '</div>' +
         '</div>';
       }).join('');
+      body.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-hwcopy]');
+        if (!b) return;
+        var h = items[Number(b.getAttribute('data-hwcopy'))];
+        if (!h) return;
+        var d = new Date(String(h.created_at || '').replace(' ', 'T'));
+        var ds = isNaN(d) ? '' : (d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
+        var text = 'xkyctp班级平台·作业·' + ds + '·' + String(h.content || '').trim();
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+          .then(function () { toast('已复制', 'ok', 1600); },
+            function () { toast('复制失败，长按手动复制', 'err', 2600); });
+      });
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
@@ -9049,18 +9234,13 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function switchTab(name) {
-    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin'].forEach(function (k) {
+    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin', 'apps'].forEach(function (k) {
       var el = $('tab-' + k);
       if (el) el.hidden = (k !== name);
     });
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
       b.classList.toggle('active', b.dataset.tab === name);
     });
-    /* 标签多了要自动滚到选中的那个 */
-    var actTab = document.querySelector('.tab.active');
-    if (actTab && actTab.scrollIntoView) {
-      try { actTab.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
-    }
     showActions(name === 'users');
     if (name === 'users') loadUsers();
     if (name === 'identity') loadIdentity();
@@ -9079,6 +9259,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'security') { loadGeoAdmin(); loadSmsAdmin(); loadAdminNotes(); }
     if (name === 'reports') adminShowPane('forum', 'reports');
     if (name === 'shop') loadShopAdmin();
+    if (name === 'apps') loadAppsAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
     if (name === 'ad') { loadAdAdmin(); loadAdFreeList(); }
@@ -14571,6 +14752,46 @@ window.__supaReady = new Promise(function (resolve) {
     buildAdminSubtabs();
     nestAdminClassPanes();
     if ($('btnShopReload')) $('btnShopReload').onclick = loadShopAdmin;
+    if ($('btnAppsReload')) $('btnAppsReload').onclick = loadAppsAdmin;
+    if ($('btnAppsNew')) $('btnAppsNew').onclick = function () { openAppForm(null); };
+    var appsTab = $('tab-apps');
+    if (appsTab && !appsTab.__bound) {
+      appsTab.__bound = 1;
+      appsTab.addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-appedit]');
+        if (ed) {
+          var it = (APPS_ADMIN.items || []).filter(function (x) { return String(x.id) === ed.getAttribute('data-appedit'); })[0];
+          if (it) openAppForm(it);
+          return;
+        }
+        var del = e.target.closest('[data-appdel]');
+        if (del) {
+          confirmBox('删除应用', '删了学生就看不到了，已买过的人记录还在。', '', '删除').then(function (yes) {
+            if (!yes) return;
+            api('api_admin_app_delete', { p_token: S.token, p_id: del.getAttribute('data-appdel') })
+              .then(function () { toast('已删除', 'ok'); loadAppsAdmin(); },
+                function (err) { toast(err.message || '删除失败', 'err', 3200); });
+          });
+          return;
+        }
+        var ok2 = e.target.closest('[data-appook]');
+        if (ok2) {
+          confirmBox('确认收款', '确定已经收到这笔钱了吗？确认后学生就能下载。', '', '确认收款').then(function (yes) {
+            if (!yes) return;
+            api('api_admin_app_order_decide', { p_token: S.token, p_id: ok2.getAttribute('data-appook'), p_ok: true })
+              .then(function () { toast('已确认', 'ok'); loadAppsAdmin(); },
+                function (err) { toast(err.message || '操作失败', 'err', 3200); });
+          });
+          return;
+        }
+        var cc = e.target.closest('[data-appocancel]');
+        if (cc) {
+          api('api_admin_app_order_decide', { p_token: S.token, p_id: cc.getAttribute('data-appocancel'), p_ok: false })
+            .then(function () { toast('已取消', 'ok'); loadAppsAdmin(); },
+              function (err) { toast(err.message || '操作失败', 'err', 3200); });
+        }
+      });
+    }
     if ($('btnShopNew')) $('btnShopNew').onclick = function () { openShopItemForm(null); };
     if ($('btnShopReset')) $('btnShopReset').onclick = openShopResetModal;
     if ($('btnAlbumAdminReload')) $('btnAlbumAdminReload').onclick = loadAdminAlbum;
@@ -15541,6 +15762,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (op && op.dataset.open === 'cube') { openModule('cube', '魔方'); return; }
       if (op && op.dataset.open === 'hwlib') { openModule('hwlib', '参考答案'); return; }
       if (op && op.dataset.open === 'ver') { renderVersion(); return; }
+      if (op && op.dataset.open === 'apps') { openModule('apps', '其他 xkyctp 软件'); return; }
 
       if (e.target.closest('[data-theme]')) {
         setPrefs(e.target.closest('[data-theme]').dataset.theme, null);
@@ -17224,6 +17446,235 @@ window.__supaReady = new Promise(function (resolve) {
       if (!document.body.contains(body)) return;
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
+  }
+
+
+  /* ---------- 管理端：应用 ---------- */
+  var APPS_ADMIN = { items: [] };
+
+  function loadAppsAdmin() {
+    var l = $('appAdminList');
+    var o = $('appOrderBox');
+    if (l) l.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    if (o) o.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_admin_apps', { p_token: S.token }).then(function (r) {
+      APPS_ADMIN.items = r.items || [];
+      paintAppsAdmin();
+      return api('api_admin_app_orders', { p_token: S.token }).catch(function () { return { items: [] }; });
+    }).then(function (or) {
+      paintAppOrders((or && or.items) || []);
+    }, function (e) {
+      var msg = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      if (l) l.innerHTML = msg;
+      if (o) o.innerHTML = msg;
+    });
+  }
+
+  function paintAppsAdmin() {
+    var box = $('appAdminList');
+    if (!box) return;
+    var items = APPS_ADMIN.items || [];
+    if (!items.length) {
+      box.innerHTML = '<div class="empty"><strong>还没有应用</strong>点右上角「新建应用」加一个</div>';
+      return;
+    }
+    box.innerHTML = items.map(function (a) {
+      var vs = (a.variants || []).map(function (v) {
+        return esc(APP_KIND_NAME[v.kind] || v.kind) + ' ¥' + moneyText(v.price) +
+          (v.sold ? '（已卖 ' + v.sold + '）' : '');
+      }).join(' · ');
+      return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
+        (a.cover_url
+          ? '<img src="' + esc(a.cover_url) + '" alt="" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none">'
+          : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">📦</span>') +
+        '<div style="flex:1;min-width:0">' +
+          '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(a.name) +
+            (a.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
+          '<div class="hint" style="font-size:11.5px">' + (vs || '还没加类型') + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex:none">' +
+          '<button type="button" class="link" data-appedit="' + esc(a.id) + '">编辑</button>' +
+          '<button type="button" class="link danger" data-appdel="' + esc(a.id) + '">删除</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function paintAppOrders(items) {
+    var box = $('appOrderBox');
+    if (!box) return;
+    if (!items.length) { box.innerHTML = '<div class="hint">没有待确认的订单</div>'; return; }
+    box.innerHTML = items.map(function (o) {
+      return '<div class="perm-row" style="padding:9px 0;gap:8px;align-items:flex-start">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div style="font-size:13.5px;color:var(--ink)">' + esc(o.who) + ' · ' + esc(o.app) +
+            ' · ' + esc(APP_KIND_NAME[o.kind] || o.kind) + '</div>' +
+          '<div class="hint" style="font-size:11.5px">¥' + moneyText(o.price) + ' · ' + esc(o.at || '') + '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex:none">' +
+          '<button type="button" class="link" data-appocancel="' + esc(o.id) + '">取消</button>' +
+          '<button type="button" class="link" data-appook="' + esc(o.id) + '">确认收款</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* 新建 / 编辑应用：类型可多选，每种类型单独价格、小字、安装包 */
+  function openAppForm(app) {
+    var a = app || { variants: [] };
+    var kinds = ['apk', 'ios', 'harmony', 'mac', 'win'];
+    var chosen = {};
+    (a.variants || []).forEach(function (v) { chosen[v.kind] = v; });
+
+    function kindBox(k) {
+      var v = chosen[k] || { price: 0, note: '', pkg_url: '', is_link: false };
+      var on = !!chosen[k];
+      return '<div class="appk" data-kindbox="' + k + '"' + (on ? '' : ' hidden') +
+        ' style="border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px">' +
+        '<div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px">' +
+          APP_KIND_NAME[k] + '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<label class="field" style="flex:1;min-width:110px;margin-bottom:8px"><span>价格（元）</span>' +
+            '<input class="input" type="number" min="0" step="0.01" data-kprice="' + k + '" value="' + moneyText(v.price) + '"></label>' +
+          '<label class="field" style="flex:2;min-width:160px;margin-bottom:8px"><span>小字（可选）</span>' +
+            '<input class="input" maxlength="60" data-knote="' + k + '" value="' + esc(v.note || '') + '"></label>' +
+        '</div>' +
+        '<div class="hint" style="font-size:11.5px;margin-bottom:6px">安装包：小于 1M 可以直接传；更大的传到网盘，把链接粘进来。</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+          '<input class="input" data-kurl="' + k + '" placeholder="安装包链接（网盘/直链）" ' +
+            'style="flex:1;min-width:180px;height:36px" value="' + esc(v.pkg_url || '') + '">' +
+          '<button type="button" class="btn ghost sm" data-kpick="' + k + '">传小包</button>' +
+          '<input type="file" data-kfile="' + k + '" style="display:none">' +
+        '</div>' +
+        '<div class="hint" data-kst="' + k + '" style="font-size:11px;margin-top:4px">' +
+          (v.pkg_url ? ('已设置：' + esc(v.pkg_url.slice(0, 60))) : '还没有安装包') + '</div>' +
+      '</div>';
+    }
+
+    var html = '<label class="field"><span>名称</span>' +
+        '<input class="input" id="apName" maxlength="40" value="' + esc(a.name || '') + '"></label>' +
+      '<label class="field"><span>介绍（可以写很长）</span>' +
+        '<textarea class="textarea" id="apIntro" rows="5" maxlength="4000">' + esc(a.intro || '') + '</textarea></label>' +
+      '<label class="field"><span>应用图标（可选，方形最好）</span>' +
+        '<div style="display:flex;gap:10px;align-items:center">' +
+          '<img id="apPrev" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg);' +
+            (a.cover_url ? '' : 'display:none') + '" src="' + esc(a.cover_url || '') + '">' +
+          '<button type="button" class="btn ghost sm" id="apPick">上传图标</button>' +
+          '<input type="file" id="apFile" accept="image/*" style="display:none">' +
+        '</div></label>' +
+      '<div class="field"><span>类型（可多选）</span>' +
+        '<div class="chips" id="apKinds">' + kinds.map(function (k) {
+          return '<button type="button" class="chip-btn' + (chosen[k] ? ' on' : '') + '" data-kind="' + k + '">' +
+            APP_KIND_NAME[k] + '</button>';
+        }).join('') + '</div></div>' +
+      kinds.map(kindBox).join('') +
+      '<div style="display:flex;gap:16px;align-items:center">' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px">' +
+          '<input type="checkbox" id="apOn"' + (a.on_sale === false ? '' : ' checked') + '> 上架</label>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:13px">排序' +
+          '<input class="input" id="apSort" type="number" style="width:80px;height:32px" value="' + (a.sort || 100) + '"></label>' +
+      '</div>';
+
+    var mo = modal(app ? '编辑应用' : '新建应用', html,
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" id="apSave" type="button">保存</button>', 560);
+
+    var cover = a.cover_url || '';
+    mo.querySelector('#apPick').onclick = function () { mo.querySelector('#apFile').click(); };
+    mo.querySelector('#apFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (!f) return;
+      toast('上传中…', 'ok', 1200);
+      compressForumImg(f, function (out) {
+        uploadToStorage(out, 'apps', function (err, url) {
+          if (err) return toast('上传失败：' + storageErrText(err), 'err', 3600);
+          cover = url;
+          var p = mo.querySelector('#apPrev');
+          p.src = url; p.style.display = 'block';
+        });
+      });
+    });
+
+    mo.querySelector('#apKinds').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-kind]');
+      if (!b) return;
+      var k = b.getAttribute('data-kind');
+      if (chosen[k]) { delete chosen[k]; b.classList.remove('on'); }
+      else { chosen[k] = { price: 0, note: '', pkg_url: '', is_link: false }; b.classList.add('on'); }
+      var bx = mo.querySelector('[data-kindbox="' + k + '"]');
+      if (bx) bx.hidden = !chosen[k];
+    });
+
+    /* 传小包（<1M） */
+    Array.prototype.forEach.call(mo.querySelectorAll('[data-kpick]'), function (btn) {
+      btn.onclick = function () {
+        var k = btn.getAttribute('data-kpick');
+        mo.querySelector('[data-kfile="' + k + '"]').click();
+      };
+    });
+    Array.prototype.forEach.call(mo.querySelectorAll('[data-kfile]'), function (inp) {
+      inp.addEventListener('change', function () {
+        var k = inp.getAttribute('data-kfile');
+        var f = inp.files && inp.files[0];
+        try { inp.value = ''; } catch (e) {}
+        if (!f) return;
+        if (f.size > 1024 * 1024) {
+          toast('超过 1M，请传到网盘后把链接粘进来', 'err', 4200);
+          return;
+        }
+        toast('上传中…', 'ok', 1200);
+        uploadToStorage(f, 'apps', function (err, url) {
+          var st = mo.querySelector('[data-kst="' + k + '"]');
+          if (err) {
+            if (st) st.textContent = '上传失败：' + storageErrText(err);
+            return;
+          }
+          var urlInp = mo.querySelector('[data-kurl="' + k + '"]');
+          if (urlInp) urlInp.value = url;
+          if (st) st.textContent = '已上传：' + url.slice(0, 60);
+        }, 'app_' + k + '_' + Date.now());
+      });
+    });
+
+    mo.querySelector('#apSave').onclick = function () {
+      var btn = this;
+      var name = mo.querySelector('#apName').value.trim();
+      if (!name) return toast('名称要填', 'err');
+      var vs = [];
+      for (var k in chosen) {
+        if (!Object.prototype.hasOwnProperty.call(chosen, k)) continue;
+        var url = mo.querySelector('[data-kurl="' + k + '"]').value.trim();
+        vs.push({
+          kind: k,
+          price: Number(mo.querySelector('[data-kprice="' + k + '"]').value || 0),
+          note: mo.querySelector('[data-knote="' + k + '"]').value.trim(),
+          pkg_url: url,
+          is_link: !/supabase.co/i.test(url),
+          sort: 100
+        });
+      }
+      if (!vs.length) return toast('至少选一个类型', 'err');
+      busy(btn, true, '保存中…');
+      api('api_admin_app_save', {
+        p_token: S.token,
+        p_id: app ? app.id : null,
+        p_name: name,
+        p_intro: mo.querySelector('#apIntro').value,
+        p_cover: cover,
+        p_on_sale: !!mo.querySelector('#apOn').checked,
+        p_sort: Number(mo.querySelector('#apSort').value || 100),
+        p_variants: vs
+      }).then(function () {
+        busy(btn, false);
+        closeModal();
+        toast('已保存', 'ok');
+        loadAppsAdmin();
+      }, function (e) {
+        busy(btn, false);
+        toast(e.message || '保存失败', 'err', 3600);
+      });
+    };
   }
 
   /* ---------- 管理端：商城 ---------- */
