@@ -995,6 +995,10 @@ body.s-down #downBar{display:block}
 .app-row:last-child{border-bottom:0}
 .app-row-k{font-size:13.5px;color:var(--ink);font-weight:600}
 .app-price{font-size:13px;color:var(--red);font-weight:700;flex:none}
+.copy-ico{background:none;border:none;padding:3px;color:var(--muted);cursor:pointer;line-height:0}
+.copy-ico svg{width:18px;height:18px;display:block;stroke:#9AA0A6}
+.copy-ico:active{transform:scale(.9)}
+body.theme-wujin .copy-ico svg,body.theme-heicheng .copy-ico svg{stroke:currentColor}
 .fb-acts{display:flex;align-items:center;gap:20px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .fb-act{display:inline-flex;align-items:center;gap:5px;background:none;border:none;padding:2px 2px;
   color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.15s}
@@ -5485,7 +5489,7 @@ window.__supaReady = new Promise(function (resolve) {
         moreBtn(LINE_ICON.promo, '推广信息', '价格和档期都在这儿', 'promo') +
         moreBtn(LINE_ICON.cube, '魔方', '教程和调试都在里面', 'cube') +
         moreBtn(LINE_ICON.hw, '参考答案', '作业讲解和参考答案', 'hwlib') +
-        moreBtn(LINE_ICON.apps, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
+        moreBtn(LINE_ICON.apps || LINE_ICON.update || LINE_ICON.ver, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
         moreBtn(LINE_ICON.ver, '版本信息', '版本号、更新日志、赞赏', 'ver') +
 
         '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px">' +
@@ -7000,6 +7004,7 @@ window.__supaReady = new Promise(function (resolve) {
       }, ms);
     });
   }
+  try { scrollKeeper(); } catch (e) {}
   (function () {
     var b = $('modBody');
     if (!b || !b.addEventListener) return;
@@ -7203,6 +7208,28 @@ window.__supaReady = new Promise(function (resolve) {
     } else {
       slot.innerHTML = '<div class="cache-tip is-done"><span class="ok-ico">✓</span>更新完成</div>';
     }
+  }
+
+  /* 内容刷新（快照换新、重新渲染）时保住滚动位置，别把人弹回顶部 */
+  function scrollKeeper() {
+    if (!IS_APP || !window.MutationObserver) return;
+    var body = $('modBody');
+    if (!body) return;
+    new MutationObserver(function () {
+      var k = scrollKeyNow();
+      if (!k) return;
+      var y = SCROLL_MEM[k] || 0;
+      if (y < 40) return;
+      setTimeout(function () {
+        var b = $('modBody');
+        if (!b) return;
+        if (scrollKeyNow() !== k) return;
+        if (b.scrollTop === 0 && b.scrollHeight > y + 60) {
+          b.scrollTop = y;
+          scrollSkipUntil = Date.now() + 200;
+        }
+      }, 60);
+    }).observe(body, { childList: true });
   }
 
   function snapWatch() {
@@ -9072,8 +9099,13 @@ window.__supaReady = new Promise(function (resolve) {
             '<span class="time">' + fmt(h.created_at) + '</span>' +
           '</div>' +
           '<p>' + esc(h.content) + '</p>' +
-          '<div style="margin-top:8px">' +
-            '<button type="button" class="link" data-hwcopy="' + i + '">复制作业</button>' +
+          '<div style="margin-top:6px">' +
+            '<button type="button" class="copy-ico" data-hwcopy="' + i + '" aria-label="复制作业" title="复制作业">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+                '<rect x="8.4" y="8.4" width="11.2" height="11.2" rx="2.2"/>' +
+                '<path d="M15.6 8.4V6.2A2.2 2.2 0 0 0 13.4 4H6.2A2.2 2.2 0 0 0 4 6.2v7.2a2.2 2.2 0 0 0 2.2 2.2h2.2"/>' +
+              '</svg>' +
+            '</button>' +
           '</div>' +
         '</div>';
       }).join('');
