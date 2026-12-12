@@ -982,13 +982,18 @@ body.s-down #downBar{display:block}
 .app-noimg{display:flex;align-items:center;justify-content:center;font-size:24px}
 .app-main{flex:1;min-width:0;display:block}
 .app-name{display:block;font-size:14.5px;font-weight:600}
-.app-intro{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.app-intro{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app-kinds{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .app-kind{font-size:10.5px;color:#8A5A00;background:#FFF6E0;border:1px solid #F3DCB8;border-radius:999px;padding:1px 7px}
 .app-shots{display:flex;gap:8px;flex-wrap:wrap}
 .app-shot{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .app-shot img{width:100%;height:100%;object-fit:cover;display:block}
 .app-shot button{position:absolute;top:0;right:0;width:20px;height:20px;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;border-radius:0 0 0 8px;cursor:pointer}
+.sort-arw{width:26px;height:26px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+  color:var(--ink2);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;cursor:pointer;flex:none}
+.sort-arw:active{background:var(--bg)}
+.sort-arw:disabled{opacity:.25;cursor:default}
 .app-shots-view{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
 .app-shots-view img{height:150px;border-radius:10px;border:1px solid var(--line);flex:none}
 .app-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -2101,6 +2106,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn ghost sm" id="btnShopReset" type="button" style="height:34px">重置额度</button>
           <button class="btn ghost sm" id="btnShopReload" type="button" style="height:34px">刷新</button>
+          <button class="btn ghost sm" id="btnShopSortSave" type="button" style="height:34px" disabled>保存排序</button>
           <button class="btn primary sm" id="btnShopNew" type="button" style="height:34px;padding:0 14px">＋ 新建商品</button>
         </div>
       </div>
@@ -2154,7 +2160,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         <div class="tut-row"><b>重置额度</b><span>「重置额度」搜人 → 选方案 → 清掉他的已购记录</span></div>
         <div class="tut-row"><b>现金订单</b><span>学生下单后在这里「确认收款」，确认才真正到账</span></div>
         <div class="tut-row"><b>打折活动</b><span>填活动名 → 开启开关 → 商品显示现价；关掉恢复原价</span></div>
-        <div class="tut-row"><b>排序</b><span>同一档里数字越小越靠前，默认 100</span></div>
+        <div class="tut-row"><b>排序</b><span>点每行右边 ↑ ↓ 调顺序（同一档里调），调完点右上角「保存排序」；不点保存不算</span></div>
         <div class="tut-sec">魔方 / 其他</div>
         <div class="tut-row"><b>魔方教程</b><span>建类别、建教程、放分支内容</span></div>
         <div class="tut-row"><b>魔方调试</b><span>手感参数和付费申请处理</span></div>
@@ -2175,6 +2181,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
           <div class="hint">你自己的其他软件：学生按类型付费，确认收款后给安装包</div></div>
         <div style="display:flex;gap:8px">
           <button class="btn ghost sm" id="btnAppsReload" type="button" style="height:34px">刷新</button>
+          <button class="btn ghost sm" id="btnAppsSortSave" type="button" style="height:34px" disabled>保存排序</button>
           <button class="btn primary sm" id="btnAppsNew" type="button" style="height:34px;padding:0 14px">＋ 新建应用</button>
         </div>
       </div>
@@ -5346,7 +5353,7 @@ window.__supaReady = new Promise(function (resolve) {
 
 
   /* ---------- 其他 xkyctp 软件 ---------- */
-  var APP_KIND_NAME = { apk: '安卓 APK', ios: '苹果 iOS', harmony: '鸿蒙', mac: 'Mac', win: 'Windows' };
+  var APP_KIND_NAME = { apk: '安卓 APK', ios: '苹果 iOS', harmony: '鸿蒙', mac: 'Mac', win: 'Windows', linux: 'Linux' };
   var appsState = { items: [] };
 
   function renderAppsPage() {
@@ -5376,7 +5383,8 @@ window.__supaReady = new Promise(function (resolve) {
               : '<span class="app-cover app-noimg">📦</span>') +
             '<span class="app-main">' +
               '<span class="app-name">' + esc(a.name) + '</span>' +
-              '<span class="app-intro">' + esc(String(a.intro || '').slice(0, 46)) + '</span>' +
+              '<span class="app-intro">' + esc(String(a.intro || '').replace(/\s+/g, ' ').slice(0, 20)) +
+                (String(a.intro || '').length > 20 ? '…' : '') + '</span>' +
               '<span class="app-kinds">' + kinds + '</span>' +
             '</span>' +
             '<span class="arrow">›</span>' +
@@ -7384,7 +7392,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (t.indexOf('png') >= 0) ext = 'png';
     else if (t.indexOf('webp') >= 0) ext = 'webp';
     else if (t.indexOf('gif') >= 0) ext = 'gif';
-    else if (mExt && /^(apk|ipa|hap|app|dmg|pkg|exe|msi|zip|rar|7z)$/.test(mExt[1])) ext = mExt[1];
+    else if (mExt && /^(apk|ipa|hap|app|dmg|pkg|exe|msi|deb|rpm|appimage|tar|gz|xz|zip|rar|7z)$/.test(mExt[1])) ext = mExt[1];
     var name = baseName || (Date.now() + '_' + (uploadSeq++));
     var dir = String(prefix || '').replace(/\/+$/, '');
     var p = (dir ? dir + '/' : '') + name + '.' + ext;
@@ -7517,9 +7525,22 @@ window.__supaReady = new Promise(function (resolve) {
       return { x: t.clientX - r.left, y: t.clientY - r.top };
     }
 
-    /* 双指缩放 */
+    /* 双指缩放 + 单指拖动 */
     var pinch = null;
     var touchStart = null;
+    var pan = null;
+    var wasPinch = false;
+
+    /* 拖动时别把图拖到看不见，留一点边 */
+    function clampPan() {
+      var maxX = Math.max(0, img.offsetWidth * sc / 2 - wrap.clientWidth / 2);
+      var maxY = Math.max(0, img.offsetHeight * sc / 2 - wrap.clientHeight / 2);
+      if (tx > maxX) tx = maxX;
+      if (tx < -maxX) tx = -maxX;
+      if (ty > maxY) ty = maxY;
+      if (ty < -maxY) ty = -maxY;
+    }
+
     wrap.addEventListener('touchstart', function (e) {
       if (e.touches.length === 2) {
         var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
@@ -7527,8 +7548,18 @@ window.__supaReady = new Promise(function (resolve) {
           d: Math.hypot(a.x - b.x, a.y - b.y),
           cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, s: sc
         };
+        wasPinch = true;
+        pan = null;
+        touchStart = null;
       } else if (e.touches.length === 1) {
-        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+        var t0 = e.touches[0];
+        touchStart = { x: t0.clientX, y: t0.clientY, t: Date.now() };
+        if (sc > 1.02) {
+          pan = { x: t0.clientX, y: t0.clientY, tx: tx, ty: ty, moved: false };
+          img.style.transition = 'none';
+        } else {
+          pan = null;
+        }
       }
     }, { passive: true });
 
@@ -7537,12 +7568,38 @@ window.__supaReady = new Promise(function (resolve) {
         var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
         var d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch.d > 0) zoomAt(pinch.cx, pinch.cy, pinch.s * (d / pinch.d));
+        clampPan();
+        apply();
+        e.preventDefault();
+      } else if (e.touches.length === 1 && pan && sc > 1.02) {
+        var t0 = e.touches[0];
+        tx = pan.tx + (t0.clientX - pan.x);
+        ty = pan.ty + (t0.clientY - pan.y);
+        if (Math.abs(t0.clientX - pan.x) > 4 || Math.abs(t0.clientY - pan.y) > 4) pan.moved = true;
+        clampPan();
+        apply();
         e.preventDefault();
       }
     }, { passive: false });
 
     wrap.addEventListener('touchend', function (e) {
+      img.style.transition = '';
+      /* 双指缩放结束：别把最后一根手指当成点击 */
+      if (wasPinch) {
+        wasPinch = false;
+        pinch = null;
+        pan = null;
+        touchStart = null;
+        return;
+      }
       pinch = null;
+      /* 刚才是在拖着看图，不做点击判断 */
+      if (pan && pan.moved) {
+        pan = null;
+        touchStart = null;
+        return;
+      }
+      pan = null;
       if (!touchStart) return;
       var dt = Date.now() - touchStart.t;
       var dx = (e.changedTouches[0].clientX - touchStart.x);
@@ -7559,6 +7616,11 @@ window.__supaReady = new Promise(function (resolve) {
         show(idx + (dx < 0 ? 1 : -1));
       }
       touchStart = null;
+    });
+
+    wrap.addEventListener('touchcancel', function () {
+      img.style.transition = '';
+      pinch = null; pan = null; touchStart = null; wasPinch = false;
     });
 
     /* 电脑：滚轮缩放 + 拖动 */
@@ -14824,6 +14886,7 @@ window.__supaReady = new Promise(function (resolve) {
     if ($('btnShopReload')) $('btnShopReload').onclick = loadShopAdmin;
     if ($('btnAppsReload')) $('btnAppsReload').onclick = loadAppsAdmin;
     if ($('btnAppsNew')) $('btnAppsNew').onclick = function () { openAppForm(null); };
+    if ($('btnAppsSortSave')) $('btnAppsSortSave').onclick = function () { saveAppsSort(this); };
     var appsTab = $('tab-apps');
     if (appsTab && !appsTab.__bound) {
       appsTab.__bound = 1;
@@ -14832,6 +14895,18 @@ window.__supaReady = new Promise(function (resolve) {
         if (ed) {
           var it = (APPS_ADMIN.items || []).filter(function (x) { return String(x.id) === ed.getAttribute('data-appedit'); })[0];
           if (it) openAppForm(it);
+          return;
+        }
+        var aup = e.target.closest('[data-appup]');
+        if (aup) {
+          var ai = parseInt(aup.getAttribute('data-appup'), 10);
+          if (moveItemIn(APPS_ADMIN.items, ai, -1)) { APPS_ADMIN.dirty = true; paintAppsAdmin(); }
+          return;
+        }
+        var adn = e.target.closest('[data-appdown]');
+        if (adn) {
+          var aj = parseInt(adn.getAttribute('data-appdown'), 10);
+          if (moveItemIn(APPS_ADMIN.items, aj, 1)) { APPS_ADMIN.dirty = true; paintAppsAdmin(); }
           return;
         }
         var del = e.target.closest('[data-appdel]');
@@ -14863,6 +14938,7 @@ window.__supaReady = new Promise(function (resolve) {
       });
     }
     if ($('btnShopNew')) $('btnShopNew').onclick = function () { openShopItemForm(null); };
+    if ($('btnShopSortSave')) $('btnShopSortSave').onclick = function () { saveShopSort(this); };
     if ($('btnShopReset')) $('btnShopReset').onclick = openShopResetModal;
     if ($('btnAlbumAdminReload')) $('btnAlbumAdminReload').onclick = loadAdminAlbum;
     var shopTab = $('tab-shop');
@@ -14925,6 +15001,24 @@ window.__supaReady = new Promise(function (resolve) {
               busy(q, false);
               toast(err.message || '保存失败', 'err', 3200);
             });
+          return;
+        }
+        var sup = e.target.closest('[data-shopup]');
+        if (sup) {
+          var si = parseInt(sup.getAttribute('data-shopup'), 10);
+          var sarr = SHOP_ADMIN.items || [];
+          if (shopPlanIdx(sarr[si]) === shopPlanIdx(sarr[si - 1]) && moveItemIn(sarr, si, -1)) {
+            SHOP_ADMIN.dirty = true; paintShopAdminList();
+          }
+          return;
+        }
+        var sdn = e.target.closest('[data-shopdown]');
+        if (sdn) {
+          var sj = parseInt(sdn.getAttribute('data-shopdown'), 10);
+          var sarr2 = SHOP_ADMIN.items || [];
+          if (shopPlanIdx(sarr2[sj]) === shopPlanIdx(sarr2[sj + 1]) && moveItemIn(sarr2, sj, 1)) {
+            SHOP_ADMIN.dirty = true; paintShopAdminList();
+          }
           return;
         }
         var ed = e.target.closest('[data-shopedit]');
@@ -17520,7 +17614,7 @@ window.__supaReady = new Promise(function (resolve) {
 
 
   /* ---------- 管理端：应用 ---------- */
-  var APPS_ADMIN = { items: [] };
+  var APPS_ADMIN = { items: [], dirty: false };
 
   function loadAppsAdmin() {
     var l = $('appAdminList');
@@ -17529,6 +17623,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (o) o.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     api('api_admin_apps', { p_token: S.token }).then(function (r) {
       APPS_ADMIN.items = r.items || [];
+      APPS_ADMIN.dirty = false;
       paintAppsAdmin();
       return api('api_admin_app_orders', { p_token: S.token }).catch(function () { return { items: [] }; });
     }).then(function (or) {
@@ -17540,15 +17635,68 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  /* 排序小箭头：只改本地数组顺序，点「保存排序」才写库 */
+  function moveItemIn(arr, i, dir) {
+    var j = i + dir;
+    if (i < 0 || i >= arr.length || j < 0 || j >= arr.length) return false;
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    return true;
+  }
+
+  function sortArrows(upAttr, downAttr, i, canUp, canDown) {
+    return '<span style="display:inline-flex;gap:3px;flex:none;align-self:center">' +
+      '<button type="button" class="sort-arw" ' + upAttr + '="' + i + '"' + (canUp ? '' : ' disabled') + ' aria-label="上移">↑</button>' +
+      '<button type="button" class="sort-arw" ' + downAttr + '="' + i + '"' + (canDown ? '' : ' disabled') + ' aria-label="下移">↓</button>' +
+      '</span>';
+  }
+
+  function paintSortSaveBtn(id, dirty) {
+    var b = $(id);
+    if (!b) return;
+    b.disabled = !dirty;
+    b.classList.toggle('primary', !!dirty);
+    b.classList.toggle('ghost', !dirty);
+  }
+
+  /* 排序一次性保存：按当前列表顺序写 10/20/30…（不动价格、上架这些字段） */
+  function saveListSort(rpc, items, btn, after) {
+    var ids = (items || []).map(function (x) { return String(x.id); });
+    if (!ids.length) { toast('列表是空的，不用保存'); return; }
+    busy(btn, true, '保存中…');
+    api(rpc, { p_token: S.token, p_ids: ids }).then(function () {
+      busy(btn, false);
+      if (after) after();
+      toast('排序已保存', 'ok');
+    }, function (err) {
+      busy(btn, false);
+      toast(err.message || '保存失败', 'err', 3600);
+    });
+  }
+
+  function saveAppsSort(btn) {
+    saveListSort('api_admin_app_sort', APPS_ADMIN.items, btn, function () {
+      APPS_ADMIN.dirty = false;
+      loadAppsAdmin();
+    });
+  }
+
+  function saveShopSort(btn) {
+    saveListSort('api_admin_shop_sort', SHOP_ADMIN.items, btn, function () {
+      SHOP_ADMIN.dirty = false;
+      loadShopAdmin();
+    });
+  }
+
   function paintAppsAdmin() {
     var box = $('appAdminList');
+    paintSortSaveBtn('btnAppsSortSave', APPS_ADMIN.dirty);
     if (!box) return;
     var items = APPS_ADMIN.items || [];
     if (!items.length) {
       box.innerHTML = '<div class="empty"><strong>还没有应用</strong>点右上角「新建应用」加一个</div>';
       return;
     }
-    box.innerHTML = items.map(function (a) {
+    box.innerHTML = items.map(function (a, i) {
       var vs = (a.variants || []).map(function (v) {
         return esc(APP_KIND_NAME[v.kind] || v.kind) + ' ¥' + moneyText(v.price) +
           (v.sold ? '（已卖 ' + v.sold + '）' : '');
@@ -17559,9 +17707,11 @@ window.__supaReady = new Promise(function (resolve) {
           : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">📦</span>') +
         '<div style="flex:1;min-width:0">' +
           '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(a.name) +
-            (a.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
+            (a.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') +
+            ' <span class="badge gray" style="height:17px;font-size:10px">排序 ' + (a.sort == null ? 100 : a.sort) + '</span></div>' +
           '<div class="hint" style="font-size:11.5px">' + (vs || '还没加类型') + '</div>' +
         '</div>' +
+        sortArrows('data-appup', 'data-appdown', i, i > 0, i < items.length - 1) +
         '<div style="display:flex;gap:10px;flex:none">' +
           '<button type="button" class="link" data-appedit="' + esc(a.id) + '">编辑</button>' +
           '<button type="button" class="link danger" data-appdel="' + esc(a.id) + '">删除</button>' +
@@ -17592,7 +17742,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* 新建 / 编辑应用：类型可多选，每种类型单独价格、小字、安装包 */
   function openAppForm(app) {
     var a = app || { variants: [] };
-    var kinds = ['apk', 'ios', 'harmony', 'mac', 'win'];
+    var kinds = ['apk', 'ios', 'harmony', 'mac', 'win', 'linux'];
     var chosen = {};
     (a.variants || []).forEach(function (v) { chosen[v.kind] = v; });
 
@@ -17792,7 +17942,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* ---------- 管理端：商城 ---------- */
-  var SHOP_ADMIN = { plans: [], items: [] };
+  var SHOP_ADMIN = { plans: [], items: [], dirty: false };
 
   function loadShopAdmin() {
     var q = $('shopQuotaBox');
@@ -17804,6 +17954,7 @@ window.__supaReady = new Promise(function (resolve) {
     api('api_admin_shop_page', { p_token: S.token }).then(function (r) {
       SHOP_ADMIN.plans = r.plans || [];
       SHOP_ADMIN.items = r.items || [];
+      SHOP_ADMIN.dirty = false;
       return api('api_admin_shop_cash', { p_token: S.token }).catch(function () { return { items: [] }; });
     }).then(function (cr) {
       var cashMap = {};
@@ -17893,27 +18044,34 @@ window.__supaReady = new Promise(function (resolve) {
     }).join('');
   }
 
+  function shopPlanIdx(x) { return (!x || x.plan_idx == null) ? -1 : Number(x.plan_idx); }
+
   function paintShopAdminList() {
     var box = $('shopAdminList');
+    paintSortSaveBtn('btnShopSortSave', SHOP_ADMIN.dirty);
     if (!box) return;
     var items = SHOP_ADMIN.items || [];
     if (!items.length) {
       box.innerHTML = '<div class="empty"><strong>还没有商品</strong>点右上角「新建商品」加一个</div>';
       return;
     }
-    box.innerHTML = items.map(function (x) {
+    box.innerHTML = items.map(function (x, i) {
+      var canUp = i > 0 && shopPlanIdx(items[i - 1]) === shopPlanIdx(x);
+      var canDown = i < items.length - 1 && shopPlanIdx(items[i + 1]) === shopPlanIdx(x);
       return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
         (x.image_url
           ? '<img src="' + esc(x.image_url) + '" alt="" style="width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none">'
           : '<span style="width:46px;height:46px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">🛍</span>') +
         '<div style="flex:1;min-width:0">' +
           '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(x.name) +
-            (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') + '</div>' +
+            (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') +
+            ' <span class="badge gray" style="height:17px;font-size:10px">排序 ' + (x.sort == null ? 100 : x.sort) + '</span></div>' +
           '<div class="hint" style="font-size:11.5px">' + esc(x.plan_name) + ' · ' +
             (x.price_old > x.price ? ('<s>' + x.price_old + '</s> → ') : '') + (x.price || 0) + ' 宝石' +
             (x.cash_on ? ' · 现金 ¥' + moneyText(x.cash_price) : '') +
             ' · 已卖 ' + (x.sold || 0) + (x.effect === 'protect' ? ' · 忘签到保护' : '') + '</div>' +
         '</div>' +
+        sortArrows('data-shopup', 'data-shopdown', i, canUp, canDown) +
         '<div style="display:flex;gap:10px;flex:none">' +
           '<button type="button" class="link" data-shopedit="' + esc(x.id) + '">编辑</button>' +
           '<button type="button" class="link danger" data-shopdel="' + esc(x.id) + '">删除</button>' +
