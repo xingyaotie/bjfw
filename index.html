@@ -3457,9 +3457,10 @@ window.__supaReady = new Promise(function (resolve) {
    * 数据库里的方案 id 一个都不动，所以已经开通的人不会掉。
    * ============================================================ */
   var TIERS = [
+    /* 数组顺序就是订阅页的排列顺序：Pro → ProMax → Work → HP */
     { key: 'pro',    name: 'Pro',    price: 9.9,  rank: 1, card: '' },
-    { key: 'work',   name: 'Work',   price: 12.9, rank: 2, card: '' },
     { key: 'promax', name: 'ProMax', price: 14.9, rank: 3, card: 'black' },
+    { key: 'work',   name: 'Work',   price: 12.9, rank: 2, card: '' },
     { key: 'hp',     name: 'HP',     price: 24.9, rank: 4, card: 'gold' }
   ];
   var TIER_MAP = {};
@@ -15039,7 +15040,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<div class="hint" style="margin-top:4px">Pro ¥9.9 / Work ¥12.9 / ProMax ¥14.9 / HP ¥24.9，' +
       '价格和权益不能再改；点开一档可以看有哪些人。</div></div>';
 
-    var rows = TIERS.slice().reverse().map(function (t) {   /* 从高到低排 */
+    var rows = TIERS.slice().sort(function (a, b) { return b.rank - a.rank; }).map(function (t) {   /* 管理端按档位从高到低 */
       var p = byKey[t.key] || null;
       var open = !!(p && S.memberOpen[p.id]);
       var members = (p && p.members) || [];
