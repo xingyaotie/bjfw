@@ -1740,6 +1740,17 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
 .plan-cur{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(200,16,46,.10);color:var(--red);font-weight:700}
 .plan-price{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-1px;margin-top:6px}
 .plan-price small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan-day{font-size:11.5px;color:var(--muted);margin-top:2px}
+.plan-save{font-size:11px;color:var(--red);font-weight:700;margin-top:3px}
+
+/* 月付 / 年付 切换 */
+.bill-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(17,24,39,.06);margin:2px 0 14px}
+.bill-seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.bill-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 12px rgba(17,24,39,.10)}
+.bill-seg button span{font-size:10.5px;padding:2px 6px;border-radius:999px;background:rgba(200,16,46,.10);color:var(--red);font-weight:700}
+body.theme-wujin .bill-seg,body.theme-heicheng .bill-seg{background:rgba(255,255,255,.06)}
+body.theme-wujin .bill-seg button.on{background:#24200F;color:#F0E4C4}
+body.theme-heicheng .bill-seg button.on{background:#22150C;color:#FFD79B}
 .plan-line{height:1px;background:var(--line);margin:12px 0 10px}
 .plan-bens{flex:1}
 .plan-ben{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink2);padding:5px 0}
@@ -3553,7 +3564,6 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* 四档对照表：按档位 key 取值，卡片顺序怎么换都不会错位 */
   var TIER_MATRIX = [
-    { k: '价格',        pro: '¥9.9 / 月', promax: '¥14.9 / 月', work: '¥12.9 / 月', hp: '¥24.9 / 月' },
     { k: '毛玻璃底栏',   pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
     { k: '黑橙主题',     pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
     { k: '主题配色',     pro: '✓',        promax: '✓',         work: '—',          hp: '✓' },
@@ -3563,12 +3573,18 @@ window.__supaReady = new Promise(function (resolve) {
     { k: '身份卡',       pro: '—',        promax: '黑金',      work: '—',          hp: '24K 金' }
   ];
 
-  function comparisonTableHtml(cur) {
+  function comparisonTableHtml(cur, cycle) {
     var cols = TIERS;
     var head = '<tr><th class="cmp-k">权益</th>' + cols.map(function (t) {
       return '<th' + (cur && cur.key === t.key ? ' class="cmp-on"' : '') + '>' + t.name + '</th>';
     }).join('') + '</tr>';
-    var body = TIER_MATRIX.map(function (row) {
+    var priceRow = { k: '价格' };
+    cols.forEach(function (t) {
+      priceRow[t.key] = (cycle === 'year' && tierHasYear(t))
+        ? '¥' + money2(yearPriceOf(t)) + ' / 年'
+        : '¥' + t.price + ' / 月';
+    });
+    var body = [priceRow].concat(TIER_MATRIX).map(function (row) {
       return '<tr><td class="cmp-k">' + esc(row.k) + '</td>' + cols.map(function (t) {
         var v = row[t.key] == null ? '—' : row[t.key];
         var cls = v === '✓' ? 'cmp-y' : (v === '—' ? 'cmp-n' : '');
@@ -14663,6 +14679,18 @@ window.__supaReady = new Promise(function (resolve) {
       '</div></div>';
   }
 
+  var BILLING = 'month';          /* month | year */
+  var memberPlanCache = null;     /* 方案列表缓存，切月付/年付不用重新请求 */
+
+  function yearPriceOf(t) { return Math.round(t.price * 12 * 0.8 * 100) / 100; }
+  function yearSaveOf(t) { return Math.round((t.price * 12 - yearPriceOf(t)) * 100) / 100; }
+  function money2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  function perDayOf(t, cycle) {
+    var total = (cycle === 'year') ? yearPriceOf(t) : t.price * 12;
+    return money2(total / 365);
+  }
+  function tierHasYear(t) { return t && (t.key === 'promax' || t.key === 'hp'); }
+
   function renderMember() {
     var me = S.me || {};
     var mt = myTier();
@@ -14671,11 +14699,16 @@ window.__supaReady = new Promise(function (resolve) {
       '<div class="sub-wrap">' +
         '<div class="sub-brand"><img class="sub-logo" src="./icon-192.png" alt="">' +
           '<span>Xkyctp Pro</span></div>' +
-        '<div class="sub-lead">四档会员，按月开通。价格和权益都写死了，管理端也改不了。</div>' +
+        '<div class="sub-lead">四档会员，价格和权益都写死了，管理端也改不了。</div>' +
+        '<div class="bill-seg" id="billSeg">' +
+          '<button type="button" data-bill="month"' + (BILLING === 'month' ? ' class="on"' : '') + '>月付</button>' +
+          '<button type="button" data-bill="year"' + (BILLING === 'year' ? ' class="on"' : '') +
+            '>年付 <span>省 20%</span></button>' +
+        '</div>' +
         (mt && mt.card ? tierCardHtml(mt, me) : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div class="cmp-title">四档对照</div>' +
-        comparisonTableHtml(mt) +
+        '<div id="memberCmp"></div>' +
         '<div class="sub-actions">' +
           '<button class="btn ghost" type="button" id="memOrdersBtn">我的订单</button>' +
         '</div>' +
@@ -14686,10 +14719,25 @@ window.__supaReady = new Promise(function (resolve) {
     var ob = $('memOrdersBtn');
     if (ob) ob.onclick = openMyOrders;
 
+    var seg = $('billSeg');
+    if (seg) seg.onclick = function (e) {
+      var b = e.target.closest('[data-bill]');
+      if (!b) return;
+      var v = b.getAttribute('data-bill');
+      if (v === BILLING) return;
+      BILLING = v;
+      renderMember();
+    };
+
+    $('memberCmp').innerHTML = comparisonTableHtml(mt, BILLING);
+
     var box = $('memberCards');
+    if (memberPlanCache) return paintPlans(memberPlanCache, mt);
     api('api_member_page', { p_token: S.token }).then(function (r) {
-      paintPlans(r.plans || [], mt);
+      memberPlanCache = r.plans || [];
+      paintPlans(memberPlanCache, mt);
     }, function () {
+      memberPlanCache = [];
       paintPlans([], mt);
     });
 
@@ -14699,17 +14747,25 @@ window.__supaReady = new Promise(function (resolve) {
         var p = byKey[t.key] || null;
         var isCur = !!(cur && cur.key === t.key);
         var list = TIER_BENEFITS[t.key] || [];
+        var year = BILLING === 'year';
+        var canYear = tierHasYear(t);
+        var useYear = year && canYear;
+        var price = useYear ? yearPriceOf(t) : t.price;
+        var unit = useYear ? ' / 年' : ' / 月';
+        var disabled = isCur || !p || (year && !canYear);
+        var label = isCur ? '当前方案' : (year && !canYear ? '仅支持月付' : (p ? '立即开通' : '暂未开放'));
         return '<div class="plan-card' + (isCur ? ' cur' : '') + '">' +
           '<div class="plan-head"><span class="plan-name">' + t.name + '</span>' +
             (isCur ? '<span class="plan-cur">当前</span>' : '') + '</div>' +
-          '<div class="plan-price">¥' + t.price + '<small> / 月</small></div>' +
+          '<div class="plan-price">¥' + (useYear ? money2(price) : price) + '<small>' + unit + '</small></div>' +
+          '<div class="plan-day">折合每天 ¥' + perDayOf(t, useYear ? 'year' : 'month') + '</div>' +
+          (useYear ? '<div class="plan-save">比月付省 ¥' + money2(yearSaveOf(t)) + '</div>' : '') +
           '<div class="plan-line"></div>' +
           '<div class="plan-bens">' + list.map(function (s) {
             return '<div class="plan-ben">' + TICK_SVG + '<span>' + esc(s) + '</span></div>';
           }).join('') + '</div>' +
           '<button class="plan-buy' + (isCur ? ' ghost' : '') + '" type="button"' +
-            ' data-plan="' + t.key + '"' + (isCur || !p ? ' disabled' : '') + '>' +
-            (isCur ? '当前方案' : (p ? '立即开通' : '暂未开放')) + '</button>' +
+            ' data-plan="' + t.key + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>' +
         '</div>';
       }).join('') + '</div>';
 
@@ -14720,7 +14776,7 @@ window.__supaReady = new Promise(function (resolve) {
         var k = b.getAttribute('data-plan');
         var p = byKey[k];
         if (!p) return toast('这个档位还没开通，联系管理员', 'err');
-        openMemberOrder(p, TIER_MAP[k]);
+        openMemberOrder(p, TIER_MAP[k], (BILLING === 'year' && tierHasYear(TIER_MAP[k])) ? 'year' : 'month');
       });
     }
   }
@@ -16903,15 +16959,23 @@ window.__supaReady = new Promise(function (resolve) {
   var orderFilter = 'pending';       /* pending | paid | all */
 
   /* ---------- 半自动付费开 VIP ---------- */
-  function openMemberOrder(plan, tier) {
+  function openMemberOrder(plan, tier, cycle) {
     var p = plan || null;
     var t = tier || (p ? tierOf(p.name) : null);
     if (!p) return toast('这个档位还没开通，联系管理员', 'err');
+    var isYear = cycle === 'year' && tierHasYear(t);
+    var days = isYear ? 365 : 30;
+    var amount = isYear ? yearPriceOf(t) : (t ? t.price : 0);
+    var unit = isYear ? ' / 年（365 天）' : ' / 月（30 天）';
 
     var m = modal('开通 ' + (t ? t.name : '会员') + '（自愿赞助）',
       '<p class="hint" style="margin-bottom:12px;line-height:1.7">' +
-        '按月赞助，把赞助费转给管理员并在备注里说一声，管理员确认后自动开通。</p>' +
-      '<div class="order-price">¥' + (t ? t.price : '') + '<small> / 月（30 天）</small></div>' +
+        (isYear ? '按年赞助，一次性付清，比月付省 ¥' + money2(yearSaveOf(t)) + '。'
+                : '按月赞助。') +
+        '把赞助费转给管理员并在备注里说一声，管理员确认后自动开通。</p>' +
+      '<div class="order-price">¥' + money2(amount) + '<small>' + unit + '</small></div>' +
+      '<div class="hint" style="text-align:center;margin-top:4px">折合每天 ¥' +
+        perDayOf(t, isYear ? 'year' : 'month') + '</div>' +
       '<div class="member-note" style="margin:12px 0">' +
         '本会员为<b>自愿赞助</b>，用于平台运营和活动支出，<b>与学校无关</b>。' +
         '未成年人请在监护人同意后开通；开通后 <b>7 天内未使用可全额退款</b>。' +
@@ -16926,7 +16990,8 @@ window.__supaReady = new Promise(function (resolve) {
       var note = m.querySelector('#moNote').value.trim();
       busy(btn, true, '提交中…');
       api('api_order_create', {
-        p_token: S.token, p_plan_id: p.id, p_days: 30, p_note: note
+        p_token: S.token, p_plan_id: p.id, p_days: days, p_note: note,
+        p_price: money2(amount)
       }).then(function () {
         busy(btn, false);
         closeModal();
