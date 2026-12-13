@@ -1743,6 +1743,15 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
 .plan-day{font-size:11.5px;color:var(--muted);margin-top:2px}
 .plan-save{font-size:11px;color:var(--red);font-weight:700;margin-top:3px}
 
+/* 卡片自己的 月付 / 年付 开关（只有 ProMax、HP 有） */
+.card-bill{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:rgba(17,24,39,.06);margin-top:10px;align-self:flex-start}
+.card-bill button{height:26px;padding:0 10px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.card-bill button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(17,24,39,.12)}
+.card-bill button i{font-style:normal;color:var(--red);font-weight:700}
+body.theme-wujin .card-bill,body.theme-heicheng .card-bill{background:rgba(255,255,255,.07)}
+body.theme-wujin .card-bill button.on{background:#24200F;color:#F0E4C4}
+body.theme-heicheng .card-bill button.on{background:#22150C;color:#FFD79B}
+
 /* 月付 / 年付 切换 */
 .bill-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(17,24,39,.06);margin:2px 0 14px}
 .bill-seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -14679,7 +14688,8 @@ window.__supaReady = new Promise(function (resolve) {
       '</div></div>';
   }
 
-  var BILLING = 'month';          /* month | year */
+  /* 年卡只在 ProMax / HP 上，而且是每张卡自己的开关，互不影响 */
+  var CARD_BILLING = { promax: 'month', hp: 'month' };
   var memberPlanCache = null;     /* 方案列表缓存，切月付/年付不用重新请求 */
 
   function yearPriceOf(t) { return Math.round(t.price * 12 * 0.8 * 100) / 100; }
@@ -14690,6 +14700,7 @@ window.__supaReady = new Promise(function (resolve) {
     return money2(total / 365);
   }
   function tierHasYear(t) { return t && (t.key === 'promax' || t.key === 'hp'); }
+  function cycleOf(t) { return tierHasYear(t) ? (CARD_BILLING[t.key] || 'month') : 'month'; }
 
   function renderMember() {
     var me = S.me || {};
@@ -14700,11 +14711,6 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="sub-brand"><img class="sub-logo" src="./icon-192.png" alt="">' +
           '<span>Xkyctp Pro</span></div>' +
         '<div class="sub-lead">四档会员，价格和权益都写死了，管理端也改不了。</div>' +
-        '<div class="bill-seg" id="billSeg">' +
-          '<button type="button" data-bill="month"' + (BILLING === 'month' ? ' class="on"' : '') + '>月付</button>' +
-          '<button type="button" data-bill="year"' + (BILLING === 'year' ? ' class="on"' : '') +
-            '>年付 <span>省 20%</span></button>' +
-        '</div>' +
         (mt && mt.card ? tierCardHtml(mt, me) : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div class="cmp-title">四档对照</div>' +
@@ -14719,17 +14725,7 @@ window.__supaReady = new Promise(function (resolve) {
     var ob = $('memOrdersBtn');
     if (ob) ob.onclick = openMyOrders;
 
-    var seg = $('billSeg');
-    if (seg) seg.onclick = function (e) {
-      var b = e.target.closest('[data-bill]');
-      if (!b) return;
-      var v = b.getAttribute('data-bill');
-      if (v === BILLING) return;
-      BILLING = v;
-      renderMember();
-    };
-
-    $('memberCmp').innerHTML = comparisonTableHtml(mt, BILLING);
+    $('memberCmp').innerHTML = comparisonTableHtml(mt);
 
     var box = $('memberCards');
     if (memberPlanCache) return paintPlans(memberPlanCache, mt);
@@ -14747,19 +14743,25 @@ window.__supaReady = new Promise(function (resolve) {
         var p = byKey[t.key] || null;
         var isCur = !!(cur && cur.key === t.key);
         var list = TIER_BENEFITS[t.key] || [];
-        var year = BILLING === 'year';
-        var canYear = tierHasYear(t);
-        var useYear = year && canYear;
+        var cyc = cycleOf(t);
+        var useYear = cyc === 'year';
         var price = useYear ? yearPriceOf(t) : t.price;
         var unit = useYear ? ' / 年' : ' / 月';
-        var disabled = isCur || !p || (year && !canYear);
-        var label = isCur ? '当前方案' : (year && !canYear ? '仅支持月付' : (p ? '立即开通' : '暂未开放'));
+        var disabled = isCur || !p;
+        var label = isCur ? '当前方案' : (p ? '立即开通' : '暂未开放');
+
         return '<div class="plan-card' + (isCur ? ' cur' : '') + '">' +
           '<div class="plan-head"><span class="plan-name">' + t.name + '</span>' +
             (isCur ? '<span class="plan-cur">当前</span>' : '') + '</div>' +
-          '<div class="plan-price">¥' + (useYear ? money2(price) : price) + '<small>' + unit + '</small></div>' +
-          '<div class="plan-day">折合每天 ¥' + perDayOf(t, useYear ? 'year' : 'month') + '</div>' +
+          '<div class="plan-price">¥' + money2(price) + '<small>' + unit + '</small></div>' +
+          '<div class="plan-day">折合每天 ¥' + perDayOf(t, cyc) + '</div>' +
           (useYear ? '<div class="plan-save">比月付省 ¥' + money2(yearSaveOf(t)) + '</div>' : '') +
+          (tierHasYear(t)
+            ? '<div class="card-bill" data-tk="' + t.key + '">' +
+                '<button type="button" data-cycle="month"' + (useYear ? '' : ' class="on"') + '>月付</button>' +
+                '<button type="button" data-cycle="year"' + (useYear ? ' class="on"' : '') + '>年付 <i>8 折</i></button>' +
+              '</div>'
+            : '') +
           '<div class="plan-line"></div>' +
           '<div class="plan-bens">' + list.map(function (s) {
             return '<div class="plan-ben">' + TICK_SVG + '<span>' + esc(s) + '</span></div>';
@@ -14771,12 +14773,24 @@ window.__supaReady = new Promise(function (resolve) {
 
       var rail = box.querySelector('.plan-rail');
       if (rail) rail.addEventListener('click', function (e) {
+        /* 卡片里的月付/年付开关：只改这一张卡，下面的表格不动 */
+        var c = e.target.closest('[data-cycle]');
+        if (c) {
+          var host = c.closest('.card-bill');
+          var tk = host && host.getAttribute('data-tk');
+          var card = c.closest('.plan-card');
+          var nm = card && card.querySelector('.plan-name');
+          var key = tk || (nm && tierKey(nm.textContent));
+          if (key && tierKey(key)) CARD_BILLING[tierKey(key)] = c.getAttribute('data-cycle');
+          renderMember();
+          return;
+        }
         var b = e.target.closest('[data-plan]');
         if (!b || b.disabled) return;
         var k = b.getAttribute('data-plan');
         var p = byKey[k];
         if (!p) return toast('这个档位还没开通，联系管理员', 'err');
-        openMemberOrder(p, TIER_MAP[k], (BILLING === 'year' && tierHasYear(TIER_MAP[k])) ? 'year' : 'month');
+        openMemberOrder(p, TIER_MAP[k], cycleOf(TIER_MAP[k]));
       });
     }
   }
