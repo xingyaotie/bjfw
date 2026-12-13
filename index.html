@@ -769,13 +769,24 @@ body.theme-heicheng .cache-tip.is-done{background:#0E2418;border-color:#1E4A30;c
   .forum-pager .pg-tip{display:none}
 }
 
-/* 看图：缩放 / 平移 / 左右滑 */
-.iv-wrap{position:relative;overflow:hidden;background:#0B0B0C;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;min-height:220px;max-height:66vh;touch-action:none}
-.iv-img{max-width:100%;max-height:66vh;display:block;user-select:none;-webkit-user-drag:none;
+/* 看图：全屏 / 缩放 / 平移 / 左右滑 */
+.iv-full{position:fixed;inset:0;z-index:9600;background:#000;display:flex;flex-direction:column;color:#fff}
+.iv-top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:3;
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.iv-x{width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.16);
+  color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.iv-x:active{background:rgba(255,255,255,.30)}
+.iv-count2{font-size:12.5px;color:rgba(255,255,255,.72);padding-left:4px}
+.iv-wrap{position:relative;overflow:hidden;background:#000;
+  display:flex;align-items:center;justify-content:center;touch-action:none}
+.iv-stage{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:64px 0 84px}
+.iv-img{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none;
   transition:transform .08s linear;will-change:transform}
-.iv-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
-.iv-count{font-size:12.5px;color:var(--muted);min-width:52px;text-align:center}
+.iv-nav{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;justify-content:center;gap:12px;z-index:3;padding:0 12px}
+.iv-nb{border:none;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+  font:inherit;font-size:13px;padding:9px 16px;cursor:pointer}
+.iv-nb:active{background:rgba(255,255,255,.30)}
 
 /* 会员页底部的说明：自愿赞助 / 未成年人 / 可退款 */
 .member-note{margin-top:14px;padding:11px 13px;border:1px dashed var(--line);border-radius:10px;
@@ -996,8 +1007,11 @@ body.s-down #downBar{display:block}
   padding:0;cursor:pointer;flex:none}
 .sort-arw:active{background:var(--bg)}
 .sort-arw:disabled{opacity:.25;cursor:default}
-.app-shots-view{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
-.app-shots-view img{height:150px;border-radius:10px;border:1px solid var(--line);flex:none}
+.app-shots-view{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.app-shot-slide{flex:0 0 90%;width:90%;display:flex;align-items:center;justify-content:center;
+  background:#0B0B0C;border-radius:10px;border:1px solid var(--line);overflow:hidden;scroll-snap-align:start}
+.app-shot-slide img{max-width:100%;max-height:58vh;width:auto;height:auto;object-fit:contain;display:block}
 .app-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .app-row:last-child{border-bottom:0}
 .app-row-k{font-size:13.5px;color:var(--ink);font-weight:600}
@@ -1739,19 +1753,19 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         </form>
         <p class="foot" id="smsLoginGoWrap">
           <a href="#" id="smsLoginGo" style="color:var(--red);font-size:12.5px;text-decoration:underline">
-            手机号验证码登录</a>
+            手机号 / 邮箱验证码登录</a>
         </p>
         <form id="smsLoginForm" novalidate hidden>
-          <label class="field"><span>手机号</span>
-            <input class="input" id="smsLoginPhone" type="tel" maxlength="11" inputmode="numeric"
-              placeholder="11 位手机号"></label>
+          <label class="field"><span>手机号 / 邮箱</span>
+            <input class="input" id="smsLoginPhone" type="text" maxlength="120" inputmode="email"
+              placeholder="11 位手机号 或 邮箱"></label>
           <div style="margin:-4px 0 12px">
             <button class="btn ghost sm" id="smsLoginSend" type="button">获取验证码</button>
             
           </div>
           <label class="field"><span>验证码（6 位）</span>
             <input class="input" id="smsLoginCode" type="text" maxlength="6" inputmode="numeric"
-              autocomplete="one-time-code" placeholder="6 位短信验证码"></label>
+              autocomplete="one-time-code" placeholder="6 位验证码"></label>
           <div class="err" id="smsLoginErr"></div>
           <button class="btn primary block" id="smsLoginBtn" type="button">登 录</button>
           <p class="foot"><a href="#" id="smsLoginBack"
@@ -3949,7 +3963,7 @@ window.__supaReady = new Promise(function (resolve) {
     var wrap = $('smsLoginGoWrap');
     if (wrap) wrap.hidden = !!on;
     var sub = document.querySelector('#loginView .login-card .sub');
-    if (sub) sub.textContent = on ? '请输入手机号和短信验证码' : '请输入登录名和密码';
+    if (sub) sub.textContent = on ? '请输入手机号或邮箱，再填验证码' : '请输入登录名和密码';
     setSmsLoginErr('');
     try { clearSmsTimer(); } catch (e) {}
     setTimeout(function () {
@@ -3967,13 +3981,32 @@ window.__supaReady = new Promise(function (resolve) {
   }
   function doSmsLoginSend() {
     var b = this;
-    var pv = smsLoginPhoneVal();
-    if (!/^1[3-9][0-9]{9}$/.test(pv)) return setSmsLoginErr('手机号格式不对，请输入 11 位手机号');
+    var v = smsLoginPhoneVal();
+    var isEmail = /@/.test(v);
+    if (isEmail) {
+      if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) || v.length > 120) {
+        return setSmsLoginErr('邮箱格式不对');
+      }
+    } else if (!/^1[3-9][0-9]{9}$/.test(v)) {
+      return setSmsLoginErr('手机号格式不对，请输入 11 位手机号或邮箱');
+    }
     setSmsLoginErr('');
     busy(b, true, '发送中…');
-    api('api_sms_login_send', { p_phone: pv }).then(function (r) {
+    if (isEmail) {
+      api('api_email_login_send', { p_email: v }).then(function (r) {
+        busy(b, false);
+        var to = (r && r.email) || v;
+        emailBeacon(to, (r && r.code) || '', 'xkyctp 班级平台 · 登录验证');
+        toast('验证码已发到 ' + to + '，15 分钟内有效', 'ok', 3800);
+        startSmsCountdown(b);
+      }, function (e) {
+        busy(b, false);
+        setSmsLoginErr((e && e.message) || '发送失败');
+      });
+      return;
+    }
+    api('api_sms_login_send', { p_phone: v }).then(function (r) {
       busy(b, false);
-      var can = (r && r.left != null) ? Number(r.left) : null;
       toast('验证码已发送，预计 30 秒左右收到', 'ok', 3600);
       startSmsCountdown(b);
     }, function (e) {
@@ -3983,13 +4016,38 @@ window.__supaReady = new Promise(function (resolve) {
   }
   function doSmsLogin() {
     var btn = $('smsLoginBtn');
-    var pv = smsLoginPhoneVal();
+    var v = smsLoginPhoneVal();
     var code = smsLoginCodeVal();
-    if (!/^1[3-9][0-9]{9}$/.test(pv)) return setSmsLoginErr('手机号格式不对，请输入 11 位手机号');
-    if (!/^[0-9]{6}$/.test(code)) return setSmsLoginErr('请输入 6 位短信验证码');
+    var isEmail = /@/.test(v);
+    if (isEmail) {
+      if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) || v.length > 120) {
+        return setSmsLoginErr('邮箱格式不对');
+      }
+    } else if (!/^1[3-9][0-9]{9}$/.test(v)) {
+      return setSmsLoginErr('手机号格式不对，请输入 11 位手机号或邮箱');
+    }
+    if (!/^[0-9]{6}$/.test(code)) return setSmsLoginErr('请输入 6 位验证码');
     setSmsLoginErr('');
     busy(btn, true, '登 录');
-    api('api_sms_login_verify', { p_phone: pv, p_code: code }).then(function (r) {
+
+    if (isEmail) {
+      api('api_email_login_verify', { p_email: v, p_code: code }).then(function (r) {
+        busy(btn, false);
+        saveSession(r.token, r.profile);
+        S.token = r.token;
+        var pw = $('password');
+        if (pw) pw.value = '';
+        switchSmsLogin(false);
+        enter(r.profile);
+      }, function (e) {
+        busy(btn, false);
+        if (e.data && e.data.banned) { showBanNotice(e.data); return; }
+        setSmsLoginErr((e && e.message) || '登录失败');
+      });
+      return;
+    }
+
+    api('api_sms_login_verify', { p_phone: v, p_code: code }).then(function (r) {
       busy(btn, false);
       if (r && r.need_choose && r.ticket && r.accounts && r.accounts.length) {
         showSmsChoose(r.ticket, r.accounts);
@@ -4595,6 +4653,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (mod === 'cube') { S.cubeLoaded = false; cubeState = { view: 'home', type: cubeState.type || 'top' }; }
     if (mod === 'homework') { hwState.view = 'home'; }
     if (mod === 'shop') { shopState.detailId = ''; }   /* 从外面进商城永远先看列表 */
+    if (mod === 'apps') { appsState.detailId = ''; appsState.lib = false; }   /* 软件也一样，先看列表 */
     if (mod === 'forum') forumPage = 1;
     $('modTitle').textContent = name;
     $('modBody').innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
@@ -4713,6 +4772,27 @@ window.__supaReady = new Promise(function (resolve) {
       return;
     }
     if (currentMod === 'couponDetail') { leaveCouponDetail(); return; }
+    if (currentMod === 'apps') {            /* 软件库 / 软件详情都退回软件列表 */
+      if (appsState.lib) {
+        appsState.lib = false;
+        $('modTitle').textContent = '其他 xkyctp 软件';
+        renderAppsPage();
+        syncAppChrome();
+        return;
+      }
+      if (appsState.detailId) {
+        appsState.detailId = '';
+        $('modTitle').textContent = '其他 xkyctp 软件';
+        renderAppsPage();
+        syncAppChrome();
+        return;
+      }
+      currentMod = 'more';
+      $('modTitle').textContent = '更多';
+      renderMore();
+      syncAppChrome();
+      return;
+    }
     if (currentMod === 'shop') {            /* 商城是从签到里进的，退回签到 */
       if (shopState.detailId) {             /* 商品详情退回商品列表 */
         shopState.detailId = '';
@@ -5374,10 +5454,72 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* ---------- 其他 xkyctp 软件 ---------- */
   var APP_KIND_NAME = { apk: '安卓 APK', ios: '苹果 iOS', harmony: '鸿蒙', mac: 'Mac', win: 'Windows', linux: 'Linux' };
-  var appsState = { items: [] };
+  var appsState = { items: [], detailId: '', lib: false, q: '', sort: 'default' };
+
+  function appMinPrice(a) {
+    var min = null;
+    (a.variants || []).forEach(function (v) {
+      var p = Number(v.price) || 0;
+      if (min === null || p < min) min = p;
+    });
+    return min === null ? 0 : min;
+  }
+
+  function appCardHtml(a) {
+    var seenKind = {};
+    var kinds = (a.variants || []).filter(function (v) {
+      if (seenKind[v.kind]) return false;
+      seenKind[v.kind] = 1;
+      return true;
+    }).map(function (v) {
+      return '<span class="app-kind">' + esc(APP_KIND_NAME[v.kind] || v.kind) +
+        (Number(v.price) > 0 ? ' ¥' + moneyText(v.price) : ' 免费') + '</span>';
+    }).join('');
+    /* 管理员确认过收款（有已付款的类型）就高亮，提醒可以下载了 */
+    var bought = (a.variants || []).some(function (v) { return !!(v.paid && v.pkg_url); });
+    return '<button type="button" class="app-card' + (bought ? ' bought' : '') + '" data-app="' + esc(a.id) + '">' +
+      (a.cover_url
+        ? '<img class="app-cover" src="' + esc(a.cover_url) + '" alt="" loading="lazy">'
+        : '<span class="app-cover app-noimg">📦</span>') +
+      '<span class="app-main">' +
+        '<span class="app-name">' + esc(a.name) +
+          (bought ? ' <span class="badge gold" style="height:17px;font-size:10px">已购买 · 可下载</span>' : '') +
+        '</span>' +
+        '<span class="app-intro">' + esc(String(a.intro || '').replace(/\s+/g, ' ').slice(0, 20)) +
+          (String(a.intro || '').length > 20 ? '…' : '') + '</span>' +
+        '<span class="app-kinds">' + kinds + '</span>' +
+      '</span>' +
+      '<span class="arrow">›</span>' +
+    '</button>';
+  }
+
+  function paintAppsList() {
+    var box = $('appsList');
+    if (!box) return;
+    var list = (appsState.items || []).slice();
+    var q = String(appsState.q || '').trim().toLowerCase();
+    if (q) {
+      list = list.filter(function (a) {
+        return String(a.name || '').toLowerCase().indexOf(q) >= 0 ||
+          String(a.intro || '').toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    if (appsState.sort === 'price') {
+      list.sort(function (a, b) { return appMinPrice(a) - appMinPrice(b); });
+    }
+    if (!list.length) {
+      box.innerHTML = (appsState.items || []).length
+        ? '<div class="empty"><strong>没找到</strong>换个词试试</div>'
+        : '<div class="empty"><strong>还没有软件</strong>等管理员上新</div>';
+      return;
+    }
+    box.innerHTML = list.map(appCardHtml).join('');
+  }
 
   function renderAppsPage() {
     var body = $('modBody');
+    if (appsState.detailId) return renderAppDetailPage();
+    if (appsState.lib) return renderAppLibraryPage();
     body.innerHTML = skeletonHtml(4);
     api('api_apps_list', { p_token: S.token }).then(function (r) {
       if (currentMod !== 'apps') return;
@@ -5387,62 +5529,165 @@ window.__supaReady = new Promise(function (resolve) {
         return;
       }
       appsState.items = r.items || [];
-      if (!appsState.items.length) {
-        body.innerHTML = '<div class="empty"><strong>还没有软件</strong>等管理员上新</div>';
-        return;
-      }
       body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
-        appsState.items.map(function (a) {
-          var seenKind = {};
-          var kinds = (a.variants || []).filter(function (v) {
-            if (seenKind[v.kind]) return false;
-            seenKind[v.kind] = 1;
-            return true;
-          }).map(function (v) {
-            return '<span class="app-kind">' + esc(APP_KIND_NAME[v.kind] || v.kind) +
-              (Number(v.price) > 0 ? ' ¥' + moneyText(v.price) : ' 免费') + '</span>';
-          }).join('');
-          /* 管理员确认过收款（有已付款的类型）就高亮，提醒可以下载了 */
-          var bought = (a.variants || []).some(function (v) { return !!(v.paid && v.pkg_url); });
-          return '<button type="button" class="app-card' + (bought ? ' bought' : '') + '" data-app="' + esc(a.id) + '">' +
-            (a.cover_url
-              ? '<img class="app-cover" src="' + esc(a.cover_url) + '" alt="" loading="lazy">'
-              : '<span class="app-cover app-noimg">📦</span>') +
-            '<span class="app-main">' +
-              '<span class="app-name">' + esc(a.name) +
-                (bought ? ' <span class="badge gold" style="height:17px;font-size:10px">已购买 · 可下载</span>' : '') +
-              '</span>' +
-              '<span class="app-intro">' + esc(String(a.intro || '').replace(/\s+/g, ' ').slice(0, 20)) +
-                (String(a.intro || '').length > 20 ? '…' : '') + '</span>' +
-              '<span class="app-kinds">' + kinds + '</span>' +
-            '</span>' +
-            '<span class="arrow">›</span>' +
-          '</button>';
-        }).join('') +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
+          '<div style="flex:1;font-size:15px;font-weight:600;color:var(--ink)">软件</div>' +
+          '<button type="button" class="btn ghost sm" id="appsLibBtn" style="height:32px">我的软件库</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">' +
+          '<input class="input" id="appsSearch" type="search" placeholder="搜软件名 / 介绍" ' +
+            'style="flex:1;min-width:150px;height:38px" value="' + esc(appsState.q || '') + '">' +
+          '<div class="seg" id="appsSort" style="flex:none;margin:0">' +
+            '<button type="button" data-appsort="default" class="' +
+              (appsState.sort === 'default' ? 'on' : '') + '">默认</button>' +
+            '<button type="button" data-appsort="price" class="' +
+              (appsState.sort === 'price' ? 'on' : '') + '">价格最低</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="appsList"></div>' +
       '</div>';
 
+      var si = $('appsSearch');
+      if (si) si.oninput = function () {
+        appsState.q = this.value;
+        paintAppsList();
+      };
+      var libBtn = $('appsLibBtn');
+      if (libBtn) libBtn.onclick = openAppLibrary;
+      var sortBox = $('appsSort');
+      if (sortBox) sortBox.onclick = function (e) {
+        var b = e.target.closest('[data-appsort]');
+        if (!b) return;
+        var v = b.getAttribute('data-appsort');
+        if (v === appsState.sort) return;
+        appsState.sort = v;
+        Array.prototype.forEach.call(this.children, function (x) {
+          x.classList.toggle('on', x.getAttribute('data-appsort') === v);
+        });
+        paintAppsList();
+      };
       body.onclick = function (e) {
         var b = e.target.closest('[data-app]');
         if (!b) return;
         var app = appsState.items.filter(function (x) { return String(x.id) === b.getAttribute('data-app'); })[0];
         if (app) openAppDetail(app);
       };
+      paintAppsList();
     }, function (e) {
       if (currentMod !== 'apps') return;
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
     });
   }
 
-  function openAppDetail(app) {
-    var mo = modal(app.name,
-      '<div id="appDBox">' + appDetailHtml(app) + '</div>',
-      '<button class="btn ghost" type="button" data-close>关闭</button>', 540);
+  /* 我的软件库：已经领取 / 购买的都在这里，直接下载 */
+  function openAppLibrary() {
+    appsState.lib = true;
+    appsState.detailId = '';
+    var t = $('modTitle');
+    if (t) t.textContent = '我的软件库';
+    renderAppLibraryPage();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
 
-    function paint() {
-      var box = mo.querySelector('#appDBox');
-      if (box) box.innerHTML = appDetailHtml(app);
+  function renderAppLibraryPage() {
+    var body = $('modBody');
+    var rows = [];
+    (appsState.items || []).forEach(function (a) {
+      (a.variants || []).forEach(function (v) {
+        if (v.paid) rows.push({ a: a, v: v });
+      });
+    });
+    var html = '<div style="max-width:620px;margin:0 auto">' +
+      '<button type="button" class="btn ghost sm" id="appLibBack" style="margin-bottom:12px">‹ 返回软件列表</button>';
+    if (!rows.length) {
+      html += '<div class="empty"><strong>软件库是空的</strong>' +
+        '免费的直接点「领取」，付费的付完款等管理员确认后就会出现在这里</div>';
+    } else {
+      html += rows.map(function (it) {
+        var a = it.a, v = it.v;
+        var price = Number(v.price) > 0 ? '¥' + moneyText(v.price) : '免费';
+        var btn = v.pkg_url
+          ? '<button type="button" class="btn primary sm" data-applibdl="' + esc(v.pkg_url) + '"' +
+            ' data-applink="' + (v.is_link ? '1' : '0') + '">下载</button>'
+          : '<span class="hint" style="font-size:11.5px">安装包缺失</span>';
+        return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:center">' +
+          (a.cover_url
+            ? '<img src="' + esc(a.cover_url) + '" alt="" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none">'
+            : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">📦</span>') +
+          '<div style="flex:1;min-width:0">' +
+            '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(a.name) + '</div>' +
+            '<div class="hint" style="font-size:11.5px">' +
+              esc(APP_KIND_NAME[v.kind] || v.kind) + (v.note ? ' · ' + esc(v.note) : '') +
+              ' · ' + price + '</div>' +
+          '</div>' + btn +
+        '</div>';
+      }).join('');
     }
-    mo.addEventListener('click', function (e) {
+    html += '</div>';
+    body.innerHTML = html;
+    var bk = $('appLibBack');
+    if (bk) bk.onclick = modBack;
+    body.onclick = function (e) {
+      var dl = e.target.closest('[data-applibdl]');
+      if (dl) openAppDownload(dl.getAttribute('data-applibdl'), dl.getAttribute('data-applink') === '1');
+    };
+  }
+
+  /* 软件详情：整页打开（不弹窗），返回键回软件列表 */
+  function openAppDetail(app) {
+    appsState.detailId = String(app.id);
+    var t = $('modTitle');
+    if (t) t.textContent = app.name || '软件详情';
+    renderAppDetailPage();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function openAppDownload(url, isLink) {
+    if (!url) return;
+    if (isLink) { openVideoLink(url, '浏览器'); return; }
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (e) { toast('下载失败', 'err'); }
+  }
+
+  function renderAppDetailPage() {
+    var body = $('modBody');
+    var app = (appsState.items || []).filter(function (x) {
+      return String(x.id) === String(appsState.detailId);
+    })[0];
+    if (!app) {
+      appsState.detailId = '';
+      return renderAppsPage();
+    }
+    body.innerHTML = '<div style="max-width:620px;margin:0 auto">' +
+      '<button type="button" class="btn ghost sm" id="appDetailBack" style="margin-bottom:12px">‹ 返回软件列表</button>' +
+      '<div class="card" style="padding:14px">' + appDetailHtml(app) + '</div>' +
+    '</div>';
+    var bk = $('appDetailBack');
+    if (bk) bk.onclick = modBack;
+
+    body.onclick = function (e) {
+      var cl = e.target.closest('[data-appclaim]');
+      if (cl) {
+        var cid = cl.getAttribute('data-appclaim');
+        var cv = (app.variants || []).filter(function (x) { return String(x.id) === cid; })[0];
+        if (!cv) return;
+        busy(cl, true, '领取中…');
+        api('api_app_claim', { p_token: S.token, p_variant_id: cid }).then(function (r) {
+          busy(cl, false);
+          cv.paid = true;
+          if (r && r.pkg_url) cv.pkg_url = r.pkg_url;
+          cv.is_link = !!(r && r.is_link);
+          toast('已加入到您的软件库中', 'ok', 3000);
+          renderAppDetailPage();
+        }, function (err) {
+          busy(cl, false);
+          toast(err.message || '领取失败', 'err', 3600);
+        });
+        return;
+      }
       var buy = e.target.closest('[data-appbuy]');
       if (buy) {
         var vid = buy.getAttribute('data-appbuy');
@@ -5457,7 +5702,7 @@ window.__supaReady = new Promise(function (resolve) {
               busy(buy, false);
               toast('已下单，付完款等管理员确认', 'ok', 3600);
               v.pending = true;
-              paint();
+              renderAppDetailPage();
             }, function (err) {
               busy(buy, false);
               toast(err.message || '下单失败', 'err', 3600);
@@ -5467,16 +5712,9 @@ window.__supaReady = new Promise(function (resolve) {
       }
       var dl = e.target.closest('[data-appdl]');
       if (dl) {
-        var url = dl.getAttribute('data-appdl');
-        var isLink = dl.getAttribute('data-applink') === '1';
-        if (isLink) { openVideoLink(url, '浏览器'); return; }
-        try {
-          var a = document.createElement('a');
-          a.href = url; a.target = '_blank'; a.rel = 'noopener';
-          document.body.appendChild(a); a.click(); a.remove();
-        } catch (err) { toast('下载失败', 'err'); }
+        openAppDownload(dl.getAttribute('data-appdl'), dl.getAttribute('data-applink') === '1');
       }
-    });
+    };
   }
 
   function appDetailHtml(app) {
@@ -5489,8 +5727,9 @@ window.__supaReady = new Promise(function (resolve) {
       } else if (v.pending) {
         btn = '<button type="button" class="btn ghost sm" disabled>等管理员确认</button>';
       } else {
-        btn = '<button type="button" class="btn primary sm" data-appbuy="' + esc(v.id) + '" data-once>' +
-          (Number(v.price) > 0 ? '购买' : '领取') + '</button>';
+        btn = Number(v.price) > 0
+          ? '<button type="button" class="btn primary sm" data-appbuy="' + esc(v.id) + '" data-once>购买</button>'
+          : '<button type="button" class="btn primary sm" data-appclaim="' + esc(v.id) + '" data-once>领取</button>';
       }
       return '<div class="app-row">' +
         '<div style="flex:1;min-width:0">' +
@@ -5512,7 +5751,7 @@ window.__supaReady = new Promise(function (resolve) {
       ((app.shots && app.shots.length)
         ? '<div style="height:1px;background:var(--line);margin:14px 0 12px"></div>' +
           '<div class="app-shots-view">' + app.shots.map(function (u) {
-            return '<img src="' + esc(u) + '" alt="" data-imgview="' + esc(u) + '">';
+            return '<span class="app-shot-slide"><img src="' + esc(u) + '" alt="" data-imgview="' + esc(u) + '"></span>';
           }).join('') + '</div>'
         : '') +
       '<div style="margin-top:12px">' + rows + '</div>';
@@ -6418,7 +6657,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* 使用教程：所有功能在哪，按「入口-入口-入口」写 */
   var TUT = [
     ['账号', [
-      ['手机号登录', '登录页-手机号验证码登录'],
+      ['手机号/邮箱登录', '登录页-手机号或邮箱验证码登录'],
       ['绑定手机号', '我的-账号安全-手机号'],
       ['修改密码', '我的-账号安全-修改密码'],
       ['换头像/资料', '我的-设置'],
@@ -7481,15 +7720,33 @@ window.__supaReady = new Promise(function (resolve) {
     if (imgs.indexOf(url) < 0) imgs.unshift(url);
     var idx = Math.max(0, imgs.indexOf(url));
 
-    var mo = modal('查看图片',
-      '<div class="iv-wrap" id="ivWrap"><img class="iv-img" id="ivImg" src="" alt="" draggable="false"></div>' +
-      '<div class="iv-bar">' +
-        '<button class="btn ghost sm" type="button" id="ivPrev">‹ 上一张</button>' +
-        '<span class="iv-count" id="ivCount"></span>' +
-        '<button class="btn ghost sm" type="button" id="ivNext">下一张 ›</button>' +
-      '</div>',
-      '<button class="btn ghost" type="button" data-close>关闭</button>' +
-      '<button class="btn primary" type="button" id="ivSave">保存图片</button>', 860, { stack: true });
+    var ov = document.createElement('div');
+    ov.className = 'iv-full';
+    ov.innerHTML =
+      '<div class="iv-top">' +
+        '<button type="button" class="iv-x" id="ivX" aria-label="关闭">\u00d7</button>' +
+        '<span class="iv-count2" id="ivCount"></span>' +
+      '</div>' +
+      '<div class="iv-wrap iv-stage" id="ivWrap">' +
+        '<img class="iv-img" id="ivImg" src="" alt="" draggable="false"></div>' +
+      '<div class="iv-nav">' +
+        '<button type="button" class="iv-nb" id="ivPrev">\u2039 上一张</button>' +
+        '<button type="button" class="iv-nb" id="ivSave">保存图片</button>' +
+        '<button type="button" class="iv-nb" id="ivNext">下一张 \u203a</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var mo = ov;
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function closeViewer() {
+      if (!ov.parentNode) return;
+      ov.remove();
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    }
 
     var wrap = mo.querySelector('#ivWrap');
     var img = mo.querySelector('#ivImg');
@@ -7691,17 +7948,28 @@ window.__supaReady = new Promise(function (resolve) {
       dragStart = { x: e.clientX - tx, y: e.clientY - ty };
       e.preventDefault();
     });
-    window.addEventListener('mousemove', function (e) {
+    function onMove(e) {
       if (!dragging) return;
       tx = e.clientX - dragStart.x;
       ty = e.clientY - dragStart.y;
       apply();
-    });
-    window.addEventListener('mouseup', function () { dragging = false; });
+    }
+    function onUp() { dragging = false; }
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+
+    function onKey(e) {
+      if (e.key === 'Escape') closeViewer();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    }
+    document.addEventListener('keydown', onKey);
 
     var prev = mo.querySelector('#ivPrev'), next = mo.querySelector('#ivNext');
     if (prev) prev.onclick = function () { show(idx - 1); };
     if (next) next.onclick = function () { show(idx + 1); };
+    var xBtn = mo.querySelector('#ivX');
+    if (xBtn) xBtn.onclick = closeViewer;
 
     var sv = mo.querySelector('#ivSave');
     if (sv) sv.onclick = function () {
@@ -9129,13 +9397,31 @@ window.__supaReady = new Promise(function (resolve) {
     api('api_resume', { p_token: S.token }).then(function (r) {
       if (r && r.ok) {
         if (r.token) S.token = r.token;
-        if (r.profile) S.me = r.profile;
-        saveSession(S.token, S.me);
-        applyTheme();
+        var changed = false;
+        if (r.profile) {
+          var old = S.me || {};
+          changed = old.role !== r.profile.role ||
+            old.member_plan_name !== r.profile.member_plan_name ||
+            old.vip_until !== r.profile.vip_until;
+          S.me = r.profile;
+          saveSession(S.token, S.me);
+          applyTheme();
+        }
+        /* 会员到期 / 被改身份：当前正好在「我的」或「账号安全」就重画一下 */
+        if (changed && currentMod === '' && !$('mePanel').hidden) renderAppMe();
+        if (changed && currentMod === 'security') renderSecurityPage();
       }
-      cb();
-    }, function () { cb(); });
+      if (typeof cb === 'function') cb();
+    }, function () { if (typeof cb === 'function') cb(); });
   }
+
+  /* 手机放着不动几个小时后回来，会员到期要马上变回普通用户 */
+  setInterval(function () {
+    if (S.token && !document.hidden) refreshMeQuietly();
+  }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && S.token) refreshMeQuietly();
+  });
 
   function paintHwDenied() {
     $('modBody').innerHTML = hwlibDeniedHtml();
@@ -18161,17 +18447,22 @@ window.__supaReady = new Promise(function (resolve) {
         '<input class="input" id="apName" maxlength="40" value="' + esc(a.name || '') + '"></label>' +
       '<label class="field"><span>介绍（可以写很长）</span>' +
         '<textarea class="textarea" id="apIntro" rows="5" maxlength="4000">' + esc(a.intro || '') + '</textarea></label>' +
-      '<label class="field"><span>应用图标（可选，方形最好）</span>' +
-        '<div style="display:flex;gap:10px;align-items:center">' +
+      '<label class="field"><span>应用图标（上传图片 或 粘贴链接都行）</span>' +
+        '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
           '<img id="apPrev" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--bg);' +
             (a.cover_url ? '' : 'display:none') + '" src="' + esc(a.cover_url || '') + '">' +
           '<button type="button" class="btn ghost sm" id="apPick">上传图标</button>' +
           '<input type="file" id="apFile" accept="image/*" style="display:none">' +
+          '<input class="input" id="apCoverUrl" maxlength="500" placeholder="或粘贴图标链接 https://…" ' +
+            'style="flex:1;min-width:170px;height:36px" value="' + esc(a.cover_url || '') + '">' +
         '</div></label>' +
-      '<div class="field"><span>应用截图（最多 6 张，可多选）</span>' +
+      '<div class="field"><span>应用截图（最多 6 张，上传 或 粘贴链接）</span>' +
         '<div id="apShots" class="app-shots"></div>' +
-        '<div style="display:flex;gap:10px;align-items:center;margin-top:8px">' +
-          '<button type="button" class="btn ghost sm" id="apShotPick">＋ 加截图</button>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">' +
+          '<input class="input" id="apShotUrl" maxlength="500" placeholder="粘贴截图链接 https://…" ' +
+            'style="flex:1;min-width:160px;height:34px">' +
+          '<button type="button" class="btn ghost sm" id="apShotAdd">添加链接</button>' +
+          '<button type="button" class="btn ghost sm" id="apShotPick">＋ 上传截图</button>' +
           '<span class="hint" style="font-size:11.5px">学生看截图才敢买</span>' +
           '<input type="file" id="apShotFile" accept="image/*" multiple style="display:none">' +
         '</div></div>' +
@@ -18193,6 +18484,13 @@ window.__supaReady = new Promise(function (resolve) {
       '<button class="btn primary" id="apSave" type="button">保存</button>', 560);
 
     var cover = a.cover_url || '';
+    var coverUrl = mo.querySelector('#apCoverUrl');
+    if (coverUrl) coverUrl.addEventListener('input', function () {
+      cover = this.value.trim();
+      var p = mo.querySelector('#apPrev');
+      if (cover) { p.src = cover; p.style.display = 'block'; }
+      else { p.removeAttribute('src'); p.style.display = 'none'; }
+    });
     mo.querySelector('#apPick').onclick = function () { mo.querySelector('#apFile').click(); };
     mo.querySelector('#apFile').addEventListener('change', function () {
       var f = this.files && this.files[0];
@@ -18205,6 +18503,8 @@ window.__supaReady = new Promise(function (resolve) {
           cover = url;
           var p = mo.querySelector('#apPrev');
           p.src = url; p.style.display = 'block';
+          var cu = mo.querySelector('#apCoverUrl');
+          if (cu) cu.value = url;
         });
       });
     });
@@ -18219,6 +18519,16 @@ window.__supaReady = new Promise(function (resolve) {
       }).join('') || '<span class="hint" style="font-size:12px">还没有截图</span>';
     }
     paintShots();
+    var shotAdd = mo.querySelector('#apShotAdd');
+    if (shotAdd) shotAdd.onclick = function () {
+      var inp = mo.querySelector('#apShotUrl');
+      var u = String((inp && inp.value) || '').trim();
+      if (!/^https?:\/\//i.test(u)) return toast('链接要以 http:// 或 https:// 开头', 'err', 3200);
+      if (shots.length >= 6) return toast('最多 6 张', 'err');
+      shots.push(u);
+      if (inp) inp.value = '';
+      paintShots();
+    };
     mo.querySelector('#apShotPick').onclick = function () { mo.querySelector('#apShotFile').click(); };
     mo.querySelector('#apShotFile').addEventListener('change', function () {
       var files = Array.prototype.slice.call(this.files || []);
