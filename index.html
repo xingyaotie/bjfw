@@ -1731,9 +1731,9 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
 .sub-brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;color:var(--ink)}
 .sub-logo{width:26px;height:26px;border-radius:8px;box-shadow:0 4px 12px rgba(17,24,39,.16)}
 .sub-lead{font-size:12.5px;color:var(--muted);margin:6px 0 14px;line-height:1.6}
-.plan-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.plan-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .plan-rail::-webkit-scrollbar{display:none}
-.plan-card{flex:0 0 76%;max-width:292px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 15px 14px;box-shadow:0 10px 26px rgba(17,24,39,.07);display:flex;flex-direction:column}
+.plan-card{flex:0 0 76%;max-width:292px;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 15px 14px;box-shadow:0 10px 26px rgba(17,24,39,.07);display:flex;flex-direction:column}
 .plan-card.cur{border-color:rgba(200,16,46,.55);box-shadow:0 14px 34px rgba(200,16,46,.16)}
 .plan-head{display:flex;align-items:center;gap:8px}
 .plan-name{font-size:17px;font-weight:800;color:var(--ink)}
@@ -1793,11 +1793,23 @@ body.theme-wujin .cmp-table td[data-on="1"]{background:rgba(232,196,106,.10)}
 .tier-card{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px 14px;margin:4px 0 16px;color:#F6E7C6;animation:tierFloat 5.2s ease-in-out infinite;will-change:transform}
 .tier-card.black{background:linear-gradient(135deg,#1A1917 0%,#3A2F12 46%,#0E0D0B 100%);box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)}
 .tier-card.gold{background:linear-gradient(135deg,#4A3712 0%,#8C6C1F 42%,#3A280B 100%);box-shadow:0 18px 42px rgba(122,88,20,.42),inset 0 1px 0 rgba(255,255,255,.22)}
+.tier-card.silver{background:linear-gradient(135deg,#FAFBFC 0%,#DCE1E8 38%,#B4BCC9 68%,#EFF2F6 100%);color:#20242B;
+  box-shadow:0 18px 42px rgba(118,126,140,.34),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.5)}
+.tier-card.silver .tc-chip-label{border-color:rgba(32,36,43,.30);opacity:.8}
+.tier-card.silver .tc-login{opacity:.55}
 .tier-card::after{content:'';position:absolute;top:-70%;left:-45%;width:38%;height:240%;transform:rotate(16deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));animation:tierSweep 4.6s ease-in-out infinite;pointer-events:none}
 .tc-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.6px}
 .tc-brand{font-weight:800}
-.tc-chip{font-size:10px;letter-spacing:1.6px;padding:3px 8px;border-radius:999px;border:1px solid rgba(246,231,198,.45);opacity:.9}
-.tc-mark{margin-top:14px;font-size:22px;font-weight:900;letter-spacing:4px;opacity:.92;font-family:ui-serif,Georgia,"Times New Roman",serif}
+.tc-chip-label{font-size:10px;letter-spacing:1.6px;padding:3px 8px;border-radius:999px;border:1px solid rgba(246,231,198,.45);opacity:.9}
+.tc-mid{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+/* 假芯片：金色、有分区线和接触点 */
+.tc-chip{width:42px;height:32px;border-radius:7px;position:relative;flex:none;
+  background:linear-gradient(135deg,#F7E39B 0%,#DDB545 38%,#B58C1C 68%,#F1DA86 100%);
+  box-shadow:inset 0 0 0 1px rgba(78,54,9,.40),0 2px 7px rgba(0,0,0,.38)}
+.tc-chip::before{content:'';position:absolute;left:5px;right:5px;top:9px;bottom:9px;
+  border-top:1px solid rgba(86,60,10,.45);border-bottom:1px solid rgba(86,60,10,.45)}
+.tc-chip::after{content:'';position:absolute;left:50%;top:5px;bottom:5px;width:1px;background:rgba(86,60,10,.45)}
+.tc-mark{font-size:22px;font-weight:900;letter-spacing:4px;opacity:.92;font-family:ui-serif,Georgia,"Times New Roman",serif}
 .tc-bot{margin-top:16px;display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:11.5px;opacity:.9}
 .tc-name{font-weight:700}
 .tc-login{opacity:.7;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -3478,7 +3490,7 @@ window.__supaReady = new Promise(function (resolve) {
    * ============================================================ */
   var TIERS = [
     /* 数组顺序就是订阅页的排列顺序：Pro → ProMax → Work → HP */
-    { key: 'pro',    name: 'Pro',    price: 9.9,  rank: 1, card: '' },
+    { key: 'pro',    name: 'Pro',    price: 9.9,  rank: 1, card: 'silver' },
     { key: 'promax', name: 'ProMax', price: 14.9, rank: 3, card: 'black' },
     { key: 'work',   name: 'Work',   price: 12.9, rank: 2, card: '' },
     { key: 'hp',     name: 'HP',     price: 24.9, rank: 4, card: 'gold' }
@@ -14688,9 +14700,11 @@ window.__supaReady = new Promise(function (resolve) {
       '</div></div>';
   }
 
-  /* 年卡只在 ProMax / HP 上，而且是每张卡自己的开关，互不影响 */
-  var CARD_BILLING = { promax: 'month', hp: 'month' };
-  var memberPlanCache = null;     /* 方案列表缓存，切月付/年付不用重新请求 */
+  /* 年卡：Pro / ProMax / HP 支持，每张卡自己的开关，互不影响 */
+  var CARD_BILLING = { pro: 'month', promax: 'month', hp: 'month' };
+  var memberPlanCache = null;     /* 方案列表缓存 */
+  var lastPlanMap = {};           /* 上次画卡片用的方案映射 */
+  var lastCurTier = null;
 
   function yearPriceOf(t) { return Math.round(t.price * 12 * 0.8 * 100) / 100; }
   function yearSaveOf(t) { return Math.round((t.price * 12 - yearPriceOf(t)) * 100) / 100; }
@@ -14699,8 +14713,40 @@ window.__supaReady = new Promise(function (resolve) {
     var total = (cycle === 'year') ? yearPriceOf(t) : t.price * 12;
     return money2(total / 365);
   }
-  function tierHasYear(t) { return t && (t.key === 'promax' || t.key === 'hp'); }
+  function tierHasYear(t) { return !!t && (t.key === 'pro' || t.key === 'promax' || t.key === 'hp'); }
   function cycleOf(t) { return tierHasYear(t) ? (CARD_BILLING[t.key] || 'month') : 'month'; }
+
+  /* 一张方案卡（单独拎出来，切月付/年付时只替换这一张，不重画整页） */
+  function planCardHtml(t, p, cur) {
+    var isCur = !!(cur && cur.key === t.key);
+    var list = TIER_BENEFITS[t.key] || [];
+    var cyc = cycleOf(t);
+    var useYear = cyc === 'year';
+    var price = useYear ? yearPriceOf(t) : t.price;
+    var unit = useYear ? ' / 年' : ' / 月';
+    var disabled = isCur || !p;
+    var label = isCur ? '当前方案' : (p ? '立即开通' : '暂未开放');
+
+    return '<div class="plan-card' + (isCur ? ' cur' : '') + '" data-tier="' + t.key + '">' +
+      '<div class="plan-head"><span class="plan-name">' + t.name + '</span>' +
+        (isCur ? '<span class="plan-cur">当前</span>' : '') + '</div>' +
+      '<div class="plan-price">¥' + (useYear ? money2(price) : price) + '<small>' + unit + '</small></div>' +
+      '<div class="plan-day">折合每天 ¥' + perDayOf(t, cyc) + '</div>' +
+      (useYear ? '<div class="plan-save">比月付省 ¥' + money2(yearSaveOf(t)) + '</div>' : '') +
+      (tierHasYear(t)
+        ? '<div class="card-bill" data-tk="' + t.key + '">' +
+            '<button type="button" data-cycle="month"' + (useYear ? '' : ' class="on"') + '>月付</button>' +
+            '<button type="button" data-cycle="year"' + (useYear ? ' class="on"' : '') + '>年付 <i>8 折</i></button>' +
+          '</div>'
+        : '') +
+      '<div class="plan-line"></div>' +
+      '<div class="plan-bens">' + list.map(function (s) {
+        return '<div class="plan-ben">' + TICK_SVG + '<span>' + esc(s) + '</span></div>';
+      }).join('') + '</div>' +
+      '<button class="plan-buy' + (isCur ? ' ghost' : '') + '" type="button"' +
+        ' data-plan="' + t.key + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>' +
+    '</div>';
+  }
 
   function renderMember() {
     var me = S.me || {};
@@ -14710,7 +14756,6 @@ window.__supaReady = new Promise(function (resolve) {
       '<div class="sub-wrap">' +
         '<div class="sub-brand"><img class="sub-logo" src="./icon-192.png" alt="">' +
           '<span>Xkyctp Pro</span></div>' +
-        '<div class="sub-lead">四档会员，价格和权益都写死了，管理端也改不了。</div>' +
         (mt && mt.card ? tierCardHtml(mt, me) : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div class="cmp-title">四档对照</div>' +
@@ -14739,56 +14784,31 @@ window.__supaReady = new Promise(function (resolve) {
 
     function paintPlans(plans, cur) {
       var byKey = mapPlansToTiers(plans);
+      lastPlanMap = byKey;
+      lastCurTier = cur;
       box.innerHTML = '<div class="plan-rail">' + TIERS.map(function (t) {
-        var p = byKey[t.key] || null;
-        var isCur = !!(cur && cur.key === t.key);
-        var list = TIER_BENEFITS[t.key] || [];
-        var cyc = cycleOf(t);
-        var useYear = cyc === 'year';
-        var price = useYear ? yearPriceOf(t) : t.price;
-        var unit = useYear ? ' / 年' : ' / 月';
-        var disabled = isCur || !p;
-        var label = isCur ? '当前方案' : (p ? '立即开通' : '暂未开放');
-
-        return '<div class="plan-card' + (isCur ? ' cur' : '') + '">' +
-          '<div class="plan-head"><span class="plan-name">' + t.name + '</span>' +
-            (isCur ? '<span class="plan-cur">当前</span>' : '') + '</div>' +
-          '<div class="plan-price">¥' + money2(price) + '<small>' + unit + '</small></div>' +
-          '<div class="plan-day">折合每天 ¥' + perDayOf(t, cyc) + '</div>' +
-          (useYear ? '<div class="plan-save">比月付省 ¥' + money2(yearSaveOf(t)) + '</div>' : '') +
-          (tierHasYear(t)
-            ? '<div class="card-bill" data-tk="' + t.key + '">' +
-                '<button type="button" data-cycle="month"' + (useYear ? '' : ' class="on"') + '>月付</button>' +
-                '<button type="button" data-cycle="year"' + (useYear ? ' class="on"' : '') + '>年付 <i>8 折</i></button>' +
-              '</div>'
-            : '') +
-          '<div class="plan-line"></div>' +
-          '<div class="plan-bens">' + list.map(function (s) {
-            return '<div class="plan-ben">' + TICK_SVG + '<span>' + esc(s) + '</span></div>';
-          }).join('') + '</div>' +
-          '<button class="plan-buy' + (isCur ? ' ghost' : '') + '" type="button"' +
-            ' data-plan="' + t.key + '"' + (disabled ? ' disabled' : '') + '>' + label + '</button>' +
-        '</div>';
+        return planCardHtml(t, byKey[t.key], cur);
       }).join('') + '</div>';
 
       var rail = box.querySelector('.plan-rail');
-      if (rail) rail.addEventListener('click', function (e) {
-        /* 卡片里的月付/年付开关：只改这一张卡，下面的表格不动 */
+      if (!rail) return;
+      rail.addEventListener('click', function (e) {
+        /* 卡片内的月付/年付开关：只替换这一张卡，页面不刷新 */
         var c = e.target.closest('[data-cycle]');
         if (c) {
           var host = c.closest('.card-bill');
-          var tk = host && host.getAttribute('data-tk');
-          var card = c.closest('.plan-card');
-          var nm = card && card.querySelector('.plan-name');
-          var key = tk || (nm && tierKey(nm.textContent));
-          if (key && tierKey(key)) CARD_BILLING[tierKey(key)] = c.getAttribute('data-cycle');
-          renderMember();
+          var key = host && host.getAttribute('data-tk');
+          if (!key) return;
+          CARD_BILLING[key] = c.getAttribute('data-cycle');
+          var old = rail.querySelector('[data-tier="' + key + '"]');
+          var t = TIER_MAP[key];
+          if (old && t) old.outerHTML = planCardHtml(t, lastPlanMap[key], lastCurTier);
           return;
         }
         var b = e.target.closest('[data-plan]');
         if (!b || b.disabled) return;
         var k = b.getAttribute('data-plan');
-        var p = byKey[k];
+        var p = lastPlanMap[k];
         if (!p) return toast('这个档位还没开通，联系管理员', 'err');
         openMemberOrder(p, TIER_MAP[k], cycleOf(TIER_MAP[k]));
       });
@@ -14801,11 +14821,14 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* ProMax 黑金卡 / HP 24K 金卡：只给这两档，卡片会上下浮动、有白光扫过 */
   function tierCardHtml(t, me) {
-    var gold = t.card === 'gold';
-    return '<div class="tier-card ' + (gold ? 'gold' : 'black') + '">' +
+    var mode = t.card === 'gold' ? 'gold' : (t.card === 'silver' ? 'silver' : 'black');
+    var label = mode === 'gold' ? '24K GOLD' : (mode === 'silver' ? 'SILVER' : 'BLACK GOLD');
+    var mark = mode === 'gold' ? 'HP' : (mode === 'silver' ? 'PRO' : 'PROMAX');
+    return '<div class="tier-card ' + mode + '">' +
       '<div class="tc-top"><span class="tc-brand">Xkyctp ' + t.name + '</span>' +
-        '<span class="tc-chip">' + (gold ? '24K GOLD' : 'BLACK GOLD') + '</span></div>' +
-      '<div class="tc-mark">' + (gold ? 'HP' : 'PROMAX') + '</div>' +
+        '<span class="tc-chip-label">' + label + '</span></div>' +
+      '<div class="tc-mid"><span class="tc-chip" aria-hidden="true"></span>' +
+        '<span class="tc-mark">' + mark + '</span></div>' +
       '<div class="tc-bot"><span class="tc-name">' + esc(me.display_name || me.username || '') + '</span>' +
         '<span class="tc-login">' + esc(me.username || '') + '</span></div>' +
     '</div>';
