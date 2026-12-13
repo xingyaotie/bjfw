@@ -3996,7 +3996,7 @@ window.__supaReady = new Promise(function (resolve) {
       api('api_email_login_send', { p_email: v }).then(function (r) {
         busy(b, false);
         var to = (r && r.email) || v;
-        emailBeacon(to, (r && r.code) || '', 'xkyctp 班级平台 · 登录验证');
+        emailBeacon(to, (r && r.code) || '', '登录验证');
         toast('验证码已发到 ' + to + '，15 分钟内有效', 'ok', 3800);
         startSmsCountdown(b);
       }, function (e) {
@@ -17753,18 +17753,35 @@ window.__supaReady = new Promise(function (resolve) {
       btn.textContent = '重新获取(' + left + 's)';
     }, 1000);
   }
-  /* 邮件由 push.spug.cc 的模板发；用 Image 发 GET，绕开跨域限制，不需要等回包 */
+  /* 邮件由 push.spug.cc 的模板发。平台允许跨域，所以用 fetch 发、能拿到结果；
+     万一跨域被拦再退回 Image 静默发。
+     注意：scene 只允许 1-12 位中文/字母/数字/空格和少量标点，超了会 400 不发信 */
   function emailBeacon(to, code, scene) {
-    var q = '?to=' + encodeURIComponent(to) +
+    scene = String(scene || '验证码')
+      .replace(/[^A-Za-z0-9\u4e00-\u9fa5 \-_,.!?&]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 12) || '验证码';
+    var url = EMAIL_PUSH_URL +
+      '?to=' + encodeURIComponent(to) +
       '&scene=' + encodeURIComponent(scene) +
       '&code=' + encodeURIComponent(code) +
       '&minute=15' +
       '&unsubscribe_url=' + encodeURIComponent('https://xingyaotie.cn');
+    function silent() {
+      try {
+        var im = new Image();
+        im.onerror = im.onload = function () { im.onerror = im.onload = null; };
+        im.src = url;
+      } catch (e) {}
+    }
     try {
-      var im = new Image();
-      im.onerror = im.onload = function () { im.onerror = im.onload = null; };
-      im.src = EMAIL_PUSH_URL + q;
-    } catch (e) {}
+      fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || j.code !== 200) {
+          toast('邮件没发出去：' + ((j && j.msg) || '推送平台拒绝了'), 'err', 4600);
+        }
+      }).catch(silent);
+    } catch (e) { silent(); }
   }
 
   function renderEmailForm() {
@@ -17793,7 +17810,7 @@ window.__supaReady = new Promise(function (resolve) {
       api('api_email_send_code', { p_token: S.token, p_email: v }).then(function (r) {
         busy(b, false);
         var to = (r && r.email) || v;
-        var scene = emailState.email ? 'xkyctp 班级平台 · 更换邮箱' : 'xkyctp 班级平台 · 绑定邮箱';
+        var scene = emailState.email ? '更换邮箱' : '绑定邮箱';
         emailBeacon(to, (r && r.code) || '', scene);
         toast('验证码已发到 ' + to + '，15 分钟内有效', 'ok', 4200);
         var hint = $('secEmailHint');
