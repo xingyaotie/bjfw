@@ -8,7 +8,12 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>徐悲鸿中学 · 2026级 · 班级服务平台</title>
 <link rel="icon" href="./logo.png">
-<link rel="apple-touch-icon" href="./logo.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="xkyctp">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
   --red:#C8102E;--red-d:#9B0C24;--red-l:#E63946;
@@ -19429,6 +19434,155 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
   else { bind(); boot(); }
+})();
+</script>
+<script>
+/* ---------- 添加到桌面（PWA） ---------- */
+(function () {
+  var ua = navigator.userAgent || '';
+  var isApp = /xkyctp/i.test(ua) || location.search.indexOf('app=1') >= 0;
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                 navigator.standalone === true;
+  } catch (e) {}
+
+  /* 注册离线缓存；安卓 App 壳和 iframe 里不注册，免得和壳的缓存策略打架 */
+  try {
+    if (!isApp && !standalone && window.top === window.self &&
+        location.protocol === 'https:' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+  } catch (e) {}
+
+  /* 微信里打开时提示一次（7 天一次）怎么放到桌面 */
+  try {
+    if (!isApp && !standalone && /MicroMessenger/i.test(ua)) {
+      var KEY = 'pwa_tip_at', last = 0, now = Date.now();
+      try { last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+      if (!last || now - last >= 7 * 24 * 3600 * 1000) setTimeout(showTip, 2600);
+    }
+  } catch (e) {}
+
+  /* 已经出了微信：安卓 Chrome 能直接唤起安装，iPhone 只能走「分享 → 添加到主屏幕」 */
+  var deferred = null, addShown = false, ADD_KEY = 'pwa_add_at';
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try { e.preventDefault(); } catch (err) {}
+      deferred = e;
+      setTimeout(maybeAdd, 1500);
+    });
+    window.addEventListener('appinstalled', function () {
+      try { localStorage.setItem(ADD_KEY, String(Date.now())); } catch (e) {}
+    });
+    setTimeout(maybeAdd, 7000);
+  } catch (e) {}
+
+  function maybeAdd() {
+    try {
+      if (addShown || isApp || standalone || /MicroMessenger/i.test(ua)) return;
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (!deferred && !isIOS) return;          /* 安卓没拿到安装事件就不打扰 */
+      var last = 0;
+      try { last = parseInt(localStorage.getItem(ADD_KEY) || '0', 10) || 0; } catch (e) {}
+      if (last && Date.now() - last < 7 * 24 * 3600 * 1000) return;
+      addShown = true;
+      showAdd(isIOS);
+    } catch (e) {}
+  }
+
+  function showAdd(isIOS) {
+    if (document.getElementById('pwaTip')) return;
+    var box = document.createElement('div');
+    box.id = 'pwaTip';
+    box.setAttribute('style',
+      'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));' +
+      'z-index:99999;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(17,24,39,.22);' +
+      'padding:14px 14px 12px;font-size:13px;line-height:1.6;color:#1F2328;' +
+      'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif');
+    box.innerHTML =
+      '<div style="font-weight:700;color:#C8102E;margin-bottom:6px">把班级平台放到手机桌面</div>' +
+      '<div style="color:#4B5563">' +
+        (isIOS ? '点底部「分享」按钮 → 「添加到主屏幕」，以后全屏打开，像 App 一样。'
+               : '点下面的按钮，桌面会多一个图标，以后全屏打开，不用每次找网址。') +
+      '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px">' +
+        '<button type="button" id="pwaTipNo" style="flex:1;height:36px;border:1px solid #E7E9EE;background:#fff;' +
+          'color:#1F2328;border-radius:10px;font-size:13px">以后再说</button>' +
+        '<button type="button" id="pwaTipOk" style="flex:1;height:36px;border:0;background:#C8102E;color:#fff;' +
+          'border-radius:10px;font-size:13px;font-weight:600">' +
+          (isIOS ? '知道了' : '立即添加') + '</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    var close = function () {
+      try { localStorage.setItem(ADD_KEY, String(Date.now())); } catch (e) {}
+      if (box.parentNode) box.parentNode.removeChild(box);
+    };
+    var no = document.getElementById('pwaTipNo');
+    if (no) no.onclick = close;
+    var ok = document.getElementById('pwaTipOk');
+    if (ok) ok.onclick = function () {
+      if (deferred && deferred.prompt) {
+        try {
+          deferred.prompt();
+          deferred.userChoice && deferred.userChoice.then(close, close);
+          deferred = null;
+          return;
+        } catch (e) {}
+      }
+      close();
+    };
+  }
+
+  function showTip() {
+    if (document.getElementById('pwaTip')) return;
+    var box = document.createElement('div');
+    box.id = 'pwaTip';
+    box.setAttribute('style',
+      'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));' +
+      'z-index:99999;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(17,24,39,.22);' +
+      'padding:14px 14px 12px;font-size:13px;line-height:1.6;color:#1F2328;' +
+      'font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif');
+    box.innerHTML =
+      '<div style="font-weight:700;color:#C8102E;margin-bottom:6px">把班级平台放到手机桌面</div>' +
+      '<div style="color:#4B5563">点右上角 <b>···</b> → 选「在浏览器打开」，再点浏览器的菜单 →「添加到主屏幕」。' +
+      '以后像 App 一样点开，全屏、没有地址栏。</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px">' +
+        '<button type="button" id="pwaTipCopy" style="flex:1;height:36px;border:1px solid #E7E9EE;background:#fff;' +
+          'color:#1F2328;border-radius:10px;font-size:13px">复制网址</button>' +
+        '<button type="button" id="pwaTipOk" style="flex:1;height:36px;border:0;background:#C8102E;color:#fff;' +
+          'border-radius:10px;font-size:13px;font-weight:600">知道了</button>' +
+      '</div>';
+    document.body.appendChild(box);
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    var ok = document.getElementById('pwaTipOk');
+    var cp = document.getElementById('pwaTipCopy');
+    if (ok) ok.onclick = function () { box.parentNode && box.parentNode.removeChild(box); };
+    if (cp) cp.onclick = function () {
+      var url = location.origin + '/index.html';
+      var done = function () { cp.textContent = '已复制'; };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, fallback); return;
+        }
+      } catch (e) {}
+      fallback();
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(ta);
+          ta.select(); ta.setSelectionRange(0, url.length);
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (e) {}
+      }
+    };
+  }
 })();
 </script>
 </body>
