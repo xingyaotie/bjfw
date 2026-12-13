@@ -3551,16 +3551,16 @@ window.__supaReady = new Promise(function (resolve) {
     return t ? '<span class="badge gold" style="height:18px;font-size:11px">' + t + '</span>' : '';
   }
 
-  /* 四档对照表：订阅页卡片下面那张，跟上面的权益说明保持一致 */
+  /* 四档对照表：按档位 key 取值，卡片顺序怎么换都不会错位 */
   var TIER_MATRIX = [
-    ['价格',        '¥9.9 / 月',   '¥12.9 / 月',  '¥14.9 / 月',  '¥24.9 / 月'],
-    ['毛玻璃底栏',   '—',          '—',           '✓',           '✓'],
-    ['黑橙主题',     '—',          '—',           '✓',           '✓'],
-    ['主题配色',     '✓',          '—',           '✓',           '✓'],
-    ['草稿自动保存', '✓',          '—',           '✓',           '✓'],
-    ['发帖图片',     '2 张/天',    '1 张/天',     '2 张/天',     '2 张/天'],
-    ['作业参考答案', '—',          '✓',           '—',           '✓'],
-    ['身份卡',       '—',          '—',           '黑金',        '24K 金']
+    { k: '价格',        pro: '¥9.9 / 月', promax: '¥14.9 / 月', work: '¥12.9 / 月', hp: '¥24.9 / 月' },
+    { k: '毛玻璃底栏',   pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
+    { k: '黑橙主题',     pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
+    { k: '主题配色',     pro: '✓',        promax: '✓',         work: '—',          hp: '✓' },
+    { k: '草稿自动保存', pro: '✓',        promax: '✓',         work: '—',          hp: '✓' },
+    { k: '发帖图片',     pro: '2 张/天',  promax: '2 张/天',   work: '1 张/天',    hp: '2 张/天' },
+    { k: '作业参考答案', pro: '—',        promax: '—',         work: '✓',          hp: '✓' },
+    { k: '身份卡',       pro: '—',        promax: '黑金',      work: '—',          hp: '24K 金' }
   ];
 
   function comparisonTableHtml(cur) {
@@ -3569,8 +3569,8 @@ window.__supaReady = new Promise(function (resolve) {
       return '<th' + (cur && cur.key === t.key ? ' class="cmp-on"' : '') + '>' + t.name + '</th>';
     }).join('') + '</tr>';
     var body = TIER_MATRIX.map(function (row) {
-      return '<tr><td class="cmp-k">' + esc(row[0]) + '</td>' + cols.map(function (t, i) {
-        var v = row[i + 1];
+      return '<tr><td class="cmp-k">' + esc(row.k) + '</td>' + cols.map(function (t) {
+        var v = row[t.key] == null ? '—' : row[t.key];
         var cls = v === '✓' ? 'cmp-y' : (v === '—' ? 'cmp-n' : '');
         return '<td class="' + cls + '"' + (cur && cur.key === t.key ? ' data-on="1"' : '') + '>' + esc(v) + '</td>';
       }).join('') + '</tr>';
