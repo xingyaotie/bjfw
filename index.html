@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#C8102E">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-<title>徐悲鸿中学 · 2026级 · 班级服务平台</title>
+<title>xkyctp 班级服务平台</title>
 <link rel="icon" href="./logo.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.json">
@@ -1726,6 +1726,103 @@ body.theme-heicheng .member-note{font-size:12px}
 #fogIn.out{opacity:0}
 #appView{transition:filter .95s ease,transform .95s cubic-bezier(.22,.61,.36,1),opacity .95s ease}
 body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transition:none}
+/* ================= 会员订阅（四档，写死） ================= */
+.sub-wrap{max-width:660px;margin:0 auto;padding:2px 0 10px}
+.sub-brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;color:var(--ink)}
+.sub-logo{width:26px;height:26px;border-radius:8px;box-shadow:0 4px 12px rgba(17,24,39,.16)}
+.sub-lead{font-size:12.5px;color:var(--muted);margin:6px 0 14px;line-height:1.6}
+.plan-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.plan-rail::-webkit-scrollbar{display:none}
+.plan-card{flex:0 0 76%;max-width:292px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 15px 14px;box-shadow:0 10px 26px rgba(17,24,39,.07);display:flex;flex-direction:column}
+.plan-card.cur{border-color:rgba(200,16,46,.55);box-shadow:0 14px 34px rgba(200,16,46,.16)}
+.plan-head{display:flex;align-items:center;gap:8px}
+.plan-name{font-size:17px;font-weight:800;color:var(--ink)}
+.plan-cur{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(200,16,46,.10);color:var(--red);font-weight:700}
+.plan-price{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-1px;margin-top:6px}
+.plan-price small{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan-line{height:1px;background:var(--line);margin:12px 0 10px}
+.plan-bens{flex:1}
+.plan-ben{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink2);padding:5px 0}
+.plan-buy{margin-top:12px;width:100%;height:40px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.plan-buy.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
+.sub-actions{display:flex;justify-content:center;margin:4px 0 10px}
+@media (min-width:900px){
+  .sub-wrap{max-width:1080px}
+  .plan-rail{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .plan-card{flex:none;max-width:none}
+}
+.order-price{font-size:28px;font-weight:800;color:var(--ink);text-align:center}
+.order-price small{font-size:12px;font-weight:500;color:var(--muted)}
+
+/* 四档对照表 */
+.cmp-title{font-size:13px;font-weight:700;color:var(--ink);margin:6px 2px 8px}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:12px;min-width:430px}
+.cmp-table th,.cmp-table td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.cmp-table thead th{font-weight:700;color:var(--ink);background:rgba(17,24,39,.03)}
+.cmp-table tbody tr:last-child td{border-bottom:0}
+.cmp-table .cmp-k{text-align:left;color:var(--ink2);padding-left:12px}
+.cmp-y{color:var(--red);font-weight:700}
+.cmp-n{color:var(--muted)}
+.cmp-table th.cmp-on{color:var(--red)}
+.cmp-table td[data-on="1"]{background:rgba(200,16,46,.06);font-weight:700}
+body.theme-wujin .cmp-table thead th{background:rgba(255,255,255,.04)}
+body.theme-wujin .cmp-table td[data-on="1"]{background:rgba(232,196,106,.10)}
+
+/* ProMax 黑金 / HP 24K 金：漂浮 + 白光扫过 */
+.tier-card{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px 14px;margin:4px 0 16px;color:#F6E7C6;animation:tierFloat 5.2s ease-in-out infinite;will-change:transform}
+.tier-card.black{background:linear-gradient(135deg,#1A1917 0%,#3A2F12 46%,#0E0D0B 100%);box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)}
+.tier-card.gold{background:linear-gradient(135deg,#4A3712 0%,#8C6C1F 42%,#3A280B 100%);box-shadow:0 18px 42px rgba(122,88,20,.42),inset 0 1px 0 rgba(255,255,255,.22)}
+.tier-card::after{content:'';position:absolute;top:-70%;left:-45%;width:38%;height:240%;transform:rotate(16deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));animation:tierSweep 4.6s ease-in-out infinite;pointer-events:none}
+.tc-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.6px}
+.tc-brand{font-weight:800}
+.tc-chip{font-size:10px;letter-spacing:1.6px;padding:3px 8px;border-radius:999px;border:1px solid rgba(246,231,198,.45);opacity:.9}
+.tc-mark{margin-top:14px;font-size:22px;font-weight:900;letter-spacing:4px;opacity:.92;font-family:ui-serif,Georgia,"Times New Roman",serif}
+.tc-bot{margin-top:16px;display:flex;align-items:baseline;justify-content:flex-end;gap:8px;font-size:11.5px;opacity:.9}
+.tc-name{font-weight:700}
+.tc-login{opacity:.7;font-family:ui-monospace,Menlo,Consolas,monospace}
+@keyframes tierFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tierSweep{0%{left:-50%}55%{left:125%}100%{left:125%}}
+@media (prefers-reduced-motion: reduce){
+  .tier-card{animation:none}
+  .tier-card::after{animation:none;opacity:0}
+}
+
+/* ================= 顶栏右上角：订阅 Pro + 头像 ================= */
+#modHeadRight{margin-left:auto;display:flex;align-items:center;gap:8px}
+.mod-sub-btn{height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mod-ava{width:32px;height:32px;padding:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);overflow:hidden;background:rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mod-ava img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ================= 我的：三段切换 ================= */
+.me-seg{display:flex;gap:6px;margin:14px 0 10px;padding:5px;border-radius:14px;background:rgba(17,24,39,.05)}
+body.theme-wujin .me-seg,body.theme-heicheng .me-seg{background:rgba(255,255,255,.06)}
+.me-seg button{flex:1;height:34px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.me-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 4px 12px rgba(17,24,39,.10)}
+body.theme-wujin .me-seg button.on{background:#24200F;color:#F0E4C4}
+body.theme-heicheng .me-seg button.on{background:#22150C;color:#FFD79B}
+.me-sub-chip{margin-left:auto;flex:none;height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.2);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+/* ================= 液态玻璃底栏 ================= */
+body.glass-nav #appTabbar{
+  background:rgba(255,255,255,.045)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(200%) brightness(1.06);
+  backdrop-filter:blur(30px) saturate(200%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 16px 44px rgba(17,24,39,.20),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.20)!important;}
+body.glass-nav #appTabbar::before{
+  content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;
+  background:conic-gradient(from 210deg,rgba(255,255,255,.85),rgba(255,255,255,.05) 22%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.03) 68%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:.55;}
+body.glass-nav #appTabbar::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.30) 100%);
+  mix-blend-mode:screen;opacity:.5;}
+body.theme-wujin.glass-nav #appTabbar{background:rgba(20,18,14,.10)!important;border-color:rgba(255,255,255,.16)}
+body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;border-color:rgba(255,255,255,.14)}
+
 </style>
 </head>
 <body>
@@ -1826,6 +1923,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
     <header style="flex:none;background:linear-gradient(135deg,var(--red-l),var(--red));color:#fff;padding:0 18px;height:54px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(200,16,46,.22)">
       <button id="modBack" type="button" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;height:32px;padding:0 14px;border-radius:999px;font-size:13.5px">‹ 返回</button>
       <b id="modTitle" style="font-size:17px;letter-spacing:2px"></b>
+      <div id="modHeadRight"></div>
     </header>
     <div id="modBody" style="flex:1;overflow:visible;padding:18px;max-width:900px;width:100%;margin:0 auto"></div>
   </section>
@@ -2172,7 +2270,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
         <div class="tut-row"><b>举报</b><span>处理学生举报的帖子和跟评，删内容会连带清掉举报</span></div>
         <div class="tut-sec">会员</div>
         <div class="tut-row"><b>方案</b><span>新建方案（名字 + 排序），排序越靠前档位越高；里面加权益文字</span></div>
-        <div class="tut-row"><b>兑换券</b><span>建 VIP 券或宝石券，学生扫码兑换</span></div>
+        <div class="tut-row"><b>兑换券</b><span>建 会员券或宝石券，学生扫码兑换</span></div>
         <div class="tut-row"><b>订单</b><span>会员订单在这里确认收款，确认后自动加会员天数</span></div>
         <div class="tut-sec">商城</div>
         <div class="tut-row"><b>新建商品</b><span>填名字、上传图、选档位、原价/现价（宝石）、现金原价/现价、详细说明</span></div>
@@ -2386,7 +2484,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
           </div>
 
           <label class="field" id="mdReqBox"><span>完成要求（下面那行小字）</span>
-            <input class="input" id="mdReq" maxlength="60" placeholder="例如：曾经（现在）是 VIP 即可获得"></label>
+            <input class="input" id="mdReq" maxlength="60" placeholder="例如：曾经（现在）是会员即可获得"></label>
 
           <div id="mdLevelWrap" hidden>
             <div class="hint" style="margin-bottom:8px">每一级自己一个名字 + 达到多少分</div>
@@ -2418,16 +2516,16 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
     <!-- 会员 -->
     <section id="tab-member" hidden>
       <div class="panel-head">
-        <div><h2>会员方案</h2><div class="hint">先建方案，再往方案里加权益；学生端会列出所有方案</div></div>
-        <button class="btn primary sm" id="btnMemberNew" type="button" style="height:32px;padding:0 14px">＋ 新建方案</button>
+        <div><h2>会员方案</h2><div class="hint">四档已经固定（Pro / Work / ProMax / HP），价格和权益不能改；点开一档看有哪些人</div></div>
+        
       </div>
       <div class="card"><div class="news" id="memberList"><div class="loading"><span class="spinner"></span>加载中…</div></div></div>
     </section>
 
-    <!-- VIP 兑换券 -->
+    <!-- 会员兑换券 -->
     <section id="tab-coupon" hidden>
       <div class="panel-head">
-        <div><h2>VIP 兑换券</h2>
+        <div><h2>会员兑换券</h2>
           <div class="hint">建好后会生成一张带二维码的图片，发给同学扫一下就能兑换</div></div>
         <button class="btn primary sm" id="btnCouponNew" type="button" style="height:34px;padding:0 14px">＋ 添加</button>
       </div>
@@ -2445,7 +2543,7 @@ body.fogging #appView{filter:blur(9px);transform:scale(1.018);opacity:.72;transi
     <section id="tab-orders" hidden>
       <div class="panel-head">
         <div><h2>会员订单</h2>
-          <div class="hint">学生下单后在这里确认收款；确认后自动开通 VIP，拒绝则订单作废</div></div>
+          <div class="hint">学生下单后在这里确认收款；确认后自动开通会员，拒绝则订单作废</div></div>
         <button class="btn ghost sm" id="btnOrdersReload" type="button" style="height:34px">刷新</button>
       </div>
       <div class="seg" id="orderFilter">
@@ -2842,7 +2940,7 @@ window.__supaReady = new Promise(function (resolve) {
 </script>
 <script>
 /* ============================================================
- * 徐悲鸿中学 · 2026级 · 班级服务平台（单文件版）
+ * xkyctp 班级服务平台（单文件版）
  * 登录后按角色自动切换：管理员 → 管理端；其他人 → 用户端
  * ============================================================ */
 (function () {
@@ -3349,17 +3447,144 @@ window.__supaReady = new Promise(function (resolve) {
     }
   };
 
-  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换 VIP', weekly: '班级周报', apps: '其他 xkyctp 软件', msgs: '消息中心', favs: '我的收藏', shop: '商城' };
+  var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换会员', weekly: '班级周报', apps: '其他 xkyctp 软件', msgs: '消息中心', favs: '我的收藏', shop: '商城' };
   /* 底栏布局：网页和 App 用同一套，不再分两边 */
   var TAB_UI = true;
+
+  /* ============================================================
+   * 会员档位：定死在代码里，管理端改不了价格和权益
+   * 老的方案叫 super lite / super / 作业 / superwork，按名字映射到新档位，
+   * 数据库里的方案 id 一个都不动，所以已经开通的人不会掉。
+   * ============================================================ */
+  var TIERS = [
+    { key: 'pro',    name: 'Pro',    price: 9.9,  rank: 1, card: '' },
+    { key: 'work',   name: 'Work',   price: 12.9, rank: 2, card: '' },
+    { key: 'promax', name: 'ProMax', price: 14.9, rank: 3, card: 'black' },
+    { key: 'hp',     name: 'HP',     price: 24.9, rank: 4, card: 'gold' }
+  ];
+  var TIER_MAP = {};
+  TIERS.forEach(function (t) { TIER_MAP[t.key] = t; });
+
+  var TIER_BENEFITS = {
+    pro: [
+      '全部主题配色（乌金、丹霞、天蓝、寒潭）',
+      '发帖图片每天 2 张',
+      '跟评上限 60 条 / 帖',
+      '发帖草稿自动保存',
+      '会员专属标识'
+    ],
+    work: [
+      '全部作业参考答案'
+    ],
+    promax: [
+      '含 Pro 的全部权益',
+      '毛玻璃悬空导航',
+      '解锁黑橙主题',
+      '黑金 ProMax 身份卡',
+      '专属头像框',
+      '帖子与评论高亮标识',
+      '新功能优先体验'
+    ],
+    hp: [
+      '含 ProMax 的全部权益',
+      '24K 金 HP 身份卡',
+      '个人主页专属徽章',
+      '一对一优先支持'
+    ]
+  };
+
+  function tierKey(text) {
+    var s = String(text == null ? '' : text).toLowerCase().replace(/\s+/g, '');
+    if (!s) return '';
+    if (s === 'hp' || s.indexOf('superwork') >= 0) return 'hp';
+    if (s === 'promax' || s.indexOf('max') >= 0) return 'promax';
+    if (s === 'pro' || s.indexOf('lite') >= 0) return 'pro';
+    if (s.indexOf('super') >= 0) return 'promax';
+    if (s === 'work' || s.indexOf('作业') >= 0 || s.indexOf('work') >= 0) return 'work';
+    return '';
+  }
+  function tierOf(name) { return TIER_MAP[tierKey(name)] || null; }
+
+  /* 把后台的方案对到四个档位：先按名字，名字都不认识就按 sort 顺序兜底 */
+  function mapPlansToTiers(plans) {
+    var byKey = {}, matched = 0;
+    (plans || []).forEach(function (p) {
+      var k = tierKey(p && p.name);
+      if (k) { matched++; if (!byKey[k]) byKey[k] = p; }
+    });
+    if (!matched && (plans || []).length >= TIERS.length) {
+      var order = ['hp', 'promax', 'work', 'pro'];
+      plans.slice().sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); })
+        .forEach(function (p, i) {
+          var k = order[i];
+          if (k && !byKey[k]) byKey[k] = p;
+        });
+    }
+    return byKey;
+  }
+  function tierName(name) { var t = tierOf(name); return t ? t.name : ''; }
+  function tierPrice(name) { var t = tierOf(name); return t ? t.price : 0; }
+
+  /* 我自己是哪一档；普通用户返回 null（界面上就是「Free」，但不单独显示） */
+  function myTier() {
+    var me = S.me || {};
+    if (!(me.role === 'vip' || me.is_vip || me.member_plan_name)) return null;
+    return tierOf(me.member_plan_name) || TIER_MAP.pro;
+  }
+  /* 统一出口：任何地方要显示「这人是什么档位」都走这里，免费返回空串 */
+  function tierText(name) { return tierName(name); }
+
+  /* 别人的档位：论坛、评论区要显示「他是哪种会员」，一次拉全表缓存 5 分钟 */
+  var TIER_CACHE = { at: 0, map: {} };
+  function loadUserTiers() {
+    if (!S.token) return;
+    if (TIER_CACHE.at && Date.now() - TIER_CACHE.at < 300000) return;
+    TIER_CACHE.at = Date.now();
+    api('api_user_tiers', { p_token: S.token }).then(function (r) {
+      TIER_CACHE.map = (r && r.tiers) || {};
+    }, function () { TIER_CACHE.at = 0; });
+  }
+  function planOfUser(uid) { return tierName((TIER_CACHE.map || {})[String(uid || '')] || ''); }
+  function tierBadgeOf(uid) {
+    var t = planOfUser(uid);
+    return t ? '<span class="badge gold" style="height:18px;font-size:11px">' + t + '</span>' : '';
+  }
+
+  /* 四档对照表：订阅页卡片下面那张，跟上面的权益说明保持一致 */
+  var TIER_MATRIX = [
+    ['价格',        '¥9.9 / 月',   '¥12.9 / 月',  '¥14.9 / 月',  '¥24.9 / 月'],
+    ['毛玻璃底栏',   '—',          '—',           '✓',           '✓'],
+    ['黑橙主题',     '—',          '—',           '✓',           '✓'],
+    ['主题配色',     '✓',          '—',           '✓',           '✓'],
+    ['草稿自动保存', '✓',          '—',           '✓',           '✓'],
+    ['发帖图片',     '2 张/天',    '1 张/天',     '2 张/天',     '2 张/天'],
+    ['作业参考答案', '—',          '✓',           '—',           '✓'],
+    ['身份卡',       '—',          '—',           '黑金',        '24K 金']
+  ];
+
+  function comparisonTableHtml(cur) {
+    var cols = TIERS;
+    var head = '<tr><th class="cmp-k">权益</th>' + cols.map(function (t) {
+      return '<th' + (cur && cur.key === t.key ? ' class="cmp-on"' : '') + '>' + t.name + '</th>';
+    }).join('') + '</tr>';
+    var body = TIER_MATRIX.map(function (row) {
+      return '<tr><td class="cmp-k">' + esc(row[0]) + '</td>' + cols.map(function (t, i) {
+        var v = row[i + 1];
+        var cls = v === '✓' ? 'cmp-y' : (v === '—' ? 'cmp-n' : '');
+        return '<td class="' + cls + '"' + (cur && cur.key === t.key ? ' data-on="1"' : '') + '>' + esc(v) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<div class="cmp-wrap"><table class="cmp-table"><thead>' + head +
+      '</thead><tbody>' + body + '</tbody></table></div>';
+  }
 
   var APP_TAB = 'search';
 
   /* 热点和事项合成一个「班级」页；排行榜单独一页 */
   function appTabs() {
     return (S.me && S.me.role === 'admin')
-      ? ['search', 'admin', 'class', 'forum', 'me']
-      : ['search', 'class', 'forum', 'more', 'me'];
+      ? ['search', 'admin', 'class', 'forum', 'more']
+      : ['search', 'class', 'forum', 'more'];
   }
   function appHomeTab() { return appTabs()[0]; }
 
@@ -3447,6 +3672,30 @@ window.__supaReady = new Promise(function (resolve) {
     if (back) back.hidden = modAtRoot();
     fillClientVersion();
     syncNoticeWidth();
+    syncHeadRight();
+  }
+
+  /* 顶栏右上角：订阅 Pro / 会员空间 + 自己的头像（点头像进「我的」） */
+  function syncHeadRight() {
+    var box = $('modHeadRight');
+    if (!box) return;
+    var me = S.me || {};
+    var st = (S.boot && S.boot.status_member) || 'run';
+    var key = (st === 'hidden' ? 'x' : (myTier() ? 'vip' : 'free')) + '|' + (me.avatar_url || '');
+    if (box.getAttribute('data-k') === key) return;   /* 每次重画都重建按钮会闪，内容没变就跳过 */
+    box.setAttribute('data-k', key);
+    var html = '';
+    if (st !== 'hidden') {
+      html += '<button class="mod-sub-btn" type="button" id="modSubBtn">' +
+        (myTier() ? '会员空间' : '订阅 Pro') + '</button>';
+    }
+    html += '<button class="mod-ava" type="button" id="modAvaBtn" title="我的">' +
+      '<img src="' + esc(avatarUrlOf(me)) + '" alt=""></button>';
+    box.innerHTML = html;
+    var sb = $('modSubBtn');
+    if (sb) sb.onclick = function () { openMemberModule(); };
+    var ab = $('modAvaBtn');
+    if (ab) ab.onclick = function () { appTab('me'); };
   }
 
   function appTab(t) {
@@ -3463,10 +3712,13 @@ window.__supaReady = new Promise(function (resolve) {
 
     APP_TAB = t;
 
-    Array.prototype.forEach.call(document.querySelectorAll('#appTabbar [data-atab]'), function (b) {
-      b.classList.toggle('on', b.getAttribute('data-atab') === APP_TAB);
-    });
-    syncTabPill();
+    /* 「我的」不在底栏里了，从右上角头像进来，底栏保持原来那个 tab 亮着 */
+    if (t !== 'me') {
+      Array.prototype.forEach.call(document.querySelectorAll('#appTabbar [data-atab]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-atab') === APP_TAB);
+      });
+      syncTabPill();
+    }
 
     $('userPanel').hidden = true;
     currentMod = '';
@@ -3609,22 +3861,51 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* 「我的」：显示自己的身份 */
-  function renderAppMe() {
+  var ME_TAB = 'settings';
+
+  function meRowsHtml(me, tab) {
+    var unread = (S.mails && S.mails.length) || 0;
+    var isAdmin = me.role === 'admin';
+    if (tab === 'space') {
+      return appMeRow(MI_ICON.mail, '消息中心',
+          extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、@我、私聊', 'msgs', '', true) +
+        appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '管理员发的通知', 'mail', '', unread > 0) +
+        appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
+        appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
+        appMeRow(MI_ICON.shop, '商城', '用宝石买道具，按会员档位', 'shop') +
+        appMeRow(MI_ICON.shop, '我的订单', '赞助记录与开通状态', 'orders') +
+        appMeRow(MI_ICON.member, '我的收藏', '收藏的帖子与内容', 'favs');
+    }
+    if (tab === 'security') {
+      return appMeRow(MI_ICON.profile, '账号与安全',
+          me.phone ? '手机号、邮箱、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
+        appMeRow(MI_ICON.logout, '退出登录', '下次进来要重新输入密码', 'logout', 'danger');
+    }
+    return appMeRow(MI_ICON.profile, '个人资料', '头像、勋章、二维码、清除缓存', 'profile') +
+      appMeRow(MI_ICON.tools, '专属主题', '会员专属配色与毛玻璃', 'prefs') +
+      appMeRow(MI_ICON.tools, '发帖草稿', '写一半退出，下次还在', 'draft') +
+      appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
+      appMeRow(MI_ICON.update, '检查更新', '看看有没有新版本', 'update') +
+      (isAdmin ? appMeRow(MI_ICON.aid, '急救箱', '强制退出、维护工具', 'aid') : '');
+  }
+
+  /* 「我的」：顶部三段切换（设置 / 我的空间 / 账号与安全），不再放学校班级信息 */
+  function renderAppMe(tab) {
+    if (tab) ME_TAB = tab;
+    if (['settings', 'space', 'security'].indexOf(ME_TAB) < 0) ME_TAB = 'settings';
+
     var me = S.me || {};
     var name = me.display_name || me.username || '同学';
     var isAdmin = me.role === 'admin';
+    var mt = myTier();
 
-    /* 会员只留一个身份标签：有方案名就只显示方案名（比如 super会员），别再叠一个「会员」 */
-    var roleTxt = isAdmin ? '管理员' : (me.member_plan_name ? '' : (me.role === 'vip' ? '会员' : '学生'));
-    var tags = roleTxt ? '<span class="me-tag">' + esc(roleTxt) + '</span>' : '';
-    if (!isAdmin && me.member_plan_name) tags += '<span class="me-tag">' + esc(me.member_plan_name) + '</span>';
-    if (me.class_name) tags += '<span class="me-tag">' + esc(me.class_name) + '</span>';
-    /* 会员剩余天数：主页就能看到，不用去管理端问 */
+    var tags = '';
+    if (isAdmin) tags += '<span class="me-tag">管理员</span>';
+    else if (mt) tags += '<span class="me-tag">' + mt.name + '</span>';
     var vLeft = vipDaysLeft(me.vip_until);
-    if (vLeft > 0) tags += '<span class="me-tag vip-left">会员剩余 ' + vLeft + ' 天</span>';
+    if (vLeft > 0) tags += '<span class="me-tag vip-left">剩余 ' + vLeft + ' 天</span>';
 
-    var unread = (S.mails && S.mails.length) || 0;
-    var memberHidden = !!(S.boot && S.boot.status_member === 'hidden');
+    var seg = [['settings', '设置'], ['space', '我的空间'], ['security', '账号与安全']];
 
     var box = $('mePanel');
     box.innerHTML =
@@ -3634,10 +3915,12 @@ window.__supaReady = new Promise(function (resolve) {
             '<img id="meAvatar" src="' + esc(avatarUrlOf(me)) + '" alt=""' +
               ' onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
           '</div>' +
-          '<div style="min-width:0">' +
+          '<div style="min-width:0;flex:1">' +
             '<div class="nm">' + esc(name) + '</div>' +
             '<div class="me-tags">' + tags + '</div>' +
           '</div>' +
+          '<button type="button" class="me-sub-chip" id="meSubChip">' +
+            (mt ? '会员空间' : '订阅 Pro') + '</button>' +
         '</div>' +
         (me.phone ? '' :
           '<button type="button" id="mePhoneBindBar" style="display:flex;align-items:center;gap:10px;' +
@@ -3649,62 +3932,95 @@ window.__supaReady = new Promise(function (resolve) {
             '<span style="flex:1;min-width:0">还没绑定手机号 · 点这里绑定</span>' +
             '<span style="color:var(--muted)">›</span>' +
           '</button>') +
-        '<div class="me-rows">' +
-          '<div class="me-sec">个人</div>' +
-          appMeRow(MI_ICON.profile, '设置', '资料、勋章、二维码、清除缓存', 'profile') +
-          appMeRow(MI_ICON.profile, '账号安全',
-            me.phone ? '手机号、邮箱、密码、登录设备' : '未绑定手机号，点这里去绑定', 'security') +
-          appMeRow(MI_ICON.friend, '班级相册', '大家传的照片', 'album') +
-          '<div class="me-sec">消息</div>' +
-          appMeRow(MI_ICON.mail, '消息中心',
-            extraState.msgUnread ? '有 ' + extraState.msgUnread + ' 条新消息' : '赞、回复、@我、私聊', 'msgs', '', true) +
-          appMeRow(MI_ICON.mail, '信箱', unread ? '有 ' + unread + ' 封新通知' : '管理员发的通知', 'mail', '', unread > 0) +
-          appMeRow(MI_ICON.friend, '好友', '好友、情谊与友情连胜', 'friends') +
-          '<div class="me-sec">班级</div>' +
-          appMeRow(MI_ICON.checkin, '签到', '日历、连胜、商城', 'checkin') +
-          appMeRow(MI_ICON.shop, '商城', '用宝石买道具，按会员档位', 'shop') +
-          '<div class="me-sec">其它</div>' +
-          (isAdmin ? appMeRow(MI_ICON.aid, '急救箱', '强制退出、维护工具', 'aid') : '') +
-          appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
-          appMeRow(MI_ICON.update, '检查更新', '看看有没有新版本', 'update') +
-          appMeRow(MI_ICON.logout, '退出登录', '下次进来要重新输入密码', 'logout', 'danger') +
-        '</div>' +
-        '<div class="me-foot">徐悲鸿中学 · 班级服务平台<br>' +
-          '<span style="font-size:11px;color:var(--muted)">学生自建 · 非学校官方 · 仅班级内部使用</span></div>' +
+        '<div class="me-seg" id="meSeg">' + seg.map(function (s) {
+          return '<button type="button" data-metab="' + s[0] + '"' +
+            (ME_TAB === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>';
+        }).join('') + '</div>' +
+        '<div class="me-rows" id="meRows">' + meRowsHtml(me, ME_TAB) + '</div>' +
+        '<div class="me-foot">xkyctp 班级服务平台<br>' +
+          '<span style="font-size:11px;color:var(--muted)">学生自建 · 非学校官方 · 仅内部使用</span></div>' +
       '</div>';
 
     var avEl = $('meAvatar');
-    /* 点头像是看大图，不是换头像；换头像去「设置 → 头像 → 更换」 */
     if (avEl) avEl.onclick = function () { openImageViewer(avatarUrlOf(me)); };
 
-    /* 未绑手机的常驻提示条：点了直接去账号安全页 */
     var bindBar = $('mePhoneBindBar');
     if (bindBar) bindBar.onclick = function () { openSecurityPage(); };
 
+    var chip = $('meSubChip');
+    if (chip) chip.onclick = function () { openMemberModule(); };
+
+    var segEl = $('meSeg');
+    if (segEl) segEl.onclick = function (e) {
+      var b = e.target.closest('[data-metab]');
+      if (!b) return;
+      renderAppMe(b.getAttribute('data-metab'));
+    };
+
     updateMeBadge();
-    /* 换账号后别把上一个号的红点带过来：进来就按当前 token 重算一次 */
     refreshMsgUnread();
 
-    box.querySelector('.me-rows').addEventListener('click', function (e) {
+    var rows = $('meRows');
+    if (rows) rows.onclick = function (e) {
       var b = e.target.closest('[data-meact]');
       if (!b) return;
       var act = b.getAttribute('data-meact');
       if (act === 'profile') return openProfileModule();
       if (act === 'security') return openSecurityPage();
-      if (act === 'album')   return openAlbumPage();
       if (act === 'member')  return openMemberModule();
       if (act === 'checkin') return openCheckinPage();
-      if (act === 'shop') return openModule('shop', '商城');
+      if (act === 'shop')    return openModule('shop', '商城');
       if (act === 'friends') return openFriendsPage();
       if (act === 'mail')    return openMailbox();
       if (act === 'orders')  return openMyOrders();
       if (act === 'msgs')    return openModule('msgs', '消息中心');
+      if (act === 'favs')    return openModule('favs', '我的收藏');
       if (act === 'redeem')  return openRedeemPage();
       if (act === 'aid')     return openFirstAid();
       if (act === 'tools')   return openTools();
       if (act === 'update')  return checkAppUpdate();
+      if (act === 'prefs')   return openMemberPrefs();
+      if (act === 'draft')   return openMemberPrefs();
       if (act === 'logout')  return logout();
-    });
+    };
+  }
+
+  /* 会员专属设置：主题配色 + 草稿开关（从订阅页搬过来） */
+  function openMemberPrefs() {
+    if (!myTier()) return toast('专属主题是会员功能', 'err');
+    if (myTier().key === 'work') return toast('Work 只包含作业参考答案，主题和草稿是 Pro 及以上', 'err', 3200);
+    currentMod = 'memp';
+    $('mePanel').hidden = true;
+    $('userPanel').hidden = true;
+    $('adminPanel').hidden = true;
+    $('modView').hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('app-mod');
+    $('modTitle').textContent = '会员专属';
+    slideIn($('modView'), 'right');
+    renderMemberPrefs();
+    syncAppChrome();
+  }
+
+  function renderMemberPrefs() {
+    var body = $('modBody');
+    body.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
+      colorPickerHtml() + draftToggleHtml() +
+      '<div class="hint" style="font-size:12px;margin-top:6px">配色对所有页面生效；毛玻璃底栏由管理端在方案里配置。</div>' +
+      '</div>';
+    body.onclick = function (e) {
+      var th = e.target.closest('[data-theme]');
+      if (th) { setPrefs(th.dataset.theme, null); return; }
+      if (e.target.closest('[data-snow]')) { setPrefs(null, e.target.closest('[data-snow]').dataset.snow); return; }
+      if (e.target.closest('[data-theme-off]')) { setPrefs('red', ''); }
+    };
+    var dt = $('draftToggle');
+    if (dt) dt.onchange = function () {
+      try {
+        localStorage.setItem('xbh_draft_on_' + draftUid(), this.checked ? '1' : '0');
+      } catch (e) {}
+      toast(this.checked ? '已开启草稿自动保存' : '已关闭草稿自动保存', 'ok', 1800);
+    };
   }
 
   /* 「检查更新」：App 里交给原生去问服务器；网页版只能自己去下载 */
@@ -4948,7 +5264,7 @@ window.__supaReady = new Promise(function (resolve) {
           ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
             '<button type="button" class="entry-card" data-go="redeem">' +
               '<span class="ec-ico">🎟</span>' +
-              '<span class="ec-txt"><b>奖券兑换</b><small>扫 VIP 兑换券，马上开通</small></span>' +
+              '<span class="ec-txt"><b>奖券兑换</b><small>扫 会员兑换券，马上开通</small></span>' +
               '<span class="arrow">›</span></button>') +
         '</div>' +
       '</div>';
@@ -5244,7 +5560,7 @@ window.__supaReady = new Promise(function (resolve) {
         return '<div class="rank-row' + (x.is_me ? ' me' : '') + '">' +
           '<span class="rk">' + (i + 1) + '</span>' +
           '<span class="nm">' + esc(x.name) +
-            (x.is_vip ? ' <span class="badge gold" style="height:17px;font-size:10px">VIP</span>' : '') + '</span>' +
+            (planOfUser(x.user_id || x.id) ? ' <span class="badge gold" style="height:17px;font-size:10px">' + planOfUser(x.user_id || x.id) + '</span>' : '') + '</span>' +
           '<span class="sc">' + x.score + ' <small>' + esc(unit) + '</small></span>' +
         '</div>';
       }).join('') : '<div class="empty"><strong>还没有人上榜</strong>等管理员加分</div>';
@@ -5292,6 +5608,11 @@ window.__supaReady = new Promise(function (resolve) {
           '<button class="cube-opt" type="button" data-weekly="1">' +
             '<span class="ico">' + LINE_ICON.news + '</span>' +
             '<span><b>班级周报</b><small>本周发帖、签到和活跃同学</small></span>' +
+            '<span class="arrow">\u203a</span>' +
+          '</button>' +
+          '<button class="cube-opt" type="button" data-class-album="1">' +
+            '<span class="ico">' + LINE_ICON.apps + '</span>' +
+            '<span><b>班级相册</b><small>大家传的照片</small></span>' +
             '<span class="arrow">\u203a</span>' +
           '</button>' +
         '</div>' +
@@ -5898,7 +6219,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<div style="max-width:520px;margin:10px auto">' +
         '<div class="card" style="padding:18px">' +
           '<dl class="kv">' +
-            '<dt>平台</dt><dd>徐悲鸿中学 · 2026级</dd>' +
+            '<dt>平台</dt><dd>xkyctp 班级服务平台</dd>' +
             '<dt>客户端</dt><dd id="verClient">读取中…</dd>' +
             '<dt>平台版本</dt><dd>' + esc(b.version || '体验版 v5') + '</dd>' +
             '<dt>我的账号</dt><dd>' + esc(me.display_name || '—') + '（' + esc(me.username || '—') + '）</dd>' +
@@ -6070,7 +6391,7 @@ window.__supaReady = new Promise(function (resolve) {
         return '<div class="sg" data-uid="' + esc(u.id) + '">' +
           '<span class="avatar" style="width:22px;height:22px;font-size:11px">' +
             esc(String(u.name || '?').slice(0, 1)) + '</span>' +
-          '<span>' + esc(u.name) + (u.is_vip ? ' <small>VIP</small>' : '') + '</span></div>';
+          '<span>' + esc(u.name) + (planOfUser(u.id) ? ' <small>' + planOfUser(u.id) + '</small>' : '') + '</span></div>';
       }).join('');
     }
 
@@ -6273,7 +6594,7 @@ window.__supaReady = new Promise(function (resolve) {
         (p.cat_name ? '<span class="badge gold" style="height:18px;font-size:11px">' + esc(p.cat_name) + '</span>' : '') +
         '<img class="fb-avatar" src="' + esc(avatarSrcFor(p.author_avatar)) + '" alt="" data-av="' + esc(p.author_avatar || '') + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
         '<span class="who" data-uid="' + esc(p.user_id || '') + '" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted">' + esc(p.author) + '</span>' +
-        (p.author_role === 'vip' ? '<span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '') +
+        tierBadgeOf(p.user_id) +
         statusTag(p.author_banned, p.author_banned_forever, p.author_muted, p.author_muted_forever) +
         (p.is_mine ? '<span class="badge gray" style="height:18px;font-size:11px">我</span>' : '') +
         '<span class="time">' + esc(p.created_at) + '</span>' +
@@ -6667,7 +6988,7 @@ window.__supaReady = new Promise(function (resolve) {
       ['修改密码', '我的-账号安全-修改密码'],
       ['换头像/资料', '我的-设置'],
       ['我的二维码', '我的-设置-我的二维码'],
-      ['换主题', '我的-会员-vip专属主题']
+      ['换主题', '我的-会员-会员专属主题']
     ]],
     ['签到与宝石', [
       ['每日签到', '我的-签到'],
@@ -8144,11 +8465,11 @@ window.__supaReady = new Promise(function (resolve) {
     if (iv) openImageViewer(iv.getAttribute('data-imgview'), null, iv);
   });
 
-  /* 发帖图片每天配额：VIP 2 张，普通 1 张（本地按天记，服务端也会拦） */
+  /* 发帖图片每天配额：会员 2 张，普通 1 张（本地按天记，服务端也会拦） */
   var IMG_USED_KEY = 'xbh_forum_img_used';
   function forumImgQuota() {
-    var me = S.me || {};
-    return (me.role === 'vip' || me.is_vip || me.member_plan_name) ? 2 : 1;
+    var t = myTier();
+    return (t && t.key !== 'work') ? 2 : 1;   /* Work 只含作业参考答案，不占 Pro 的权益 */
   }
   function forumImgDayKey() {
     var me = S.me || {};
@@ -8343,7 +8664,7 @@ window.__supaReady = new Promise(function (resolve) {
                 esc(m.name) + ' \u2715</button>';
             }).join('') + '</div>'
           : '') +
-        '<div class="field"><span>图片（VIP 每天 2 张，普通 1 张，一条最多 3 张）</span>' +
+        '<div class="field"><span>图片（会员每天 2 张，普通 1 张，一条最多 3 张）</span>' +
           '<div class="compose-imgs" id="composeImgs"></div>' +
           '<input type="file" id="composeFile" accept="image/*" multiple style="display:none">' +
           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
@@ -8762,7 +9083,7 @@ window.__supaReady = new Promise(function (resolve) {
       body.innerHTML = items.map(function (x) {
         return '<div class="perm-row" style="padding:8px 0">' +
           '<div class="who" style="width:auto;flex:1;min-width:0">' + esc(x.name) +
-            (x.role === 'vip' ? ' <span class="badge gold" style="height:17px;font-size:10px">VIP</span>' : '') +
+            (planOfUser(x.id) ? ' <span class="badge gold" style="height:17px;font-size:10px">' + planOfUser(x.id) + '</span>' : '') +
           '</div>' +
           '<span class="hint" style="font-size:11.5px">' + esc(x.created_at || '') + '</span>' +
         '</div>';
@@ -8814,7 +9135,7 @@ window.__supaReady = new Promise(function (resolve) {
         (items.length
           ? items.map(function (x) {
               return '<div class="fb-reply"><b data-uid="' + esc(x.user_id || '') + '" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted">' + esc(x.author) +
-                (x.author_role === 'vip' ? ' · VIP' : '') + '</b>' +
+                (planOfUser(x.user_id) ? ' · ' + planOfUser(x.user_id) : '') + '</b>' +
                 statusTag(x.author_banned, x.author_banned_forever, x.author_muted, x.author_muted_forever) + ' ' + esc(x.body) +
                 '<div style="font-size:11px;color:var(--muted);margin-top:3px">' + esc(x.created_at) +
                   (x.user_id && S.me && x.user_id === S.me.id ? '' :
@@ -8825,7 +9146,7 @@ window.__supaReady = new Promise(function (resolve) {
           : '<div class="hint">还没有人跟评</div>') +
         '<div style="margin-top:10px">' +
           '<textarea class="textarea" data-reply-input="' + esc(pid) + '" rows="2" maxlength="200"' +
-            ' placeholder="跟评（最多 200 字；普通每人每帖 30 条、VIP 60 条，贴主 3/5 条）"></textarea>' +
+            ' placeholder="跟评（最多 200 字；普通每人每帖 30 条、会员 60 条，贴主 3/5 条）"></textarea>' +
           '<div style="text-align:right;margin-top:6px">' +
             '<button type="button" class="emoji-btn" data-emoji-reply="' + esc(pid) + '" aria-label="表情"' +
               ' style="margin-right:6px">😊</button>' +
@@ -9073,7 +9394,7 @@ window.__supaReady = new Promise(function (resolve) {
     return '<div class="news-item" data-fb="' + esc(x.id) + '" style="cursor:pointer">' +
       '<div class="fb-head">' +
         '<span class="who">' + esc(x.author) + '</span>' +
-        (x.author_role === 'vip' ? '<span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '') +
+        tierBadgeOf(x.user_id) +
         '<span class="badge ' + fbClass(x.status) + '">' + fbLabel(x.status) + '</span>' +
         (x.allow_reply ? '' : '<span class="badge gray" style="height:18px;font-size:11px">已关回复</span>') +
         '<span class="time">' + fmt(x.created_at) + '</span>' +
@@ -9411,6 +9732,7 @@ window.__supaReady = new Promise(function (resolve) {
           S.me = r.profile;
           saveSession(S.token, S.me);
           applyTheme();
+          loadUserTiers();
         }
         /* 会员到期 / 被改身份：当前正好在「我的」或「账号安全」就重画一下 */
         if (changed && currentMod === '' && !$('mePanel').hidden) renderAppMe();
@@ -10323,7 +10645,7 @@ window.__supaReady = new Promise(function (resolve) {
   function profileCardHtml(u, medals, isAdmin) {
     currentMedals = medals || [];
     var g = genderText(u.gender);
-    var vip = u.is_vip ? ' <span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '';
+    var vip = planOfUser(u.id) ? ' <span class="badge gold" style="height:18px;font-size:11px">' + planOfUser(u.id) + '</span>' : '';
 
     return (u.bg_url
         ? '<div class="pf-bg" style="background-image:url(' + "'" + esc(u.bg_url) + "'" + ')"></div>'
@@ -10924,7 +11246,7 @@ window.__supaReady = new Promise(function (resolve) {
       var medals = r.medals || [];
       box.innerHTML =
         '<div style="font-size:14px;font-weight:700;margin-bottom:8px">' + esc(r.user.name) +
-          (r.user.is_vip ? ' <span class="badge gold" style="height:18px;font-size:11px">VIP</span>' : '') +
+          (planOfUser(r.user.id) ? ' <span class="badge gold" style="height:18px;font-size:11px">' + planOfUser(r.user.id) + '</span>' : '') +
         '</div>' +
         (medals.length
           ? '<div class="medal-grid">' + medals.map(function (m) {
@@ -11254,7 +11576,7 @@ window.__supaReady = new Promise(function (resolve) {
         banTxt = '<span class="badge st-new" style="height:18px;font-size:11px">' +
           (u.banned_until ? '封禁至 ' + fmtAbs(u.banned_until) : '永久封禁') + '</span>';
       }
-      var roleTxt = u.role === 'admin' ? '管理员' : u.role === 'vip' ? '高级' : '';
+      var roleTxt = u.role === 'admin' ? '管理员' : (u.role === 'vip' ? (tierName(u.member_plan_name) || '会员') : '');
       return '<tr data-id="' + esc(u.id) + '" class="' + (u.id === S.sel ? 'sel' : '') + '">' +
         '<td><span class="name"><span class="avatar">' + esc((u.display_name || u.username || '?').slice(0, 1)) + '</span>' +
           esc(u.display_name || '未命名') +
@@ -11323,7 +11645,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function showCred(title, login, name, pwd) {
-    var text = '徐悲鸿中学 2026级 班级服务平台\n登录地址：' + location.href.split('#')[0] +
+    var text = 'xkyctp 班级服务平台\n登录地址：' + location.href.split('#')[0] +
       '\n登录名：' + login + '\n密码：' + pwd;
     var m = modal(title,
       '<p>把下面的信息发给本人，提醒他登录后在「我的账号」里改密码。</p>' +
@@ -11496,7 +11818,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     $('identityList').innerHTML = list.map(function (u) {
       var me = S.me && u.id === S.me.id;
-      var chips = [['user', '普通'], ['vip', '高级'], ['admin', '管理员'], ['staff', '附属端']].map(function (p) {
+      var chips = [['user', '普通'], ['vip', '会员'], ['admin', '管理员'], ['staff', '附属端']].map(function (p) {
         return '<button type="button" class="chip-btn ' + (u.role === p[0] ? 'on' : '') + '" data-uid="' + esc(u.id) + '" data-role="' + p[0] + '">' +
           p[1] + '</button>';
       }).join('');
@@ -12484,7 +12806,7 @@ window.__supaReady = new Promise(function (resolve) {
     x.textAlign = 'center';
     x.fillStyle = 'rgba(255,255,255,.92)';
     x.font = 'bold 30px "Microsoft YaHei","PingFang SC",sans-serif';
-    x.fillText('徐悲鸿中学 · 班级服务平台', W / 2, 72);
+    x.fillText('xkyctp · 班级服务平台', W / 2, 72);
 
     x.fillStyle = 'rgba(255,255,255,.97)';
     x.fillRect(48, 112, W - 96, H - 250);
@@ -13184,7 +13506,7 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
-  /* ================= VIP 兑换券 ================= */
+  /* ================= 会员兑换券 ================= */
   var couponDraft = { view: 'form', item: null, img: '', kind: 'vip' };
   var couponPlans = [];
   var redeemState = { view: 'scan', info: null, stream: null, timer: null };
@@ -13213,7 +13535,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="hint" style="margin-top:4px">' +
           esc(c.code) + ' · ' + (c.kind === 'gems'
             ? ('💎 ' + (c.gems || 0) + ' 宝石')
-            : (esc(c.plan_name) + 'VIP · ' + c.days + ' 天')) +
+            : (esc(c.plan_name) + ' · ' + c.days + ' 天')) +
           (c.used ? ' · 被 ' + esc(c.used_by || '某人') + ' 用掉' : '') +
         '</div>' +
       '</div>' +
@@ -13270,7 +13592,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="ci-rw"><span class="rw-d">编号</span><span>' + esc(c.code) + '</span></div>' +
           (c.kind === 'gems'
             ? '<div class="ci-rw"><span class="rw-d">类型</span><span>💎 ' + (c.gems || 0) + ' 宝石</span></div>'
-            : '<div class="ci-rw"><span class="rw-d">方案</span><span>' + esc(c.plan_name) + 'VIP · ' + c.days + ' 天</span></div>') +
+            : '<div class="ci-rw"><span class="rw-d">方案</span><span>' + esc(c.plan_name) + ' · ' + c.days + ' 天</span></div>') +
           '<div class="ci-rw"><span class="rw-d">状态</span><span>' +
             (c.used ? '已兑换（' + esc(c.used_by || '某人') + '）' : '未兑换') + '</span></div>' +
           '<div class="ci-rw"><span class="rw-d">创建</span><span>' + esc(c.created_at) + '</span></div>' +
@@ -13366,7 +13688,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<input class="input" id="cpCode" maxlength="40" placeholder="例如：NEW2026（4-40 位字母/数字/-/_）" style="text-transform:uppercase"></label>' +
         '<div class="field"><span>券类型</span>' +
           '<div class="chips" id="cpKind">' +
-            '<button type="button" class="chip-btn ' + (kind === 'vip' ? 'on' : '') + '" data-ckind="vip">VIP券</button>' +
+            '<button type="button" class="chip-btn ' + (kind === 'vip' ? 'on' : '') + '" data-ckind="vip">会员券</button>' +
             '<button type="button" class="chip-btn ' + (kind === 'gems' ? 'on' : '') + '" data-ckind="gems">宝石券</button>' +
           '</div>' +
         '</div>' +
@@ -13477,7 +13799,7 @@ window.__supaReady = new Promise(function (resolve) {
         g.font = 'bold 34px sans-serif';
         g.fillText(item.kind === 'gems'
           ? ((item.gems || 0) + ' 宝石')
-          : (item.plan_name + 'VIP  ' + item.days + '天'), W / 2, 244);
+          : (item.plan_name + '  ' + item.days + '天'), W / 2, 244);
 
         var n = qr.getModuleCount();
         var cell = Math.floor(400 / n);
@@ -13561,7 +13883,7 @@ window.__supaReady = new Promise(function (resolve) {
           (st.info.kind === 'gems'
             ? '<div class="hint">宝石 +' + (st.info.gems_added || 0) +
                 (st.info.gems != null ? ('，现有 ' + st.info.gems) : '') + '</div>'
-            : '<div class="hint">' + esc(st.info.plan_name) + 'VIP · ' + st.info.days + ' 天</div>' +
+            : '<div class="hint">' + esc(st.info.plan_name) + ' · ' + st.info.days + ' 天</div>' +
               '<div class="hint" style="margin-top:6px">到期时间：' + esc(st.info.vip_until || '') + '</div>') +
           '<div style="margin-top:20px"><button class="btn primary" type="button" id="redeemAgain">再兑一张</button></div>' +
         '</div>';
@@ -13596,7 +13918,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="hint" style="margin-top:6px">编号：' + esc(st.info.code) + '</div>' +
             '<div class="hint" style="margin-top:2px">' + (st.info.kind === 'gems'
               ? ('💎 宝石券 · +' + (st.info.gems || 0) + ' 宝石')
-              : (esc(st.info.plan_name) + 'VIP · ' + st.info.days + ' 天')) + '</div>' +
+              : (esc(st.info.plan_name) + ' · ' + st.info.days + ' 天')) + '</div>' +
           '</div>' +
           '<div style="text-align:center;margin-top:18px">' +
             '<button class="btn primary" id="redeemGo" type="button" data-once style="min-width:180px">确认兑换</button>' +
@@ -13709,7 +14031,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="who" style="width:auto;flex:1;min-width:0">' + esc(c.name) +
             '<small>' + esc(c.code) + ' · ' + (c.kind === 'gems'
               ? ('💎 ' + (c.gems || 0) + ' 宝石')
-              : (esc(c.plan_name) + 'VIP ' + c.days + ' 天')) + '</small></div>' +
+              : (esc(c.plan_name) + ' ' + c.days + ' 天')) + '</small></div>' +
           '<span class="hint" style="font-size:11.5px">' + esc(c.used_at) + '</span>' +
         '</div>';
       }).join('');
@@ -14301,7 +14623,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (mstat === 'hidden') { toast('会员还没开通', 'err'); return; }
     if (mstat === 'down') {
       currentMod = 'member';
-      $('modTitle').textContent = '会员';
+      $('modTitle').textContent = '订阅';
       $('mePanel').hidden = true;
       $('userPanel').hidden = true;
       $('adminPanel').hidden = true;
@@ -14314,7 +14636,7 @@ window.__supaReady = new Promise(function (resolve) {
       return;
     }
     currentMod = 'member';
-    $('modTitle').textContent = '会员';
+    $('modTitle').textContent = '订阅';
     $('modBody').innerHTML = '';
     /* 当独立页面打开：把底下的「我的」「管理端」都收起来，不能盖在它们上面 */
     $('mePanel').hidden = true;
@@ -14341,76 +14663,81 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function renderMember() {
-    var isVip = S.me && S.me.role === 'vip';
-    var mine = (S.me && S.me.member_plan_id) || '';
+    var me = S.me || {};
+    var mt = myTier();
 
     $('modBody').innerHTML =
-      '<div style="max-width:600px;margin:0 auto">' +
-        '<div class="member-head">' +
-          '<b>会员专区</b>' +
-          '<small>' + (isVip ? '你已经是高级会员' : '开通会员请联系班级管理员') + '</small>' +
-        '</div>' +
-        (isVip ? colorPickerHtml() : '') +
-        (isVip ? draftToggleHtml() : '') +
+      '<div class="sub-wrap">' +
+        '<div class="sub-brand"><img class="sub-logo" src="./icon-192.png" alt="">' +
+          '<span>Xkyctp Pro</span></div>' +
+        '<div class="sub-lead">四档会员，按月开通。价格和权益都写死了，管理端也改不了。</div>' +
+        (mt && mt.card ? tierCardHtml(mt, me) : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
-        '<div style="text-align:center;margin:18px 0 6px">' +
-          '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
-            '<button class="btn primary" type="button" id="memBuyBtn" data-once onclick="window.__memberOrderBtn(this)">' +
-              '开通会员（自愿赞助）</button>' +
-            '<button class="btn ghost" type="button" id="memOrdersBtn">我的订单</button>' +
-          '</div>' +
-          '<div class="hint" style="font-size:12px;margin-top:8px;line-height:1.7">' +
-            '选方案下单 → 管理员确认 → 自动开通 VIP</div>' +
-          '<div class="member-note">' +
-            '本会员为<b>自愿赞助</b>，用于班级平台运营和活动支出，<b>与学校无关</b>。' +
-            '未成年人请在监护人同意后再开通；开通后 <b>7 天内未使用可联系管理员全额退款</b>。' +
-          '</div>' +
+        '<div class="cmp-title">四档对照</div>' +
+        comparisonTableHtml(mt) +
+        '<div class="sub-actions">' +
+          '<button class="btn ghost" type="button" id="memOrdersBtn">我的订单</button>' +
         '</div>' +
+        '<div class="member-note">本会员为<b>自愿赞助</b>，用于平台运营和活动支出，<b>与学校无关</b>。' +
+          '未成年人请在监护人同意后再开通；开通后 <b>7 天内未使用可联系管理员全额退款</b>。</div>' +
       '</div>';
 
     var ob = $('memOrdersBtn');
     if (ob) ob.onclick = openMyOrders;
 
-    var dt = $('draftToggle');
-    if (dt) dt.onchange = function () {
-      try {
-        localStorage.setItem('xbh_draft_on_' + draftUid(), this.checked ? '1' : '0');
-      } catch (e) {}
-      toast(this.checked ? '已开启草稿自动保存' : '已关闭草稿自动保存', 'ok', 1800);
-    };
-
+    var box = $('memberCards');
     api('api_member_page', { p_token: S.token }).then(function (r) {
-      var plans = r.plans || [];
-      var box = $('memberCards');
-      if (!plans.length) {
-        box.innerHTML = '<div class="empty"><strong>还没有会员方案</strong>管理员添加后会显示在这里</div>';
-        return;
-      }
-      box.innerHTML = plans.map(function (p) {
-        var isMine = isVip && p.id === mine;
-        var items = p.items || [];
-        return '<div class="card" style="padding:14px 16px;margin-bottom:12px">' +
-          '<div style="display:flex;align-items:center;gap:8px;cursor:pointer" data-mtoggle="' + esc(p.id) + '">' +
-            '<button class="fold" type="button">&#9656;</button>' +
-            '<b style="font-size:14.5px;color:var(--ink)">' + esc(p.name) + '</b>' +
-            (isMine ? '<span class="mine-tag">目前Vip</span>' : '') +
-            '<span class="hint" style="margin-left:auto;font-size:12px">' + items.length + ' 项</span>' +
-          '</div>' +
-          '<div style="margin-top:10px" hidden data-mbody="' + esc(p.id) + '">' +
-            (items.length ? items.map(function (it) {
-              return '<div style="padding:9px 0;border-bottom:1px solid var(--line)">' +
-                '<div style="font-size:13.5px;font-weight:600;color:var(--ink)">' + esc(it.title) + '</div>' +
-                (String(it.content || '').trim()
-                  ? '<div class="rich" style="margin-top:4px;font-size:13px">' + renderRich(it.content) + '</div>'
-                  : '') +
-              '</div>';
-            }).join('') : '<div class="hint">这个方案还没写权益</div>') +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }, function (e) {
-      $('memberCards').innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
+      paintPlans(r.plans || [], mt);
+    }, function () {
+      paintPlans([], mt);
     });
+
+    function paintPlans(plans, cur) {
+      var byKey = mapPlansToTiers(plans);
+      box.innerHTML = '<div class="plan-rail">' + TIERS.map(function (t) {
+        var p = byKey[t.key] || null;
+        var isCur = !!(cur && cur.key === t.key);
+        var list = TIER_BENEFITS[t.key] || [];
+        return '<div class="plan-card' + (isCur ? ' cur' : '') + '">' +
+          '<div class="plan-head"><span class="plan-name">' + t.name + '</span>' +
+            (isCur ? '<span class="plan-cur">当前</span>' : '') + '</div>' +
+          '<div class="plan-price">¥' + t.price + '<small> / 月</small></div>' +
+          '<div class="plan-line"></div>' +
+          '<div class="plan-bens">' + list.map(function (s) {
+            return '<div class="plan-ben">' + TICK_SVG + '<span>' + esc(s) + '</span></div>';
+          }).join('') + '</div>' +
+          '<button class="plan-buy' + (isCur ? ' ghost' : '') + '" type="button"' +
+            ' data-plan="' + t.key + '"' + (isCur || !p ? ' disabled' : '') + '>' +
+            (isCur ? '当前方案' : (p ? '立即开通' : '暂未开放')) + '</button>' +
+        '</div>';
+      }).join('') + '</div>';
+
+      var rail = box.querySelector('.plan-rail');
+      if (rail) rail.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-plan]');
+        if (!b || b.disabled) return;
+        var k = b.getAttribute('data-plan');
+        var p = byKey[k];
+        if (!p) return toast('这个档位还没开通，联系管理员', 'err');
+        openMemberOrder(p, TIER_MAP[k]);
+      });
+    }
+  }
+
+  var TICK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"' +
+    ' stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"' +
+    ' style="flex:none;margin-top:2px;color:var(--red)"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+
+  /* ProMax 黑金卡 / HP 24K 金卡：只给这两档，卡片会上下浮动、有白光扫过 */
+  function tierCardHtml(t, me) {
+    var gold = t.card === 'gold';
+    return '<div class="tier-card ' + (gold ? 'gold' : 'black') + '">' +
+      '<div class="tc-top"><span class="tc-brand">Xkyctp ' + t.name + '</span>' +
+        '<span class="tc-chip">' + (gold ? '24K GOLD' : 'BLACK GOLD') + '</span></div>' +
+      '<div class="tc-mark">' + (gold ? 'HP' : 'PROMAX') + '</div>' +
+      '<div class="tc-bot"><span class="tc-name">' + esc(me.display_name || me.username || '') + '</span>' +
+        '<span class="tc-login">' + esc(me.username || '') + '</span></div>' +
+    '</div>';
   }
 
   /* vip专属颜色：只改字色；雪山是背景开关 */
@@ -14428,7 +14755,7 @@ window.__supaReady = new Promise(function (resolve) {
     var snow = snowVal(S.me && S.me.snow_bg);
     return '<div class="card" style="padding:14px 16px;margin-bottom:14px">' +
       '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px">' +
-        '<b style="font-size:13.5px;color:var(--ink)">vip专属主题</b>' +
+        '<b style="font-size:13.5px;color:var(--ink)">会员专属主题</b>' +
         '<span class="hint" style="font-size:12px">整站换色，跟乌金同一个逻辑</span>' +
       '</div>' +
       (function () {
@@ -14507,6 +14834,7 @@ window.__supaReady = new Promise(function (resolve) {
       me.snow_bg = sn;
       applyTheme();
       if (currentMod === 'member') renderMember();
+      if (currentMod === 'memp') renderMemberPrefs();
       if ($('mePrefs') && $('mePrefs').innerHTML) renderMe();
       toast('已保存', 'ok');
     }, function (e) { toast(e.message, 'err', 3600); });
@@ -14702,63 +15030,66 @@ window.__supaReady = new Promise(function (resolve) {
   function renderMemberAdmin() {
     var box = $('memberList');
     var plans = S.memberPlans || [];
-    if (!plans.length) {
-      box.innerHTML = '<div class="empty"><strong>还没有会员方案</strong>点右上角「新建方案」建第一个</div>';
-      return;
-    }
 
-    box.innerHTML = plans.map(function (p) {
-      var open = !!S.memberOpen[p.id];
-      var items = p.items || [];
+    /* 价格和权益已经写死在代码里，这里只能看「谁在用哪一档」，不能改 */
+    var byKey = mapPlansToTiers(plans);
 
-      var inner = items.length ? items.map(function (it) {
-        return '<div class="perm-row" style="padding:8px 0">' +
-          '<div class="who" style="width:auto;flex:1;min-width:0">' + esc(it.title) + '</div>' +
-          '<button type="button" class="link" data-miact="edit" data-mpid2="' + esc(p.id) + '" data-iid="' + esc(it.id) + '">编辑</button>' +
-          '<button type="button" class="link danger" data-miact="del" data-iid="' + esc(it.id) + '">删除</button>' +
-        '</div>';
-      }).join('') : '<div class="empty" style="padding:12px"><strong>这个方案还没有权益</strong>点下面加一条</div>';
+    var head = '<div class="empty" style="padding:12px;margin-bottom:10px;text-align:left">' +
+      '<strong>会员档位已固定</strong>' +
+      '<div class="hint" style="margin-top:4px">Pro ¥9.9 / Work ¥12.9 / ProMax ¥14.9 / HP ¥24.9，' +
+      '价格和权益不能再改；点开一档可以看有哪些人。</div></div>';
 
-      var members = p.members || [];
-      var muOpen = !!S.memberUsersOpen[p.id];
+    var rows = TIERS.slice().reverse().map(function (t) {   /* 从高到低排 */
+      var p = byKey[t.key] || null;
+      var open = !!(p && S.memberOpen[p.id]);
+      var members = (p && p.members) || [];
+      var muOpen = !!(p && S.memberUsersOpen[p.id]);
 
-      var memHtml = '<div class="perm-row" style="padding:6px 0;border-bottom:1px dashed #EEF0F3">' +
-          '<button type="button" class="fold ' + (muOpen ? 'open' : '') + '" data-mufold="' + esc(p.id) + '" title="看是哪些人">&#9656;</button>' +
-          '<span style="font-size:13px;color:var(--ink2)">' + members.length + ' 人</span>' +
-          '<span class="hint" style="font-size:12px;margin-left:4px">拥有这个方案</span>' +
-        '</div>' +
-        (muOpen
-          ? '<div style="padding:6px 0 10px 22px;font-size:13px;color:var(--ink2);line-height:1.9">' +
-              (members.length
-                ? members.map(function (u) {
-                    return '<div>' + esc(u.name) + ' <span class="hint" style="font-size:11.5px">' + esc(u.username) + '</span></div>';
-                  }).join('')
-                : '<span class="hint">还没有人用这个方案</span>') +
-            '</div>'
-          : '');
+      var bens = (TIER_BENEFITS[t.key] || []).map(function (s) {
+        return '<div class="perm-row" style="padding:5px 0;border:0;font-size:13px;color:var(--ink2)">' +
+          TICK_SVG + '<span style="margin-left:6px">' + esc(s) + '</span></div>';
+      }).join('');
 
-      if (open) {
-        inner = memHtml + inner +
-          '<div style="margin-top:10px">' +
-          '<button type="button" class="btn ghost sm" data-madd="' + esc(p.id) + '">＋ 新建权益</button></div>';
+      var memHtml = '';
+      if (p) {
+        memHtml = '<div class="perm-row" style="padding:6px 0;border-bottom:1px dashed #EEF0F3">' +
+            '<button type="button" class="fold ' + (muOpen ? 'open' : '') + '" data-mufold="' + esc(p.id) + '" title="看是哪些人">&#9656;</button>' +
+            '<span style="font-size:13px;color:var(--ink2)">' + members.length + ' 人</span>' +
+            '<span class="hint" style="font-size:12px;margin-left:4px">拥有这一档</span>' +
+          '</div>' +
+          (muOpen
+            ? '<div style="padding:6px 0 10px 22px;font-size:13px;color:var(--ink2);line-height:1.9">' +
+                (members.length
+                  ? members.map(function (u) {
+                      return '<div>' + esc(u.name) + ' <span class="hint" style="font-size:11.5px">' + esc(u.username) + '</span></div>';
+                    }).join('')
+                  : '<span class="hint">还没有人用这一档</span>') +
+              '</div>'
+            : '');
       }
 
       return '<div class="perm-row" style="flex-direction:column;align-items:stretch;gap:8px">' +
         '<div style="display:flex;align-items:center;gap:8px">' +
-          '<button type="button" class="fold ' + (open ? 'open' : '') + '" data-mfold="' + esc(p.id) + '">&#9656;</button>' +
-          '<b style="font-size:14px;color:var(--ink)">' + esc(p.name) + '</b>' +
-          (p.glass_nav ? '<span class="badge gold" style="height:18px;font-size:11px">毛玻璃底栏</span>' : '') +
-          (p.can_view_homework ? '<span class="badge red" style="height:18px;font-size:11px">看参考答案</span>' : '') +
-          (p.black_orange ? '<span class="badge red" style="height:18px;font-size:11px">黑橙</span>' : '') +
-          '<span class="hint">' + items.length + ' 项权益 · ' + (p.users || 0) + ' 人</span>' +
-          '<span style="margin-left:auto;display:flex;gap:12px">' +
-            '<button type="button" class="link" data-mpact="edit" data-mpid2="' + esc(p.id) + '">编辑</button>' +
-            '<button type="button" class="link danger" data-mpact="del" data-mpid2="' + esc(p.id) + '">删除</button>' +
-          '</span>' +
+          '<button type="button" class="fold ' + (open ? 'open' : '') + '" data-mfold="' + (p ? esc(p.id) : '') + '"' +
+            (p ? '' : ' disabled') + '>&#9656;</button>' +
+          '<b style="font-size:14px;color:var(--ink)">' + t.name + '</b>' +
+          '<span class="badge gold" style="height:18px;font-size:11px">¥' + t.price + ' / 月</span>' +
+          (p && p.glass_nav ? '<span class="badge gold" style="height:18px;font-size:11px">毛玻璃底栏</span>' : '') +
+          (p && p.can_view_homework ? '<span class="badge red" style="height:18px;font-size:11px">看参考答案</span>' : '') +
+          (p && p.black_orange ? '<span class="badge red" style="height:18px;font-size:11px">黑橙</span>' : '') +
+          '<span class="hint">' + (p ? (p.users || 0) + ' 人' : '还没建对应方案') + '</span>' +
         '</div>' +
-        (open ? '<div style="margin-left:22px">' + inner + '</div>' : '') +
+        (open && p
+          ? '<div style="margin-left:22px">' + memHtml +
+              '<div style="margin:6px 0 4px;font-size:12px;color:var(--muted)">权益（只读）</div>' + bens +
+            '</div>'
+          : '') +
       '</div>';
     }).join('');
+
+    box.innerHTML = head + rows;
+    var nb = $('btnMemberNew');
+    if (nb) nb.hidden = true;
   }
 
   function openMemberPlanForm(item) {
@@ -15248,7 +15579,6 @@ window.__supaReady = new Promise(function (resolve) {
       '<dt>用户名</dt><dd>' + esc(p.display_name || '—') + '</dd>' +
       '<dt>登录名</dt><dd>' + esc(p.username || '—') + '</dd>' +
       '<dt>身份</dt><dd><span class="badge red">管理员</span></dd>' +
-      '<dt>班级</dt><dd>' + esc(p.class_name || '2026级') + '</dd>' +
       '<dt>上次登录</dt><dd>' + esc(fmt(p.last_login_at)) + '</dd>';
 
     var prefs = $('mePrefs');
@@ -15639,7 +15969,7 @@ window.__supaReady = new Promise(function (resolve) {
         var m = modal('找到 ' + items.length + ' 个人',
           items.map(function (u) {
             return '<div class="pick-row"><span class="lnk" data-uid="' + esc(u.id) + '">' +
-              esc(u.name) + (u.is_vip ? '（VIP）' : '') + '</span></div>';
+              esc(u.name) + (planOfUser(u.id) ? '（' + planOfUser(u.id) + '）' : '') + '</span></div>';
           }).join(''),
           '<button class="btn ghost" type="button" data-close>取消</button>', 420);
         m.querySelector('.modal-body').addEventListener('click', function (e) {
@@ -15735,7 +16065,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (e.target.closest('[data-snow]')) { setPrefs(null, e.target.closest('[data-snow]').dataset.snow); return; }
       if (e.target.closest('[data-theme-off]')) { setPrefs('red', ''); }
     });
-    $('btnMemberNew').addEventListener('click', function () { openMemberPlanForm(null); });
+    if ($('btnMemberNew')) $('btnMemberNew').addEventListener('click', function () { openMemberPlanForm(null); });
 
     $('btnVendorNew').addEventListener('click', function () { openVendorForm(null); });
     $('vendorAdminList').addEventListener('click', function (e) {
@@ -16415,6 +16745,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (e.target.closest('[data-open-news]')) { openModule('news', '班级热点'); return; }
       if (e.target.closest('[data-rank-open]')) { openRankFromClass(); return; }
       if (e.target.closest('[data-weekly]')) { openModule('weekly', '班级周报'); return; }
+      if (e.target.closest('[data-class-album]')) { openAlbumPage(); return; }
       if (e.target.closest('[data-tutorial]')) { openTutorial(); return; }
 
       var hwp = e.target.closest('[data-hwp]');
@@ -16571,56 +16902,40 @@ window.__supaReady = new Promise(function (resolve) {
   var orderFilter = 'pending';       /* pending | paid | all */
 
   /* ---------- 半自动付费开 VIP ---------- */
-  function openMemberOrder() {
-    var plans = S.memberPlans || [];
-    function open() {
-      var opts = (S.memberPlans || []).map(function (p) {
-        return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
-      }).join('');
+  function openMemberOrder(plan, tier) {
+    var p = plan || null;
+    var t = tier || (p ? tierOf(p.name) : null);
+    if (!p) return toast('这个档位还没开通，联系管理员', 'err');
 
-      var m = modal('开通会员（自愿赞助）',
-        '<p class="hint" style="margin-bottom:12px;line-height:1.7">' +
-          '选好方案下单，把赞助费转给管理员并在备注里说一声；管理员确认后会自动给你开通 VIP。</p>' +
-        '<div class="member-note" style="margin:0 0 12px">' +
-          '本会员为<b>自愿赞助</b>，用于平台运营和活动支出，<b>与学校无关</b>。' +
-          '未成年人请在监护人同意后开通；开通后 <b>7 天内未使用可全额退款</b>。' +
-        '</div>' +
-        '<label class="field"><span>方案<em>*</em></span>' +
-          '<select class="input" id="moPlan">' + (opts || '<option value="">还没有方案</option>') + '</select></label>' +
-        '<label class="field"><span>天数<em>*</em></span>' +
-          '<input class="input" id="moDays" type="number" min="1" max="3650" value="30"></label>' +
-        '<label class="field"><span>备注（可选）</span>' +
-          '<input class="input" id="moNote" maxlength="60" placeholder="例如：微信转账，昵称小徐"></label>',
-        '<button class="btn ghost" type="button" data-close>取消</button>' +
-        '<button class="btn primary" id="moOk" type="button">提交订单</button>', 440);
+    var m = modal('开通 ' + (t ? t.name : '会员') + '（自愿赞助）',
+      '<p class="hint" style="margin-bottom:12px;line-height:1.7">' +
+        '按月赞助，把赞助费转给管理员并在备注里说一声，管理员确认后自动开通。</p>' +
+      '<div class="order-price">¥' + (t ? t.price : '') + '<small> / 月（30 天）</small></div>' +
+      '<div class="member-note" style="margin:12px 0">' +
+        '本会员为<b>自愿赞助</b>，用于平台运营和活动支出，<b>与学校无关</b>。' +
+        '未成年人请在监护人同意后开通；开通后 <b>7 天内未使用可全额退款</b>。' +
+      '</div>' +
+      '<label class="field"><span>备注（可选）</span>' +
+        '<input class="input" id="moNote" maxlength="60" placeholder="例如：微信转账，昵称小徐"></label>',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" id="moOk" type="button">提交订单</button>', 440);
 
-      m.querySelector('#moOk').onclick = function () {
-        var btn = this;
-        var pid = m.querySelector('#moPlan').value;
-        var days = parseInt(m.querySelector('#moDays').value, 10);
-        var note = m.querySelector('#moNote').value.trim();
-        if (!pid) return toast('先选一个方案', 'err');
-        if (!days || days < 1 || days > 3650) return toast('天数填 1 ~ 3650', 'err');
-        busy(btn, true, '提交中…');
-        api('api_order_create', {
-          p_token: S.token, p_plan_id: pid, p_days: days, p_note: note
-        }).then(function () {
-          busy(btn, false);
-          closeModal();
-          toast('已下单，管理员确认收款后自动开通 VIP', 'ok', 3600);
-          openMyOrders();
-        }, function (e) {
-          busy(btn, false);
-          toast(e.message || '下单失败', 'err', 3600);
-        });
-      };
-    }
-    if (plans.length) return open();
-    api('api_member_page', { p_token: S.token }).then(function (r) {
-      S.memberPlans = r.plans || [];
-      if (!(S.memberPlans || []).length) return toast('管理员还没有建会员方案', 'err');
-      open();
-    }, function (e) { toast(e.message || '加载方案失败', 'err', 3200); });
+    m.querySelector('#moOk').onclick = function () {
+      var btn = this;
+      var note = m.querySelector('#moNote').value.trim();
+      busy(btn, true, '提交中…');
+      api('api_order_create', {
+        p_token: S.token, p_plan_id: p.id, p_days: 30, p_note: note
+      }).then(function () {
+        busy(btn, false);
+        closeModal();
+        toast('已下单，管理员确认收款后自动开通 ' + (t ? t.name : '会员'), 'ok', 3600);
+        openMyOrders();
+      }, function (e) {
+        busy(btn, false);
+        toast(e.message || '下单失败', 'err', 3600);
+      });
+    };
   }
   window.__memberOrderBtn = function () { openMemberOrder(); };
 
@@ -16718,7 +17033,7 @@ window.__supaReady = new Promise(function (resolve) {
           var id = host.getAttribute('data-oid');
           b.disabled = true;
           api('api_admin_order_decide', { p_token: S.token, p_id: id, p_ok: ok }).then(function () {
-            toast(ok ? '已开通 VIP' : '已拒绝', 'ok');
+            toast(ok ? '已开通会员' : '已拒绝', 'ok');
             loadOrderAdmin();
           }, function (e) {
             b.disabled = false;
