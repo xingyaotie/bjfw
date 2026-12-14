@@ -2,7 +2,7 @@
    策略：页面走「网络优先」，断网用缓存兜底；静态资源走「缓存优先 + 后台更新」。
    外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
    改了网页只需要改下面这行版本号，旧缓存会自动清掉。 */
-var CACHE = 'xkyctp-2026-12-13';
+var CACHE = 'xkyctp-2026-12-14c';
 
 var CORE = [
   './',
@@ -11,7 +11,11 @@ var CORE = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './manifest.json'
+  './manifest.json',
+  './supabase.min.js',
+  './avatar_default.png',
+  './qrcode.js',
+  './jsQR.js'
 ];
 
 self.addEventListener('install', function (e) {

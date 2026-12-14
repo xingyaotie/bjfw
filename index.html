@@ -1432,6 +1432,15 @@ body.theme-wujin [data-mbody],body.theme-wujin [data-mbody] .rich,body.theme-wuj
 #xbhOvl .ovl-body{padding:18px;max-height:60vh;overflow:auto}
 #xbhOvl .ovl-foot{padding:12px 16px 16px;text-align:center}
 
+/* 广告倒计时：数字每秒跳一下 */
+#xbhOvl .ovl-top #ovlLeft{display:inline-block;min-width:24px;padding:0 7px;border-radius:999px;
+  background:rgba(255,255,255,.22);font-weight:800;font-size:16px;line-height:1.5;text-align:center;
+  font-variant-numeric:tabular-nums;transform-origin:50% 50%}
+#xbhOvl .ovl-top #ovlLeft.ovl-pop{animation:ovlPop .48s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ovlPop{0%{transform:scale(1.55) rotate(-8deg);color:#FFE9A8}
+  60%{transform:scale(.94) rotate(2deg)}100%{transform:scale(1) rotate(0);color:#fff}}
+@media (prefers-reduced-motion: reduce){#xbhOvl .ovl-top #ovlLeft.ovl-pop{animation:none}}
+
 /* 广告排期时间轴 */
 .timeline{position:relative;padding-left:6px}
 .tl-item{position:relative;padding:0 0 16px 18px;border-left:2px solid var(--line)}
@@ -1864,6 +1873,96 @@ body.glass-nav #appTabbar::after{
 body.theme-wujin.glass-nav #appTabbar{background:rgba(20,18,14,.10)!important;border-color:rgba(255,255,255,.16)}
 body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;border-color:rgba(255,255,255,.14)}
 
+
+/* ================= 成绩分析（班级 → 成绩） ================= */
+.gd-wrap{max-width:760px;margin:0 auto;padding-bottom:36px}
+.gd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:6px}
+.gd-title{font-size:19px;font-weight:800;letter-spacing:1px;color:var(--ink)}
+.gd-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.gd-tip{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 14px}
+.gd-tip b{color:var(--red)}
+.gd-exam{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin-bottom:12px}
+.gd-exam-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.gd-exam-head b{font-size:15px;color:var(--ink)}
+.gd-exam-state{font-size:11.5px;color:var(--muted)}
+.gd-exam-state.ok{color:#1B873F}
+.gd-exam-state.part{color:#B8860B}
+.gd-row{display:grid;grid-template-columns:52px 1fr 1fr 1fr;gap:6px;align-items:center}
+.gd-row-head{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:.5px}
+.gd-row + .gd-row{margin-top:6px}
+.gd-sname{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.gd-sname i{width:8px;height:8px;border-radius:2px;flex:none;display:block}
+.gd-in{height:36px!important;padding:0 5px!important;font-size:13px!important;text-align:center;width:100%}
+.gd-in::-webkit-outer-spin-button,.gd-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.gd-in[type=number]{-moz-appearance:textfield;appearance:textfield}
+.gd-msg{min-height:20px;font-size:13px;line-height:1.6;margin:2px 0 10px}
+.gd-msg.err{color:#B42318}
+.gd-msg.ok{color:#1B873F}
+.gd-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.gd-actions .btn{min-width:130px}
+.gd-sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.gd-sec h3{font-size:15px;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gd-sec h3 small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.gd-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gd-card{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.gd-card .k{font-size:11.5px;color:var(--muted)}
+.gd-card .v{font-size:21px;font-weight:800;color:var(--ink);margin-top:4px;line-height:1.2;font-variant-numeric:tabular-nums}
+.gd-card .v small{font-size:11.5px;font-weight:400;color:var(--muted)}
+.gd-card .d{font-size:11.5px;margin-top:3px;color:var(--muted)}
+.gd-up{color:#1B873F}
+.gd-down{color:#B42318}
+.gd-chart{width:100%;height:auto;display:block;overflow:visible}
+.gd-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.gd-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.gd-tbl-wrap{overflow-x:auto}
+.gd-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.gd-tbl th{font-size:11.5px;font-weight:600;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gd-tbl th:first-child,.gd-tbl td:first-child{text-align:left}
+.gd-tbl td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.gd-tbl tr:last-child td{border-bottom:none}
+.gd-exam-block{margin-bottom:14px}
+.gd-exam-block:last-child{margin-bottom:0}
+.gd-exam-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--ink);font-weight:700;margin-bottom:4px}
+.gd-exam-title span{font-weight:400;font-size:12px;color:var(--muted)}
+.gd-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);margin-left:4px}
+.gd-tag.good{color:#146C33;background:#EBF9F0;border-color:#CFEEDB}
+.gd-tag.bad{color:#B42318;background:#FEF3F2;border-color:#F1C6C2}
+.gd-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gd-two .gd-sec{margin-bottom:14px}
+.gd-adv{margin:0;padding-left:18px;display:grid;gap:7px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.gd-adv li::marker{color:var(--red)}
+.gd-subj-box{display:flex;flex-direction:column;gap:10px}
+.gd-subj{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.gd-subj i{width:10px;height:10px;border-radius:3px;flex:none}
+.gd-subj b{color:var(--ink)}
+.gd-subj .gd-v{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;white-space:nowrap}
+.gd-bar{height:6px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.gd-bar>s{display:block;height:100%;background:var(--red);text-decoration:none}
+.gd-empty-note{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media (max-width:620px){
+  .gd-cards{grid-template-columns:repeat(2,1fr)}
+  .gd-two{grid-template-columns:1fr}
+  .gd-row{grid-template-columns:46px 1fr 1fr 1fr;gap:4px}
+  .gd-sname{font-size:12.5px}
+  .gd-sec{padding:14px 12px}
+}
+
+
+/* ===== 管理端：同学上传的成绩 ===== */
+.ga-item{border-bottom:1px solid var(--line);padding:2px 0}
+.ga-item:last-child{border-bottom:none}
+.ga-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;text-align:left;padding:11px 2px;color:var(--ink);font-family:inherit}
+.ga-head .name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0;flex:0 1 auto}
+.ga-head .avatar{width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);flex:none}
+.ga-sum{margin-left:auto;font-size:12.5px;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.ga-head .fold{flex:none;color:var(--muted);font-size:13px;transition:transform .15s}
+.ga-head .fold.open{transform:rotate(90deg)}
+.ga-body{margin:0 0 14px;border-top:1px dashed var(--line);padding-top:12px}
+@media (max-width:560px){
+  .ga-head{flex-wrap:wrap}
+  .ga-sum{width:100%;margin-left:38px;text-align:left}
+  .ga-head .fold{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -1971,6 +2070,9 @@ body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;b
 
   <!-- 管理端 -->
   <main class="wrap" id="adminPanel" hidden>
+    <div style="display:flex;justify-content:flex-end;margin:0 0 10px">
+      <button class="btn danger sm" id="btnFirstAidAdmin" type="button">🧰 急救箱 · 强制退出所有人</button>
+    </div>
     <div class="tabs">
       <button class="tab active" data-tab="users" type="button">用户管理</button>
       <button class="tab" data-tab="identity" type="button">身份管理</button>
@@ -1987,6 +2089,7 @@ body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;b
       <button class="tab" data-tab="security" type="button">安全</button>
       <button class="tab" data-tab="dash" type="button">看板</button>
       <button class="tab" data-tab="checkin" type="button">签到</button>
+      <button class="tab" data-tab="grades" type="button">成绩</button>
       <button class="tab" data-tab="ad" type="button">广告推销</button>
       <button class="tab" data-tab="rank" type="button">排行榜</button>
       <button class="tab" data-tab="notice" type="button">公告</button>
@@ -2683,6 +2786,21 @@ body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;b
       </div>
     </section>
 
+    <!-- 成绩（同学上传的） -->
+    <section id="tab-grades" hidden>
+      <div class="panel-head">
+        <div><h2>同学成绩</h2>
+          <div class="hint">同学在「班级 → 成绩分析」里保存的成绩，这里都能看到。点一个人展开完整分析</div></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="hint" id="gradesAdminCount"></span>
+          <button class="btn ghost sm" id="btnGradesAdminReload" type="button" style="height:34px">刷新</button>
+        </div>
+      </div>
+      <div class="card">
+        <div id="gradesAdminList" style="padding:6px 14px"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+      </div>
+    </section>
+
     <!-- 广告推销 -->
     <section id="tab-ad" hidden>
       <div class="panel-head">
@@ -3044,6 +3162,30 @@ window.__supaReady = new Promise(function (resolve) {
     if (isNaN(d)) return '—';
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
            ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* ---------- 管理端名单：统一按「加入顺序」排（与用户管理 / 身份管理一致） ---------- */
+  function joinOrderPool() {
+    return (S.allUsers && S.allUsers.length) ? S.allUsers : (S.users || []);
+  }
+  function sortByJoinOrder(list, key) {
+    list = (list || []).slice();
+    if (list.length < 2) return list;
+    var pool = joinOrderPool();
+    var map = {};
+    for (var i = 0; i < pool.length; i++) {
+      var pu = pool[i];
+      if (pu && pu.id != null) map[pu.id] = i;
+    }
+    if (!Object.keys(map).length) return list;
+    var k = key || 'id';
+    var rows = list.map(function (x, idx) {
+      var id = x ? (x[k] != null ? x[k] : x.id) : null;
+      var r = map[id];
+      return { x: x, i: idx, r: (r == null ? 1e9 : r) };
+    });
+    rows.sort(function (a, b) { return (a.r - b.r) || (a.i - b.i); });
+    return rows.map(function (o) { return o.x; });
   }
   function cubeLabel(type) {
     var code = String(type);
@@ -4890,7 +5032,7 @@ window.__supaReady = new Promise(function (resolve) {
     mask.id = 'xbhOvl';
     mask.innerHTML =
       '<div class="ovl-box">' +
-        '<div class="ovl-top"><span class="t">推广</span><span id="ovlLeft">' + secs + '</span> 秒</div>' +
+        '<div class="ovl-top"><span class="t">推广</span><span id="ovlLeft" class="ovl-pop">' + secs + '</span> 秒</div>' +
         '<div class="ovl-body"><div class="rich">' + renderRich(content) + '</div></div>' +
         '<div class="ovl-foot">' +
           '<button class="btn primary" id="ovlClose" type="button" disabled style="opacity:.45">看完 ' + secs + ' 秒后可关闭</button>' +
@@ -4917,7 +5059,12 @@ window.__supaReady = new Promise(function (resolve) {
       if (!mask.parentNode) { clearInterval(timer); finish(); return; }
 
       left--;
-      if (el) el.textContent = String(Math.max(0, left));
+      if (el) {
+        el.textContent = String(Math.max(0, left));
+        el.classList.remove('ovl-pop');
+        void el.offsetWidth;          /* 强制重排，动画每秒重新播放 */
+        el.classList.add('ovl-pop');
+      }
       if (left <= 0) {
         clearInterval(timer);
         btn.disabled = false;
@@ -5096,6 +5243,13 @@ window.__supaReady = new Promise(function (resolve) {
       if (cubeState.view === 'debugProject') return renderCubeDebug();
       if (cubeState.view === 'tutorials' || cubeState.view === 'debug') return renderCubeHome();
     }
+    if (currentMod === 'grades') {
+      currentMod = 'class';
+      $('modTitle').textContent = '班级';
+      renderClassPage();
+      syncAppChrome();
+      return;
+    }
     if (currentMod === 'class') {
       if (hwState.view === 'hw' || hwState.view === 'tt' || hwState.view === 'canteen') return renderClassPage();
     }
@@ -5224,6 +5378,7 @@ window.__supaReady = new Promise(function (resolve) {
     var body = $('modBody');
     if (currentMod === 'search') return renderSearchPage();
     if (currentMod === 'class') return renderClassPage();
+    if (currentMod === 'grades') return renderGradesPage();
     if (currentMod === 'rank') return renderRankPage();
     if (currentMod === 'news') return renderNewsInModule(body);
     if (currentMod === 'homework') return renderItemsHome();
@@ -5657,6 +5812,11 @@ window.__supaReady = new Promise(function (resolve) {
             '<span><b>班级周报</b><small>本周发帖、签到和活跃同学</small></span>' +
             '<span class="arrow">\u203a</span>' +
           '</button>' +
+          '<button class="cube-opt" type="button" data-grades="1">' +
+            '<span class="ico">' + LINE_ICON.rank + '</span>' +
+            '<span><b>成绩分析</b><small>记录三次考试，看趋势和强弱学科</small></span>' +
+            '<span class="arrow">\u203a</span>' +
+          '</button>' +
           '<button class="cube-opt" type="button" data-class-album="1">' +
             '<span class="ico">' + LINE_ICON.apps + '</span>' +
             '<span><b>班级相册</b><small>大家传的照片</small></span>' +
@@ -5669,6 +5829,531 @@ window.__supaReady = new Promise(function (resolve) {
           '<span class="arrow">\u203a</span>' +
         '</button>' +
       '</div>';
+  }
+
+  /* ================= 成绩分析（学生自己录入，只存自己的） ================= */
+  var GRADE_FULL = 150;
+  var GRADE_EXAMS = [
+    { key: 'm1',    name: '第一次月考' },
+    { key: 'm2',    name: '第二次月考' },
+    { key: 'final', name: '期末考' }
+  ];
+  var GRADE_SUBJECTS = [
+    { key: 'chinese', name: '语文', color: '#e5484d' },
+    { key: 'math',    name: '数学', color: '#3e7bf6' },
+    { key: 'english', name: '英语', color: '#30a46c' }
+  ];
+  var gradeState = { data: {}, updated: '' };
+
+  function gnum(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).trim();
+    if (s === '') return null;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function gfmt(n, digits) {
+    if (n === null || n === undefined || !isFinite(n)) return '—';
+    var d = (digits == null) ? 1 : digits;
+    var p = Math.pow(10, d);
+    var v = Math.round(n * p) / p;
+    return String(v);
+  }
+
+  function gradeIsComplete(ex) {
+    if (!ex || typeof ex !== 'object') return false;
+    for (var i = 0; i < GRADE_SUBJECTS.length; i++) {
+      var sv = ex[GRADE_SUBJECTS[i].key];
+      if (!sv) return false;
+      var a = gnum(sv.score), b = gnum(sv.class_rank), c = gnum(sv.school_rank);
+      if (a === null || b === null || c === null) return false;
+      if (isNaN(a) || isNaN(b) || isNaN(c)) return false;
+    }
+    return true;
+  }
+
+  /* 把存下来的 data 规整成按考试顺序的数组（只取填完整的考试） */
+  function gradeItems(data) {
+    var out = [];
+    GRADE_EXAMS.forEach(function (ex) {
+      var e = data && data[ex.key];
+      if (!gradeIsComplete(e)) return;
+      var it = { key: ex.key, name: ex.name, subs: {} };
+      var total = 0, cr = 0, sr = 0;
+      GRADE_SUBJECTS.forEach(function (sub) {
+        var s = e[sub.key];
+        var o = {
+          score: Number(s.score),
+          class_rank: Math.round(Number(s.class_rank)),
+          school_rank: Math.round(Number(s.school_rank))
+        };
+        o.rate = o.score / GRADE_FULL * 100;
+        it.subs[sub.key] = o;
+        total += o.score; cr += o.class_rank; sr += o.school_rank;
+      });
+      it.total = total;
+      it.avgClass = cr / 3;
+      it.avgSchool = sr / 3;
+      it.rate = total / (GRADE_FULL * 3) * 100;
+      out.push(it);
+    });
+    return out;
+  }
+
+  function openGradesPage() {
+    currentMod = 'grades';
+    $('modTitle').textContent = '成绩分析';
+    $('mePanel').hidden = true;
+    $('userPanel').hidden = true;
+    $('adminPanel').hidden = true;
+    $('modView').hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('app-mod');
+    slideIn($('modView'), 'right');
+    syncAppChrome();
+    renderGradesPage();
+  }
+
+  function renderGradesPage() {
+    var body = $('modBody');
+    if (!body) return;
+    body.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_grades_get', { p_token: S.token }).then(function (r) {
+      if (currentMod !== 'grades') return;
+      gradeState.data = (r && r.data && typeof r.data === 'object') ? r.data : {};
+      gradeState.updated = (r && r.updated_at) || '';
+      paintGradesPage();
+    }, function (e) {
+      if (currentMod !== 'grades') return;
+      body.innerHTML = '<div class="gd-wrap"><div class="empty"><strong>成绩数据加载失败</strong>' +
+        esc(e.message) + '<br><span class="hint">数据库还没升级的话，先跑 v82_成绩.sql</span></div></div>';
+    });
+  }
+
+  function gradeValAt(exKey, subKey, field) {
+    var e = gradeState.data && gradeState.data[exKey];
+    if (!e) return '';
+    var s = e[subKey];
+    if (!s) return '';
+    var v = s[field];
+    return (v === null || v === undefined) ? '' : String(v);
+  }
+
+  function paintGradesPage() {
+    var body = $('modBody');
+    if (!body) return;
+    var data = gradeState.data || {};
+
+    var forms = '';
+    GRADE_EXAMS.forEach(function (ex) {
+      forms += '<div class="gd-exam" data-gpexam="' + ex.key + '">' +
+        '<div class="gd-exam-head"><b>' + ex.name + '</b><span class="gd-exam-state">未填</span></div>' +
+        '<div class="gd-row gd-row-head"><span></span><span>分数 / 150</span><span>班级排名</span><span>校排名</span></div>';
+      GRADE_SUBJECTS.forEach(function (sub) {
+        forms += '<div class="gd-row">' +
+          '<span class="gd-sname"><i style="background:' + sub.color + '"></i>' + sub.name + '</span>' +
+          '<input class="input gd-in" type="number" inputmode="decimal" min="0" max="150" step="0.5" ' +
+            'data-gex="' + ex.key + '" data-gsub="' + sub.key + '" data-gf="score" ' +
+            'value="' + esc(gradeValAt(ex.key, sub.key, 'score')) + '" placeholder="0-150" aria-label="' + ex.name + sub.name + '分数">' +
+          '<input class="input gd-in" type="number" inputmode="numeric" min="1" step="1" ' +
+            'data-gex="' + ex.key + '" data-gsub="' + sub.key + '" data-gf="class_rank" ' +
+            'value="' + esc(gradeValAt(ex.key, sub.key, 'class_rank')) + '" placeholder="班排" aria-label="' + ex.name + sub.name + '班级排名">' +
+          '<input class="input gd-in" type="number" inputmode="numeric" min="1" step="1" ' +
+            'data-gex="' + ex.key + '" data-gsub="' + sub.key + '" data-gf="school_rank" ' +
+            'value="' + esc(gradeValAt(ex.key, sub.key, 'school_rank')) + '" placeholder="校排" aria-label="' + ex.name + sub.name + '校排名">' +
+        '</div>';
+      });
+      forms += '</div>';
+    });
+
+    var items = gradeItems(data);
+    var report = items.length >= 2 ? buildGradeReport(items) :
+      '<div class="gd-sec"><div class="gd-empty-note">' +
+        (items.length === 1 ? '已经有一次完整的成绩了。再填完整一次考试并保存，这里就会生成成绩趋势图、五维图、优势 / 劣势学科和建议。' :
+          '填完并保存至少两次考试，这里就会生成成绩趋势图、五维图、优势 / 劣势学科和建议。') +
+      '</div></div>';
+
+    body.innerHTML = '<div class="gd-wrap">' +
+      '<div class="gd-top"><div>' +
+        '<div class="gd-title">我的成绩</div>' +
+        '<div class="gd-sub">' + (gradeState.updated ? '上次保存：' + esc(gradeState.updated) : '还没有保存过') + '</div>' +
+      '</div></div>' +
+      '<p class="gd-tip">一学期 3 次考试：第一次月考、第二次月考、期末考，每科满分 <b>150</b> 分。<br>' +
+        '每次考试按 3 科 × 3 项填写：<b>分数、班级排名、校排名</b>；<b>至少填完整 2 次考试</b>才能保存，没考的考试整块留空即可。</p>' +
+      '<div id="gdForm">' + forms + '</div>' +
+      '<div class="gd-msg" id="gdMsg"></div>' +
+      '<div class="gd-actions"><button type="button" class="btn primary" id="gdSave">保存成绩</button>' +
+        '<span class="gd-empty-note">保存后自动生成分析，下次打开会自动带出</span></div>' +
+      '<div id="gdReport">' + report + '</div>' +
+    '</div>';
+
+    var sv = $('gdSave');
+    if (sv) sv.onclick = saveGrades;
+    var f = $('gdForm');
+    if (f) f.addEventListener('input', updateGradeExamStates);
+    updateGradeExamStates();
+  }
+
+  function updateGradeExamStates() {
+    GRADE_EXAMS.forEach(function (ex) {
+      var box = document.querySelector('[data-gpexam="' + ex.key + '"]');
+      if (!box) return;
+      var n = 0;
+      GRADE_SUBJECTS.forEach(function (sub) {
+        ['score', 'class_rank', 'school_rank'].forEach(function (fld) {
+          var el = box.querySelector('[data-gsub="' + sub.key + '"][data-gf="' + fld + '"]');
+          if (el && String(el.value).trim() !== '') n++;
+        });
+      });
+      var st = box.querySelector('.gd-exam-state');
+      if (!st) return;
+      st.className = 'gd-exam-state' + (n === 9 ? ' ok' : (n ? ' part' : ''));
+      st.textContent = n === 0 ? '未填' : (n === 9 ? '已填完整' : '已填 ' + n + ' / 9 项');
+    });
+  }
+
+  function readGradeForm() {
+    var errors = [];
+    var data = {};
+    var complete = 0;
+
+    GRADE_EXAMS.forEach(function (ex) {
+      var raw = {}, filled = 0;
+      GRADE_SUBJECTS.forEach(function (sub) {
+        raw[sub.key] = {};
+        ['score', 'class_rank', 'school_rank'].forEach(function (fld) {
+          var el = document.querySelector('[data-gex="' + ex.key + '"][data-gsub="' + sub.key + '"][data-gf="' + fld + '"]');
+          var v = el ? String(el.value).trim() : '';
+          raw[sub.key][fld] = v;
+          if (v !== '') filled++;
+        });
+      });
+      if (filled === 0) return;
+      if (filled < 9) {
+        errors.push('「' + ex.name + '」还没填完：3 科的分数、班级排名、校排名共 9 项都要填（不想填就整块留空）。');
+        return;
+      }
+      var obj = {}, bad = false;
+      GRADE_SUBJECTS.forEach(function (sub) {
+        if (bad) return;
+        var sc = gnum(raw[sub.key].score);
+        var cr = gnum(raw[sub.key].class_rank);
+        var sr = gnum(raw[sub.key].school_rank);
+        if (sc === null || isNaN(sc) || sc < 0 || sc > GRADE_FULL) {
+          errors.push(ex.name + ' · ' + sub.name + '：分数要在 0–150 之间'); bad = true; return;
+        }
+        if (cr === null || isNaN(cr) || cr < 1 || Math.floor(cr) !== cr) {
+          errors.push(ex.name + ' · ' + sub.name + '：班级排名要填 ≥1 的整数'); bad = true; return;
+        }
+        if (sr === null || isNaN(sr) || sr < 1 || Math.floor(sr) !== sr) {
+          errors.push(ex.name + ' · ' + sub.name + '：校排名要填 ≥1 的整数'); bad = true; return;
+        }
+        obj[sub.key] = { score: sc, class_rank: cr, school_rank: sr };
+      });
+      if (!bad) { data[ex.key] = obj; complete++; }
+    });
+
+    if (!errors.length && complete < 2) {
+      errors.push('至少要填完整两次考试的成绩才能保存（现在只有 ' + complete + ' 次完整）。');
+    }
+    return { data: data, errors: errors, complete: complete };
+  }
+
+  function saveGrades() {
+    var btn = $('gdSave');
+    var msg = $('gdMsg');
+    var out = readGradeForm();
+
+    if (out.errors.length) {
+      if (msg) { msg.className = 'gd-msg err'; msg.innerHTML = out.errors.map(function (x) { return esc(x); }).join('<br>'); }
+      toast(out.errors[0], 'err', 3600);
+      return;
+    }
+
+    if (msg) { msg.className = 'gd-msg'; msg.textContent = ''; }
+    busy(btn, true, '保存中…');
+    api('api_grades_save', { p_token: S.token, p_data: out.data }).then(function (r) {
+      busy(btn, false);
+      gradeState.data = out.data;
+      gradeState.updated = (r && r.updated_at) || '';
+      paintGradesPage();
+      var m2 = $('gdMsg');
+      if (m2) { m2.className = 'gd-msg ok'; m2.textContent = '已保存，下面是根据你的成绩生成的分析。'; }
+      toast('成绩已保存', 'ok');
+    }, function (e) {
+      busy(btn, false);
+      if (msg) { msg.className = 'gd-msg err'; msg.textContent = e.message; }
+      toast(e.message, 'err', 3600);
+    });
+  }
+
+  function gradeStats(items) {
+    var n = items.length;
+    var subAvg = {};
+    var totals = [];
+    var sumTotal = 0;
+    items.forEach(function (it) { totals.push(it.total); sumTotal += it.total; });
+    var avgTotal = sumTotal / n;
+
+    GRADE_SUBJECTS.forEach(function (sub) {
+      var ss = 0, cr = 0, sr = 0;
+      items.forEach(function (it) {
+        var s = it.subs[sub.key];
+        ss += s.score; cr += s.class_rank; sr += s.school_rank;
+      });
+      subAvg[sub.key] = { score: ss / n, rate: ss / n / GRADE_FULL * 100, cr: cr / n, sr: sr / n };
+    });
+
+    var ranked = GRADE_SUBJECTS.map(function (sub) {
+      return { key: sub.key, name: sub.name, color: sub.color,
+               score: subAvg[sub.key].score, rate: subAvg[sub.key].rate,
+               cr: subAvg[sub.key].cr, sr: subAvg[sub.key].sr };
+    }).sort(function (a, b) { return b.rate - a.rate; });
+
+    var range = Math.max.apply(null, totals) - Math.min.apply(null, totals);
+    var stability = Math.max(0, Math.min(100, 100 - range / (GRADE_FULL * 3) * 100 * 4));
+
+    return {
+      n: n, totals: totals, avgTotal: avgTotal,
+      avgRate: avgTotal / (GRADE_FULL * 3) * 100,
+      subAvg: subAvg, ranked: ranked,
+      bestSub: ranked[0], worstSub: ranked[ranked.length - 1],
+      range: range, stability: stability
+    };
+  }
+
+  /* 通用折线图：labels = ['第一次月考', ...]; series = [{name, color, values:[..]}] */
+  function gradeLineSvg(labels, series, opt) {
+    opt = opt || {};
+    var W = 640, H = opt.height || 250, L = 46, R = 16, T = 24, B = 38;
+    var n = labels.length;
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values); });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var pad = opt.pad != null ? opt.pad : Math.max(6, (hi - lo) * 0.18);
+    var yMin = Math.max(opt.min != null ? opt.min : 0, Math.floor((lo - pad) / 10) * 10);
+    var yMax = Math.ceil((hi + pad) / 10) * 10;
+    if (opt.max != null) yMax = Math.min(opt.max, yMax);
+    if (yMax - yMin < 20) yMax = yMin + 20;
+
+    function X(i) { return n <= 1 ? (L + (W - L - R) / 2) : L + (W - L - R) * i / (n - 1); }
+    function Y(v) { return T + (H - T - B) * (1 - (v - yMin) / (yMax - yMin)); }
+
+    var svg = '<svg class="gd-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="成绩趋势图">';
+    var steps = 4;
+    for (var k = 0; k <= steps; k++) {
+      var yv = yMin + (yMax - yMin) * k / steps;
+      var yy = Y(yv);
+      svg += '<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '" stroke="var(--line)" stroke-width="1"/>';
+      svg += '<text x="' + (L - 6) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + Math.round(yv) + '</text>';
+    }
+    labels.forEach(function (name, i) {
+      svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(name) + '</text>';
+    });
+
+    var offs = [-10, -23, 16, -36];
+    series.forEach(function (s, si) {
+      var pts = s.values.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ');
+      svg += '<polyline points="' + pts + '" fill="none" stroke="' + s.color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+      s.values.forEach(function (v, i) {
+        svg += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.6" fill="' + s.color + '"/>';
+        var anc = (n > 1 && i === 0) ? 'start' : ((n > 1 && i === n - 1) ? 'end' : 'middle');
+        var lx = X(i) + (anc === 'start' ? 5 : (anc === 'end' ? -5 : 0));
+        svg += '<text x="' + lx.toFixed(1) + '" y="' + (Y(v) + (offs[si % offs.length] || -10)).toFixed(1) +
+               '" text-anchor="' + anc + '" font-size="10.5" font-weight="600" fill="' + s.color + '">' + gfmt(v, 1) + '</text>';
+      });
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  function gradeRadarSvg(dims) {
+    var W = 340, H = 330, cx = 170, cy = 160, R = 100;
+    var n = dims.length;
+    function pt(i, r) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    var svg = '<svg class="gd-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="五维图">';
+    for (var ring = 1; ring <= 4; ring++) {
+      var rp = [];
+      for (var i = 0; i < n; i++) {
+        var p = pt(i, R * ring / 4);
+        rp.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+      }
+      svg += '<polygon points="' + rp.join(' ') + '" fill="none" stroke="var(--line)" stroke-width="1"/>';
+    }
+    for (var i = 0; i < n; i++) {
+      var e = pt(i, R);
+      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="var(--line)" stroke-width="1"/>';
+    }
+    var dp = [];
+    for (var i = 0; i < n; i++) {
+      var v = Math.max(0, Math.min(100, dims[i].value));
+      var p = pt(i, R * v / 100);
+      dp.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+    }
+    svg += '<polygon points="' + dp.join(' ') + '" fill="rgba(200,16,46,.20)" stroke="var(--red)" stroke-width="2"/>';
+    for (var i = 0; i < n; i++) {
+      var v = Math.max(0, Math.min(100, dims[i].value));
+      var p = pt(i, R * v / 100);
+      svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="var(--red)"/>';
+      var lp = pt(i, R + 24);
+      var anchor = Math.abs(lp[0] - cx) < 8 ? 'middle' : (lp[0] > cx ? 'start' : 'end');
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 2).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="600" fill="var(--ink)">' + esc(dims[i].name) + '</text>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 16).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10" fill="var(--muted)">' + gfmt(v) + '</text>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  function gradeAdvice(items, st) {
+    var out = [];
+    var last = items[items.length - 1], first = items[0], prev = items.length > 1 ? items[items.length - 2] : null;
+    var avg = st.avgTotal, rate = st.avgRate;
+
+    if (rate >= 88) out.push('整体处于优秀区间：平均得分率 ' + gfmt(rate) + '%（平均总分 ' + gfmt(avg) + '/450）。保持现有节奏的同时，把多出来的时间优先给最弱的一科，性价比最高。');
+    else if (rate >= 78) out.push('整体良好：平均得分率 ' + gfmt(rate) + '%（平均总分 ' + gfmt(avg) + '/450）。再往上提，主要靠把最弱的一科补起来。');
+    else if (rate >= 65) out.push('整体中等：平均得分率 ' + gfmt(rate) + '%（平均总分 ' + gfmt(avg) + '/450）。先把基础题和课本例题吃透，稳定拿到基础分。');
+    else out.push('目前基础还需要加强：平均得分率 ' + gfmt(rate) + '%（平均总分 ' + gfmt(avg) + '/450）。建议从课本例题和基础题开始，每天固定时间补最弱的一科。');
+
+    if (prev) {
+      var d = last.total - prev.total;
+      if (d > 0) out.push('最近一次（' + last.name + '）总分比上一次高了 ' + gfmt(d) + ' 分，说明这段时间的方向是对的，继续保持。');
+      else if (d < 0) out.push('最近一次（' + last.name + '）总分比上一次低了 ' + gfmt(-d) + ' 分，建议把这次试卷的错题按知识点归类，先补最集中的那块。');
+      else out.push('最近一次总分与上一次持平，可以对照两套试卷的失分点，找出还没掌握的部分。');
+    }
+
+    var best = st.bestSub, worst = st.worstSub;
+    out.push('优势学科是 ' + best.name + '：平均 ' + gfmt(best.score) + ' 分（得分率 ' + gfmt(best.rate) + '%），平均班级排名 ' + gfmt(best.cr) + '、校排名 ' + gfmt(best.sr) + '。继续保持，但不要把时间全押在这一科上。');
+    out.push('劣势学科是 ' + worst.name + '：平均 ' + gfmt(worst.score) + ' 分（得分率 ' + gfmt(worst.rate) + '%），平均班级排名 ' + gfmt(worst.cr) + '、校排名 ' + gfmt(worst.sr) + '。建议每天给这科留出固定时间，先整理错题，再针对薄弱题型练习；下次考试先定一个 +10 分的小目标。');
+
+    if (items.length >= 2) {
+      var gains = GRADE_SUBJECTS.map(function (sub) {
+        return { sub: sub, delta: last.subs[sub.key].score - first.subs[sub.key].score };
+      }).sort(function (a, b) { return b.delta - a.delta; });
+      var up = gains[0], down = gains[gains.length - 1];
+      if (up.delta > 0) out.push('从 ' + first.name + ' 到 ' + last.name + '，进步最大的是 ' + up.sub.name + '（+' + gfmt(up.delta) + ' 分）。');
+      if (down.delta < 0) out.push('同一段时间里 ' + down.sub.name + ' 退步了 ' + gfmt(-down.delta) + ' 分，是下一次最该优先处理的一科。');
+    }
+
+    if (st.stability < 60) out.push('总分波动较大（最高与最低相差 ' + gfmt(st.range) + ' 分，稳定性 ' + gfmt(st.stability) + '），建议固定作息和复习节奏，先把成绩稳定下来。');
+    else out.push('成绩比较稳定（最高与最低相差 ' + gfmt(st.range) + ' 分，稳定性 ' + gfmt(st.stability) + '），继续维持节奏即可。');
+
+    var target = Math.min(GRADE_FULL * 3, Math.round(last.total + Math.max(5, (GRADE_FULL * 3 - last.total) * 0.2)));
+    out.push('下一次考试目标：总分争取到 ' + target + ' 分（比最近一次 +' + gfmt(target - last.total) + ' 分），重点放在 ' + worst.name + ' 上。');
+
+    return out;
+  }
+
+  function buildGradeReport(items) {
+    var st = gradeStats(items);
+    var last = items[items.length - 1], prev = items.length > 1 ? items[items.length - 2] : null;
+    var pn = GRADE_SUBJECTS.reduce(function (m, s) { return m + ' ' + s.name; }, '');
+
+    /* --- 总览四张卡 --- */
+    var deltaTxt = '', deltaCls = '';
+    if (prev) {
+      var dd = last.total - prev.total;
+      if (dd > 0) { deltaTxt = '较上次 +' + gfmt(dd) + ' 分'; deltaCls = 'gd-up'; }
+      else if (dd < 0) { deltaTxt = '较上次 -' + gfmt(-dd) + ' 分'; deltaCls = 'gd-down'; }
+      else { deltaTxt = '与上次持平'; deltaCls = ''; }
+    }
+    var overview = '<div class="gd-sec"><h3>总览 <small>基于已填写的 ' + st.n + ' 次考试</small></h3>' +
+      '<div class="gd-cards">' +
+        '<div class="gd-card"><div class="k">' + last.name + ' 总分</div><div class="v">' + gfmt(last.total) + ' <small>/ 450</small></div>' +
+          '<div class="d ' + deltaCls + '">' + (deltaTxt || '得分率 ' + gfmt(last.rate) + '%') + '</div></div>' +
+        '<div class="gd-card"><div class="k">平均总分</div><div class="v">' + gfmt(st.avgTotal) + ' <small>/ 450</small></div>' +
+          '<div class="d">平均得分率 ' + gfmt(st.avgRate) + '%</div></div>' +
+        '<div class="gd-card"><div class="k">平均班级排名</div><div class="v">' + gfmt(last.avgClass) + '</div>' +
+          '<div class="d">最近一次 · 三科平均</div></div>' +
+        '<div class="gd-card"><div class="k">平均校级排名</div><div class="v">' + gfmt(last.avgSchool) + '</div>' +
+          '<div class="d">最近一次 · 三科平均</div></div>' +
+      '</div></div>';
+
+    /* --- 单科成绩趋势图 --- */
+    var labels = items.map(function (it) { return it.name; });
+    var series = GRADE_SUBJECTS.map(function (sub) {
+      return { name: sub.name, color: sub.color, values: items.map(function (it) { return it.subs[sub.key].score; }) };
+    });
+    var legend = GRADE_SUBJECTS.map(function (sub) {
+      return '<span><i style="background:' + sub.color + '"></i>' + sub.name +
+        '（平均 ' + gfmt(st.subAvg[sub.key].score) + '）</span>';
+    }).join('');
+    var trendSec = '<div class="gd-sec"><h3>成绩趋势图 <small>三科分数 / 满分 150</small></h3>' +
+      gradeLineSvg(labels, series, { min: 0, max: GRADE_FULL, pad: 4 }) +
+      '<div class="gd-legend">' + legend + '</div></div>';
+
+    /* --- 总分走势 --- */
+    var totalSeries = [{ name: '总分', color: 'var(--red)', values: items.map(function (it) { return it.total; }) }];
+    var totalSec = '<div class="gd-sec"><h3>总分走势 <small>三科总分 / 满分 450</small></h3>' +
+      gradeLineSvg(labels, totalSeries, { min: 0, max: GRADE_FULL * 3, pad: 20 }) + '</div>';
+
+    /* --- 优势 / 劣势 --- */
+    var rankHtml = st.ranked.map(function (r) {
+      var pct = Math.max(0, Math.min(100, r.rate));
+      return '<div class="gd-subj">' +
+        '<i style="background:' + r.color + '"></i><b>' + r.name + '</b>' +
+        '<span>平均 ' + gfmt(r.score) + ' 分 · 得分率 ' + gfmt(r.rate) + '%</span>' +
+        '<span class="gd-v">班排 ' + gfmt(r.cr) + ' · 校排 ' + gfmt(r.sr) + '</span>' +
+        '<div class="gd-bar" style="width:100%"><s style="width:' + pct.toFixed(1) + '%"></s></div>' +
+      '</div>';
+    }).join('');
+    var strongSec = '<div class="gd-sec"><h3>优势学科 / 劣势学科</h3>' +
+      '<p class="gd-empty-note" style="margin-bottom:10px">' +
+        '优势学科：<b style="color:var(--ink)">' + st.bestSub.name + '</b>　·　' +
+        '劣势学科：<b style="color:var(--ink)">' + st.worstSub.name + '</b>' +
+      '</p><div class="gd-subj-box">' + rankHtml + '</div></div>';
+
+    /* --- 五维图 --- */
+    var dims = [
+      { name: '语文', value: st.subAvg.chinese.rate },
+      { name: '数学', value: st.subAvg.math.rate },
+      { name: '英语', value: st.subAvg.english.rate },
+      { name: '总分水平', value: st.avgRate },
+      { name: '稳定性', value: st.stability }
+    ];
+    var radarSec = '<div class="gd-sec"><h3>五维图 <small>每项满分 100</small></h3>' +
+      gradeRadarSvg(dims) +
+      '<p class="gd-empty-note" style="text-align:center">语文 / 数学 / 英语 = 平均得分率；总分水平 = 总分得分率；稳定性 = 100 − 最高最低总分差 ÷ 450 × 100 × 4</p></div>';
+
+    /* --- 详细成绩 --- */
+    var detail = '';
+    items.forEach(function (it, idx) {
+      var head = '<div class="gd-exam-title">' + it.name +
+        '<span>总分 ' + gfmt(it.total) + ' / 450（' + gfmt(it.rate) + '%）</span>' +
+        '<span>平均班排 ' + gfmt(it.avgClass) + ' · 平均校排 ' + gfmt(it.avgSchool) + '</span>';
+      if (idx > 0) {
+        var d = it.total - items[idx - 1].total;
+        head += '<span class="gd-tag ' + (d > 0 ? 'good' : (d < 0 ? 'bad' : '')) + '">' +
+          (d > 0 ? '较上次 +' + gfmt(d) : (d < 0 ? '较上次 ' + gfmt(d) : '较上次 0')) + '</span>';
+      }
+      head += '</div>';
+
+      var rows = GRADE_SUBJECTS.map(function (sub) {
+        var s = it.subs[sub.key];
+        return '<tr><td><span style="color:' + sub.color + ';font-weight:600">' + sub.name + '</span></td>' +
+          '<td>' + gfmt(s.score) + '</td><td>' + gfmt(s.rate) + '%</td>' +
+          '<td>' + s.class_rank + '</td><td>' + s.school_rank + '</td></tr>';
+      }).join('');
+      rows += '<tr><td><b>合计 / 平均</b></td><td>' + gfmt(it.total) + '</td><td>' + gfmt(it.rate) + '%</td>' +
+        '<td>' + gfmt(it.avgClass) + '</td><td>' + gfmt(it.avgSchool) + '</td></tr>';
+
+      detail += '<div class="gd-exam-block">' + head +
+        '<div class="gd-tbl-wrap"><table class="gd-tbl">' +
+          '<thead><tr><th>科目</th><th>分数</th><th>得分率</th><th>班级排名</th><th>校排名</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table></div></div>';
+    });
+    var detailSec = '<div class="gd-sec"><h3>详细成绩</h3>' + detail + '</div>';
+
+    /* --- 建议 --- */
+    var advice = gradeAdvice(items, st);
+    var adviceSec = '<div class="gd-sec"><h3>学习建议</h3><ul class="gd-adv">' +
+      advice.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+
+    return overview + trendSec + totalSec + '<div class="gd-two">' + strongSec + radarSec + '</div>' + detailSec + adviceSec;
   }
 
   /* ================= 班级事项（作业 + 课表） ================= */
@@ -6309,6 +6994,7 @@ window.__supaReady = new Promise(function (resolve) {
     { kw: '商城 道具 保护 买 宝石花掉',       to: 'shop',      name: '商城',       desc: '用宝石买道具' },
     { kw: '排行榜 排名 名次 榜单 榜首',       to: 'rank',      name: '排行榜',     desc: '看看谁排在前面' },
     { kw: '班级周报 周报 本周 统计',          to: 'weekly',    name: '班级周报',   desc: '本周发帖、签到和活跃' },
+    { kw: '成绩 分数 成绩单 考试 月考 期末考 排名 趋势', to: 'grades', name: '成绩分析', desc: '记录成绩，看趋势和强弱学科' },
     { kw: '收藏 我的收藏 收藏夹',             to: 'favs',      name: '我的收藏',   desc: '收藏过的帖子' },
     { kw: '相册 班级相册 照片 图片',          to: 'album',     name: '班级相册',   desc: '大家传的照片' },
     { kw: '好友 朋友 同学 私聊',              to: 'friends',   name: '好友',       desc: '好友和私聊' },
@@ -6382,6 +7068,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (to === 'shop') return openModule('shop', '商城');
       if (to === 'rank') return openRankFromClass();
       if (to === 'weekly') return openModule('weekly', '班级周报');
+      if (to === 'grades') return openGradesPage();
       if (to === 'favs') return openModule('favs', '我的收藏');
       if (to === 'album') return openAlbumPage();
       if (to === 'friends') return openFriendsPage();
@@ -9332,7 +10019,7 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
 
     api('api_admin_users_for_mute', { p_token: S.token }).then(function (r) {
-      var users = r.users || [];
+      var users = sortByJoinOrder(r.users || []);
       box.innerHTML =
         '<div style="display:flex;gap:2px 14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
           '<span class="hint">禁言时长</span>' +
@@ -10218,7 +10905,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function switchTab(name) {
-    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin', 'apps'].forEach(function (k) {
+    ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'grades', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin', 'apps'].forEach(function (k) {
       var el = $('tab-' + k);
       if (el) el.hidden = (k !== name);
     });
@@ -10246,6 +10933,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (name === 'apps') loadAppsAdmin();
     if (name === 'dash') loadDashAdmin();
     if (name === 'checkin') loadCheckinAdmin();
+    if (name === 'grades') loadGradesAdmin();
     if (name === 'ad') { loadAdAdmin(); loadAdFreeList(); }
     if (name === 'rank') loadRankAdmin();
     if (name === 'notice') loadNoticeAdmin();
@@ -10413,7 +11101,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     api('api_admin_rank_members', { p_token: S.token, p_id: id }).then(function (r) {
       var b = r.board || {};
-      var items = r.items || [];
+      var items = sortByJoinOrder(r.items || []);
       var unit = b.unit || '分';
       box.innerHTML =
         '<div class="panel-head"><div>' +
@@ -10519,6 +11207,7 @@ window.__supaReady = new Promise(function (resolve) {
       var u = r.user || {};
       var cached = (S.users || []).filter(function (x) { return x.id === uid; })[0] || {};
       if (!u.phone && cached.phone) u.phone = cached.phone;
+      if (!u.email && cached.email) u.email = cached.email;
       if (u.vip_days_left == null && cached.vip_days_left != null) u.vip_days_left = cached.vip_days_left;
       if (!u.vip_until && cached.vip_until) u.vip_until = cached.vip_until;
       box.innerHTML = profileCardHtml(u, r.medals, true);
@@ -10723,6 +11412,12 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="pf-label">手机号</div>' +
         '<div class="pf-val">' + (u.phone
           ? '<a href="tel:' + esc(u.phone) + '" style="color:var(--red);text-decoration:none">' + esc(u.phone) + '</a>'
+          : '<span class="hint">未绑定</span>') + '</div>' +
+      '</div></div>' : '') +
+      (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
+        '<div class="pf-label">邮箱</div>' +
+        '<div class="pf-val" style="word-break:break-all">' + (u.email
+          ? esc(u.email)
           : '<span class="hint">未绑定</span>') + '</div>' +
       '</div></div>' : '') +
       (isAdmin ? '<div class="pf-row"><div class="pf-main">' +
@@ -11637,7 +12332,9 @@ window.__supaReady = new Promise(function (resolve) {
             ? '📱 <a href="tel:' + esc(u.phone) + '" style="color:inherit;text-decoration:none">' + esc(u.phone) + '</a>'
             : '未绑手机') +
           (u.vip_days_left ? '　·　会员剩余 ' + u.vip_days_left + ' 天' : '') +
-        '</div></td>'+
+        '</div>' +
+        (u.email ? '<div class="hint" style="font-size:11.5px;margin-top:2px;word-break:break-all">📧 ' + esc(u.email) + '</div>' : '') +
+        '</td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
         '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
           (me ? '' : ' <button type="button" class="link danger" data-resetprofile="' + esc(u.id) + '">重置资料</button>') +
@@ -12386,7 +13083,7 @@ window.__supaReady = new Promise(function (resolve) {
       renderCubeFilter();
       return api('api_admin_cube_overview', { p_token: S.token });
     }).then(function (r) {
-      S.permUsers = r.users || [];
+      S.permUsers = sortByJoinOrder(r.users || []);
       S.cube = r.tutorials || [];
       renderCubePerms();
       renderCubeAdminList();
@@ -13289,13 +13986,79 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- 我的 → 好友（页面在补丁 D 里） ---------- */
   var CI_ADMIN = { rewards: [], users: [] };
 
+  /* ---------- 管理端：同学上传的成绩 ---------- */
+  var GRADES_ADMIN = { items: [], open: {} };
+
+  function loadGradesAdmin() {
+    var box = $('gradesAdminList');
+    if (!box) return;
+    var rb = $('btnGradesAdminReload');
+    if (rb && !rb.__bound) { rb.__bound = 1; rb.onclick = loadGradesAdmin; }
+
+    box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
+    api('api_admin_grades_list', { p_token: S.token }).then(function (r) {
+      if (!box.isConnected) return;
+      GRADES_ADMIN.items = sortByJoinOrder(r.items || []);
+      GRADES_ADMIN.open = {};
+      renderGradesAdmin();
+    }, function (e) {
+      if (!box.isConnected) return;
+      box.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) +
+        '<br><span class="hint">数据库没升级的话，先跑 v83_管理端看成绩.sql</span></div>';
+    });
+  }
+
+  function renderGradesAdmin() {
+    var box = $('gradesAdminList');
+    if (!box) return;
+    var items = GRADES_ADMIN.items || [];
+    var cnt = $('gradesAdminCount');
+    if (cnt) cnt.textContent = items.length ? '已有 ' + items.length + ' 人上传' : '';
+    if (!items.length) {
+      box.innerHTML = '<div class="empty"><strong>还没有人上传成绩</strong>同学在「班级 → 成绩分析」填完并保存后，就会出现在这里</div>';
+      box.onclick = null;
+      return;
+    }
+
+    box.innerHTML = items.map(function (u) {
+      var list = gradeItems(u.data);
+      var last = list[list.length - 1];
+      var avg = 0;
+      list.forEach(function (it) { avg += it.total; });
+      if (list.length) avg /= list.length;
+      var open = !!GRADES_ADMIN.open[u.id];
+      var sum = list.length
+        ? '最新 ' + gfmt(last.total) + ' / 450 · 平均 ' + gfmt(avg) + ' · ' + list.length + ' 次考试'
+        : '暂无完整成绩';
+      return '<div class="ga-item">' +
+        '<button type="button" class="ga-head" data-gatoggle="' + esc(u.id) + '">' +
+          '<span class="name"><span class="avatar">' + esc(String(u.name || u.username || '?').slice(0, 1)) + '</span>' +
+            esc(u.name || u.username) + ' <span class="hint" style="font-size:12px;font-weight:400">' + esc(u.username) + '</span></span>' +
+          '<span class="ga-sum">' + sum +
+            (u.updated_at ? ' <span class="hint">· 更新 ' + esc(u.updated_at) + '</span>' : '') +
+          '</span>' +
+          '<span class="fold' + (open ? ' open' : '') + '">▸</span>' +
+        '</button>' +
+        (open ? '<div class="ga-body">' + (list.length ? buildGradeReport(list) : '<div class="empty">成绩数据不完整</div>') + '</div>' : '') +
+      '</div>';
+    }).join('');
+
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-gatoggle]');
+      if (!b) return;
+      var id = b.getAttribute('data-gatoggle');
+      GRADES_ADMIN.open[id] = !GRADES_ADMIN.open[id];
+      renderGradesAdmin();
+    };
+  }
+
   function loadCheckinAdmin() {
     var box = $('ciAdminBox');
     if (!box) return;
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
     api('api_admin_checkin', { p_token: S.token }).then(function (r) {
       CI_ADMIN.rewards = r.rewards || [];
-      CI_ADMIN.users = r.users || [];
+      CI_ADMIN.users = sortByJoinOrder(r.users || []);
       renderCiRewardEditor();
       renderCiAdminUsers();
     }, function (e) {
@@ -15145,7 +15908,7 @@ window.__supaReady = new Promise(function (resolve) {
     var rows = TIERS.slice().sort(function (a, b) { return b.rank - a.rank; }).map(function (t) {   /* 管理端按档位从高到低 */
       var p = byKey[t.key] || null;
       var open = !!(p && S.memberOpen[p.id]);
-      var members = (p && p.members) || [];
+      var members = sortByJoinOrder((p && p.members) || []);
       var muOpen = !!(p && S.memberUsersOpen[p.id]);
 
       var bens = (TIER_BENEFITS[t.key] || []).map(function (s) {
@@ -15298,7 +16061,7 @@ window.__supaReady = new Promise(function (resolve) {
     box.innerHTML = '<div class="loading"><span class="spinner"></span>加载中…</div>';
 
     api('api_admin_ad_free_list', { p_token: S.token }).then(function (r) {
-      var users = r.items || [];
+      var users = sortByJoinOrder(r.items || []);
       box.innerHTML = '<div style="max-height:320px;overflow:auto">' + users.map(function (u) {
         return '<div class="perm-row" style="padding:8px 0" data-adu="' + esc(u.id) + '">' +
           '<div class="who" style="width:auto;flex:1;min-width:0">' + esc(u.name) +
@@ -16162,6 +16925,7 @@ window.__supaReady = new Promise(function (resolve) {
     }
     $('userName').style.cursor = 'pointer';
     $('btnFirstAid').addEventListener('click', openFirstAid);
+    if ($('btnFirstAidAdmin')) $('btnFirstAidAdmin').addEventListener('click', openFirstAid);
     $('mePrefs').addEventListener('click', function (e) {
       var th = e.target.closest('[data-theme]');
       if (th) { setPrefs(th.dataset.theme, null); return; }
@@ -16770,6 +17534,8 @@ window.__supaReady = new Promise(function (resolve) {
     $('modBody').addEventListener('click', function (e) {
       var adbar = e.target.closest('.promo-bar');
       if (adbar) { openAdBar(adbar); return; }
+
+      if (e.target.closest('[data-grades]')) { openGradesPage(); return; }
 
       var it = e.target.closest('[data-items]');
       if (it && (currentMod === 'homework' || currentMod === 'class')) {
@@ -18620,16 +19386,21 @@ window.__supaReady = new Promise(function (resolve) {
     return 'https://uri.amap.com/marker?position=' + b + ',' + a + '&name=' + encodeURIComponent('登录位置');
   }
 
+  /* 只保留手机定位（GPS）：city 有值的是网络定位，全部隐藏 */
+  function isGpsGeo(x) {
+    return !!x && !String(x.city == null ? '' : x.city).trim();
+  }
+
   function openGeoOverview() {
     var mo = modal('登录地点', '<div class="loading"><span class="spinner"></span>加载中…</div>',
       '<button class="btn ghost" type="button" data-close>关闭</button>', 640);
     var body = mo.querySelector('.modal-body');
     api('api_admin_geo_overview', { p_token: S.token }).then(function (r) {
       if (!document.body.contains(body)) return;
-      var items = r.items || [];
+      var items = sortByJoinOrder((r.items || []).filter(isGpsGeo), 'uid');
       if (!items.length) {
-        body.innerHTML = '<div class="empty"><strong>还没有位置记录</strong>' +
-          '学生下次登录后就会出现在这里</div>';
+        body.innerHTML = '<div class="empty"><strong>还没有 GPS 定位记录</strong>' +
+          '只在学生用手机定位登录后才会出现在这里（网络定位已隐藏）</div>';
         return;
       }
       var open = false;
@@ -18637,13 +19408,13 @@ window.__supaReady = new Promise(function (resolve) {
         var show = open ? items : items.slice(0, 12);
         body.innerHTML =
           '<p class="hint" style="margin-bottom:10px;font-size:12px">' +
-            '点一行看这个人登录过的所有位置。带「GPS」的是手机定位，最准；写城市的是网络定位，只能参考。' +
+            '只显示手机定位（GPS）的记录，网络定位已隐藏。点一行看这个人登录过的所有 GPS 位置。' +
           '</p>' +
           show.map(function (x) {
-            var pos = x.city ? esc(x.city) : geoPosText(x.lat, x.lng);
+            var pos = geoPosText(x.lat, x.lng);
             return '<button type="button" class="me-row" data-geouid="' + esc(x.uid) + '"' +
               ' data-geouname="' + esc(x.name || '') + '">' +
-              '<span class="mi" style="font-size:11px;font-weight:600">' + (x.city ? '网络' : 'GPS') + '</span>' +
+              '<span class="mi" style="font-size:11px;font-weight:600">GPS</span>' +
               '<span style="flex:1;min-width:0;text-align:left">' + esc(x.name || '同学') +
                 '<span class="ms" style="display:block">' + (pos || '没有坐标') + ' · ' + esc(x.at || '') + '</span>' +
               '</span><span class="arrow">›</span></button>';
@@ -18674,9 +19445,9 @@ window.__supaReady = new Promise(function (resolve) {
     var body = mo.querySelector('.modal-body');
     api('api_admin_user_geo', { p_token: S.token, p_user_id: uid, p_limit: 40 }).then(function (r) {
       if (!document.body.contains(body)) return;
-      var items = r.items || [];
+      var items = (r.items || []).filter(isGpsGeo);
       if (!items.length) {
-        body.innerHTML = '<div class="empty"><strong>还没有记录</strong>这个人下次登录就会记下位置</div>';
+        body.innerHTML = '<div class="empty"><strong>还没有 GPS 记录</strong>这个人用手机定位登录后会记下位置</div>';
         return;
       }
       var open = false;
@@ -18684,7 +19455,7 @@ window.__supaReady = new Promise(function (resolve) {
         var show = open ? items : items.slice(0, 8);
         body.innerHTML = show.map(function (x) {
           var url = geoMapUrl(x.lat, x.lng);
-          var pos = x.city ? (esc(x.city) + ' <span class="hint">· 网络定位</span>') : geoPosText(x.lat, x.lng);
+          var pos = geoPosText(x.lat, x.lng);
           return '<div class="perm-row" style="padding:9px 0;align-items:flex-start">' +
             '<div style="flex:1;min-width:0">' +
               '<div style="font-size:13.5px;color:var(--ink)">' + (pos || '没有坐标') + '</div>' +
