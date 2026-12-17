@@ -1965,6 +1965,89 @@ body.theme-heicheng.glass-nav #appTabbar{background:rgba(10,9,8,.10)!important;b
   .ga-sum{width:100%;margin-left:38px;text-align:left}
   .ga-head .fold{margin-left:auto}
 }
+
+/* ===== 更多 · 账本 ===== */
+#lgWrap{
+  --lg-in:#237A5B;--lg-in-bg:rgba(35,122,91,.10);
+  --lg-out:var(--red);--lg-out-bg:rgba(200,16,46,.075);
+  --lg-hero1:#C51430;--lg-hero2:#8B1026;--lg-hero3:#3B0A15;
+  max-width:520px;margin:0 auto;padding:2px 0 8px;
+}
+body.theme-wujin #lgWrap{
+  --lg-in:#6AD3A0;--lg-in-bg:rgba(106,211,160,.11);
+  --lg-out:var(--red);--lg-out-bg:rgba(184,134,11,.12);
+  --lg-hero1:#705424;--lg-hero2:#3B2C15;--lg-hero3:#15110B;
+}
+body.theme-heicheng #lgWrap{
+  --lg-in:#63D5A7;--lg-in-bg:rgba(99,213,167,.12);
+  --lg-out:var(--red);--lg-out-bg:rgba(255,122,24,.11);
+  --lg-hero1:#7D2F0C;--lg-hero2:#371807;--lg-hero3:#0F0906;
+}
+.lg-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:4px 2px 15px}
+.lg-kicker{font-size:10.5px;font-weight:700;letter-spacing:2.4px;color:var(--red);margin-bottom:4px}
+.lg-title{font-size:23px;font-weight:700;letter-spacing:1px;color:var(--ink);line-height:1.25}
+.lg-date{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:4px;font-variant-numeric:tabular-nums}
+.lg-balance{position:relative;overflow:hidden;padding:22px 23px 19px;border-radius:20px;color:#fff;
+  background:linear-gradient(140deg,var(--lg-hero1) 0%,var(--lg-hero2) 54%,var(--lg-hero3) 100%);
+  box-shadow:0 15px 34px rgba(122,15,35,.22)}
+body.theme-wujin .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.42);border:1px solid #5d4b25}
+body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #4a2c18}
+.lg-balance:before{content:'';position:absolute;right:-56px;top:-100px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 27px rgba(255,255,255,.045),0 0 0 60px rgba(255,255,255,.022);pointer-events:none}
+.lg-balance:after{content:'';position:absolute;left:-40px;bottom:-110px;width:260px;height:190px;border-radius:50%;background:rgba(255,255,255,.055);filter:blur(10px);transform:rotate(-18deg);pointer-events:none}
+.lg-bal-label{font-size:12px;letter-spacing:1.3px;opacity:.72;position:relative;z-index:1}
+.lg-bal-num{display:flex;align-items:baseline;gap:6px;margin-top:6px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.lg-bal-num .cur{font-size:22px;font-weight:500;opacity:.88}
+.lg-bal-num strong{font-size:42px;font-weight:700;letter-spacing:-1.2px;line-height:1.12}
+.lg-bal-sub{display:flex;gap:27px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.19);position:relative;z-index:1}
+.lg-bal-sub span{display:block;font-size:11px;opacity:.68;margin-bottom:3px;letter-spacing:.3px}
+.lg-bal-sub b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+.lg-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0 22px}
+.lg-act{display:flex;align-items:center;gap:11px;min-height:68px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 3px 10px rgba(17,24,39,.035);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.lg-act:hover{transform:translateY(-1px);box-shadow:0 7px 17px rgba(17,24,39,.085);border-color:var(--muted)}
+.lg-act:active{transform:scale(.98)}
+.lg-act .lg-act-ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-size:23px;font-weight:400;line-height:1}
+.lg-act.in .lg-act-ico{color:var(--lg-in);background:var(--lg-in-bg)}
+.lg-act.out .lg-act-ico{color:var(--lg-out);background:var(--lg-out-bg)}
+.lg-act b{display:block;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:.3px}
+.lg-act small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+.lg-hhead{display:flex;align-items:center;justify-content:space-between;margin:2px 3px 10px}
+.lg-hhead h3{font-size:14px;font-weight:600;letter-spacing:.6px;color:var(--ink)}
+.lg-clear{border:none;background:none;color:var(--muted);font-size:12px;font-family:inherit;cursor:pointer;padding:8px 4px 8px 12px;min-height:36px}
+.lg-clear:hover{color:var(--red)}
+.lg-list{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 4px 18px rgba(17,24,39,.035)}
+.lg-item{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 15px;border-bottom:1px solid var(--line)}
+.lg-item:last-child{border-bottom:none}
+.lg-badge{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.lg-badge.in{color:var(--lg-in);background:var(--lg-in-bg)}
+.lg-badge.out{color:var(--lg-out);background:var(--lg-out-bg)}
+.lg-main{flex:1;min-width:0}
+.lg-note{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-time{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3;font-variant-numeric:tabular-nums}
+.lg-amt{font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-amt.in{color:var(--lg-in)}.lg-amt.out{color:var(--lg-out)}
+.lg-del{flex:none;width:34px;height:34px;padding:0;border:none;border-radius:10px;background:none;color:var(--muted);opacity:.6;font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.lg-del:hover{opacity:1;color:var(--red);background:rgba(200,16,46,.07)}
+.lg-state{display:flex;align-items:center;justify-content:center;gap:9px;padding:36px 16px;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+.lg-state .spinner{flex:none;width:18px;height:18px}
+.lg-state.err{flex-direction:column;gap:7px}
+.lg-state.err strong{font-size:14px;color:var(--ink2)}
+.lg-state.err span{font-size:12px;max-width:330px}
+.lg-state.err .btn{margin-top:6px}
+.lg-empty{padding:36px 22px 34px;text-align:center;color:var(--muted)}
+.lg-empty .lg-empty-ico{width:42px;height:42px;margin:0 auto 10px;color:var(--red);opacity:.72}
+.lg-empty .lg-empty-ico svg{width:100%;height:100%;display:block}
+.lg-empty b{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:5px;letter-spacing:.2px}
+.lg-empty span{display:block;font-size:12.5px;line-height:1.7}
+.lg-foot-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 2px;color:var(--muted);font-size:11px;letter-spacing:.25px}
+.lg-foot-note svg{width:13px;height:13px;flex:none;opacity:.8}
+.lg-sheet-tip{font-size:12.5px;line-height:1.75;color:var(--ink2);margin:0 0 15px;padding:11px 13px;border-radius:11px;background:var(--bg);border:1px solid var(--line)}
+.lg-amt-input{height:52px!important;font-size:25px!important;font-weight:600;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+@media (max-width:380px){
+  .lg-balance{padding:20px 18px 17px}
+  .lg-bal-num strong{font-size:36px}
+  .lg-act{padding:11px 11px;gap:8px}
+  .lg-amt{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -5367,6 +5450,13 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'cube') {            /* 魔方现在从「更多」进，返回到更多 */
       if (cubeState.view === 'home') { currentMod = 'more'; return renderMore(); }
     }
+    if (currentMod === 'ledger') {          /* 账本从「更多」进，返回到更多 */
+      currentMod = 'more';
+      $('modTitle').textContent = '更多';
+      renderMore();
+      syncAppChrome();
+      return;
+    }
     closeModule();
   }
 
@@ -5387,6 +5477,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'cube') return renderCubeHome();
     if (currentMod === 'forum') return renderForum();
     if (currentMod === 'more') return renderMore();
+    if (currentMod === 'ledger') return renderLedger();
     if (currentMod === 'hwlib') return renderHwLib();
     if (currentMod === 'checkin') return renderCheckinPage();
     if (currentMod === 'friends') return renderFriendsPage();
@@ -6373,6 +6464,7 @@ window.__supaReady = new Promise(function (resolve) {
     tt:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.4"/><path d="M3.4 9.6h17.2M8 3.4v3.2M16 3.4v3.2"/></svg>',
     canteen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7.5c0-1.2 1-1.6 1-2.8M13 7.5c0-1.2 1-1.6 1-2.8"/></svg>',
     rank:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V11M12 20V4M18 20v-6"/><path d="M3.5 20h17"/></svg>',
+    ledger:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 6.7A2.7 2.7 0 0 1 7.9 4h9.4A1.7 1.7 0 0 1 19 5.7V8"/><path d="M5.2 6.7V18a2 2 0 0 0 2 2h11.5V8H7.9A2.7 2.7 0 0 1 5.2 6.7z"/><path d="M15.3 13.1h3.5"/><circle cx="15.7" cy="13.1" r=".55" fill="currentColor" stroke="none"/></svg>',
     vendor:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5V19a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8.5"/><path d="M3 9.6 5.1 4.4A1.4 1.4 0 0 1 6.4 3.6h11.2a1.4 1.4 0 0 1 1.3.8L21 9.6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M9.6 20v-5.4h4.8V20"/></svg>'
   };
 
@@ -6509,6 +6601,204 @@ window.__supaReady = new Promise(function (resolve) {
       '<span><b>' + esc(title) + '</b><small>' + esc(desc) + '</small></span>' +
       '<span class="arrow">›</span>' +
     '</button>';
+  }
+
+  /* ================= 更多 · 账本 ================= */
+  var ledgerState = { items: [], seq: 0, loading: false, error: '' };
+
+  function ledgerMoney(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function ledgerPad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function ledgerMonthKey(d) { return d.getFullYear() + '-' + ledgerPad2(d.getMonth() + 1); }
+  function ledgerTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var now = new Date();
+    var s = (d.getMonth() + 1) + '月' + d.getDate() + '日 ' +
+      ledgerPad2(d.getHours()) + ':' + ledgerPad2(d.getMinutes());
+    if (d.getFullYear() !== now.getFullYear()) s = d.getFullYear() + '年' + s;
+    return s;
+  }
+  function ledgerLockSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  }
+
+  function paintLedger() {
+    if (currentMod !== 'ledger') return;
+    var body = $('modBody');
+    var items = ledgerState.items || [];
+    var now = new Date();
+    var ym = ledgerMonthKey(now);
+    var balance = 0, sumIn = 0, sumOut = 0;
+    items.forEach(function (r) {
+      var amt = Number(r.amount) || 0;
+      if (r.kind === 'in') balance += amt; else balance -= amt;
+      var d = new Date(r.created_at);
+      if (!isNaN(d.getTime()) && ledgerMonthKey(d) === ym) {
+        if (r.kind === 'in') sumIn += amt; else sumOut += amt;
+      }
+    });
+    var listHtml = '';
+    if (ledgerState.loading) {
+      listHtml = '<div class="lg-state"><span class="spinner"></span><span>正在读取你的账本…</span></div>';
+    } else if (ledgerState.error) {
+      listHtml = '<div class="lg-state err"><strong>账本暂时打不开</strong><span>' + esc(ledgerState.error) +
+        '</span><button class="btn ghost sm" type="button" data-lg-retry>重新加载</button></div>';
+    } else if (!items.length) {
+      listHtml = '<div class="lg-empty"><div class="lg-empty-ico">' + LINE_ICON.ledger + '</div>' +
+        '<b>还没有记录</b><span>点上面的「存入」或「消耗」，记下第一笔。</span></div>';
+    } else {
+      listHtml = items.map(function (r) {
+        var isIn = r.kind === 'in';
+        var note = r.note || (isIn ? '存入' : '消耗');
+        return '<div class="lg-item">' +
+          '<div class="lg-badge ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '入' : '出') + '</div>' +
+          '<div class="lg-main"><div class="lg-note">' + esc(note) + '</div>' +
+            '<div class="lg-time">' + esc(ledgerTime(r.created_at)) + '</div></div>' +
+          '<div class="lg-amt ' + (isIn ? 'in' : 'out') + '">' + (isIn ? '+' : '−') + '¥' + ledgerMoney(r.amount) + '</div>' +
+          '<button class="lg-del" type="button" data-lg-del="' + esc(r.id) + '" aria-label="删除这笔记录" title="删除">×</button>' +
+        '</div>';
+      }).join('');
+    }
+    var todayStr = (now.getMonth() + 1) + '月' + now.getDate() + '日 周' + '日一二三四五六'[now.getDay()];
+    body.innerHTML =
+      '<div id="lgWrap">' +
+        '<div class="lg-head">' +
+          '<div><div class="lg-kicker">MY LEDGER</div><div class="lg-title">我的账本</div></div>' +
+          '<div class="lg-date">' + esc(todayStr) + '</div>' +
+        '</div>' +
+        '<div class="lg-balance">' +
+          '<div class="lg-bal-label">当前余额</div>' +
+          '<div class="lg-bal-num"><span class="cur">¥</span><strong>' + ledgerMoney(balance) + '</strong></div>' +
+          '<div class="lg-bal-sub">' +
+            '<div><span>本月存入</span><b>¥' + ledgerMoney(sumIn) + '</b></div>' +
+            '<div><span>本月消耗</span><b>¥' + ledgerMoney(sumOut) + '</b></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lg-actions">' +
+          '<button class="lg-act in" type="button" data-lg-act="in"><span class="lg-act-ico">＋</span><span><b>存入</b><small>记一笔收入</small></span></button>' +
+          '<button class="lg-act out" type="button" data-lg-act="out"><span class="lg-act-ico">−</span><span><b>消耗</b><small>记一笔支出</small></span></button>' +
+        '</div>' +
+        '<div class="lg-hhead"><h3>历史记录</h3><button class="lg-clear" type="button" data-lg-clear' +
+          ((!ledgerState.loading && !ledgerState.error && items.length) ? '' : ' hidden') + '>清空</button></div>' +
+        '<div class="lg-list">' + listHtml + '</div>' +
+        '<div class="lg-foot-note">' + ledgerLockSvg() + '<span>仅自己可见 · 记录保存在你的账号里</span></div>' +
+      '</div>';
+    var root = $('lgWrap');
+    if (root) root.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-lg-act')) { ledgerOpenSheet(b.getAttribute('data-lg-act')); return; }
+      if (b.hasAttribute('data-lg-del')) { ledgerDelete(b.getAttribute('data-lg-del')); return; }
+      if (b.hasAttribute('data-lg-clear')) { ledgerClearAll(); return; }
+      if (b.hasAttribute('data-lg-retry')) { renderLedger(); return; }
+    });
+  }
+
+  function renderLedger() {
+    var seq = ++ledgerState.seq;
+    ledgerState.items = [];
+    ledgerState.loading = true;
+    ledgerState.error = '';
+    paintLedger();
+    api('api_ledger_list', { p_token: S.token }).then(function (r) {
+      if (seq !== ledgerState.seq || currentMod !== 'ledger') return;
+      ledgerState.items = r.items || [];
+      ledgerState.loading = false;
+      paintLedger();
+    }, function (e) {
+      if (seq !== ledgerState.seq || currentMod !== 'ledger') return;
+      ledgerState.loading = false;
+      ledgerState.error = e.message || '加载失败';
+      paintLedger();
+    });
+  }
+
+  function ledgerOpenSheet(kind) {
+    kind = kind === 'out' ? 'out' : 'in';
+    var isIn = kind === 'in';
+    var tip = isIn ? '记下一笔收入，余额会马上更新。' : '记下一笔支出，余额会马上更新。';
+    var ph = isIn ? '比如：零花钱 / 奖学金' : '比如：午餐 / 文具';
+    var m = modal(isIn ? '存入一笔' : '消耗一笔',
+      '<div class="lg-sheet-tip">' + tip + '<br>这些记录只有你自己能看到。</div>' +
+      '<label class="field"><span>金额（元）</span>' +
+        '<input class="input lg-amt-input" id="lgAmount" type="number" inputmode="decimal" placeholder="0.00" step="0.01" min="0" autocomplete="off"></label>' +
+      '<label class="field" style="margin-bottom:0"><span>备注（可选）</span>' +
+        '<input class="input" id="lgNote" type="text" maxlength="40" placeholder="' + esc(ph) + '" autocomplete="off"></label>',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" id="lgSaveBtn" type="button">' + (isIn ? '存入' : '消耗') + '</button>', 420);
+    var amtEl = m.querySelector('#lgAmount');
+    var noteEl = m.querySelector('#lgNote');
+    var saveBtn = m.querySelector('#lgSaveBtn');
+    var saveLabel = isIn ? '存入' : '消耗';
+    var busy = false;
+    function submit() {
+      if (busy) return;
+      var raw = String(amtEl.value || '').replace(/\s+/g, '');
+      if (!raw) { toast('请输入金额', 'err', 2200); return; }
+      var amt = Number(raw);
+      if (!isFinite(amt) || amt <= 0) { toast('请输入大于 0 的金额', 'err', 2200); return; }
+      amt = Math.round(amt * 100) / 100;
+      if (amt > 100000000) { toast('金额太大了', 'err', 2400); return; }
+      var note = String(noteEl.value || '').trim();
+      if (note.length > 40) { toast('备注最多 40 个字', 'err', 2200); return; }
+      busy = true;
+      saveBtn.disabled = true;
+      saveBtn.textContent = '保存中…';
+      api('api_ledger_add', { p_token: S.token, p_kind: kind, p_amount: amt, p_note: note }).then(function (r) {
+        ledgerState.items.unshift(r.item);
+        if (modalEl === m) closeModal();
+        paintLedger();
+        toast((isIn ? '已存入 ¥' : '已消耗 ¥') + ledgerMoney(r.item.amount), 'ok', 2200);
+      }, function (e) {
+        busy = false;
+        saveBtn.disabled = false;
+        saveBtn.textContent = saveLabel;
+        toast(e.message || '保存失败', 'err', 3600);
+      });
+    }
+    saveBtn.onclick = submit;
+    m.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    });
+    setTimeout(function () { try { amtEl.focus(); } catch (e) {} }, 180);
+  }
+
+  function ledgerDelete(id) {
+    var rec = null;
+    ledgerState.items.forEach(function (x) { if (String(x.id) === String(id)) rec = x; });
+    if (!rec) return;
+    var isIn = rec.kind === 'in';
+    var name = rec.note || (isIn ? '存入' : '消耗');
+    confirmBox('删除这笔记录',
+      '确定删除「' + name + '」吗？',
+      '金额 ' + (isIn ? '+' : '−') + '¥' + ledgerMoney(rec.amount) + '，删除后余额会同步更新。', '删除').then(function (yes) {
+      if (!yes) return;
+      api('api_ledger_delete', { p_token: S.token, p_id: id }).then(function () {
+        ledgerState.items = ledgerState.items.filter(function (x) { return String(x.id) !== String(id); });
+        paintLedger();
+        toast('已删除这笔记录', 'ok', 1800);
+      }, function (e) {
+        toast(e.message || '删除失败', 'err', 3600);
+      });
+    });
+  }
+
+  function ledgerClearAll() {
+    if (!ledgerState.items.length) return;
+    confirmBox('清空账本', '确定清空全部 ' + ledgerState.items.length + ' 条记录吗？',
+      '清空后不能恢复，只会清空你自己的账本。', '清空').then(function (yes) {
+      if (!yes) return;
+      api('api_ledger_clear', { p_token: S.token }).then(function () {
+        ledgerState.items = [];
+        paintLedger();
+        toast('账本已清空', 'ok', 2000);
+      }, function (e) {
+        toast(e.message || '清空失败', 'err', 3600);
+      });
+    });
   }
 
 
@@ -6822,6 +7112,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     $('modBody').innerHTML =
       '<div style="max-width:520px;margin:10px auto">' +
+        moreBtn(LINE_ICON.ledger, '账本', '记录自己的收入与支出', 'ledger') +
         moreBtn(LINE_ICON.fb, '反馈', '提问题、提建议，管理员会处理', 'fb') +
         moreBtn(LINE_ICON.promo, '推广信息', '价格和档期都在这儿', 'promo') +
         moreBtn(LINE_ICON.cube, '魔方', '教程和调试都在里面', 'cube') +
@@ -17629,6 +17920,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (rk) { renderRankDetail(rk.getAttribute('data-rank')); return; }
 
       var op = e.target.closest('[data-open]');
+      if (op && op.dataset.open === 'ledger') { openModule('ledger', '账本'); return; }
       if (op && op.dataset.open === 'fb') { openFeedback(); return; }
       if (op && op.dataset.open === 'promo') { openPromo(); return; }
       if (op && op.dataset.open === 'cube') { openModule('cube', '魔方'); return; }
