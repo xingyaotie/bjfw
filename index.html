@@ -2232,6 +2232,34 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
   .cl-wait-name{overflow:hidden;text-overflow:ellipsis}
   .cl-seat-hint{padding:11px 4px 2px;color:var(--muted);font-size:12px;line-height:1.8}
   .cl-seat-hint b{color:var(--red);font-size:14px;vertical-align:-1px}
+
+  /* 允许同学调整 / 同学调整申请 */
+  .cl-allowbtn.on{box-shadow:0 5px 14px -10px rgba(200,16,46,.65)}
+  .cl-reqbox{margin:0 0 12px;padding:12px 14px 6px;background:linear-gradient(180deg,#fffaf1,#fffdf8);border:1px solid #ead9bd;border-radius:16px;box-shadow:0 10px 30px -26px rgba(64,42,18,.35)}
+  .cl-reqhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:5px}
+  .cl-reqhead b{font-size:13px;color:#3a2a1c}
+  .cl-reqhead span{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .cl-reqrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #eadfcd}
+  .cl-reqhead + .cl-reqrow{border-top:0}
+  .cl-reqwho{display:flex;align-items:center;gap:9px;min-width:0}
+  .cl-reqavatar{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:#f2e3cd;display:grid;place-items:center;font-size:12px;font-weight:800;color:#7b582c}
+  .cl-reqwho>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cl-reqwho b{font-size:13px;color:#2b241d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cl-reqwho small{font-size:11px;color:var(--muted)}
+  .cl-reqrow .btn{flex:0 0 auto}
+  .cl-myrequest{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;padding:11px 14px;border-radius:14px;border:1px solid #e7dcc8;background:#fffaf1;font-size:12.5px;line-height:1.6;color:#5f503f}
+  .cl-myrequest b{font-size:13px;color:#2b241d}
+  .cl-myrequest-pending{border-color:#efd5a8;background:#fff8e8}
+  .cl-myrequest-approved{border-color:#bddcc8;background:#f0f9f2}
+  .cl-myrequest-approved b{color:#216a42}
+  .cl-myrequest-rejected{border-color:#e9c5c0;background:#fff5f2}
+  .cl-myrequest-rejected b{color:#9a3c2e}
+  .cl-reqpreview-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .cl-reqpreview-head b{color:var(--ink);font-size:13.5px}
+  .cl-reqpreview-head em{font-style:normal;font-size:11.5px}
+  .cl-reqpreview .cl-sheet{width:100%;box-shadow:none;border:1px solid var(--line);padding:22px 22px 26px;border-radius:16px}
+  .cl-reqpreview .cl-sheet-head b{font-size:20px}
+  .cl-reqpreview-tip{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
   .cl-pick-desc{margin:0 0 10px;color:var(--muted);font-size:12.5px}
   .cl-pickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .cl-pick{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:14px 14px 12px;color:var(--ink);transition:.16s}
@@ -2260,6 +2288,9 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
     .cl-waitgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
     .cl-wait-slot{height:38px;font-size:11px}
     .cl-waitbox{padding:10px 11px 11px}
+    .cl-reqrow{flex-wrap:wrap;align-items:flex-start}
+    .cl-reqrow .btn{width:100%}
+    .cl-reqpreview .cl-sheet{padding:18px 13px 22px}
     .cl-edit-actions .btn{height:34px;padding:0 14px}
     .cl-edithead{padding-bottom:10px}
     .cl-foot-tip-r{display:none}
@@ -21297,6 +21328,7 @@ window.__supaReady = new Promise(function (resolve) {
     name: '', code: '', layout: clEmptyLayout(), seats: {}, updatedAt: '',
     mode: 'view', display: 'scene', view: 'student', tool: '',
     draftLayout: null, draftSeats: null, draftWaiting: null, undo: [], saving: false, dragClickGuard: 0,
+    allowStudentEdit: false, studentEdit: false, myRequest: null, requests: [], requestBusy: false,
     lastFormat: 'image', lastView: 'student'
   };
 
@@ -21306,9 +21338,11 @@ window.__supaReady = new Promise(function (resolve) {
     clState.layout = clNormLayout(room.layout);
     clState.seats = clNormSeats(room.seats, clState.layout);
     clState.updatedAt = room.updated_at || '';
+    clState.allowStudentEdit = !!room.allow_student_edit;
   }
   function clOpenModule() {
     clState.mode = 'view'; clState.tool = ''; clState.draftLayout = null; clState.draftSeats = null; clState.undo = [];
+    clState.studentEdit = false; clState.myRequest = null; clState.requests = []; clState.requestBusy = false;
     openModule('classroom', '教室座位');
   }
   function renderClassroomPage() {
@@ -21321,17 +21355,20 @@ window.__supaReady = new Promise(function (resolve) {
     api('api_classroom_get', { p_token: S.token }).then(function (r) {
       if (seq !== clState.seq || currentMod !== 'classroom') return;
       if (r && r.exists) {
-        clState.exists = true; clApplyRoom(r.room || {}); clState.mode = 'view';
+        clState.exists = true; clApplyRoom(r.room || {});
+        clState.myRequest = r.my_request || null;
+        clState.mode = 'view'; clState.studentEdit = false;
       } else {
-        clState.exists = false;
+        clState.exists = false; clState.allowStudentEdit = false; clState.myRequest = null; clState.requests = [];
       }
       clState.loaded = true;
       clPaintClassroom();
+      if (clIsAdmin() && clState.exists) clLoadAdminRequests();
     }, function (err) {
       if (seq !== clState.seq || currentMod !== 'classroom') return;
       var msg = (err && err.message) || '教室座位加载失败';
       if (/could not find the function|schema cache|数据库缺少/i.test(msg)) {
-        msg = '数据库还没升级：请先在 Supabase 运行 v85_教室座位.sql，然后刷新。';
+        msg = '数据库还没升级：请先在 Supabase 运行 v87_同学调整申请.sql，然后刷新。';
       }
       $('modBody').innerHTML = '<div class="cl-page"><div class="cl-loaderr"><div class="cl-loaderr-ico">!</div><strong>教室座位暂时打不开</strong><p>' + esc(msg) + '</p><button class="btn primary" type="button" data-cl-action="retry">重新加载</button></div></div>';
     });
@@ -21612,10 +21649,15 @@ window.__supaReady = new Promise(function (resolve) {
     var hasGeom = clHasGeom(clState.layout);
     var actions = '';
     if (admin) {
+      actions += '<button class="btn ' + (clState.allowStudentEdit ? 'primary' : 'ghost') + ' sm cl-topbtn cl-allowbtn' + (clState.allowStudentEdit ? ' on' : '') + '" type="button" data-cl-action="toggle-allow" aria-pressed="' + (clState.allowStudentEdit ? 'true' : 'false') + '" title="' + (clState.allowStudentEdit ? '点击关闭同学调整' : '点击允许同学提交调整方案') + '">' + (clState.allowStudentEdit ? '✓ 允许同学调整' : '允许同学调整') + '</button>';
       actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-layout">编辑桌椅</button>';
       actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-seats"' + (cnt.desks ? '' : ' disabled title="先编辑桌椅，摆一些座位"') + '>编辑座位</button>';
+    } else if (clState.allowStudentEdit) {
+      var minePending = clState.myRequest && clState.myRequest.status === 'pending';
+      actions += '<button class="btn primary sm cl-topbtn" type="button" data-cl-action="adjust-seats"' + (minePending ? ' disabled title="你的调整方案还在等待老师处理"' : '') + '>调整座位</button>';
     }
     actions += '<button class="btn primary sm cl-topbtn" type="button" data-cl-action="download"' + (hasGeom ? '' : ' disabled') + '>下载</button>';
+    var notice = admin ? clRequestsHtml() : clMyRequestNotice();
 
     var stage = '';
     if (!hasGeom) {
@@ -21637,6 +21679,7 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
         '<div class="cl-hero-actions">' + actions + '</div>' +
       '</div>' +
+      notice +
       '<div class="cl-toolbar">' +
         '<div class="cl-seg" role="group" aria-label="显示方式">' +
           '<button type="button" data-cl-display="scene" class="' + (clState.display === 'scene' ? 'on' : '') + '">图形</button>' +
@@ -21656,6 +21699,126 @@ window.__supaReady = new Promise(function (resolve) {
     $('modBody').innerHTML = html;
   }
   function clSeatsActive() { return clState.seats || {}; }
+
+  /* ---------- 同学调整申请 / 管理端查看与同意拒绝 ---------- */
+  function clProposalChangedCount(seats) {
+    var a = clState.seats || {}, b = seats || {}, ids = {}, n = 0;
+    Object.keys(a).forEach(function (id) { ids[id] = 1; });
+    Object.keys(b).forEach(function (id) { ids[id] = 1; });
+    Object.keys(ids).forEach(function (id) {
+      if ((a[id] || '') !== (b[id] || '')) n++;
+    });
+    return n;
+  }
+  function clRequestsHtml() {
+    var list = clState.requests || [];
+    if (!list.length) return '';
+    return '<div class="cl-reqbox"><div class="cl-reqhead"><b>同学调整申请</b><span>有 ' + list.length + ' 份方案等待处理，同意后会直接替换当前座位表。</span></div>' +
+      list.map(function (req) {
+        var nm = req.requested_by_name || '同学';
+        var ch = clProposalChangedCount(req.seats || {});
+        return '<div class="cl-reqrow" data-cl-req-id="' + esc(req.id) + '">' +
+          '<div class="cl-reqwho"><span class="cl-reqavatar">' + esc(String(nm).slice(0, 1)) + '</span><span><b>' + esc(nm) + '</b><small>' + esc(req.created_at || '') + ' · ' + (ch ? '调整了 ' + ch + ' 个座位' : '没有改动座位') + '</small></span></div>' +
+          '<button class="btn primary sm" type="button" data-cl-req-action="view">查看并处理</button>' +
+        '</div>';
+      }).join('') + '</div>';
+  }
+  function clMyRequestNotice() {
+    var r = clState.myRequest;
+    if (!r) return '';
+    var when = r.created_at ? '（' + r.created_at + '）' : '';
+    if (r.status === 'pending') {
+      return '<div class="cl-myrequest cl-myrequest-pending"><b>调整方案已发送' + when + '</b><span>等待老师同意或拒绝；处理前暂时不能再提交新的调整。</span></div>';
+    }
+    if (r.status === 'approved') {
+      return '<div class="cl-myrequest cl-myrequest-approved"><b>老师已同意你的调整</b><span>座位表已经更新，可以继续查看。</span></div>';
+    }
+    if (r.status === 'rejected') {
+      return '<div class="cl-myrequest cl-myrequest-rejected"><b>老师拒绝了这次调整' + when + '</b><span>' + (clState.allowStudentEdit ? '可以重新调整后再发送。' : '老师目前关闭了同学调整。') + '</span></div>';
+    }
+    return '';
+  }
+  function clLoadAdminRequests() {
+    if (!clIsAdmin() || !clState.exists) return;
+    api('api_admin_classroom_requests', { p_token: S.token }).then(function (r) {
+      if (!clIsAdmin()) return;
+      var items = (r && r.items) || [];
+      var changed = JSON.stringify(items) !== JSON.stringify(clState.requests || []);
+      clState.requests = items;
+      if (changed && currentMod === 'classroom' && clState.mode === 'view') clPaintClassroom();
+    }, function () {});
+  }
+  function clToggleAllowStudent(btn) {
+    if (!clIsAdmin() || clState.saving) return;
+    var next = !clState.allowStudentEdit;
+    busy(btn, true, '处理中…');
+    api('api_admin_classroom_allow_student', { p_token: S.token, p_allow: next }).then(function (r) {
+      busy(btn, false);
+      if (!r || !r.ok) { toast((r && r.error) || '设置失败', 'err', 3200); return; }
+      clState.allowStudentEdit = !!r.allow_student_edit;
+      clPaintClassroom();
+      toast(clState.allowStudentEdit ? '已允许同学调整，同学端会出现「调整座位」按钮' : '已关闭同学调整', 'ok', 3000);
+    }, function (e) {
+      busy(btn, false);
+      toast((e && e.message) || '设置失败，请稍后再试', 'err', 3400);
+    });
+  }
+  function clOpenRequestPreview(id) {
+    if (!clIsAdmin()) return;
+    var req = (clState.requests || []).filter(function (x) { return x.id === id; })[0];
+    if (!req) { toast('这份申请已经处理过了，请刷新。', 'err', 3000); clLoadAndPaint(); return; }
+    var changed = clProposalChangedCount(req.seats || {});
+    var body = '<div class="cl-reqpreview-head"><span><b>' + esc(req.requested_by_name || '同学') + '</b>' + (req.requested_by_username ? '（' + esc(req.requested_by_username) + '）' : '') +
+      ' 提交于 ' + esc(req.created_at || '') + ' · ' + (changed ? '调整了 ' + changed + ' 个座位' : '没有改动座位') + '</span><em>按当前视角预览</em></div>' +
+      '<div class="cl-reqpreview">' + clSheetHtml(clState.layout, req.seats || {}, clState.view) + '</div>' +
+      '<p class="cl-reqpreview-tip">同意后会直接替换当前座位表；拒绝只处理这份申请，不会改动座位。</p>';
+    var m = modal('查看并处理调整申请', body,
+      '<button class="btn ghost" type="button" data-close>关闭</button>' +
+      '<button class="btn danger" type="button" id="clReqReject">拒绝</button>' +
+      '<button class="btn primary" type="button" id="clReqApprove">同意并应用</button>', 900);
+    m.querySelector('#clReqReject').onclick = function () { clDecideRequest(req.id, false, this); };
+    m.querySelector('#clReqApprove').onclick = function () { clDecideRequest(req.id, true, this); };
+  }
+  function clDecideRequest(id, approve, btn) {
+    if (!clIsAdmin() || clState.requestBusy) return;
+    clState.requestBusy = id;
+    var oldText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '处理中…'; }
+    api('api_admin_classroom_request_decide', { p_token: S.token, p_request_id: id, p_approve: !!approve }).then(function (r) {
+      clState.requestBusy = false;
+      clState.requests = (clState.requests || []).filter(function (x) { return x.id !== id; });
+      if (document.querySelector('.mask.show')) closeModal();
+      toast(approve ? '已同意，新的座位表已生效' : '已拒绝这份调整申请', 'ok', 3000);
+      clLoadAndPaint();
+    }, function (e) {
+      clState.requestBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = oldText || '重试'; }
+      toast((e && e.message) || '处理失败，请稍后再试', 'err', 3600);
+    });
+  }
+  function clSendProposal(btn) {
+    if (clIsAdmin() || !clState.studentEdit || clState.saving) return;
+    var waitN = (clState.draftWaiting || []).filter(Boolean).length;
+    if (waitN) { toast('待放置位还有 ' + waitN + ' 位同学，请先放回桌椅再发送。', 'err', 3600); return; }
+    if (clSeatsEqual(clState.draftSeats || {}, clState.seats || {})) { toast('座位还没有改动，不需要发送。', 'err', 2800); return; }
+    clState.saving = true;
+    if (btn) { btn.disabled = true; btn.textContent = '发送中…'; }
+    api('api_classroom_request_submit', { p_token: S.token, p_seats: clState.draftSeats || {} }).then(function (r) {
+      clState.saving = false;
+      if (!r || !r.ok) {
+        if (btn) { btn.disabled = false; btn.textContent = '发送'; }
+        toast((r && r.error) || '发送失败，请稍后再试', 'err', 3600); return;
+      }
+      clState.studentEdit = false; clState.mode = 'view';
+      clState.draftSeats = null; clState.draftWaiting = null; clState.undo = [];
+      toast('已发送给老师，等待同意或拒绝', 'ok', 3000);
+      clLoadAndPaint();
+    }, function (e) {
+      clState.saving = false;
+      if (btn) { btn.disabled = false; btn.textContent = '发送'; }
+      toast((e && e.message) || '发送失败，请稍后再试', 'err', 3600);
+    });
+  }
 
   /* ---------- 编辑桌椅 ---------- */
   function clPaintLayoutEditor() {
@@ -21803,6 +21966,7 @@ window.__supaReady = new Promise(function (resolve) {
       clState.seats = clNormSeats(r.seats || {}, clState.layout);
       clState.mode = 'view'; clState.tool = ''; clState.draftLayout = null;
       clPaintClassroom();
+      clLoadAdminRequests();
       toast('桌椅已保存', 'ok', 2200);
     }, function (e) {
       clState.saving = false;
@@ -21813,7 +21977,10 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- 编辑座位 / 调座位方案 ---------- */
   function clPaintSeatEditor() {
     var admin = clIsAdmin();
-    if (!admin) { clState.mode = 'view'; return clPaintView(); }
+    if (!admin && !(clState.studentEdit && clState.allowStudentEdit)) {
+      clState.mode = 'view'; clState.studentEdit = false; return clPaintView();
+    }
+    var studentEdit = !admin && clState.studentEdit;
     var layout = clState.layout, seats = clState.draftSeats || {};
     var total = (layout.desks || []).length, filled = Object.keys(seats).length;
     var schemeButtons = ['A', 'B', 'C'].map(function (k) {
@@ -21830,22 +21997,27 @@ window.__supaReady = new Promise(function (resolve) {
     }).join('');
     $('modBody').innerHTML = '<div class="cl-page cl-editpage">' +
       '<div class="cl-edithead">' +
-        '<div><span class="cl-kicker">SEAT ARRANGEMENT</span><h2 class="cl-room-name">编辑座位</h2><div class="cl-edit-sub">' + esc(clState.name) + ' · 编号 ' + esc(clState.code) + ' · 已安排 ' + filled + ' / ' + total + ' 个座位</div></div>' +
-        '<div class="cl-edit-actions"><button class="btn ghost" type="button" data-cl-action="cancel-seats">取消</button><button class="btn primary" type="button" data-cl-action="save-seats">保存座位</button></div>' +
+        '<div><span class="cl-kicker">' + (studentEdit ? 'SUGGEST ARRANGEMENT' : 'SEAT ARRANGEMENT') + '</span><h2 class="cl-room-name">' + (studentEdit ? '调整座位' : '编辑座位') + '</h2><div class="cl-edit-sub">' + esc(clState.name) + ' · 编号 ' + esc(clState.code) + ' · 已安排 ' + filled + ' / ' + total + ' 个座位' + (studentEdit ? ' · 发送后由老师同意或拒绝' : '') + '</div></div>' +
+        '<div class="cl-edit-actions"><button class="btn ghost" type="button" data-cl-action="cancel-seats">取消</button>' + (studentEdit ? '<button class="btn primary" type="button" data-cl-action="send-seats">发送</button>' : '<button class="btn primary" type="button" data-cl-action="save-seats">保存座位</button>') + '</div>' +
       '</div>' +
       '<div class="cl-schemebox">' +
-        '<div class="cl-schemebox-head"><b>一键调座位</b><span>可连续点方案，每次都会继续变化；点错可「撤销上一步」。满意后点右上角「保存座位」生效。</span></div>' +
+        '<div class="cl-schemebox-head"><b>一键调座位</b><span>可连续点方案，每次都会继续变化；点错可「撤销上一步」。满意后点右上角「' + (studentEdit ? '发送' : '保存座位') + '」生效。</span></div>' +
         '<div class="cl-schemegrid">' + schemeButtons + '</div>' +
         '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
       '</div>' +
       '<div class="cl-waitbox"><div class="cl-waithead"><b>待放置位</b><span>把同学拖到这里暂存（20 个位置），再拖回桌椅；保存前要全部放回。</span><em>' + waitFilled + ' / 20</em></div><div class="cl-waitgrid">' + waitSlots + '</div></div>' +
       clSceneHtml(layout, seats, clState.view, 'seats') +
-      '<div class="cl-seat-hint">点一下桌椅输入或修改名字；空座位上的 <b>＋</b> 可以直接添加同学。<b>按住已有名字的同学拖到另一张桌椅或上方「待放置位」</b>：拖到空位直接移动，拖到有人的位置会问是否对调；待放置位可以先把同学暂存起来，稍后再拖回。想整体轮换就连续点方案，点错可以撤销；全部改完后记得点「保存座位」。</div>' +
+      '<div class="cl-seat-hint">点一下桌椅输入或修改名字；空座位上的 <b>＋</b> 可以直接添加同学。<b>按住已有名字的同学拖到另一张桌椅或上方「待放置位」</b>：拖到空位直接移动，拖到有人的位置会问是否对调；待放置位可以先把同学暂存起来，稍后再拖回。想整体轮换就连续点方案，点错可以撤销；全部改完后记得点「' + (studentEdit ? '发送' : '保存座位') + '」。</div>' +
     '</div>';
   }
   function clEnterSeatEdit() {
-    if (!clIsAdmin()) return;
+    var admin = clIsAdmin();
+    if (!admin) {
+      if (!clState.allowStudentEdit) { toast('老师还没有开启「允许同学调整」。', 'err', 3000); return; }
+      if (clState.myRequest && clState.myRequest.status === 'pending') { toast('你发送的调整方案还在等待老师处理。', 'err', 3000); return; }
+    }
     if (!(clState.layout.desks || []).length) { toast('还没有桌椅，请先点「编辑桌椅」摆一些座位。', 'err', 3200); return; }
+    clState.studentEdit = !admin;
     clState.mode = 'seats';
     clState.draftSeats = clClone(clState.seats || {});
     clState.draftWaiting = new Array(20).fill('');
@@ -21855,11 +22027,11 @@ window.__supaReady = new Promise(function (resolve) {
   function clTryCancelSeats() {
     var waitN = (clState.draftWaiting || []).filter(Boolean).length;
     if (clSeatsEqual(clState.draftSeats || {}, clState.seats || {}) && !waitN) {
-      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom(); return;
+      clState.mode = 'view'; clState.studentEdit = false; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom(); return;
     }
     confirmBox('放弃编辑座位？', '你修改的名字或调座位方案还没保存，退出后会恢复成上一次保存的座位。', '', '放弃修改').then(function (yes) {
       if (!yes) return;
-      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom();
+      clState.mode = 'view'; clState.studentEdit = false; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom();
     });
   }
   function clOpenSeatDialog(id) {
@@ -21968,6 +22140,7 @@ window.__supaReady = new Promise(function (resolve) {
     toast('已撤销上一步', 'ok', 1600);
   }
   function clSaveSeats() {
+    if (!clIsAdmin() || clState.studentEdit) return;
     if (clState.saving) return;
     var waitN = (clState.draftWaiting || []).filter(Boolean).length;
     if (waitN) { toast('待放置位还有 ' + waitN + ' 位同学，请先放回桌椅再保存。', 'err', 3600); return; }
@@ -21976,8 +22149,9 @@ window.__supaReady = new Promise(function (resolve) {
       clState.saving = false;
       if (!r || !r.ok) { toast((r && r.error) || '保存失败', 'err', 4000); return; }
       clState.seats = clNormSeats(r.seats || {}, clState.layout);
-      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = [];
+      clState.mode = 'view'; clState.studentEdit = false; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = [];
       clPaintClassroom();
+      clLoadAdminRequests();
       toast('座位已保存', 'ok', 2200);
     }, function (e) {
       clState.saving = false;
@@ -22315,17 +22489,25 @@ window.__supaReady = new Promise(function (resolve) {
       var r = Number(pick.getAttribute('data-r')), c = Number(pick.getAttribute('data-c')), kind = pick.getAttribute('data-cl-pick');
       closeModal(); clState.tool = kind; clPlaceAt(r, c, kind); return;
     }
+    var reqBtn = e.target.closest('[data-cl-req-action]');
+    if (reqBtn) {
+      var reqRow = reqBtn.closest('[data-cl-req-id]');
+      if (reqRow && reqBtn.getAttribute('data-cl-req-action') === 'view') clOpenRequestPreview(reqRow.getAttribute('data-cl-req-id'));
+      return;
+    }
     var act = e.target.closest('[data-cl-action]');
     if (act) {
       var a = act.getAttribute('data-cl-action');
       if (a === 'retry') { clLoadAndPaint(); return; }
       if (a === 'create') { clShowCreateDialog(); return; }
+      if (a === 'toggle-allow') { clToggleAllowStudent(act); return; }
       if (a === 'edit-layout') { clEnterLayoutEdit(); return; }
-      if (a === 'edit-seats') { clEnterSeatEdit(); return; }
+      if (a === 'edit-seats' || a === 'adjust-seats') { clEnterSeatEdit(); return; }
       if (a === 'download') { clOpenDownloadDialog(); return; }
       if (a === 'save-layout') { clSaveLayout(); return; }
       if (a === 'cancel-layout') { clTryCancelLayout(); return; }
       if (a === 'save-seats') { clSaveSeats(); return; }
+      if (a === 'send-seats') { clSendProposal(act); return; }
       if (a === 'cancel-seats') { clTryCancelSeats(); return; }
     }
     var disp = e.target.closest('[data-cl-display]');
@@ -22356,6 +22538,12 @@ window.__supaReady = new Promise(function (resolve) {
     document.addEventListener('pointerup', clPointerEnd);
     document.addEventListener('pointercancel', clPointerEnd);
   }
+  /* 管理员停留在教室页时自动刷新申请（有变化才重画，不打扰阅读）。 */
+  setInterval(function () {
+    if (currentMod !== 'classroom' || clState.mode !== 'view' || !clIsAdmin() || !clState.exists || document.hidden) return;
+    if (!clState.allowStudentEdit && !(clState.requests || []).length) return;
+    clLoadAdminRequests();
+  }, 6000);
 
   /* ----- 管理端 · 用户管理：管理员修改账号显示名 ----- */
   function clAdminOpenRename(uid) {
