@@ -2077,6 +2077,25 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
   /* 场景底：一个 20×20 的浅色桌面。人物和桌椅都是原创 CSS/SVG 小图形。 */
   .cl-stagewrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:3px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
   .cl-canvas{position:relative;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(20,minmax(0,1fr));width:100%;min-width:720px;aspect-ratio:1/1;margin:0 auto;border-radius:26px;background:linear-gradient(160deg,#f2ebde 0%,#ece3d4 100%);box-shadow:0 20px 48px -24px rgba(64,42,18,.34),0 0 0 1px rgba(111,83,46,.12),inset 0 1px 0 rgba(255,255,255,.6);overflow:hidden;isolation:isolate;user-select:none}
+  /* 保存后的图形视图：只渲染封闭墙体内的房间，墙缩成细黑边界，门外不再有大片空白。 */
+  .cl-canvas.cl-cropped{background:transparent;box-shadow:none;border-radius:0;overflow:visible;filter:drop-shadow(0 18px 22px rgba(64,42,18,.16))}
+  .cl-canvas.cl-cropped .cl-cell{border:0 solid #25221e}
+  .cl-canvas.cl-cropped .cl-cell.cl-in{background:#fbf6ec;z-index:2}
+  .cl-canvas.cl-cropped .cl-edge-t{border-top-width:4px}
+  .cl-canvas.cl-cropped .cl-edge-r{border-right-width:4px}
+  .cl-canvas.cl-cropped .cl-edge-b{border-bottom-width:4px}
+  .cl-canvas.cl-cropped .cl-edge-l{border-left-width:4px}
+  .cl-canvas.cl-cropped .cl-edge-t.cl-edge-door{border-top-color:#b78252}
+  .cl-canvas.cl-cropped .cl-edge-r.cl-edge-door{border-right-color:#b78252}
+  .cl-canvas.cl-cropped .cl-edge-b.cl-edge-door{border-bottom-color:#b78252}
+  .cl-canvas.cl-cropped .cl-edge-l.cl-edge-door{border-left-color:#b78252}
+  .cl-canvas.cl-cropped .cl-cell.cl-in.cl-podcell{z-index:3;background:linear-gradient(180deg,#a2493b 0%,#87362b 55%,#702b23 100%)}
+  .cl-canvas.cl-cropped .cl-cell.cl-in.cl-deskcell{z-index:4}
+  .cl-doortag{position:absolute;z-index:30;display:flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:50%;background:#b78252;color:#fff8ea;font-size:10px;font-weight:800;line-height:1;letter-spacing:0;box-shadow:0 2px 5px rgba(90,51,20,.25);pointer-events:none;white-space:nowrap}
+  .cl-doortag-t{top:0;left:50%;transform:translate(-50%,-50%)}
+  .cl-doortag-r{top:50%;right:0;transform:translate(50%,-50%)}
+  .cl-doortag-b{bottom:0;left:50%;transform:translate(-50%,50%)}
+  .cl-doortag-l{top:50%;left:0;transform:translate(-50%,-50%)}
   .cl-cell{position:relative;min-width:0;min-height:0;margin:0;padding:0;border:0;appearance:none;background:transparent;color:inherit;font:inherit;text-align:inherit;overflow:visible;z-index:1}
   .cl-cell.cl-in{background:rgba(255,251,242,.72)}
   .cl-canvas-view .cl-deskcell,.cl-canvas-seats .cl-deskcell{z-index:4}
@@ -2093,20 +2112,26 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
   .cl-desk-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   .cl-name{position:absolute;left:4%;right:4%;bottom:5%;z-index:3;display:block;overflow:hidden;text-align:center;color:#2c241d;font-size:clamp(9px,1.2vw,12px);font-weight:800;line-height:1.15;letter-spacing:0;white-space:nowrap;word-break:normal;text-overflow:ellipsis;background:rgba(255,253,248,.88);border-radius:4px;padding:1px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
   .cl-add{position:absolute;left:50%;top:47%;z-index:5;display:grid;place-items:center;width:40%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);color:#fff;font-size:clamp(15px,2.6vw,24px);font-weight:400;line-height:1;box-shadow:0 4px 12px rgba(200,16,46,.35),0 0 0 3px rgba(255,255,255,.7);transition:transform .15s}
-  .cl-seatbtn{cursor:pointer;z-index:5}
+  .cl-seatbtn{cursor:grab;z-index:5;touch-action:none;-webkit-user-select:none;user-select:none}
+  .cl-seatbtn.cl-dragging{opacity:.35;cursor:grabbing}
+  .cl-seatbtn.cl-dragging:active{transform:none}
+  .cl-seatbtn.cl-drop-target{outline:3px solid var(--red);outline-offset:-3px;border-radius:9px;box-shadow:0 0 0 5px rgba(200,16,46,.13);z-index:14}
+  .cl-seatbtn.cl-drop-swap{outline-color:#c78b2f;box-shadow:0 0 0 5px rgba(199,139,47,.18)}
+  .cl-canvas.cl-canvas-seats.cl-dragging-on .cl-seatbtn{cursor:grabbing}
+  .cl-dragghost{position:fixed;z-index:100000;pointer-events:none;transform:translate(-50%,-125%);padding:8px 15px;border-radius:999px;background:linear-gradient(135deg,#fffdf8,#f2e7d2);color:#2c241d;border:2px solid var(--red);font-size:14px;font-weight:800;line-height:1.4;box-shadow:0 10px 26px rgba(36,20,6,.24);white-space:nowrap}
   .cl-seatbtn:hover .cl-add{transform:translate(-50%,-50%) scale(1.12)}
   .cl-seatbtn:hover .cl-deskart{filter:brightness(1.02)}
   .cl-seatbtn:active{transform:scale(.98)}
 
   .cl-sheetwrap{display:flex;justify-content:center;padding:2px 2px 14px}
-  .cl-sheet{width:min(100%,780px);background:#fffdf8;color:#2a241e;border-radius:22px;padding:30px clamp(16px,4vw,48px) 35px;border:1px solid #e5d8c3;box-shadow:0 18px 44px -24px rgba(64,42,18,.32);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  .cl-sheet{width:min(100%,900px);background:#fffdf8;color:#2a241e;border-radius:22px;padding:30px clamp(16px,4vw,48px) 35px;border:1px solid #e5d8c3;box-shadow:0 18px 44px -24px rgba(64,42,18,.32);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
   .cl-sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid #2d2924}
   .cl-sheet-head b{font-size:clamp(20px,2.5vw,26px);color:#221d18;font-weight:800;letter-spacing:.04em}
   .cl-sheet-head span{font-size:12px;color:#817666;letter-spacing:.04em}
   .cl-sheet-podium{display:flex;justify-content:center;margin:22px auto 16px}
   .cl-sheet-podium span{display:inline-flex;align-items:center;justify-content:center;min-width:24%;padding:7px 26px;border:2px solid #8a3d31;border-radius:3px;color:#7c3026;font-size:17px;font-weight:800;letter-spacing:.3em;text-indent:.3em}
   .cl-sheet-table{width:100%;border-collapse:separate;border-spacing:0 7px;table-layout:fixed}
-  .cl-sheet-table td{height:42px;padding:4px 5px;text-align:center;vertical-align:middle;color:#2b241d;font-size:clamp(12px,1.45vw,16px);font-weight:600;line-height:1.25;word-break:break-all;border-bottom:1px solid #e9dfce}
+  .cl-sheet-table td{height:42px;padding:4px 3px;text-align:center;vertical-align:middle;color:#2b241d;font-size:clamp(12px,1.25vw,15px);font-weight:600;line-height:1.25;word-break:break-all;border-bottom:1px solid #e9dfce}
   .cl-sheet-table td.cl-sheet-gap{border-bottom-color:transparent}
   .cl-sheet-table td.is-empty{border-bottom-style:dashed;border-bottom-color:#ded3c1}
   .cl-sheetwrap .cl-sheet + .cl-footline{margin-top:0}
@@ -2192,6 +2217,19 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
   .cl-undo{appearance:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;color:var(--ink2);font-size:11.5px;line-height:1.3}
   .cl-undo:hover:not([disabled]){border-color:rgba(200,16,46,.35);color:var(--ink)}
   .cl-undo[disabled]{opacity:.4;cursor:not-allowed}
+  .cl-waitbox{padding:11px 14px 12px;background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;box-shadow:0 8px 22px -24px rgba(64,42,18,.3)}
+  .cl-waithead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px;color:var(--muted);font-size:11.5px;line-height:1.55}
+  .cl-waithead b{font-size:13px;color:#3a2a1c;letter-spacing:.02em}
+  .cl-waithead em{margin-left:auto;font-style:normal;font-weight:800;color:#9a6428;font-size:12px;white-space:nowrap}
+  .cl-waitgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+  .cl-wait-slot{min-width:0;height:42px;padding:0 4px;border:1.5px dashed #d7c5aa;border-radius:10px;background:rgba(250,245,236,.72);color:#b9a384;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1.1;cursor:default;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden;white-space:nowrap}
+  .cl-wait-slot .cl-wait-num{opacity:.8}
+  .cl-wait-slot.has-student{cursor:grab;border-style:solid;border-color:#d6a76d;background:linear-gradient(180deg,#fff9ee,#f8e9cf);color:#49331f;font-size:12px;font-weight:800;box-shadow:0 2px 5px rgba(120,80,30,.1)}
+  .cl-wait-slot.has-student:hover{border-color:#c89450;background:linear-gradient(180deg,#fffdf7,#f5e3c4)}
+  .cl-wait-slot.cl-dragging{opacity:.35}
+  .cl-wait-slot.cl-drop-target{outline:3px solid var(--red);outline-offset:-3px;z-index:14}
+  .cl-wait-slot.cl-drop-swap{outline-color:#c78b2f}
+  .cl-wait-name{overflow:hidden;text-overflow:ellipsis}
   .cl-seat-hint{padding:11px 4px 2px;color:var(--muted);font-size:12px;line-height:1.8}
   .cl-seat-hint b{color:var(--red);font-size:14px;vertical-align:-1px}
   .cl-pick-desc{margin:0 0 10px;color:var(--muted);font-size:12.5px}
@@ -2219,6 +2257,9 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
     .cl-toolbar{justify-content:flex-start}
     .cl-canvas{min-width:680px;border-radius:20px}
     .cl-schemegrid{grid-template-columns:1fr}
+    .cl-waitgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .cl-wait-slot{height:38px;font-size:11px}
+    .cl-waitbox{padding:10px 11px 11px}
     .cl-edit-actions .btn{height:34px;padding:0 14px}
     .cl-edithead{padding-bottom:10px}
     .cl-foot-tip-r{display:none}
@@ -6094,7 +6135,7 @@ window.__supaReady = new Promise(function (resolve) {
           '</button>' +
           '<button class="cube-opt" type="button" data-classroom-open="1">' +
             '<span class="ico"><svg class="ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.3" width="15" height="6" rx="1.8"/><path d="M6.5 10.3V19a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-8.7"/><path d="M9.5 15h5"/></svg></span>' +
-            '<span><b>教室座位</b><small>教室平面图、学生 / 教室视角、调座位</small></span>' +
+            '<span><b>教室座位</b><small>教室平面图、学生 / 老师视角、调座位</small></span>' +
             '<span class="arrow">\u203a</span>' +
           '</button>' +
           item('hw', LINE_ICON.hw, '班级作业', '看老师布置的作业') +
@@ -12835,6 +12876,7 @@ window.__supaReady = new Promise(function (resolve) {
         '</td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
         '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
+          ' <button type="button" class="link" data-renameuser="' + esc(u.id) + '">改名</button>' +
           (me ? '' : ' <button type="button" class="link danger" data-resetprofile="' + esc(u.id) + '">重置资料</button>') +
         '</td>' +
       '</tr>';
@@ -21131,7 +21173,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* ============================================================
      v85 · 班级 → 教室座位
      管理端：建教室、20×20 布局编辑、排座位、3 种调座位方案、下载
-     用户端：图形 / 文字、学生视角 / 教室视角、下载
+    用户端：图形 / 文字、学生视角 / 老师视角、下载
      ============================================================ */
   var CL_N = 20;
   var CL_SHIRTS = ['#e4968b', '#e5b46e', '#88bdc8', '#a295d0', '#88b596', '#dba0b5', '#dda16b', '#86a5d8'];
@@ -21254,7 +21296,7 @@ window.__supaReady = new Promise(function (resolve) {
     loaded: false, loading: false, exists: false, seq: 0,
     name: '', code: '', layout: clEmptyLayout(), seats: {}, updatedAt: '',
     mode: 'view', display: 'scene', view: 'student', tool: '',
-    draftLayout: null, draftSeats: null, undo: [], saving: false,
+    draftLayout: null, draftSeats: null, draftWaiting: null, undo: [], saving: false, dragClickGuard: 0,
     lastFormat: 'image', lastView: 'student'
   };
 
@@ -21351,7 +21393,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* ---------- 图形 / 文字 与 视角 ---------- */
-  function clViewLabel(v) { return v === 'teacher' ? '教室视角' : '学生视角'; }
+  function clViewLabel(v) { return v === 'teacher' ? '老师视角' : '学生视角'; }
   function clSeatRows(layout, seats, view) {
     var by = {};
     (layout.desks || []).forEach(function (d) {
@@ -21367,9 +21409,15 @@ window.__supaReady = new Promise(function (resolve) {
     return rows;
   }
   function clSheetModel(layout, seats, view) {
-    var cs = {};
-    (layout.desks || []).forEach(function (d) { cs[d.c] = 1; });
-    var cols = Object.keys(cs).map(Number).sort(function (a, b) { return a - b; });
+    var cs = {}, minC = 99, maxC = -1;
+    (layout.desks || []).forEach(function (d) {
+      cs[d.c] = 1;
+      if (d.c < minC) minC = d.c;
+      if (d.c > maxC) maxC = d.c;
+    });
+    /* 文字表也按物理列保留走廊空格列：相邻桌椅靠得近，组与组之间的走廊更宽。 */
+    var cols = [];
+    for (var c = minC; c <= maxC; c++) cols.push(c);
     if (view === 'teacher') cols.reverse();
     var seatRows = clSeatRows(layout, seats, view);
     var rows = seatRows.map(function (row) {
@@ -21377,16 +21425,19 @@ window.__supaReady = new Promise(function (resolve) {
       row.forEach(function (d) { m[d.c] = d.name; });
       return cols.map(function (c) { return Object.prototype.hasOwnProperty.call(m, c) ? { name: m[c] || '' } : null; });
     });
-    return { cols: cols, rows: rows, seatRows: seatRows };
+    return { cols: cols, seatCols: cs, rows: rows, seatRows: seatRows };
   }
   function clSheetHtml(layout, seats, view) {
     var model = clSheetModel(layout, seats, view);
     if (!model.rows.length) return '<div class="cl-emptyroom cl-emptyroom-small"><h2>还没有桌椅</h2><p>管理员先在「编辑桌椅」里围好教室、摆上桌椅，这里就会出现文字座位表。</p></div>';
     var podium = '<div class="cl-sheet-podium"><span>讲台</span></div>';
+    var ws = model.cols.map(function (c) { return model.seatCols[c] ? 1 : 1.25; });
+    var wt = ws.reduce(function (a, b) { return a + b; }, 0);
+    var colgroup = '<colgroup>' + ws.map(function (w) { return '<col style="width:' + (w / wt * 100).toFixed(3) + '%">'; }).join('') + '</colgroup>';
     var html = '<div class="cl-sheetwrap"><div class="cl-sheet">' +
       '<div class="cl-sheet-head"><b>' + esc(clState.name) + '</b><span>教室编号 ' + esc(clState.code) + ' · ' + clViewLabel(view) + '</span></div>' +
       (view === 'teacher' ? '' : podium) +
-      '<table class="cl-sheet-table"><tbody>' +
+      '<table class="cl-sheet-table">' + colgroup + '<tbody>' +
       model.rows.map(function (row) {
         return '<tr>' + row.map(function (cell) {
           if (cell === null) return '<td class="cl-sheet-gap"></td>';
@@ -21434,8 +21485,76 @@ window.__supaReady = new Promise(function (resolve) {
       (seatEdit && !nm ? '<span class="cl-add" aria-hidden="true">+</span>' : '') +
     '</div>';
   }
+  function clInteriorBoxFromInfo(info) {
+    var r0 = 20, c0 = 20, r1 = -1, c1 = -1;
+    for (var r = 0; r < 20; r++) for (var c = 0; c < 20; c++) {
+      if (!info.inside[r * 20 + c]) continue;
+      if (r < r0) r0 = r; if (r > r1) r1 = r;
+      if (c < c0) c0 = c; if (c > c1) c1 = c;
+    }
+    if (r1 < 0) return null;
+    return { r0: r0, r1: r1, c0: c0, c1: c1, rows: r1 - r0 + 1, cols: c1 - c0 + 1, inside: info.inside, map: info.map };
+  }
+  function clInteriorBox(layout) { return clInteriorBoxFromInfo(clInsideInfo(layout)); }
+  /* 已保存后的教室视图：墙体隐藏，只保留沿室内的细黑边界；
+     若边界外相邻的是门，那条边变金色并贴一个「门」小标签。 */
+  function clEdgeParts(info, r, c, view) {
+    var out = { cls: '', doors: [] };
+    var dirs = [[-1, 0, 't'], [0, 1, 'r'], [1, 0, 'b'], [0, -1, 'l']];
+    for (var i = 0; i < dirs.length; i++) {
+      var drr = dirs[i][0], dcc = dirs[i][1], side = dirs[i][2];
+      var rr = view === 'teacher' ? r - drr : r + drr;
+      var cc = view === 'teacher' ? c - dcc : c + dcc;
+      var inGrid = rr >= 0 && rr < 20 && cc >= 0 && cc < 20;
+      var inside = inGrid && info.inside[rr * 20 + cc];
+      if (inside) continue;
+      var it = inGrid ? info.map[rr * 20 + cc] : null;
+      var isDoor = !!(it && it.t === 'door');
+      out.cls += ' cl-edge-' + side + (isDoor ? ' cl-edge-door' : '');
+      if (isDoor) out.doors.push(side);
+    }
+    return out;
+  }
+  function clCroppedSceneHtml(layout, seats, view, mode, info, box) {
+    var parts = [], R = box.rows, C = box.cols;
+    for (var dr = 0; dr < R; dr++) for (var dc = 0; dc < C; dc++) {
+      var r = view === 'teacher' ? box.r1 - dr : box.r0 + dr;
+      var c = view === 'teacher' ? box.c1 - dc : box.c0 + dc;
+      var key = r * 20 + c;
+      if (!info.inside[key]) continue;
+      var item = info.map[key] || null;
+      var style = 'grid-column:' + (dc + 1) + ';grid-row:' + (dr + 1) + ';';
+      var cls = 'cl-cell cl-in', inner = '', pins = '';
+      var ed = clEdgeParts(info, r, c, view);
+      cls += ed.cls;
+      ed.doors.forEach(function (side) { pins += '<span class="cl-doortag cl-doortag-' + side + '">门</span>'; });
+      if (item && item.t === 'desk') {
+        var nm = seats[item.id] || '';
+        cls += ' cl-deskcell';
+        inner = clDeskArt(item.id, nm, view, mode === 'seats');
+        if (mode === 'seats') {
+          parts.push('<button type="button" class="' + cls + ' cl-seatbtn" style="' + style + '" data-cl-desk="' + esc(item.id) + '" title="' + (nm ? '点按改名 · 按住拖动换座位' : '点按输入名字') + '" aria-label="' + esc((nm ? '修改 ' + nm + ' 的座位，按住可拖到别的桌椅' : '给空座位输入名字')) + '">' + inner + pins + '</button>');
+        } else {
+          parts.push('<div class="' + cls + '" style="' + style + '">' + inner + pins + '</div>');
+        }
+      } else if (item && item.t === 'pod') {
+        var rel = view === 'teacher' ? 2 - item.rel : item.rel;
+        cls += ' cl-podcell' + (rel === 0 ? ' cl-podstart' : (rel === 2 ? ' cl-podend' : ''));
+        parts.push('<div class="' + cls + '" style="' + style + '">' + (rel === 1 ? '<span class="cl-podtext">讲台</span>' : '') + pins + '</div>');
+      } else {
+        parts.push('<div class="' + cls + '" style="' + style + '">' + pins + '</div>');
+      }
+    }
+    var maxW = Math.max(360, Math.min(1120, C * 72)), minW = Math.min(680, C * 44);
+    var cs = 'grid-template-columns:repeat(' + C + ',minmax(0,1fr));grid-template-rows:repeat(' + R + ',minmax(0,1fr));aspect-ratio:' + C + ' / ' + R + ';max-width:' + maxW + 'px;min-width:' + minW + 'px;';
+    return '<div class="cl-stagewrap"><div class="cl-canvas cl-canvas-' + mode + ' cl-cropped" style="' + cs + '">' + parts.join('') + '</div></div>';
+  }
   function clSceneHtml(layout, seats, view, mode) {
     var info = clInsideInfo(layout), map = info.map, parts = [];
+    if (mode !== 'layout') {
+      var box0 = clInteriorBoxFromInfo(info);
+      if (box0) return clCroppedSceneHtml(layout, seats, view, mode, info, box0);
+    }
     for (var dr = 0; dr < 20; dr++) for (var dc = 0; dc < 20; dc++) {
       var r = view === 'teacher' ? 19 - dr : dr;
       var c = view === 'teacher' ? 19 - dc : dc;
@@ -21525,12 +21644,12 @@ window.__supaReady = new Promise(function (resolve) {
         '</div>' +
         '<div class="cl-seg" role="group" aria-label="视角">' +
           '<button type="button" data-cl-view="student" class="' + (clState.view === 'student' ? 'on' : '') + '">学生视角</button>' +
-          '<button type="button" data-cl-view="teacher" class="' + (clState.view === 'teacher' ? 'on' : '') + '">教室视角</button>' +
+          '<button type="button" data-cl-view="teacher" class="' + (clState.view === 'teacher' ? 'on' : '') + '">老师视角</button>' +
         '</div>' +
       '</div>' +
       '<div class="cl-stage">' + stage + '</div>' +
       '<div class="cl-footline">' +
-        '<span class="cl-foot-tip">' + (clState.view === 'teacher' ? '教室视角：从讲台面向同学，讲台在下方' : '学生视角：从教室后方看向讲台，讲台在上方') + '</span>' +
+        '<span class="cl-foot-tip">' + (clState.view === 'teacher' ? '老师视角：从讲台面向同学，讲台在下方' : '学生视角：从教室后方看向讲台，讲台在上方') + '</span>' +
         '<span class="cl-foot-tip cl-foot-tip-r">点「文字」切换纯名字座位表 · 手机可左右滑动</span>' +
       '</div>' +
     '</div>';
@@ -21701,18 +21820,27 @@ window.__supaReady = new Promise(function (resolve) {
       return '<button type="button" class="cl-scheme" data-cl-scheme="' + k + '"><b>' + CL_SCHEMES[k].name + '</b><span>' + CL_SCHEMES[k].desc + '</span></button>';
     }).join('');
     var undo = clState.undo && clState.undo.length;
+    var waiting = clState.draftWaiting || [];
+    var waitFilled = waiting.filter(Boolean).length;
+    var waitSlots = Array.from({ length: 20 }, function (_, i) {
+      var nm = waiting[i] || '';
+      return '<button type="button" class="cl-wait-slot' + (nm ? ' has-student' : '') + '" data-cl-wait="' + i + '"' +
+        (nm ? ' title="按住拖回桌椅或另一个待放置位" aria-label="待放置位 ' + (i + 1) + '：' + esc(nm) + '，可拖动"' : ' aria-label="待放置位 ' + (i + 1) + '，空"') + '>' +
+        (nm ? '<span class="cl-wait-name">' + esc(nm) + '</span>' : '<span class="cl-wait-num">' + (i + 1) + '</span>') + '</button>';
+    }).join('');
     $('modBody').innerHTML = '<div class="cl-page cl-editpage">' +
       '<div class="cl-edithead">' +
         '<div><span class="cl-kicker">SEAT ARRANGEMENT</span><h2 class="cl-room-name">编辑座位</h2><div class="cl-edit-sub">' + esc(clState.name) + ' · 编号 ' + esc(clState.code) + ' · 已安排 ' + filled + ' / ' + total + ' 个座位</div></div>' +
         '<div class="cl-edit-actions"><button class="btn ghost" type="button" data-cl-action="cancel-seats">取消</button><button class="btn primary" type="button" data-cl-action="save-seats">保存座位</button></div>' +
       '</div>' +
       '<div class="cl-schemebox">' +
-        '<div class="cl-schemebox-head"><b>一键调座位</b><span>点一下先预览，满意后再点右上角「保存座位」生效</span></div>' +
+        '<div class="cl-schemebox-head"><b>一键调座位</b><span>可连续点方案，每次都会继续变化；点错可「撤销上一步」。满意后点右上角「保存座位」生效。</span></div>' +
         '<div class="cl-schemegrid">' + schemeButtons + '</div>' +
-        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>只对当前桌椅排布生效；桌椅位置不变，只有名字按方案移动。</span></div>' +
+        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
       '</div>' +
+      '<div class="cl-waitbox"><div class="cl-waithead"><b>待放置位</b><span>把同学拖到这里暂存（20 个位置），再拖回桌椅；保存前要全部放回。</span><em>' + waitFilled + ' / 20</em></div><div class="cl-waitgrid">' + waitSlots + '</div></div>' +
       clSceneHtml(layout, seats, clState.view, 'seats') +
-      '<div class="cl-seat-hint">点任意桌椅输入或修改名字；空座位上的 <b>＋</b> 可以直接添加同学。全部改完后记得点「保存座位」。</div>' +
+      '<div class="cl-seat-hint">点一下桌椅输入或修改名字；空座位上的 <b>＋</b> 可以直接添加同学。<b>按住已有名字的同学拖到另一张桌椅或上方「待放置位」</b>：拖到空位直接移动，拖到有人的位置会问是否对调；待放置位可以先把同学暂存起来，稍后再拖回。想整体轮换就连续点方案，点错可以撤销；全部改完后记得点「保存座位」。</div>' +
     '</div>';
   }
   function clEnterSeatEdit() {
@@ -21720,16 +21848,18 @@ window.__supaReady = new Promise(function (resolve) {
     if (!(clState.layout.desks || []).length) { toast('还没有桌椅，请先点「编辑桌椅」摆一些座位。', 'err', 3200); return; }
     clState.mode = 'seats';
     clState.draftSeats = clClone(clState.seats || {});
+    clState.draftWaiting = new Array(20).fill('');
     clState.undo = [];
     clPaintClassroom();
   }
   function clTryCancelSeats() {
-    if (clSeatsEqual(clState.draftSeats || {}, clState.seats || {})) {
-      clState.mode = 'view'; clState.draftSeats = null; clState.undo = []; clPaintClassroom(); return;
+    var waitN = (clState.draftWaiting || []).filter(Boolean).length;
+    if (clSeatsEqual(clState.draftSeats || {}, clState.seats || {}) && !waitN) {
+      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom(); return;
     }
     confirmBox('放弃编辑座位？', '你修改的名字或调座位方案还没保存，退出后会恢复成上一次保存的座位。', '', '放弃修改').then(function (yes) {
       if (!yes) return;
-      clState.mode = 'view'; clState.draftSeats = null; clState.undo = []; clPaintClassroom();
+      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = []; clPaintClassroom();
     });
   }
   function clOpenSeatDialog(id) {
@@ -21751,7 +21881,11 @@ window.__supaReady = new Promise(function (resolve) {
     function saveName(nm) {
       nm = String(nm || '').replace(/\s+/g, ' ').trim();
       if (nm.length > 20) { toast('一个名字最多写 20 个字', 'err', 3200); return; }
-      if (nm) clState.draftSeats[id] = nm; else delete clState.draftSeats[id];
+      var oldNm = (clState.draftSeats || {})[id] || '';
+      if (oldNm !== nm) {
+        clPushUndo();
+        if (nm) clState.draftSeats[id] = nm; else delete clState.draftSeats[id];
+      }
       closeModal();
       clPaintClassroom();
     }
@@ -21770,9 +21904,6 @@ window.__supaReady = new Promise(function (resolve) {
     });
     rows.sort(function (a, b) { return a - b; }); cols.sort(function (a, b) { return a - b; });
     if (!rows.length || !cols.length) return { ok: false, error: '还没有桌椅' };
-    for (var i = 0; i < rows.length; i++) for (var j = 0; j < cols.length; j++) {
-      if (!byPos[rows[i] + ',' + cols[j]]) return { ok: false, error: '方案 ' + scheme + ' 需要每排桌椅对齐、数量一样的规则布局。当前排布不规整，请先调整桌椅，或手动改座位。' };
-    }
     var R = rows.length, C = cols.length, out = {};
     function mapped(ri, ci) {
       var tr = ri, tc = ci;
@@ -21786,13 +21917,25 @@ window.__supaReady = new Promise(function (resolve) {
       }
       return [tr, tc];
     }
+    /* 每排数量可能不一样（例如个别排少一个座位）。先在整个 R×C 网格上按方案
+       算目标位置；如果目标格没有桌椅，就沿同一方向继续找下一个有桌椅的格子。
+       把一个排列里缺掉的格子跳过，仍是原座位集合上的双射，不会丢名字。 */
+    function nextSeat(ri, ci) {
+      var tr = ri, tc = ci, guard = 0;
+      while (guard <= R * C) {
+        var t = mapped(tr, tc);
+        tr = t[0]; tc = t[1]; guard++;
+        var id = byPos[rows[tr] + ',' + cols[tc]];
+        if (id) return id;
+      }
+      return '';
+    }
     (layout.desks || []).forEach(function (d) {
       var nm = seats[d.id] || '';
       if (!nm) return;
       var ri = rows.indexOf(d.r), ci = cols.indexOf(d.c);
-      var t = mapped(ri, ci);
-      var tid = byPos[rows[t[0]] + ',' + cols[t[1]]];
-      out[tid] = nm;
+      var tid = nextSeat(ri, ci);
+      if (tid) out[tid] = nm;
     });
     return { ok: true, seats: out };
   }
@@ -21801,26 +21944,39 @@ window.__supaReady = new Promise(function (resolve) {
     var r = clRotateMatrix(clState.layout, clState.draftSeats, k);
     if (!r.ok) { toast(r.error, 'err', 5200); return; }
     clState.undo = clState.undo || [];
-    clState.undo.push(clClone(clState.draftSeats));
-    if (clState.undo.length > 30) clState.undo.shift();
+    clPushUndo();
     clState.draftSeats = r.seats;
     clPaintClassroom();
-    toast('已应用' + CL_SCHEMES[k].name + '，点「保存座位」后生效', 'ok', 3000);
+    toast('已应用' + CL_SCHEMES[k].name + '；可继续点方案或撤销，保存后生效', 'ok', 3000);
+  }
+  function clPushUndo() {
+    if (!clState.draftSeats) return;
+    clState.undo = clState.undo || [];
+    clState.undo.push({ seats: clClone(clState.draftSeats), waiting: clClone(clState.draftWaiting || []) });
+    if (clState.undo.length > 30) clState.undo.shift();
   }
   function clUndoSeats() {
     if (!clState.undo || !clState.undo.length) return;
-    clState.draftSeats = clState.undo.pop();
+    var snap = clState.undo.pop();
+    if (snap && snap.seats) {
+      clState.draftSeats = snap.seats;
+      clState.draftWaiting = snap.waiting || new Array(20).fill('');
+    } else {
+      clState.draftSeats = snap;
+    }
     clPaintClassroom();
     toast('已撤销上一步', 'ok', 1600);
   }
   function clSaveSeats() {
     if (clState.saving) return;
+    var waitN = (clState.draftWaiting || []).filter(Boolean).length;
+    if (waitN) { toast('待放置位还有 ' + waitN + ' 位同学，请先放回桌椅再保存。', 'err', 3600); return; }
     clState.saving = true;
     api('api_admin_classroom_seats_save', { p_token: S.token, p_seats: clState.draftSeats || {} }).then(function (r) {
       clState.saving = false;
       if (!r || !r.ok) { toast((r && r.error) || '保存失败', 'err', 4000); return; }
       clState.seats = clNormSeats(r.seats || {}, clState.layout);
-      clState.mode = 'view'; clState.draftSeats = null; clState.undo = [];
+      clState.mode = 'view'; clState.draftSeats = null; clState.draftWaiting = null; clState.undo = [];
       clPaintClassroom();
       toast('座位已保存', 'ok', 2200);
     }, function (e) {
@@ -21873,74 +22029,137 @@ window.__supaReady = new Promise(function (resolve) {
     while (size > 10 && g.measureText(text).width > maxW) { size -= 1; g.font = '700 ' + size + 'px ' + family; }
     return size;
   }
+  function clXmlEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  /* 打印表格：Excel / WPS 可直接打开的 SpreadsheetML（.xls）。
+     有边框、走廊是真正的空白列、讲台按实际三格合并，页面默认 A4 横向并缩到一页。 */
+  function clExportXls(view) {
+    var model = clSheetModel(clState.layout, clState.seats, view);
+    var cols = model.cols, C = cols.length, rows = model.rows;
+    var out = [];
+    function mergedTitle(text, style, height) {
+      out.push('<Row ss:Height="' + height + '"><Cell ss:MergeAcross="' + (C - 1) + '" ss:StyleID="' + style + '"><Data ss:Type="String">' + clXmlEsc(text) + '</Data></Cell></Row>');
+    }
+    mergedTitle(clState.name, 'title', 52);
+    mergedTitle('教室编号 ' + clState.code + ' · ' + clViewLabel(view), 'sub', 30);
+    var pad = clState.layout.podium;
+    function podiumRow() {
+      if (!pad) return;
+      var a = cols.indexOf(pad.c), b = cols.indexOf(pad.c + 2);
+      if (a < 0 || b < 0) { mergedTitle('讲台', 'pod', 50); return; }
+      var start = Math.min(a, b), end = Math.max(a, b);
+      out.push('<Row ss:Height="50"><Cell ss:Index="' + (start + 1) + '" ss:MergeAcross="' + (end - start) + '" ss:StyleID="pod"><Data ss:Type="String">讲台</Data></Cell></Row>');
+    }
+    if (view === 'student') podiumRow();
+    rows.forEach(function (row) {
+      var cells = ['<Row ss:Height="48">'];
+      for (var i = 0; i < C; i++) {
+        if (row[i] === null) continue;              /* 走廊列：不写单元格，保持整列空白 */
+        var nm = row[i].name || '';
+        cells.push('<Cell ss:Index="' + (i + 1) + '" ss:StyleID="seat">' + (nm ? '<Data ss:Type="String">' + clXmlEsc(nm) + '</Data>' : '') + '</Cell>');
+      }
+      cells.push('</Row>');
+      out.push(cells.join(''));
+    });
+    if (view === 'teacher') podiumRow();
+    var colXml = cols.map(function (c) { return '<Column ss:Width="' + (model.seatCols[c] ? 72 : 30) + '"/>'; }).join('');
+    var styles = [
+      '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="微软雅黑" x:Family="Swiss" ss:Size="12" ss:Color="#2B241D"/></Style>',
+      '<Style ss:ID="title"><Alignment ss:Horizontal="Left" ss:Vertical="Center"/><Font ss:FontName="微软雅黑" x:Family="Swiss" ss:Size="26" ss:Bold="1" ss:Color="#211D19"/></Style>',
+      '<Style ss:ID="sub"><Alignment ss:Horizontal="Left" ss:Vertical="Center"/><Font ss:FontName="微软雅黑" x:Family="Swiss" ss:Size="11" ss:Color="#7D7365"/></Style>',
+      '<Style ss:ID="seat"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="微软雅黑" x:Family="Swiss" ss:Size="15" ss:Bold="1" ss:Color="#2B241D"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9BBA6"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9BBA6"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9BBA6"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9BBA6"/></Borders><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/></Style>',
+      '<Style ss:ID="pod"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Font ss:FontName="微软雅黑" x:Family="Swiss" ss:Size="20" ss:Bold="1" ss:Color="#7C3026"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#8A3D31"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#8A3D31"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#8A3D31"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#8A3D31"/></Borders><Interior ss:Color="#F5E8DA" ss:Pattern="Solid"/></Style>'
+    ].join('');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<?mso-application progid="Excel.Sheet"?>\n' +
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">' +
+      '<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office"><Title>' + clXmlEsc(clState.name + ' 座位表') + '</Title><Author>xkyctp</Author></DocumentProperties>' +
+      '<Styles>' + styles + '</Styles>' +
+      '<Worksheet ss:Name="座位表"><Table ss:ExpandedColumnCount="' + C + '" ss:ExpandedRowCount="' + out.length + '" x:FullColumns="1" x:FullRows="1" ss:DefaultColumnWidth="60" ss:DefaultRowHeight="24">' + colXml + out.join('') + '</Table>' +
+      '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/><PageMargins x:Bottom="0.45" x:Left="0.35" x:Right="0.35" x:Top="0.45"/></PageSetup><FitToPage/><Print><ValidPrinterInfo/><PaperSizeIndex>9</PaperSizeIndex><HorizontalResolution>600</HorizontalResolution><VerticalResolution>600</VerticalResolution><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print><Selected/></WorksheetOptions>' +
+      '</Worksheet></Workbook>';
+  }
+  /* 下载图片：把「文字」座位表原样排到一张 A4 横版（3508×2480，300dpi）纸上。
+     只画纯姓名、讲台、标题和表格线；不画人物、桌椅、墙、门，也不带日期。 */
   function clMakeImageCanvas(view) {
-    var W = 1600, margin = 100, board = 1280, cell = board / 20, top = 170, H = top + board + 120;
+    var model = clSheetModel(clState.layout, clState.seats, view);
+    if (!model.rows.length) return null;
+    var W = 3508, H = 2480;
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var g = c.getContext('2d');
     var FONT = '"Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif';
     g.fillStyle = '#f5efe4'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#c8102e'; g.fillRect(margin, 54, 9, 54);
-    g.fillStyle = '#2a241d'; g.textBaseline = 'middle'; g.textAlign = 'left';
-    clFitFont(g, clState.name, 1020, 44, FONT); g.fillText(clState.name, margin + 26, 78);
-    g.font = '400 23px ' + FONT; g.fillStyle = '#7d7365';
-    g.fillText('教室编号 ' + clState.code + ' · ' + clViewLabel(view) + ' · ' + new Date().toLocaleDateString('zh-CN'), margin + 27, 124);
-    var bx = (W - board) / 2, by = top;
-    g.save(); g.shadowColor = 'rgba(67,43,20,.18)'; g.shadowBlur = 28; g.shadowOffsetY = 12;
-    g.fillStyle = '#fffdf8'; clRoundRect(g, bx, by, board, board, 24); g.fill(); g.restore();
-    var info = clInsideInfo(clState.layout), map = info.map;
-    function disp(r, c) { return view === 'teacher' ? [19 - r, 19 - c] : [r, c]; }
-    for (var r = 0; r < 20; r++) for (var dc = 0; dc < 20; dc++) {
-      if (info.inside[r * 20 + dc]) { g.fillStyle = '#f7f0e2'; g.fillRect(bx + dc * cell, by + r * cell, cell, cell); }
-    }
-    g.strokeStyle = 'rgba(113,90,58,.085)'; g.lineWidth = 1;
-    for (var q = 0; q <= 20; q++) {
-      g.beginPath(); g.moveTo(bx + q * cell, by); g.lineTo(bx + q * cell, by + board); g.stroke();
-      g.beginPath(); g.moveTo(bx, by + q * cell); g.lineTo(bx + board, by + q * cell); g.stroke();
-    }
-    (clState.layout.walls || []).forEach(function (p) {
-      var t = disp(p[0], p[1]); g.fillStyle = '#4d4942';
-      clRoundRect(g, bx + t[1] * cell + 2, by + t[0] * cell + 2, cell - 4, cell - 4, 6); g.fill();
-    });
-    (clState.layout.doors || []).forEach(function (p) {
-      var t = disp(p[0], p[1]); g.fillStyle = '#b78252';
-      clRoundRect(g, bx + t[1] * cell + 2, by + t[0] * cell + 2, cell - 4, cell - 4, 6); g.fill();
-      g.fillStyle = '#fff7e7'; g.textAlign = 'center'; g.font = '700 23px ' + FONT; g.fillText('门', bx + t[1] * cell + cell / 2, by + t[0] * cell + cell / 2 + 2);
-    });
+    var mx = 170, my = 150, sw = W - mx * 2, sh = H - my * 2;
+    g.save(); g.shadowColor = 'rgba(64,42,18,.16)'; g.shadowBlur = 48; g.shadowOffsetY = 18;
+    g.fillStyle = '#fffdf8'; clRoundRect(g, mx, my, sw, sh, 52); g.fill(); g.restore();
+    g.strokeStyle = '#e5d8c3'; g.lineWidth = 3; clRoundRect(g, mx, my, sw, sh, 52); g.stroke();
+    var left = mx + 140, right = W - mx - 140, cw = right - left;
+    var nameSize = clFitFont(g, clState.name, cw * 0.58, 96, FONT);
+    g.fillStyle = '#221d18'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.font = '800 ' + nameSize + 'px ' + FONT;
+    g.fillText(clState.name, left, my + 150);
+    g.fillStyle = '#817666'; g.textAlign = 'right'; g.font = '400 42px ' + FONT;
+    g.fillText('教室编号 ' + clState.code + ' · ' + clViewLabel(view), right, my + 158);
+    var ruleY = my + 230;
+    g.strokeStyle = '#2d2924'; g.lineWidth = 7; g.beginPath(); g.moveTo(left, ruleY); g.lineTo(right, ruleY); g.stroke();
+
+    var cols = model.cols, R = model.rows.length, C = cols.length;
+    var ws = cols.map(function (col) { return model.seatCols[col] ? 1 : 1.25; });
+    var wt = ws.reduce(function (a, b) { return a + b; }, 0);
+    var colX = [], acc = 0;
+    for (var ci = 0; ci < C; ci++) { colX.push(left + cw * acc / wt); acc += ws[ci]; }
+    colX.push(right);
     var pad = clState.layout.podium;
-    if (pad) {
-      var pr = view === 'teacher' ? 19 - pad.r : pad.r;
-      var pc = view === 'teacher' ? 17 - pad.c : pad.c;
-      g.fillStyle = '#8e3b32'; clRoundRect(g, bx + pc * cell + 4, by + pr * cell + 4, cell * 3 - 8, cell - 8, 9); g.fill();
-      g.fillStyle = '#fff1db'; g.textAlign = 'center'; g.font = '700 27px ' + FONT; g.fillText('讲台', bx + pc * cell + cell * 1.5, by + pr * cell + cell / 2 + 2);
+    var podW = Math.max(cw * 0.24, 480), podH = 110, podY;
+    if (view === 'student') podY = ruleY + 66; else podY = null;
+    function podium() {
+      g.strokeStyle = '#8a3d31'; g.lineWidth = 6;
+      clRoundRect(g, W / 2 - podW / 2, podY, podW, podH, 8); g.stroke();
+      g.fillStyle = '#7c3026'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '800 56px ' + FONT; g.fillText('讲 台', W / 2, podY + podH / 2 + 2);
     }
-    (clState.layout.desks || []).forEach(function (d) {
-      var t = disp(d.r, d.c), x = bx + t[1] * cell + 4, y = by + t[0] * cell + 4, w = cell - 8, h = cell - 8;
-      g.fillStyle = '#cdbb9b'; clRoundRect(g, x, y + 5, w, h - 4, 7); g.fill();
-      g.fillStyle = '#fffdf8'; clRoundRect(g, x, y, w, h - 5, 7); g.fill();
-      g.strokeStyle = '#cebb9d'; g.lineWidth = 1.5; clRoundRect(g, x, y, w, h - 5, 7); g.stroke();
-      var nm = clState.seats[d.id] || '';
-      if (nm) {
-        g.fillStyle = '#28231e'; g.textAlign = 'center';
-        var fs = clFitFont(g, nm, w - 8, 22, FONT);
-        g.fillText(nm, x + w / 2, y + (h - 5) / 2 + 2);
+    if (view === 'student') podium();
+    var tableTop = ruleY + (pad ? 66 + podH + 72 : 92);
+    var bottomLimit = my + sh - 140 - (view === 'teacher' && pad ? 66 + podH + 50 : 0);
+    var rowH = Math.max(52, Math.min(166, Math.floor((bottomLimit - tableTop) / R)));
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    model.rows.forEach(function (row, ri) {
+      var top = tableTop + ri * rowH;
+      var lineY = top + rowH - 10;
+      var textY = top + (rowH - 10) / 2 + 2;
+      for (var i = 0; i < C; i++) {
+        if (row[i] === null) continue;
+        var x0 = colX[i], x1 = colX[i + 1];
+        var nm = row[i].name || '';
+        if (nm) {
+          g.fillStyle = '#2b241d';
+          clFitFont(g, nm, x1 - x0 - 18, Math.min(62, Math.max(30, Math.round(rowH * 0.38))), FONT);
+          g.fillText(nm, (x0 + x1) / 2, textY);
+          g.strokeStyle = '#e9dfce'; g.lineWidth = 3; g.setLineDash([]);
+        } else {
+          g.strokeStyle = '#ded3c1'; g.lineWidth = 3; g.setLineDash([10, 9]);
+        }
+        g.beginPath(); g.moveTo(x0 + 3, lineY); g.lineTo(x1 - 3, lineY); g.stroke();
       }
     });
-    g.textAlign = 'center'; g.fillStyle = '#978d7e'; g.font = '400 20px ' + FONT;
-    g.fillText('xkyctp 班级服务平台 · 教室座位', W / 2, H - 46);
+    g.setLineDash([]);
+    if (view === 'teacher' && pad) { podY = tableTop + R * rowH + 64; podium(); }
     return c;
   }
+
   function clOpenDownloadDialog() {
     if (!clHasGeom(clState.layout)) { toast('还没有教室布局可以下载。', 'err', 2800); return; }
     var fmt = clState.lastFormat || 'image';
     var vw = clState.lastView || 'student';
-    var body = '<p class="cl-dialog-tip">选择要保存的格式和视角。文字、表格、图片都只显示姓名，不显示人物头像。</p>' +
+    var body = '<p class="cl-dialog-tip">选择要保存的格式和视角。文字、表格、图片都只显示姓名，不显示人物头像。图片就是「文字」座位表的样子，A4 横版。</p>' +
       '<div class="cl-dl-sec"><div class="cl-dl-label">格式</div><div class="cl-dl-opts">' +
-        [['image', '保存图片', 'PNG · 清晰座位图，适合打印或发群里'], ['text', '下载文字', 'TXT · 按排记录纯姓名'], ['table', '下载表格', 'CSV · 可用 Excel / WPS 打开']].map(function (x) {
+        [['image', '保存图片', 'A4 横版 PNG · 与「文字」视图一样，适合打印或发群里'], ['table', '打印表格', 'XLS · 带边框、走廊留空、讲台合并，可用 Excel / WPS 直接打印'], ['text', '下载文字', 'TXT · 按排记录纯姓名'], ['csv', '下载 CSV', 'CSV · 原始表格数据，可用 Excel / WPS 打开']].map(function (x) {
           return '<label class="cl-dl-opt"><input type="radio" name="clFmt" value="' + x[0] + '"' + (fmt === x[0] ? ' checked' : '') + '><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></label>';
         }).join('') +
       '</div></div>' +
       '<div class="cl-dl-sec"><div class="cl-dl-label">视角</div><div class="cl-dl-opts">' +
-        [['student', '后方视角（学生视角）', '讲台在上方，按从教室后方看讲台的方向'], ['teacher', '教室视角（老师视角）', '讲台在下方，面向同学，按教室前面看向全班的方向']].map(function (x) {
+        [['student', '后方视角（学生视角）', '讲台在上方，按从教室后方看讲台的方向'], ['teacher', '老师视角', '讲台在下方，面向同学，按教室前面看向全班的方向']].map(function (x) {
           return '<label class="cl-dl-opt"><input type="radio" name="clVw" value="' + x[0] + '"' + (vw === x[0] ? ' checked' : '') + '><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></label>';
         }).join('') +
       '</div></div>';
@@ -21950,15 +22169,19 @@ window.__supaReady = new Promise(function (resolve) {
       var f = m.querySelector('input[name="clFmt"]:checked').value, v = m.querySelector('input[name="clVw"]:checked').value;
       clState.lastFormat = f; clState.lastView = v;
       closeModal();
-      var base = clSafeFile(clState.name + '-' + clState.code) + '-' + (v === 'teacher' ? '教室视角' : '后方视角');
+      var base = clSafeFile(clState.name + '-' + clState.code) + '-' + (v === 'teacher' ? '老师视角' : '后方视角');
       if (f === 'text') {
         clDownloadBlob(base + '.txt', new Blob([clExportTxt(v)], { type: 'text/plain;charset=utf-8' }));
         toast('文字座位表已开始下载', 'ok', 2400);
       } else if (f === 'table') {
+        clDownloadBlob(base + '.xls', new Blob(['\ufeff' + clExportXls(v)], { type: 'application/vnd.ms-excel;charset=utf-8' }));
+        toast('打印表格已开始下载，可用 WPS / Excel 打开', 'ok', 2600);
+      } else if (f === 'csv') {
         clDownloadBlob(base + '.csv', new Blob([clExportCsv(v)], { type: 'text/csv;charset=utf-8' }));
-        toast('表格座位表已开始下载', 'ok', 2400);
+        toast('CSV 表格已开始下载', 'ok', 2400);
       } else {
         var cv = clMakeImageCanvas(v);
+        if (!cv) { toast('教室还没有封闭的墙内区域，暂时不能生成图片。', 'err', 3400); return; }
         if (cv.toBlob) cv.toBlob(function (blob) {
           if (!blob) { toast('图片生成失败，请换个浏览器试试', 'err', 3200); return; }
           clDownloadBlob(base + '.png', blob); toast('座位图片已开始下载', 'ok', 2400);
@@ -21974,6 +22197,114 @@ window.__supaReady = new Promise(function (resolve) {
     if (clState.mode === 'layout') { clTryCancelLayout(); return true; }
     if (clState.mode === 'seats') { clTryCancelSeats(); return true; }
     return false;
+  }
+  /* ----- 编辑座位：按住已有名字的同学 / 待放置位里的名字，拖到桌椅或待放置位 ----- */
+  var clDrag = null;
+  function clSeatName(id) { return (clState.draftSeats || {})[id] || ''; }
+  function clWaitName(i) { return (clState.draftWaiting || [])[i] || ''; }
+  function clDragSource(e) {
+    if (!e.target || !e.target.closest) return null;
+    var desk = e.target.closest('[data-cl-desk]');
+    if (desk) {
+      var id = desk.getAttribute('data-cl-desk'), nm = clSeatName(id);
+      if (nm) return { kind: 'seat', key: id, btn: desk, name: nm };
+    }
+    var wait = e.target.closest('[data-cl-wait]');
+    if (wait) {
+      var wi = String(wait.getAttribute('data-cl-wait')), wn = clWaitName(Number(wi));
+      if (wn) return { kind: 'wait', key: wi, btn: wait, name: wn };
+    }
+    return null;
+  }
+  function clDropTargetAt(x, y) {
+    var under = document.elementFromPoint(x, y);
+    if (!under || !under.closest) return null;
+    var desk = under.closest('[data-cl-desk]');
+    if (desk) { var id = desk.getAttribute('data-cl-desk'); return { kind: 'seat', key: id, btn: desk, occupied: !!clSeatName(id) }; }
+    var wait = under.closest('[data-cl-wait]');
+    if (wait) { var wi = String(wait.getAttribute('data-cl-wait')); return { kind: 'wait', key: wi, btn: wait, occupied: !!clWaitName(Number(wi)) }; }
+    return null;
+  }
+  function clPointerStart(e) {
+    if (currentMod !== 'classroom' || clState.mode !== 'seats' || clDrag) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    var src = clDragSource(e);
+    if (!src) return;
+    clDrag = { pointerId: e.pointerId, src: src, startX: e.clientX, startY: e.clientY,
+      active: false, ghost: null, target: null, targetBtn: null };
+  }
+  function clPointerMove(e) {
+    if (!clDrag || e.pointerId !== clDrag.pointerId) return;
+    var dx = e.clientX - clDrag.startX, dy = e.clientY - clDrag.startY;
+    if (!clDrag.active) {
+      if (Math.sqrt(dx * dx + dy * dy) < 7) return;
+      clDrag.active = true;
+      try { clDrag.src.btn.setPointerCapture(e.pointerId); } catch (err) {}
+      clDrag.src.btn.classList.add('cl-dragging');
+      document.querySelectorAll('.cl-canvas-seats,.cl-waitbox').forEach(function (el) { el.classList.add('cl-dragging-on'); });
+      var ghost = document.createElement('div');
+      ghost.className = 'cl-dragghost'; ghost.textContent = clDrag.src.name; ghost.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(ghost); clDrag.ghost = ghost;
+    }
+    e.preventDefault();
+    clDrag.ghost.style.left = e.clientX + 'px';
+    clDrag.ghost.style.top = e.clientY + 'px';
+    /* 拖到上下边缘时自动滚动，方便把下面几排的同学拖到顶部待放置位 */
+    var edge = 96, vy = 0;
+    if (e.clientY < edge) vy = -Math.max(8, Math.round((edge - e.clientY) / 5));
+    else if (e.clientY > window.innerHeight - edge) vy = Math.max(8, Math.round((e.clientY - (window.innerHeight - edge)) / 5));
+    if (vy) window.scrollBy(0, vy);
+    var tgt = clDropTargetAt(e.clientX, e.clientY);
+    if (tgt && tgt.kind === clDrag.src.kind && tgt.key === clDrag.src.key) tgt = null;
+    if (clDrag.target && tgt && clDrag.target.kind === tgt.kind && clDrag.target.key === tgt.key) { clDrag.target = tgt; clDrag.targetBtn = tgt.btn; return; }
+    if (clDrag.targetBtn) { clDrag.targetBtn.classList.remove('cl-drop-target', 'cl-drop-swap'); }
+    clDrag.target = tgt;
+    clDrag.targetBtn = tgt ? tgt.btn : null;
+    if (tgt) { tgt.btn.classList.add('cl-drop-target'); if (tgt.occupied) tgt.btn.classList.add('cl-drop-swap'); }
+  }
+  function clApplyDragMove(src, tgt) {
+    if (!clState.draftSeats || !clState.draftWaiting) return;
+    var srcName = src.kind === 'seat' ? clSeatName(src.key) : clWaitName(Number(src.key));
+    if (!srcName) return;
+    if (src.kind === tgt.kind && src.key === tgt.key) return;
+    var destName = tgt.kind === 'seat' ? clSeatName(tgt.key) : clWaitName(Number(tgt.key));
+    clPushUndo();
+    function put(kind, key, name) {
+      if (kind === 'seat') { if (name) clState.draftSeats[key] = name; else delete clState.draftSeats[key]; }
+      else { var i = Number(key); clState.draftWaiting[i] = name || ''; }
+    }
+    put(src.kind, src.key, destName);
+    put(tgt.kind, tgt.key, srcName);
+    clPaintClassroom();
+    var msg;
+    if (destName) msg = '已对调「' + srcName + '」和「' + destName + '」，可继续调整或点撤销';
+    else if (tgt.kind === 'wait') msg = '已把「' + srcName + '」放到待放置位 ' + (Number(tgt.key) + 1) + '，稍后可以拖回桌椅';
+    else if (src.kind === 'wait') msg = '已把「' + srcName + '」放回座位，点保存后生效';
+    else msg = '已把「' + srcName + '」移到空座位，点保存后生效';
+    toast(msg, 'ok', 2700);
+  }
+  function clPointerEnd(e) {
+    if (!clDrag || (e.pointerId != null && e.pointerId !== clDrag.pointerId)) return;
+    var d = clDrag; clDrag = null;
+    if (!d.active) return;
+    try { if (d.src.btn && d.src.btn.releasePointerCapture) d.src.btn.releasePointerCapture(e.pointerId); } catch (err) {}
+    if (d.ghost) d.ghost.remove();
+    if (d.src.btn) d.src.btn.classList.remove('cl-dragging');
+    if (d.targetBtn) d.targetBtn.classList.remove('cl-drop-target', 'cl-drop-swap');
+    document.querySelectorAll('.cl-canvas-seats,.cl-waitbox').forEach(function (el) { el.classList.remove('cl-dragging-on'); });
+    clState.dragClickGuard = Date.now() + 450;
+    if (e.type === 'pointercancel' || !d.target) return;
+    var src = d.src, tgt = d.target;
+    if (src.kind === tgt.kind && src.key === tgt.key) return;
+    var destName = tgt.kind === 'seat' ? clSeatName(tgt.key) : clWaitName(Number(tgt.key));
+    if (destName) {
+      confirmBox('是否对调？', '「' + src.name + '」和「' + destName + '」要互相对调位置吗？',
+        '对调后两人互换；还可以点「撤销上一步」恢复。', '对调').then(function (yes) {
+          if (yes) clApplyDragMove(src, tgt);
+        });
+    } else {
+      clApplyDragMove(src, tgt);
+    }
   }
   function clOnDocumentClick(e) {
     var open = e.target.closest ? e.target.closest('[data-classroom-open]') : null;
@@ -22009,13 +22340,69 @@ window.__supaReady = new Promise(function (resolve) {
       clCellClick(Number(x[0]), Number(x[1])); return;
     }
     var desk = e.target.closest('[data-cl-desk]');
-    if (desk && clState.mode === 'seats') { clOpenSeatDialog(desk.getAttribute('data-cl-desk')); return; }
+    if (desk && clState.mode === 'seats') {
+      if (Date.now() < (clState.dragClickGuard || 0)) return;
+      clOpenSeatDialog(desk.getAttribute('data-cl-desk')); return;
+    }
     var sc = e.target.closest('[data-cl-scheme]');
     if (sc && clState.mode === 'seats') { clApplyScheme(sc.getAttribute('data-cl-scheme')); return; }
     var undo = e.target.closest('[data-cl-undo]');
     if (undo && clState.mode === 'seats') { clUndoSeats(); return; }
   }
   document.addEventListener('click', clOnDocumentClick);
+  if (window.PointerEvent) {
+    document.addEventListener('pointerdown', clPointerStart);
+    document.addEventListener('pointermove', clPointerMove, { passive: false });
+    document.addEventListener('pointerup', clPointerEnd);
+    document.addEventListener('pointercancel', clPointerEnd);
+  }
+
+  /* ----- 管理端 · 用户管理：管理员修改账号显示名 ----- */
+  function clAdminOpenRename(uid) {
+    var us = (S.users || []).filter(function (x) { return x.id === uid; })[0] ||
+      (S.allUsers || []).filter(function (x) { return x.id === uid; })[0];
+    if (!us) { toast('没有找到这个用户，请刷新列表后再试。', 'err', 2800); return; }
+    var m = modal('修改用户名',
+      '<p class="cl-dialog-tip">这里改的是登录后显示的用户名，不会修改登录名、密码、角色或会员信息。改名不影响登录。</p>' +
+      '<label class="field" style="margin-bottom:0"><span>用户名（1–20 个字）</span><input class="input" id="clRenameUserInput" type="text" maxlength="20" autocomplete="off" value="' + esc(us.display_name || '') + '" placeholder="输入新的用户名"></label>' +
+      '<p class="cl-dialog-hint">原来的名字：' + esc(us.display_name || '未命名') + ' · 登录名：' + esc(us.username || '—') + '</p>',
+      '<button class="btn ghost" type="button" data-close>取消</button><button class="btn primary" type="button" id="clRenameUserGo">保存新名字</button>', 440);
+    var inp = m.querySelector('#clRenameUserInput');
+    function submit() {
+      var nm = String(inp.value || '').replace(/\s+/g, ' ').trim();
+      if (!nm) { toast('用户名不能为空。', 'err', 2600); inp.focus(); return; }
+      if (nm.length > 20) { toast('用户名最多 20 个字。', 'err', 2600); return; }
+      if (nm === (us.display_name || '')) { closeModal(); return; }
+      var go = m.querySelector('#clRenameUserGo');
+      if (go.disabled) return;
+      go.disabled = true; go.textContent = '保存中…';
+      api('api_admin_set_display_name', { p_token: S.token, p_user_id: uid, p_display_name: nm }).then(function (r) {
+        var saved = (r && r.display_name) || nm;
+        (S.users || []).forEach(function (x) { if (x.id === uid) x.display_name = saved; });
+        (S.allUsers || []).forEach(function (x) { if (x.id === uid) x.display_name = saved; });
+        if (S.me && S.me.id === uid) S.me.display_name = saved;
+        S.sel = uid;
+        closeModal();
+        toast('用户名已改为「' + saved + '」', 'ok', 2800);
+        loadUsers();
+        try { showUserDetail(uid); } catch (err) {}
+      }, function (err) {
+        go.disabled = false; go.textContent = '保存新名字';
+        toast((err && err.message) || '改名失败，请稍后再试', 'err', 3400);
+      });
+    }
+    m.querySelector('#clRenameUserGo').onclick = submit;
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 80);
+  }
+  function clAdminRenameClick(e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-renameuser]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    clAdminOpenRename(b.getAttribute('data-renameuser'));
+  }
+  document.addEventListener('click', clAdminRenameClick, true);
 
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
