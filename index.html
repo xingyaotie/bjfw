@@ -7437,7 +7437,7 @@ window.__supaReady = new Promise(function (resolve) {
     fetch('https://xingyaotie.cn/app_version.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (j && j.versionName) el.textContent = 'v' + j.versionName + ' · 装上不用每次登录';
+        if (j && (j.apkVersionName || j.versionName)) el.textContent = 'v' + (j.apkVersionName || j.versionName) + ' · 装上不用每次登录';
         var a = $('apkLink');
         if (j && j.url && a) a.href = j.url;
       })
@@ -7456,7 +7456,8 @@ window.__supaReady = new Promise(function (resolve) {
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!el.isConnected) return;
-        el.textContent = (j && j.versionName) ? ('v' + j.versionName + '（最新）') : '—';
+        var wv = j && (j.webVersionName || j.versionName);
+        el.textContent = wv ? ('v' + wv + '（最新）') : '—';
       })
       .catch(function () { if (el.isConnected) el.textContent = '—'; });
   }
