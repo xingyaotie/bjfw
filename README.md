@@ -7,7 +7,6 @@
 
   <sub>班级公告 · 作业课表 · 成绩分析 · 个人账本 · 同学论坛 · 签到成长 · 校园商城</sub>
 
-  [![在线访问](https://img.shields.io/badge/🌐_在线访问-xingyaotie.cn-c0392b?style=for-the-badge)](https://xingyaotie.cn)
   [![最新版本](https://img.shields.io/github/v/release/xingyaotie/bjfw?style=for-the-badge&label=最新版本&color=d4a853)](https://github.com/xingyaotie/bjfw/releases)
   [![Stars](https://img.shields.io/github/stars/xingyaotie/bjfw?style=for-the-badge&color=e8b04a)](https://github.com/xingyaotie/bjfw/stargazers)
 
@@ -22,9 +21,9 @@
 
 ## ✨ 这是什么
 
-**xkyctp 班级服务平台**是一个由同学自己搭建的班级日常平台：把通知、作业、课表、成绩、账本、论坛、相册、签到、商城和管理端，全都收进同一个轻量入口。
+**xkyctp 班级服务平台**是一个为班级日常打造的一站式 Web 平台：把通知、作业、课表、成绩、账本、论坛、相册、签到、商城和管理端，全都收进同一个轻量入口。
 
-打开一个链接就能用——无需安装、无需注册，手机和电脑访问的是同一个页面。
+打开一个链接就能用——无需安装，手机和电脑访问的是同一个页面。它也可以作为一套开源模板，换成你自己的班级来部署。**下面的内容面向想部署自己班级平台的用户。**
 
 > [!TIP]
 > 在手机浏览器里选择「添加到主屏幕」，就可以像 App 一样全屏使用，支持离线缓存与自动更新。
@@ -45,19 +44,97 @@
 | 🛠️ **管理端** | 用户与身份、公告、作业、论坛、反馈、邮件、成绩、商城、签到、看板与设置 |
 | 📱 **PWA / App** | 添加到主屏幕、离线缓存、Android WebView 壳支持 |
 
+## 🚀 配置自己的班级平台
+
+想把它变成**你自己班级**的平台？不需要自己买服务器：前端免费托管在 GitHub Pages，账号和数据放在 Supabase。准备一个 GitHub 账号与一个 Supabase 账号即可开始。
+
+### 1. 准备数据库
+
+1. 打开 [supabase.com](https://supabase.com/)，登录并新建一个空项目（免费套餐即可开始）。
+2. 进入项目的 **SQL Editor → New query**，把 `database/install_all.sql` 全文粘贴进去，点击 **Run**。
+   - 这是按顺序合并好的完整后端：建表、索引、行级权限（RLS）与全部 `api_*` RPC 函数都在其中。
+   - 如果编辑器不支持一次粘贴长脚本，就按 `database/migrations/` 里的编号 `0001 → 0078` 顺序逐个运行。
+3. 打开 `database/create_admin.sql`，把 `CHANGE_ME_ADMIN_USERNAME` 和 `CHANGE_ME_ADMIN_PASSWORD` 改成**你自己的管理员登录名和强密码**，再粘贴到 SQL Editor 运行。
+   - 迁移脚本里没有任何默认管理员或默认密码，这一步不能省。
+4. 运行 `database/verify_install.sql` 可以自检数据库对象是否完整。
+
+### 2. 填写配置
+
+在项目根目录打开 `config.js`，只需要改前面两项：
+
+```js
+window.XKYCTP_CONFIG = {
+  supabaseUrl: 'https://你的项目ref.supabase.co',
+  supabaseKey: '你的 Publishable key（或旧版 anon public key）',
+  siteUrl: '',
+  apkUrl: '',
+  emailPushUrl: ''
+};
+```
+
+- `supabaseUrl`：Supabase 控制台 **Project Settings / API** 里的 **Project URL**。
+- `supabaseKey`：同一页的 **Publishable key**（旧称 **anon public key**）。
+- `siteUrl`、`apkUrl`、`emailPushUrl` 都是可选填，先留空即可；`siteUrl` 留空会自动使用当前访问地址。
+- ⚠️ **只能填 Publishable / anon key。** 绝对不要把 `service_role` key、数据库密码或数据库连接串写进 `config.js` 或任何前端文件。
+
+> `config.js` 只保存可以公开的配置；真实的权限边界在数据库的 RLS 和 `api_*` 函数里。
+
+### 3. 配置邮箱与手机号（电话卡）绑定
+
+这两项都是可选的：不配置不影响账号密码登录；想开放「我的 → 账号安全」里的邮箱绑定、手机号绑定，就看下面。
+
+#### 邮箱绑定
+
+1. 准备一个邮件推送地址：在 push.spug.cc 创建邮件模板，或者使用你自己的邮件中转接口。
+2. 把完整地址填进 `config.js` 的 `emailPushUrl`：
+
+   ```js
+   emailPushUrl: 'https://你的邮件推送地址'
+   ```
+
+3. 前端发送验证码时会自动在后面拼接 `to`（收件邮箱）、`scene`（绑定 / 登录等场景）、`code`（6 位验证码）、`minute=15`、`unsubscribe_url` 参数；接口成功时返回类似 `{"code":200}` 的 JSON 即可。
+4. 配好后，同学在「我的 → 账号安全 → 邮箱」输入邮箱，点「获取验证码」，填入邮件里的 6 位验证码，再点「验证并绑定」。
+
+> `emailPushUrl` 会出现在前端代码里，等同于公开信息。不要把带私人令牌的地址提交到公开仓库；建议使用不带敏感凭据的中转接口，或只在你自己部署的版本里填写。
+
+#### 手机号（电话卡）绑定
+
+短信验证走 Supabase 的 `pg_net` 扩展直接请求 Spug 短信模板，需要设置两处：
+
+1. **开启 pg_net**：Supabase Dashboard → **Database → Extensions** → 搜索 `pg_net` → 启用。
+2. **准备短信模板**：在 push.spug.cc 创建短信模板，它会给你一个模板编码。发送接口是 `https://push.spug.cc/sms/<模板编码>`，请求体包含 `to`（手机号）和 `code`（验证码）。
+3. **后台填模板编码**：用管理员账号登录平台 → 管理端「安全」→「短信验证码设置」→ 在「Spug 推送模板编码」里填入你的模板编码 → 保存。
+4. 状态应显示「短信验证：已开启」。如果提示未开启，先检查 `pg_net` 是否已启用、模板编码是否已保存。
+5. 同学在「我的 → 账号安全 → 手机号」输入 11 位手机号 → 获取验证码 → 填写收到的 6 位验证码 → 验证并绑定。
+
+> 如果暂时不配置短信：绑定手机号时会提示「短信通道未启用」，这是正常的；账号密码登录仍可正常使用。
+
+### 4. 上传并上线
+
+1. 在 GitHub 新建一个仓库，把 `index.html`、`config.js`、`database/`、`docs/`、图标和其余全部文件上传到仓库**根目录**。
+2. 进入仓库 **Settings → Pages**：Source 选 `Deploy from a branch`，Branch 选 `main`，目录选 `/ (root)`，点 **Save**。
+3. 等 1–2 分钟，打开 GitHub 给出的站点地址。
+4. 用你在第 1 步设置的管理员登录名和密码登录 → 到管理端修改班级名称、发布公告、创建同学账号即可。
+
+完整的图文步骤、邮件 / 短信 / 自定义域名 / 更新缓存等说明见 `docs/DEPLOYMENT.md`。
+
+> [!IMPORTANT]
+> 这份配置说明对应的是**完整开源模板**（包含 `config.js`、`database/` 和 `docs/`）。如果当前仓库里没有看到这些文件，请先确认你使用的开源模板包是否已经完整上传；只有 `index.html` 是无法让新的 Supabase 项目开箱即用的。
+
 ## 🆕 最近更新
 
 - **个人账本上线**：「更多 → 账本」，记录自己的收入与支出，服务端持久保存，数据仅本人可见。
 - **更多页重新整理**：账本入口放在「更多」最上方，一眼就能找到。
+- **配置说明上线**：新增从零搭建自己班级平台的完整步骤。
 - 更多历史版本与更新记录见 [Releases](https://github.com/xingyaotie/bjfw/releases)。
 
-## 📱 使用方式
+## 📱 部署后的使用流程
 
-1. 打开 **[xingyaotie.cn](https://xingyaotie.cn)**。
-2. 使用管理员发放的登录名和密码登录。
-3. 手机用户可选择「添加到主屏幕」；电脑端可直接使用完整管理后台。
+1. 按上面的步骤完成部署，用管理员账号登录。
+2. 在管理端设置班级名称、发布公告，并创建你班级的同学账号。
+3. 把站点链接发给班级成员；手机浏览器里选择「添加到主屏幕」就能像 App 一样使用。
 
-> 账号由班级管理员统一创建和重置。忘记密码请联系管理员。
+> 账号由管理员在后台统一创建和重置；忘记密码可以找管理员重置。
 
 ## 🧩 技术栈
 
@@ -75,6 +152,9 @@
 ```text
 .
 ├── index.html               # 前端全部代码：登录、用户端、管理端
+├── config.js                # 自己的 Supabase 地址、Publishable key 等配置
+├── database/                # 完整安装 SQL、管理员引导与迁移
+├── docs/                    # 部署、架构、功能与安全说明
 ├── supabase.min.js          # supabase-js（自托管）
 ├── qrcode.js / jsQR.js      # 二维码生成 / 识别
 ├── manifest.json            # PWA 应用清单
@@ -93,24 +173,32 @@
 - 定位、相册、手机号、邮箱等敏感功能应由管理员按需开启，并遵守学校与当地的相关要求。
 
 > [!NOTE]
-> 本站由本班同学自建，非学校官方平台；仅面向班级内部使用。请勿将同学的个人信息、账号、照片或定位数据用于其他用途。
+> 仅面向班级内部使用。请勿将同学的个人信息、账号、照片或定位数据用于其他用途。
 
 ## 💬 反馈与建议
 
 发现 Bug、有功能建议，或者觉得哪里可以做得更好？
 
-欢迎在 [Issues](https://github.com/xingyaotie/bjfw/issues) 留言，或登录后在平台内「更多 → 反馈」里告诉管理员。
+欢迎在 [Issues](https://github.com/xingyaotie/bjfw/issues) 留言。
 
 如果这个小小平台曾帮你节省一点时间，欢迎给仓库点一颗 ⭐ **[Star](https://github.com/xingyaotie/bjfw/stargazers)**。
 
 ## 🙏 致谢
 
-感谢每一位愿意使用、提出建议、帮忙发现问题的同学。  
+感谢每一位愿意使用、提出建议、帮忙发现问题的用户与贡献者。  
 也感谢开源社区提供的 [Supabase](https://supabase.com)、[supabase-js](https://github.com/supabase/supabase-js)、[qrcodejs](https://github.com/davidshimjs/qrcodejs) 与 [jsQR](https://github.com/cozmo/jsQR)。
+
+## ☕ 打赏
+
+如果这个平台帮到了你，欢迎请我喝杯咖啡：
+
+**打赏：[https://xingyaotie.icu](https://xingyaotie.icu)**
+
+感谢每一份心意，愿喜欢的事继续发生。
 
 <div align="center">
   <br>
   <sub><strong>一个入口，装下整个班级。</strong></sub>
   <br>
-  <sub>© 2026 xingyaotie · xingyaotie.cn</sub>
+  <sub>© 2026 xingyaotie · xkyctp</sub>
 </div>
