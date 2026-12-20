@@ -1,9 +1,9 @@
 /* 徐中班级平台 · 离线缓存（PWA）
-   策略：页面走「缓存优先 + 后台更新」——先拿缓存秒开，同时后台拉新版写回缓存；
+   策略：页面走「联网优先」——先拿最新页面写回缓存，断网/超时才用缓存；
         静态资源走「缓存优先 + 后台更新」；
         外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
    改了网页把下面 CACHE 的版本号改一下就行，旧缓存会自动清掉。 */
-var CACHE = 'xkyctp-2026-12-20f';
+var CACHE = 'xkyctp-2026-12-20g';
 
 /* 只预缓存「打开登录页必需」的小文件；二维码扫描等大脚本等用到时再按需缓存 */
 var CORE = [
@@ -47,21 +47,17 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('.m4a') >= 0) return;
 
   if (req.mode === 'navigate') {
-    /* 先开网页：有缓存就直接返回（秒开），后台再去拉新的写进缓存 */
-    var netP = fetch(req, { cache: 'no-store' }).then(function (r) {
-      if (r && r.ok) {
-        var copy = r.clone();
-        caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-      }
-      return r;
-    });
-    e.waitUntil(netP.then(function () {}, function () {}));
+    /* 联网优先：上传新页面后刷新一次就能拿到新版；断网/超时才回退缓存 */
     e.respondWith(
-      caches.match('./index.html').then(function (hit) {
-        if (hit) return hit;
-        return netP.catch(function () {
-          return caches.match('./').then(function (h) { return h || caches.match('./index.html'); });
-        });
+      fetch(req, { cache: 'no-store' }).then(function (r) {
+        if (r && r.ok) {
+          var copy = r.clone();
+          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+          return r;
+        }
+        return caches.match('./index.html').then(function (hit) { return hit || r; });
+      }).catch(function () {
+        return caches.match('./index.html').then(function (hit) { return hit || caches.match('./'); });
       })
     );
     return;

@@ -598,7 +598,7 @@ tr.sel .pick{border-color:var(--red);background:var(--red);color:#fff}
 .theme-line{height:1px;background:var(--line);margin:10px 0}
 .badge.black-orange{background:#2A1403;color:#FFB05E;border-color:#6B3208}
 
-/* 音乐胶囊：在底栏上方，点 ✕ 才会消失 */
+/* 音乐胶囊：在底栏上方，点关闭按钮才会消失 */
 .music-pill{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9300;
   display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:999px;
@@ -679,7 +679,7 @@ body.theme-heicheng .tut-entry{border-color:rgba(255,122,24,.45);background:rgba
 .scan-line{position:absolute;left:6%;right:6%;top:6%;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#22c55e,transparent);animation:scanMove 2s linear infinite}
 @keyframes scanMove{0%{top:6%}100%{top:92%}}
-/* 全屏扫码：黑底、白色控件，左上角 ✕ 退出 */
+/* 全屏扫码：黑底、白色控件，左上角关闭按钮退出 */
 .scan-full{position:fixed;inset:0;z-index:9600;background:#000;
   display:flex;align-items:center;justify-content:center}
 body.scan-open #appView,
@@ -1572,12 +1572,6 @@ body.theme-wujin .cube-opt .ico{background:rgba(255,255,255,.07);color:#F2EDE3}
   background:rgba(0,0,0,.55);color:#fff;font-size:11px;line-height:1;padding:5px 8px;cursor:pointer}
 .album-cap{position:absolute;left:0;right:0;bottom:0;padding:12px 7px 5px;font-size:11px;color:#fff;
   background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.emoji-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:17px;
-  line-height:1;padding:5px 8px;cursor:pointer;margin-top:4px}
-.emoji-pop{position:fixed;z-index:9700;width:268px;max-width:calc(100vw - 16px);background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;
-  grid-template-columns:repeat(8,1fr);gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
-.emoji-it{font-size:19px;line-height:1.35;background:none;border:none;padding:2px 0;cursor:pointer}
 .sec-dev{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);
   font-size:13.5px;color:var(--ink)}
 .sec-dev:last-child{border-bottom:none}
@@ -2103,8 +2097,8 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
   body.theme-huangfen #modView{background:transparent!important;}
   body.theme-huangfen .topbar,
   body.theme-huangfen #modView > header{
-    background:linear-gradient(135deg,#9C415E,#B94E6C)!important;
-    box-shadow:0 4px 16px rgba(156,65,94,.26)!important;
+    background:linear-gradient(135deg,#AA546F,#BE617E)!important;
+    box-shadow:0 4px 16px rgba(174,92,118,.24)!important;
   }
 
   /* 苹果青：苹果青 #73AE52 + 奶酪色 #FBF1D7（Pro / ProMax / HP） */
@@ -4755,7 +4749,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
 }
 .wx-chip:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(17,24,39,.17); }
 .wx-chip:active{ transform:scale(.97); }
-.wx-chip .wx-ico{ font-size:17px; line-height:1; flex:none; }
+.wx-chip .wx-ico{ font-size:17px; line-height:1; flex:none; display:inline-flex; align-items:center; }
 .wx-chip .wx-city{ font-weight:600; color:var(--ink2); }
 .wx-chip .wx-temp{ font-size:15px; font-weight:800; color:var(--red); }
 .wx-chip .wx-cond{ font-weight:600; color:var(--ink2); }
@@ -4778,7 +4772,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
 .wx-loc .wx-dot{ width:7px; height:7px; border-radius:50%; background:var(--red); flex:none; }
 .wx-update{ font-size:11.5px; color:var(--muted); white-space:nowrap; }
 .wx-hero-main{ position:relative; z-index:1; display:flex; align-items:center; gap:12px; margin-top:15px; flex-wrap:wrap; }
-.wx-big-icon{ font-size:64px; line-height:1; flex:none; filter:drop-shadow(0 7px 10px rgba(0,0,0,.08)); }
+.wx-big-icon{ font-size:64px; line-height:1; flex:none; display:inline-flex; align-items:center; filter:drop-shadow(0 7px 10px rgba(0,0,0,.08)); }
 .wx-big-temp{ font-size:62px; font-weight:800; line-height:.92; letter-spacing:-2px; color:var(--red); display:inline-flex; align-items:flex-start; }
 .wx-big-temp small{ font-size:19px; letter-spacing:0; font-weight:700; margin:7px 0 0 2px; color:var(--ink2); }
 .wx-hero-info{ display:flex; flex-direction:column; gap:4px; min-width:120px; }
@@ -4811,7 +4805,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
 .wx-day-date{ width:56px; flex:none; display:flex; flex-direction:column; line-height:1.35; }
 .wx-day-date b{ font-size:13px; color:var(--ink); }
 .wx-day-date small{ font-size:11px; color:var(--muted); }
-.wx-day-ico{ width:30px; font-size:21px; text-align:center; flex:none; }
+.wx-day-ico{ width:30px; font-size:21px; text-align:center; flex:none; display:inline-flex; align-items:center; justify-content:center; }
 .wx-day-txt{ flex:1; min-width:0; line-height:1.45; }
 .wx-day-txt small{ display:block; font-size:11px; color:var(--muted); margin-top:1px; }
 .wx-day-rng{ flex:none; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -4824,6 +4818,9 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
 .wx-empty h3{ font-size:16px; color:var(--ink); margin-bottom:5px; }
 .wx-empty p{ font-size:12.5px; color:var(--muted); line-height:1.75; margin-bottom:14px; }
 .wx-loading-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:32px 20px; text-align:center; box-shadow:var(--sh); }
+.wx-svg{ display:inline-block; vertical-align:-.12em; width:1em; height:1em; }
+.wx-alert .wx-svg{ vertical-align:-3px; margin-right:3px; }
+.wx-empty .ico .wx-svg{ width:1em; height:1em; }
 
 @media (max-width:760px){
   .wx-page{ padding:0 0 20px; }
@@ -4881,6 +4878,15 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
   .tc-mark{ right:0; top:42%; font-size:21px; letter-spacing:3px; }
   .tc-bot{ margin-top:10px; }
 }
+
+/* ================= 线条图标尺寸（替换 emoji 后统一） ================= */
+.ui-svg{display:inline-block;vertical-align:-.16em;flex:none;overflow:visible}
+.btn>.ui-svg{flex:none}
+.apk-dl>.ui-svg{width:20px;height:20px}
+.ec-ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px}
+.te-ico{display:inline-flex;align-items:center;justify-content:center}
+.ci-side .btn .ui-svg{margin-right:2px}
+.cache-tip .ok-ico{display:inline-flex;align-items:center;vertical-align:-2px}
 
 </style>
 </head>
@@ -4958,7 +4964,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
         <b>xkyctp</b>
         <small id="brandSub">班级平台</small>
       </div>
-      <button class="member-btn" id="btnFirstAid" type="button" style="display:none;background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)">🧰 急救箱</button>
+      <button class="member-btn" id="btnFirstAid" type="button" style="display:none;background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)"><svg class="ui-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.2"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5M12 10.5v5M9.5 13h5"/></svg> 急救箱</button>
       <button class="member-btn" id="btnMember" type="button">会员</button>
       <span class="chip"><span class="dot" id="userDot">我</span><span id="userName">同学</span></span>
       <button class="mail-btn" id="btnMoreTools" type="button" title="更多">⋯</button>
@@ -4990,7 +4996,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
   <!-- 管理端 -->
   <main class="wrap" id="adminPanel" hidden>
     <div style="display:flex;justify-content:flex-end;margin:0 0 10px">
-      <button class="btn danger sm" id="btnFirstAidAdmin" type="button">🧰 急救箱 · 强制退出所有人</button>
+      <button class="btn danger sm" id="btnFirstAidAdmin" type="button"><svg class="ui-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.2"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5M12 10.5v5M9.5 13h5"/></svg> 急救箱 · 强制退出所有人</button>
     </div>
     <div class="tabs">
       <button class="tab active" data-tab="users" type="button">用户管理</button>
@@ -7293,7 +7299,7 @@ window.__supaReady = new Promise(function (resolve) {
     }
     paint('');
     if (!S.token) return;
-    if (mine) paint('🎂 今天是你生日，祝你生日快乐！　　');
+    if (mine) paint('今天是你生日，祝你生日快乐！　　');
 
     /* 今天过生日的其他人：公告里一起祝福 */
     api('api_extra_ranks', { p_token: S.token }).then(function (r) {
@@ -7309,9 +7315,9 @@ window.__supaReady = new Promise(function (resolve) {
         if (names.indexOf(nm) < 0) names.push(nm);
       });
       if (!names.length) return;
-      var line = '🎂 今天是 ' + names.slice(0, 6).join('、') +
+      var line = '今天是 ' + names.slice(0, 6).join('、') +
         (names.length > 6 ? ' 等 ' + names.length + ' 位同学' : '') + ' 的生日，祝生日快乐！　　';
-      paint((mine ? '🎂 今天是你生日，祝你生日快乐！　　' : '') + line);
+      paint((mine ? '今天是你生日，祝你生日快乐！　　' : '') + line);
     }, function () {});
   }
   function syncNoticeWidth() {
@@ -7614,7 +7620,7 @@ window.__supaReady = new Promise(function (resolve) {
   function openTools() {
     var m = modal('背景音乐',
       '<div class="tool-row">' +
-        '<span class="ti">🎵</span>' +
+        '<span class="ti">' + UI_ICON.music + '</span>' +
         '<div style="flex:1"><div class="tt">背景音乐</div>' +
           '<div class="td">打开后单曲循环，默认不播放</div></div>' +
         '<label class="switch">' +
@@ -7622,7 +7628,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<span class="slider"></span>' +
         '</label>' +
       '</div>' +
-      '<p class="hint" style="font-size:12px;margin-top:10px">播放时底部导航上方会出现一个小胶囊，点 ✕ 就能彻底关掉。</p>',
+      '<p class="hint" style="font-size:12px;margin-top:10px">播放时底部导航上方会出现一个小胶囊，点右上角的关闭按钮就能彻底关掉。</p>',
       '<button class="btn ghost" type="button" data-close>关闭</button>', 420);
 
     var sw = m.querySelector('#bgmSwitch');
@@ -7638,9 +7644,9 @@ window.__supaReady = new Promise(function (resolve) {
     var el = document.createElement('div');
     el.id = 'musicPill';
     el.className = 'music-pill';
-    el.innerHTML = '<span class="mp-ico">🎵</span><span>背景音乐</span>' +
-      '<button type="button" class="mp-btn" id="mpToggle">⏸</button>' +
-      '<button type="button" class="mp-btn" id="mpClose">✕</button>';
+    el.innerHTML = '<span class="mp-ico">' + UI_ICON.music + '</span><span>背景音乐</span>' +
+      '<button type="button" class="mp-btn" id="mpToggle">' + UI_ICON.pause + '</button>' +
+      '<button type="button" class="mp-btn" id="mpClose">' + UI_ICON.close + '</button>';
     document.body.appendChild(el);
     el.querySelector('#mpToggle').onclick = function () { setBgm(!bgmPlaying()); };
     el.querySelector('#mpClose').onclick = function () { setBgm(false); hideMusicPill(); };
@@ -7653,7 +7659,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   function updateMusicPill() {
     var b = $('mpToggle');
-    if (b) b.textContent = bgmPlaying() ? '⏸' : '▶';
+    if (b) b.innerHTML = bgmPlaying() ? UI_ICON.pause : UI_ICON.play;
   }
 
   function bgmPlaying() {
@@ -7719,7 +7725,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     modal('账号已被封禁',
       '<div style="text-align:center;padding:6px 0 2px">' +
-        '<div style="font-size:22px;margin-bottom:10px">🚫</div>' +
+        '<div style="font-size:22px;margin-bottom:10px">' + UI_ICON.ban + '</div>' +
         '<p style="color:var(--ink);font-size:15px;margin-bottom:6px">' + esc(left) + '</p>' +
         (reason ? '<p style="font-size:13.5px;color:var(--muted)">系统提示：' + esc(reason) + '</p>' : '') +
         '<p style="font-size:12.5px;color:var(--muted);margin-top:10px">如有疑问，请联系班级管理员</p>' +
@@ -8192,10 +8198,28 @@ window.__supaReady = new Promise(function (resolve) {
       if (hwState.view === 'hw' || hwState.view === 'tt' || hwState.view === 'canteen') return renderClassPage();
     }
     if (currentMod === 'rank') {
+      if (rankState.view === 'detail' && rankState.backToSearch) {
+        rankFrom = '';
+        rankState.view = 'list'; rankState.id = ''; rankState.backToSearch = false;
+        currentMod = 'search';
+        $('modTitle').textContent = '搜索';
+        renderSearchPage();
+        syncAppChrome();
+        return;
+      }
       if (rankState.view === 'detail') {
         rankState.view = 'list';         /* 先归位，否则 renderRankPage 又会回到详情页 */
         rankState.id = '';
         renderRankPage();
+        syncAppChrome();
+        return;
+      }
+      if (rankFrom === 'search') {
+        rankFrom = '';
+        rankState.backToSearch = false;
+        currentMod = 'search';
+        $('modTitle').textContent = '搜索';
+        renderSearchPage();
         syncAppChrome();
         return;
       }
@@ -8368,6 +8392,12 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function renderSearchPage() {
+    function entry(go, icon, title, sub) {
+      return '<button type="button" class="entry-card" data-go="' + go + '">' +
+        '<span class="ec-ico">' + icon + '</span>' +
+        '<span class="ec-txt"><b>' + title + '</b><small>' + sub + '</small></span>' +
+        '<span class="arrow">›</span></button>';
+    }
     $('modBody').innerHTML =
       '<div class="app-search">' +
         '<div class="app-brand">xkyctp<em>班级服务平台</em></div>' +
@@ -8375,7 +8405,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
             '<circle cx="10.8" cy="10.8" r="6.6"/><path d="m20 20-4.6-4.6"/></svg>' +
-          '<input id="appSearchInput" type="search" placeholder="搜同学、搜功能" ' +
+          '<input id="appSearchInput" type="search" placeholder="搜同学、帖子、公告、榜单、功能" ' +
             'autocomplete="off" enterkeyhint="go">' +
           '<button type="button" id="appScanBtn" class="app-scan-btn" aria-label="扫一扫">' +
             '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
@@ -8392,7 +8422,7 @@ window.__supaReady = new Promise(function (resolve) {
           '</button>' +
         '</div>' +
         '<div class="app-scope" id="appScope">' +
-          [['user', '同学搜索'], ['forum', '论坛搜索'], ['news', '热点搜索']].map(function (x) {
+          [['user', '同学搜索'], ['forum', '论坛搜索'], ['news', '热点搜索'], ['rank', '榜单搜索']].map(function (x) {
             return '<button type="button" class="chip-btn' + (searchScope === x[0] ? ' on' : '') +
               '" data-scope="' + x[0] + '">' + x[1] + '</button>';
           }).join('') +
@@ -8401,7 +8431,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<div id="appSearchOut"></div>' +
         (IS_APP ? '' :
           '<a class="apk-dl" href="https://xingyaotie.cn/xkyctp.apk" target="_blank" rel="noopener">' +
-            '<span style="font-size:18px">📱</span>' +
+            UI_ICON.phone +
             '<span>下载安卓版 App<small>装上不用每次登录，打开更快</small></span>' +
             '<span class="arrow">↓</span>' +
           '</a>') +
@@ -8409,14 +8439,20 @@ window.__supaReady = new Promise(function (resolve) {
           ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
             ((S.boot && S.boot.status_member === 'hidden') ? '' :
               '<button type="button" class="entry-card" data-go="member">' +
-                '<span class="ec-ico">💎</span>' +
+                '<span class="ec-ico">' + UI_ICON.gem + '</span>' +
                 '<span class="ec-txt"><b>会员</b><small>方案、会员权益、我的订单</small></span>' +
                 '<span class="arrow">›</span></button>')) +
           ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
             '<button type="button" class="entry-card" data-go="redeem">' +
-              '<span class="ec-ico">🎟</span>' +
+              '<span class="ec-ico">' + UI_ICON.ticket + '</span>' +
               '<span class="ec-txt"><b>奖券兑换</b><small>扫 会员兑换券，马上开通</small></span>' +
               '<span class="arrow">›</span></button>') +
+          entry('classroom', UI_ICON.seat, '教室座位', '教室平面图、调座位、座位表') +
+          entry('grades', UI_ICON.chart, '成绩分析', '三次考试的分数、排名和趋势') +
+          entry('album', UI_ICON.photo, '班级相册', '大家传的照片') +
+          entry('favs', UI_ICON.star, '我的收藏', '收藏过的帖子') +
+          entry('ledger', UI_ICON.ledger, '账本', '个人收支、余额和本月汇总') +
+          entry('hwlib', UI_ICON.book, '参考答案', '老师整理的参考答案') +
         '</div>' +
       '</div>';
 
@@ -8427,7 +8463,7 @@ window.__supaReady = new Promise(function (resolve) {
     function paintHome() {
       if (!home) return;
       var hist = searchHist();
-      var hot = ['签到', '商城', '排行榜', '班级周报', '班级热点', '课表', '食堂菜单', '我的二维码'];
+      var hot = ['签到', '商城', '排行榜', '班级周报', '班级热点', '课表', '食堂菜单', '我的二维码', '成绩分析', '教室座位', '班级相册', '我的收藏', '消息中心', '好友', '信箱', '账本', '参考答案', '软件市场', '使用教程'];
       home.innerHTML =
         (hist.length
           ? '<div class="app-search-sec">最近搜索' +
@@ -8479,6 +8515,12 @@ window.__supaReady = new Promise(function (resolve) {
       var go = b.getAttribute('data-go');
       if (go === 'member') return openMemberModule();
       if (go === 'redeem') return openRedeemPage('search');
+      if (go === 'classroom') return clOpenModule();
+      if (go === 'grades') return openGradesPage();
+      if (go === 'album') return openAlbumPage();
+      if (go === 'favs') return openModule('favs', '我的收藏');
+      if (go === 'ledger') return openModule('ledger', '账本');
+      if (go === 'hwlib') return openModule('hwlib', '参考答案');
     });
 
     function featsHtml(kw) {
@@ -8511,7 +8553,7 @@ window.__supaReady = new Promise(function (resolve) {
         var hits = (r.items || []).filter(function (x) {
           return (String(x.body || '') + ' ' + String(x.author || '')).toLowerCase().indexOf(kwl) >= 0;
         }).slice(0, 12);
-        if (!hits.length) return '<div class="empty"><strong>论坛里没有</strong>换个词试试</div>';
+        if (!hits.length) return searchScope === 'forum' ? '<div class="empty"><strong>论坛里没有</strong>换个词试试</div>' : '';
         return '<div class="app-search-sec">论坛里的帖子</div>' +
           hits.map(function (x) {
             return '<button type="button" class="me-row" data-goforum="' + esc(x.id) + '">' +
@@ -8528,7 +8570,7 @@ window.__supaReady = new Promise(function (resolve) {
           return (String(x.title || '') + ' ' + String(x.sub || '') + ' ' + String(x.content || ''))
             .toLowerCase().indexOf(kwl) >= 0;
         }).slice(0, 12);
-        if (!hits.length) return '<div class="empty"><strong>热点里没有</strong>换个词试试</div>';
+        if (!hits.length) return searchScope === 'news' ? '<div class="empty"><strong>热点里没有</strong>换个词试试</div>' : '';
         return '<div class="app-search-sec">热点里的公告</div>' +
           hits.map(function (x) {
             return '<button type="button" class="me-row" data-gonews="1">' +
@@ -8538,6 +8580,52 @@ window.__supaReady = new Promise(function (resolve) {
       }, function () { return ''; });
     }
 
+    var rankSearchP = null;
+    var RANK_SEARCH_BUILTIN = [
+      { kind: 'normal', id: '', name: '普通榜', sub: '管理员创建的自定义排行榜' },
+      { kind: 'gems', id: '', name: '宝石榜', sub: '按宝石数量排名' },
+      { kind: 'checkin', id: '', name: '签到榜', sub: '按连续签到天数排名' },
+      { kind: 'birthday', id: '', name: '生日榜', sub: '按生日日期排名' },
+      { kind: 'joined', id: '', name: '加入顺序', sub: '按加入班级的时间排名' }
+    ];
+    function loadSearchBoards() {
+      if (!rankSearchP) {
+        rankSearchP = api('api_rank_boards', { p_token: S.token }).then(function (r) {
+          return (r.items || []).map(function (b) {
+            return { kind: 'normal', id: b.id, name: b.name || '未命名排行榜',
+              sub: (b.sub || '') + (b.people ? (b.sub ? ' · ' : '') + b.people + ' 人上榜' : '') };
+          });
+        }, function () { return []; });
+      }
+      return rankSearchP;
+    }
+    function boardHit(b, k) {
+      var hay = (String(b.name || '') + ' ' + String(b.sub || '')).toLowerCase();
+      if (hay.indexOf(k) >= 0) return true;
+      if (k.length >= 2) {
+        for (var i = 0; i < k.length - 1; i++) {
+          if (hay.indexOf(k.slice(i, i + 2)) >= 0) return true;
+        }
+      }
+      return false;
+    }
+    function boardsHtml(kw) {
+      if (searchScope !== 'all' && searchScope !== 'rank') return Promise.resolve('');
+      var k = String(kw || '').trim().toLowerCase();
+      return loadSearchBoards().then(function (custom) {
+        var all = custom.concat(RANK_SEARCH_BUILTIN);
+        var broad = !k || /榜|排行|排名|名次|榜首|榜单/.test(k);
+        var hits = broad ? all : all.filter(function (b) { return boardHit(b, k); });
+        if (!hits.length) return '';
+        return '<div class="app-search-sec">排行榜</div>' + hits.slice(0, 12).map(function (b) {
+          return '<button type="button" class="me-row" data-rank-go="1" data-rank-kind="' + esc(b.kind || 'normal') + '" data-rank-id="' + esc(b.id || '') + '">' +
+            '<span class="mi">' + LINE_ICON.rank + '</span>' +
+            '<span style="flex:1">' + esc(b.name) +
+              '<span class="ms" style="display:block">' + esc(b.sub || '') + '</span></span>' +
+            '<span class="arrow">›</span></button>';
+        }).join('');
+      });
+    }
     var seq = 0;
     function suggest() {
       var kw = input.value.trim();
@@ -8553,8 +8641,9 @@ window.__supaReady = new Promise(function (resolve) {
         }, function () { return ''; }));
       } else { jobs.push(Promise.resolve('')); }
 
-      if (searchScope === 'forum') jobs.push(forumHtml(kw));
-      if (searchScope === 'news') jobs.push(newsHtml(kw));
+      if (searchScope === 'all' || searchScope === 'forum') jobs.push(forumHtml(kw));
+      if (searchScope === 'all' || searchScope === 'news') jobs.push(newsHtml(kw));
+      if (searchScope === 'all' || searchScope === 'rank') jobs.push(boardsHtml(kw));
 
       Promise.all(jobs).then(function (parts) {
         if (my !== seq) return;
@@ -8607,19 +8696,32 @@ window.__supaReady = new Promise(function (resolve) {
       if (f) return goFeature(f.getAttribute('data-feat'));
       var u = e.target.closest('[data-uid]');
       if (u) return openUserCard(u.getAttribute('data-uid'));
+      var rb = e.target.closest('[data-rank-go]');
+      if (rb) return openRankFromSearch({ kind: rb.getAttribute('data-rank-kind') || 'normal', id: rb.getAttribute('data-rank-id') || '' });
       if (e.target.closest('[data-goforum]')) return appTab('forum');
       if (e.target.closest('[data-gonews]')) return openModule('news', '班级热点');
     });
   }
 
   /* ================= 排行榜（从班级页进） ================= */
-  var rankState = { view: 'list', id: '' };
-  var rankFrom = '';                 /* '' = 底栏进来的；'class' = 从班级页进来的 */
+  var rankState = { view: 'list', id: '', backToSearch: false };
+  var rankFrom = '';                 /* '' = 底栏；'class' = 班级页；'search' = 搜索页 */
+
+  function openRankFromSearch(opt) {
+    opt = opt || {};
+    rankFrom = 'search';
+    rankBoardKind = opt.kind || 'normal';
+    rankState.view = opt.id ? 'detail' : 'list';
+    rankState.id = opt.id || '';
+    rankState.backToSearch = !!opt.id;
+    openModule('rank', '排行榜');
+  }
 
   function openRankFromClass() {
     rankFrom = 'class';
     rankState.view = 'list';
     rankState.id = '';
+    rankState.backToSearch = false;
     currentMod = 'rank';
     $('modTitle').textContent = '排行榜';
     $('mePanel').hidden = true;
@@ -8778,7 +8880,7 @@ window.__supaReady = new Promise(function (resolve) {
           '</button>' +
         '</div>' +
         '<button type="button" class="tut-entry" data-tutorial="1">' +
-          '<span class="te-ico">📖</span>' +
+          '<span class="te-ico">' + UI_ICON.book + '</span>' +
           '<span class="te-txt"><b>使用教程</b><small>每个功能在哪，一条条写清楚了</small></span>' +
           '<span class="arrow">\u203a</span>' +
         '</button>' +
@@ -9691,7 +9793,7 @@ window.__supaReady = new Promise(function (resolve) {
     return '<button type="button" class="app-card' + (bought ? ' bought' : '') + '" data-app="' + esc(a.id) + '">' +
       (a.cover_url
         ? '<img class="app-cover" src="' + esc(a.cover_url) + '" alt="" loading="lazy">'
-        : '<span class="app-cover app-noimg">📦</span>') +
+        : '<span class="app-cover app-noimg">' + UI_ICON.box + '</span>') +
       '<span class="app-main">' +
         '<span class="app-name">' + esc(a.name) +
           (bought ? ' <span class="badge gold" style="height:17px;font-size:10px">已购买 · 可下载</span>' : '') +
@@ -9824,7 +9926,7 @@ window.__supaReady = new Promise(function (resolve) {
         return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:center">' +
           (a.cover_url
             ? '<img src="' + esc(a.cover_url) + '" alt="" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none">'
-            : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">📦</span>') +
+            : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">' + UI_ICON.box + '</span>') +
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(a.name) + '</div>' +
             '<div class="hint" style="font-size:11.5px">' +
@@ -10155,7 +10257,13 @@ window.__supaReady = new Promise(function (resolve) {
     { kw: '好友 朋友 同学 私聊',              to: 'friends',   name: '好友',       desc: '好友和私聊' },
     { kw: '消息中心 谁赞了我 回复我 私聊消息', to: 'msgs',      name: '消息中心',   desc: '赞、回复、@我、私聊' },
     { kw: '账号安全 修改密码 登录设备 密码 邮箱 邮件 绑定邮箱 邮箱验证码', to: 'security', name: '账号安全', desc: '手机号、邮箱、改密码' },
-    { kw: '二维码 我的二维码',                to: 'qr',        name: '我的二维码', desc: '扫一下打开我的主页' }
+    { kw: '二维码 我的二维码',                to: 'qr',        name: '我的二维码', desc: '扫一下打开我的主页' },
+    { kw: '教室座位 教室 座位 座位表 排座 换座 调座位', to: 'classroom', name: '教室座位', desc: '教室平面图、调座位' },
+    { kw: '账本 记账 收支 收入 支出 余额 本月', to: 'ledger', name: '账本', desc: '个人收支记录' },
+    { kw: '参考答案 答案 作业答案 答案库', to: 'hwlib', name: '参考答案', desc: '老师整理的参考答案' },
+    { kw: '软件 应用 软件市场 其他软件 安装包', to: 'apps', name: '其他 xkyctp 软件', desc: '其他应用和安装包' },
+    { kw: '使用教程 教程 帮助 指南 怎么用', to: 'tutorial', name: '使用教程', desc: '每个功能在哪' },
+    { kw: '奖券 兑换券 兑换 券 扫码兑换', to: 'redeem', name: '奖券兑换', desc: '扫码兑换会员或宝石券' }
   ];
 
   /* 输入里含某个关键词也算命中（比如「课程表」里含「课程」） */
@@ -10221,7 +10329,7 @@ window.__supaReady = new Promise(function (resolve) {
       /* 常用功能那一排：直接进对应页面 */
       if (to === 'checkin') return openCheckinPage();
       if (to === 'shop') return openModule('shop', '商城');
-      if (to === 'rank') return openRankFromClass();
+      if (to === 'rank') return openRankFromSearch({ kind: 'normal' });
       if (to === 'weekly') return openModule('weekly', '班级周报');
       if (to === 'grades') return openGradesPage();
       if (to === 'favs') return openModule('favs', '我的收藏');
@@ -10230,6 +10338,12 @@ window.__supaReady = new Promise(function (resolve) {
       if (to === 'msgs') return openModule('msgs', '消息中心');
       if (to === 'security') return openSecurityPage();
       if (to === 'qr') return openQrCard();
+      if (to === 'classroom') return clOpenModule();
+      if (to === 'ledger') return openModule('ledger', '账本');
+      if (to === 'hwlib') return openModule('hwlib', '参考答案');
+      if (to === 'apps') return openModule('apps', '其他 xkyctp 软件');
+      if (to === 'tutorial') return openTutorial();
+      if (to === 'redeem') return openRedeemPage('search');
     };
 
     if (to !== 'cube') { open(); return; }
@@ -10264,7 +10378,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (vendors.length) {
       html += vendors.slice(0, 3).map(function (v) {
         return '<div class="sg" data-vend="' + esc(v.url || '') + '">' +
-          '<span>🏬 ' + esc(v.name) + ' <small>' + esc(v.sub || '') + '</small></span></div>';
+          '<span>' + UI_ICON.store + ' ' + esc(v.name) + ' <small>' + esc(v.sub || '') + '</small></span></div>';
       }).join('');
     }
 
@@ -10590,8 +10704,8 @@ window.__supaReady = new Promise(function (resolve) {
           '</div>' +
           '<button class="btn ghost sm" id="forumCatsBtn" type="button" style="height:32px">寻找类别</button>' +
           '<button class="btn ghost sm" id="forumMsgBtn" type="button" style="height:32px;position:relative">' +
-            '🔔 消息<span id="forumMsgDot" class="dot-badge" hidden></span></button>' +
-          '<button class="btn ghost sm" id="forumFavBtn" type="button" style="height:32px">★ 收藏</button>' +
+            UI_ICON.bell + ' 消息<span id="forumMsgDot" class="dot-badge" hidden></span></button>' +
+          '<button class="btn ghost sm" id="forumFavBtn" type="button" style="height:32px">' + UI_ICON.star + ' 收藏</button>' +
           (function () {
             var d = draftOn() ? loadDraft() : null;
             return d
@@ -10771,7 +10885,7 @@ window.__supaReady = new Promise(function (resolve) {
               ' 赞了你的「' + esc(x.post_body) + '」</div>' +
             '<div class="hint" style="font-size:11.5px">' + esc(x.at) + '</div>' +
           '</div>' +
-          '<span class="badge red" style="height:18px;font-size:11px">♥</span>' +
+          '<span class="badge red" style="height:18px;font-size:11px">' + UI_ICON.heartFill + '</span>' +
         '</div>';
       }).join('');
     }, function (e) {
@@ -10787,7 +10901,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (!document.body.contains(box)) return;
       var items = r.items || [];
       if (!items.length) { box.innerHTML = ''; return; }
-      box.innerHTML = '<div class="pinned-title">📌 置顶</div>' + items.map(function (x) {
+      box.innerHTML = '<div class="pinned-title">' + UI_ICON.pin + ' 置顶</div>' + items.map(function (x) {
         return '<button type="button" class="pinned-post" data-postjump="' + esc(x.id) + '">' +
           '<b>' + esc(x.name) + '</b>：' + esc(x.body) +
           '<span class="pinned-until">置顶到 ' + esc(x.until_at) + '</span></button>';
@@ -10853,7 +10967,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (currentMod !== 'favs') return;
       var items = r.items || [];
       if (!items.length) {
-        body.innerHTML = '<div class="empty"><strong>还没有收藏</strong>论坛帖子上点「☆ 收藏」就会出现在这里</div>';
+        body.innerHTML = '<div class="empty"><strong>还没有收藏</strong>论坛帖子上点「收藏」就会出现在这里</div>';
         return;
       }
       body.innerHTML = '<div class="card" style="padding:6px 12px">' + items.map(function (x) {
@@ -10887,12 +11001,12 @@ window.__supaReady = new Promise(function (resolve) {
     ]],
     ['论坛', [
       ['发帖', '论坛-右上角 ＋发帖'],
-      ['收藏帖子', '论坛-帖子下面 ☆收藏'],
-      ['看我的收藏', '论坛-顶部 ★收藏'],
+      ['收藏帖子', '论坛-帖子下面 收藏按钮'],
+      ['看我的收藏', '论坛-顶部 收藏按钮'],
       ['置顶自己的帖子', '论坛-我的帖子-置顶 200'],
       ['发视频', '论坛-发帖-把 B 站 / 视频号 / 抖音链接粘进内容，自动变视频卡片'],
       ['草稿箱', '论坛-顶部「草稿箱」（写过一半才会出现）'],
-      ['收到的赞', '论坛-🔔消息']
+      ['收到的赞', '论坛-消息']
     ]],
     ['班级', [
       ['看作业', '班级-班级作业'],
@@ -11061,7 +11175,7 @@ window.__supaReady = new Promise(function (resolve) {
   function openHotFeature(name) {
     if (name === '签到') { openCheckinPage(); return true; }
     if (name === '商城') { openModule('shop', '商城'); return true; }
-    if (name === '排行榜') { openRankFromClass(); return true; }
+    if (name === '排行榜') { openRankFromSearch({ kind: 'normal' }); return true; }
     if (name === '班级周报') { openModule('weekly', '班级周报'); return true; }
     if (name === '班级热点') { openModule('news', '班级热点'); return true; }
     if (name === '课表') { openModule('homework', '班级事项'); renderTimetableForUser(); return true; }
@@ -11221,7 +11335,7 @@ window.__supaReady = new Promise(function (resolve) {
     document.body.classList.remove('scan-open');
   }
 
-  /* 扫一扫：全屏，左上角 ✕ 退出，手电筒在框里贴底 */
+  /* 扫一扫：全屏，左上角关闭按钮退出，手电筒在框里贴底 */
   function openUserScan() {
     closeUserScan();
     var ov = document.createElement('div');
@@ -12534,7 +12648,6 @@ window.__supaReady = new Promise(function (resolve) {
         '<label class="field"><span>内容（最多 200 字）</span>' +
           '<textarea class="textarea" id="composeBody" rows="7" maxlength="200"' +
             ' placeholder="说点什么\u2026">' + esc(st.body) + '</textarea>' +
-          '<button type="button" class="emoji-btn" data-emoji-for="composeBody" aria-label="表情">😊</button>' +
           '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 200</span>' +
           '<div class="hint" style="font-size:12px;margin-top:6px">想发视频：把 B 站 / 视频号 / 抖音的链接粘进内容里，会自动变成一张视频卡片</div>' +
           '<div id="composeVid"></div></label>' +
@@ -13037,8 +13150,6 @@ window.__supaReady = new Promise(function (resolve) {
           '<textarea class="textarea" data-reply-input="' + esc(pid) + '" rows="2" maxlength="200"' +
             ' placeholder="跟评（最多 200 字；普通每人每帖 30 条、会员 60 条，贴主 3/5 条）"></textarea>' +
           '<div style="text-align:right;margin-top:6px">' +
-            '<button type="button" class="emoji-btn" data-emoji-reply="' + esc(pid) + '" aria-label="表情"' +
-              ' style="margin-right:6px">😊</button>' +
             '<button class="btn primary sm" data-reply-send="' + esc(pid) + '" type="button" style="height:32px">发送</button>' +
           '</div>' +
         '</div>';
@@ -13489,12 +13600,12 @@ window.__supaReady = new Promise(function (resolve) {
     $('modBody').innerHTML =
       '<div class="cube-stack">' +
         '<button class="cube-opt" type="button" data-cube-go="tutorials">' +
-          '<span class="ico">🧩</span>' +
+          '<span class="ico">' + UI_ICON.puzzle + '</span>' +
           '<span><b>魔方教程</b><small>看管理员授权给你的教程</small></span>' +
           '<span class="arrow">›</span>' +
         '</button>' +
         '<button class="cube-opt" type="button" data-cube-go="debug">' +
-          '<span class="ico">🛠</span>' +
+          '<span class="ico">' + UI_ICON.wrench + '</span>' +
           '<span><b>魔方调试</b><small>帮助您找到最佳的魔方手感</small></span>' +
           '<span class="arrow">›</span>' +
         '</button>' +
@@ -13745,7 +13856,7 @@ window.__supaReady = new Promise(function (resolve) {
       }
       body.innerHTML = '<div class="cube-stack">' + items.map(function (d) {
         return '<button class="cube-opt" type="button" data-debug="' + esc(d.id) + '">' +
-          '<span class="ico">🛠</span>' +
+          '<span class="ico">' + UI_ICON.wrench + '</span>' +
           '<span><b>' + esc(d.name) + '</b><small>' + (d.branch_count || 0) + ' 个分支</small></span>' +
           '<span class="arrow">›</span>' +
         '</button>';
@@ -13775,7 +13886,7 @@ window.__supaReady = new Promise(function (resolve) {
                 ? (b.tiers && b.tiers.length ? '收费 · ' + b.tiers.length + ' 个价格' : '收费')
                 : '免费';
               return '<button class="cube-opt" type="button" data-branch="' + esc(b.id) + '">' +
-                '<span class="ico">' + (b.paid ? '💰' : '📄') + '</span>' +
+                '<span class="ico">' + (b.paid ? UI_ICON.gem : UI_ICON.file) + '</span>' +
                 '<span><b>' + esc(b.name) + '</b><small>' + sub + '</small></span>' +
                 '<span class="arrow">›</span>' +
               '</button>';
@@ -15484,11 +15595,11 @@ window.__supaReady = new Promise(function (resolve) {
         '</span>' +
         '<div class="hint" style="font-size:11.5px;margin-top:3px">' +
           (u.phone
-            ? '📱 <a href="tel:' + esc(u.phone) + '" style="color:inherit;text-decoration:none">' + esc(u.phone) + '</a>'
+            ? UI_ICON.phone + ' <a href="tel:' + esc(u.phone) + '" style="color:inherit;text-decoration:none">' + esc(u.phone) + '</a>'
             : '未绑手机') +
           (u.vip_days_left ? '　·　会员剩余 ' + u.vip_days_left + ' 天' : '') +
         '</div>' +
-        (u.email ? '<div class="hint" style="font-size:11.5px;margin-top:2px;word-break:break-all">📧 ' + esc(u.email) + '</div>' : '') +
+        (u.email ? '<div class="hint" style="font-size:11.5px;margin-top:2px;word-break:break-all">' + UI_ICON.mail + ' ' + esc(u.email) + '</div>' : '') +
         '</td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
         '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
@@ -16595,7 +16706,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="sm">宝石 ' + gems + ' · 忘签到保护 ' + equipped + '/' + owned + '（已装备/拥有）</div>' +
           '</div>' +
           '<div class="ci-side">' +
-            '<button type="button" class="btn ghost sm" id="ciShop">🛒 商城</button>' +
+            '<button type="button" class="btn ghost sm" id="ciShop">' + UI_ICON.cart + ' 商城</button>' +
             '<button type="button" class="btn ghost sm" id="ciShare">分享</button>' +
           '</div>' +
         '</div>' +
@@ -16858,7 +16969,7 @@ window.__supaReady = new Promise(function (resolve) {
     body.innerHTML =
       '<div style="max-width:620px;margin:0 auto">' +
         '<div class="card" style="padding:14px;display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:20px">💎</span>' +
+          '<span style="font-size:20px">' + UI_ICON.gem + '</span>' +
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:15px;font-weight:600;color:var(--ink)">' + (d.gems || 0) + ' 宝石</div>' +
             '<div class="hint" style="font-size:12px">我现在是：' +
@@ -17030,7 +17141,7 @@ window.__supaReady = new Promise(function (resolve) {
       var owned = prot.owned || 0;
       var equipped = prot.equipped || 0;
       box.innerHTML = '<div class="ci-shop-item">' +
-        '<span class="ic">🎒</span>' +
+        '<span class="ic">' + UI_ICON.backpack + '</span>' +
         '<div class="nm"><div>忘签到保护 已装备：' + equipped + ' / 6</div>' +
           '<div class="sub">最多装备 6 个；漏签那天自动用 1 个，连胜不断</div></div>' +
         '<div style="display:flex;gap:6px;flex:none">' +
@@ -17093,7 +17204,7 @@ window.__supaReady = new Promise(function (resolve) {
       ' style="cursor:pointer">' +
       (x.image_url
         ? '<img class="shop-img' + (locked ? ' dim' : '') + '" src="' + esc(x.image_url) + '" alt="" loading="lazy">'
-        : '<div class="shop-img shop-noimg' + (locked ? ' dim' : '') + '">🛍</div>') +
+        : '<div class="shop-img shop-noimg' + (locked ? ' dim' : '') + '">' + UI_ICON.bag + '</div>') +
       '<div class="shop-body">' +
         '<div class="shop-name">' + esc(x.name) + '</div>' +
         (x.note ? '<div class="hint shop-note">' + esc(x.note) + '</div>' : '') +
@@ -17292,7 +17403,7 @@ window.__supaReady = new Promise(function (resolve) {
             (u.last ? ' · 上次 ' + esc(u.last) : '') +
           '</span>' +
           '<div style="display:flex;align-items:center;gap:6px;flex:none">' +
-            '<span class="hint" style="font-size:12px">💎</span>' +
+            '<span class="hint" style="font-size:12px">' + UI_ICON.gem + '</span>' +
             '<input class="input" data-gemin="' + esc(u.id) + '" type="number" min="0" step="1" value="' +
               (u.gems || 0) + '" style="width:76px;height:30px;padding:0 6px">' +
             '<button type="button" class="btn ghost sm" data-gemset="' + esc(u.id) + '" style="height:30px">设为</button>' +
@@ -17500,7 +17611,7 @@ window.__supaReady = new Promise(function (resolve) {
           (c.used ? '已兑换' : '未兑换') + '</span>' +
         '<div class="hint" style="margin-top:4px">' +
           esc(c.code) + ' · ' + (c.kind === 'gems'
-            ? ('💎 ' + (c.gems || 0) + ' 宝石')
+            ? (UI_ICON.gem + ' ' + (c.gems || 0) + ' 宝石')
             : (esc(c.plan_name) + ' · ' + c.days + ' 天')) +
           (c.used ? ' · 被 ' + esc(c.used_by || '某人') + ' 用掉' : '') +
         '</div>' +
@@ -17557,7 +17668,7 @@ window.__supaReady = new Promise(function (resolve) {
           '<div class="ci-rw"><span class="rw-d">名称</span><span>' + esc(c.name) + '</span></div>' +
           '<div class="ci-rw"><span class="rw-d">编号</span><span>' + esc(c.code) + '</span></div>' +
           (c.kind === 'gems'
-            ? '<div class="ci-rw"><span class="rw-d">类型</span><span>💎 ' + (c.gems || 0) + ' 宝石</span></div>'
+            ? '<div class="ci-rw"><span class="rw-d">类型</span><span>' + UI_ICON.gem + ' ' + (c.gems || 0) + ' 宝石</span></div>'
             : '<div class="ci-rw"><span class="rw-d">方案</span><span>' + esc(c.plan_name) + ' · ' + c.days + ' 天</span></div>') +
           '<div class="ci-rw"><span class="rw-d">状态</span><span>' +
             (c.used ? '已兑换（' + esc(c.used_by || '某人') + '）' : '未兑换') + '</span></div>' +
@@ -17844,7 +17955,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (st.view === 'done') {
       body.innerHTML =
         '<div style="max-width:520px;margin:0 auto;text-align:center;padding-top:30px">' +
-          '<div style="font-size:44px">🎉</div>' +
+          '<div style="font-size:44px">' + UI_ICON.checkCircle + '</div>' +
           '<h2 style="font-size:20px;color:var(--ink);margin:10px 0">兑换成功</h2>' +
           (st.info.kind === 'gems'
             ? '<div class="hint">宝石 +' + (st.info.gems_added || 0) +
@@ -17860,7 +17971,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (st.view === 'used') {
       body.innerHTML =
         '<div style="max-width:520px;margin:0 auto;text-align:center;padding-top:26px">' +
-          '<div style="font-size:44px">🎫</div>' +
+          '<div style="font-size:44px">' + UI_ICON.ticket + '</div>' +
           '<h2 style="font-size:19px;color:var(--ink);margin:10px 0">这张奖券已经被用过了</h2>' +
           '<div class="hint">' + esc(st.info.name || '') +
             (st.info.code ? '（' + esc(st.info.code) + '）' : '') + '</div>' +
@@ -17883,7 +17994,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="pf-val" style="font-size:17px;font-weight:700">' + esc(st.info.name) + '</div>' +
             '<div class="hint" style="margin-top:6px">编号：' + esc(st.info.code) + '</div>' +
             '<div class="hint" style="margin-top:2px">' + (st.info.kind === 'gems'
-              ? ('💎 宝石券 · +' + (st.info.gems || 0) + ' 宝石')
+              ? (UI_ICON.gem + ' 宝石券 · +' + (st.info.gems || 0) + ' 宝石')
               : (esc(st.info.plan_name) + ' · ' + st.info.days + ' 天')) + '</div>' +
           '</div>' +
           '<div style="text-align:center;margin-top:18px">' +
@@ -17996,7 +18107,7 @@ window.__supaReady = new Promise(function (resolve) {
         return '<div class="perm-row" style="padding:8px 0">' +
           '<div class="who" style="width:auto;flex:1;min-width:0">' + esc(c.name) +
             '<small>' + esc(c.code) + ' · ' + (c.kind === 'gems'
-              ? ('💎 ' + (c.gems || 0) + ' 宝石')
+              ? (UI_ICON.gem + ' ' + (c.gems || 0) + ' 宝石')
               : (esc(c.plan_name) + ' ' + c.days + ' 天')) + '</small></div>' +
           '<span class="hint" style="font-size:11.5px">' + esc(c.used_at) + '</span>' +
         '</div>';
@@ -20517,7 +20628,7 @@ window.__supaReady = new Promise(function (resolve) {
       var lk2 = e.target.closest('[data-like]');
       if (lk2) {
         api('api_forum_like', { p_token: S.token, p_post_id: lk2.dataset.like }).then(function (r) {
-          lk2.innerHTML = (r.liked ? '♥ 已赞 ' : '♡ 点赞 ') + r.count;
+          lk2.innerHTML = (r.liked ? UI_ICON.heartFill + ' 已赞 ' : UI_ICON.heart + ' 点赞 ') + r.count;
         }, function (err) { toast(err.message, 'err', 2600); });
         return;
       }
@@ -22747,7 +22858,7 @@ window.__supaReady = new Promise(function (resolve) {
       return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
         (a.cover_url
           ? '<img src="' + esc(a.cover_url) + '" alt="" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none">'
-          : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">📦</span>') +
+          : '<span style="width:46px;height:46px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">' + UI_ICON.box + '</span>') +
         '<div style="flex:1;min-width:0">' +
           '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(a.name) +
             (a.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') +
@@ -23191,7 +23302,7 @@ window.__supaReady = new Promise(function (resolve) {
       return '<div class="perm-row" style="padding:10px 0;gap:10px;align-items:flex-start">' +
         (x.image_url
           ? '<img src="' + esc(x.image_url) + '" alt="" style="width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none">'
-          : '<span style="width:46px;height:46px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none">🛍</span>') +
+          : '<span style="width:46px;height:46px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none;font-size:24px">' + UI_ICON.bag + '</span>') +
         '<div style="flex:1;min-width:0">' +
           '<div style="font-size:13.5px;color:var(--ink);font-weight:600">' + esc(x.name) +
             (x.on_sale ? '' : ' <span class="badge gray" style="height:17px;font-size:10px">已下架</span>') +
@@ -23743,90 +23854,6 @@ window.__supaReady = new Promise(function (resolve) {
       }, function (e) { toast(e.message || '背景修改失败', 'err', 4200); });
     }, uid + '_bg_' + Date.now());
   }
-
-  /* ---------- 表情面板（发帖 / 跟评共用） ---------- */
-  var EMOJIS = ['😀', '😁', '😂', '🤣', '😊', '😍', '🥰', '😎', '🤔', '😴',
-    '😭', '😡', '👍', '👎', '👏', '🙏', '💪', '🎉', '🔥', '💯',
-    '❤️', '💔', '✨', '⭐', '🌙', '☀️', '🍀', '🌸', '🎂', '🎁',
-    '🚀', '⚽', '🏀', '🎮', '📚', '✏️', '✅', '❌', '⚠️', '🙌'];
-
-  var emojiPop = null;
-  function closeEmojiPop() {
-    if (emojiPop && emojiPop.parentNode) emojiPop.parentNode.removeChild(emojiPop);
-    emojiPop = null;
-  }
-
-  function insertEmoji(ta, txt) {
-    if (!ta) return;
-    var s = ta.selectionStart;
-    var en = ta.selectionEnd;
-    if (typeof s !== 'number' || typeof en !== 'number') {
-      ta.value = String(ta.value || '') + txt;
-    } else {
-      var v = String(ta.value || '');
-      ta.value = v.slice(0, s) + txt + v.slice(en);
-      try { ta.selectionStart = ta.selectionEnd = s + txt.length; } catch (e) {}
-    }
-    try { ta.focus(); } catch (e2) {}
-    var ev = null;
-    try { ev = new Event('input', { bubbles: true }); }
-    catch (e3) {
-      try { ev = document.createEvent('Event'); ev.initEvent('input', true, true); } catch (e4) { ev = null; }
-    }
-    if (ev) { try { ta.dispatchEvent(ev); } catch (e5) {} }
-  }
-
-  function openEmojiPop(btn) {
-    closeEmojiPop();
-    var pop = document.createElement('div');
-    pop.className = 'emoji-pop';
-    pop.innerHTML = EMOJIS.map(function (x) {
-      return '<button type="button" class="emoji-it">' + x + '</button>';
-    }).join('');
-    pop.style.zIndex = '9700';
-    document.body.appendChild(pop);
-
-    var r = btn.getBoundingClientRect();
-    var h = pop.offsetHeight || 200;
-    var w = pop.offsetWidth || 268;
-    var vh = window.innerHeight || 640;
-    var vw = window.innerWidth || 360;
-    var top = r.top - h - 8;
-    if (top < 8) top = Math.min(vh - h - 8, r.bottom + 8);
-    if (top < 8) top = 8;
-    var left = Math.max(8, Math.min(r.left, vw - w - 8));
-    pop.style.top = top + 'px';
-    pop.style.left = left + 'px';
-
-    pop.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      var it = ev.target.closest ? ev.target.closest('.emoji-it') : null;
-      if (!it) return;
-      var ta;
-      if (btn.getAttribute('data-emoji-reply') != null) {
-        ta = document.querySelector('[data-reply-input="' + btn.getAttribute('data-emoji-reply') + '"]');
-      } else {
-        ta = $(btn.getAttribute('data-emoji-for'));
-      }
-      insertEmoji(ta, it.textContent);
-      closeEmojiPop();
-    });
-    emojiPop = pop;
-  }
-
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var btn = t.closest('[data-emoji-for],[data-emoji-reply]');
-    if (!btn) {
-      if (emojiPop && !(t.closest && t.closest('.emoji-pop'))) closeEmojiPop();
-      return;
-    }
-    e.preventDefault();
-    e.stopPropagation();
-    openEmojiPop(btn);
-  });
 
   /* ============================================================
      v85 · 班级 → 教室座位
@@ -25225,6 +25252,19 @@ window.__supaReady = new Promise(function (resolve) {
      由数据库服务器用 pg_net 抓取，再写 app_weather_cache 全站共用；本地缓存让刷新不重复请求。 */
   var WX_STATION = '57516';
   var WX_CACHE_KEY = 'xbh_weather_v1_' + WX_STATION;
+  function _wxSvg(inner) {
+    return '<svg class="wx-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  var WX_ICON = {
+    sun: _wxSvg('<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/>'),
+    partly: _wxSvg('<circle cx="8.2" cy="8.4" r="2.6"/><path d="M8.2 3.4v1.1M4.5 4.7l.8.8M3.4 8.4h1.1M12.3 8.4h-1.1"/><path d="M9 14.1a4.5 4.5 0 0 1 8.6.5 3.5 3.5 0 0 1 .2 7H8.8a3.7 3.7 0 0 1 .2-7.5z"/>'),
+    cloud: _wxSvg('<path d="M7.1 18.3a4.3 4.3 0 0 1-.2-8.6 5.5 5.5 0 0 1 10.6 1.2 3.9 3.9 0 0 1-.3 7.4z"/>'),
+    rain: _wxSvg('<path d="M7.1 15.3a4.3 4.3 0 0 1-.2-8.6 5.5 5.5 0 0 1 10.6 1.2 3.9 3.9 0 0 1-.3 7.4z"/><path d="M8.5 18.4v2.2M12 18.4v2.2M15.5 18.4v2.2"/>'),
+    thunder: _wxSvg('<path d="M7.1 15.3a4.3 4.3 0 0 1-.2-8.6 5.5 5.5 0 0 1 10.6 1.2 3.9 3.9 0 0 1-.3 7.4z"/><path d="m12.8 16.6-2 3.2h2.7l-1.6 3.2"/>'),
+    snow: _wxSvg('<path d="M7.1 14.3a4.3 4.3 0 0 1-.2-8.6 5.5 5.5 0 0 1 10.6 1.2 3.9 3.9 0 0 1-.3 7.4z"/><path d="M8.5 18v2.6M7.2 19.3h2.6M15.5 18v2.6M14.2 19.3h2.6"/>'),
+    fog: _wxSvg('<path d="M4 8.5h16M6.5 12h11M4 15.5h16M8 19h8"/>'),
+    warn: _wxSvg('<path d="M12 3.8 21 19.5H3z"/><path d="M12 9v4.8M12 16.7h.01"/>')
+  };
 
   function wxPad2(n) { return n < 10 ? '0' + n : '' + n; }
   function wxCnDate(d) { return new Date((d ? d.getTime() : Date.now()) + 8 * 3600 * 1000); }
@@ -25293,14 +25333,14 @@ window.__supaReady = new Promise(function (resolve) {
   }
   function wxIcon(txt) {
     var s = String(txt || '');
-    if (/雷/.test(s)) return '⛈️';
-    if (/雪|冰雹/.test(s)) return '❄️';
-    if (/雨/.test(s)) return '🌧️';
-    if (/雾|霾/.test(s)) return '🌫️';
-    if (/阴/.test(s)) return '☁️';
-    if (/多云/.test(s)) return '⛅';
-    if (/晴/.test(s)) return '☀️';
-    return '🌤️';
+    if (/雷/.test(s)) return WX_ICON.thunder;
+    if (/雪|冰雹/.test(s)) return WX_ICON.snow;
+    if (/雨/.test(s)) return WX_ICON.rain;
+    if (/雾|霾/.test(s)) return WX_ICON.fog;
+    if (/阴/.test(s)) return WX_ICON.cloud;
+    if (/多云/.test(s)) return WX_ICON.partly;
+    if (/晴/.test(s)) return WX_ICON.sun;
+    return WX_ICON.partly;
   }
   function wxNum(v, fallback) { var n = Number(v); return isFinite(n) ? n : fallback; }
   function wxRound(v) { return Math.round(wxNum(v, 0)); }
@@ -25351,7 +25391,7 @@ window.__supaReady = new Promise(function (resolve) {
     var btn = document.createElement('button');
     btn.type = 'button'; btn.id = 'weatherChip'; btn.className = 'wx-chip is-loading';
     btn.title = '点击查看详细天气';
-    btn.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-city">重庆</span><span class="wx-temp">天气加载中…</span>';
+    btn.innerHTML = '<span class="wx-ico">' + WX_ICON.partly + '</span><span class="wx-city">重庆</span><span class="wx-temp">天气加载中…</span>';
     host.insertBefore(btn, host.firstChild);
     btn.addEventListener('click', openWeatherPage);
     wxPlaceChip();
@@ -25366,7 +25406,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (!btn.isConnected) return;
       btn.classList.remove('is-loading');
       btn.classList.add('is-error');
-      btn.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">天气暂时没取到</span>';
+      btn.innerHTML = '<span class="wx-ico">' + WX_ICON.cloud + '</span><span class="wx-temp">天气暂时没取到</span>';
       wxPlaceChip();
     });
   }
@@ -25382,7 +25422,7 @@ window.__supaReady = new Promise(function (resolve) {
     var updated = wxFmtLast(data.lastUpdate) || wxFmtLast(now.lastUpdate);
     var alarms = (data.alarm && data.alarm.length) ? data.alarm : [];
     var alarmHtml = alarms.length
-      ? '<div class="wx-alert">⚠️ 当前有 ' + alarms.length + ' 条气象预警，出门前留意当地最新通知。</div>'
+      ? '<div class="wx-alert">' + WX_ICON.warn + ' 当前有 ' + alarms.length + ' 条气象预警，出门前留意当地最新通知。</div>'
       : '';
     var rows = days.map(function (d, i) {
       var txt = d.dayText || '';
@@ -25444,7 +25484,7 @@ window.__supaReady = new Promise(function (resolve) {
     }, function () {
       if (currentMod !== 'weather') return;
       body.innerHTML = '<div class="wx-page"><div class="wx-card wx-empty">' +
-        '<div class="ico">🌫️</div><h3>天气暂时没取到</h3>' +
+        '<div class="ico">' + WX_ICON.fog + '</div><h3>天气暂时没取到</h3>' +
         '<p>中国气象局接口这次没返回数据。<br>过一会儿再试，或者稍后刷新页面。</p>' +
         '<button type="button" class="btn primary sm" id="wxRetry" style="height:34px">再试一次</button>' +
         '</div></div>';
@@ -25469,6 +25509,43 @@ window.__supaReady = new Promise(function (resolve) {
     };
     window.addEventListener('resize', function () { wxPlaceChip(); });
   })();
+
+  /* ================= 统一线条图标（替代所有 emoji） ================= */
+  function _uiSvg(inner, fill) {
+    return '<svg class="ui-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="' + (fill || 'none') + '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  var UI_ICON = {
+    gem: _uiSvg('<path d="M7.1 4.5h9.8L21 9.4 12 20 3 9.4z"/><path d="M3 9.4h18M9.6 4.5 8 9.4l4 10.6 4-10.6-1.6-4.9"/>'),
+    ticket: _uiSvg('<rect x="3.5" y="6" width="17" height="12" rx="2.2"/><path d="M14.8 6v12" stroke-dasharray="1.5 2.4"/>'),
+    phone: _uiSvg('<rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.2"/><path d="M10.2 5.2h3.6"/><circle cx="12" cy="18.2" r=".8" fill="currentColor" stroke="none"/>'),
+    book: _uiSvg('<path d="M12 6.3C9.8 4.9 6.8 4.6 4 5.3v13c2.8-.7 5.8-.4 8 1 2.2-1.4 5.2-1.7 8-1v-13c-2.8-.7-5.8-.4-8 1z"/><path d="M12 6.3v13"/>'),
+    music: _uiSvg('<path d="M9.5 18V6.2l9-1.8v11.2"/><circle cx="7" cy="18" r="2.6"/><circle cx="16" cy="15.6" r="2.6"/>'),
+    play: _uiSvg('<path d="M8.5 5.6v12.8L18.6 12z"/>'),
+    pause: _uiSvg('<rect x="7" y="5" width="3.6" height="14" rx=".8"/><rect x="13.4" y="5" width="3.6" height="14" rx=".8"/>'),
+    close: _uiSvg('<path d="M6 6l12 12M18 6 6 18"/>'),
+    box: _uiSvg('<path d="M12 3 20 7.4v9.2L12 21l-8-4.4V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9M8 5.2l8 4.6"/>'),
+    kit: _uiSvg('<rect x="3.5" y="7.5" width="17" height="12.5" rx="2.2"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5M12 10.5v5M9.5 13h5"/>'),
+    wrench: _uiSvg('<path d="M14.7 6.2a4.2 4.2 0 0 0-5.4 5.4L4.8 16.1a1.8 1.8 0 0 0 2.6 2.6l4.5-4.5a4.2 4.2 0 0 0 5.4-5.4l-2.7 2.7-2.3-.6-.6-2.3z"/>'),
+    puzzle: _uiSvg('<path d="M4.5 9.5V5h4.7v1.6a1.7 1.7 0 1 0 3.4 0V5h4.7v4.7h-1.6a1.7 1.7 0 1 0 0 3.4h1.6v4.7h-4.7v-1.6a1.7 1.7 0 1 0-3.4 0v1.6H4.5v-4.7h1.6a1.7 1.7 0 1 0 0-3.4z"/>'),
+    file: _uiSvg('<path d="M6.5 3.5h7l4 4V20.5h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/>'),
+    bell: _uiSvg('<path d="M18 8.5a6 6 0 1 0-12 0c0 6-3 7.5-3 7.5h18s-3-1.5-3-7.5"/><path d="M13.8 20a2.2 2.2 0 0 1-3.6 0"/>'),
+    star: _uiSvg('<path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
+    heart: _uiSvg('<path d="M12 20.2S4 15.4 4 9.3a4.3 4.3 0 0 1 8-2.1 4.3 4.3 0 0 1 8 2.1c0 6.1-8 10.9-8 10.9z"/>'),
+    heartFill: _uiSvg('<path d="M12 20.2S4 15.4 4 9.3a4.3 4.3 0 0 1 8-2.1 4.3 4.3 0 0 1 8 2.1c0 6.1-8 10.9-8 10.9z"/>', 'currentColor'),
+    pin: _uiSvg('<path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 1 0-13 0c0 5.6 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>'),
+    cart: _uiSvg('<path d="M3.5 4.5h2.2l2 11.2h10.6l1.9-8H7"/><circle cx="9" cy="19.2" r="1.2"/><circle cx="17" cy="19.2" r="1.2"/>'),
+    bag: _uiSvg('<path d="M6.4 8h11.2l1 12.4H5.4z"/><path d="M9 8V6.3a3 3 0 0 1 6 0V8"/>'),
+    backpack: _uiSvg('<path d="M7.5 9.2A4.5 4.5 0 0 1 12 4.5a4.5 4.5 0 0 1 4.5 4.7V20h-9z"/><path d="M9 4.5h6V7H9zM7.5 13h9M9 16.5h6"/>'),
+    store: _uiSvg('<path d="M4 9.5 5.8 4.8h12.4L20 9.5"/><path d="M5 9.5V20h14V9.5M9.2 20v-5h5.6v5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/>'),
+    ban: _uiSvg('<circle cx="12" cy="12" r="8.3"/><path d="m6.2 6.2 11.6 11.6"/>'),
+    checkCircle: _uiSvg('<circle cx="12" cy="12" r="8.3"/><path d="m8 12.2 2.8 2.8 5.3-5.6"/>'),
+    warning: _uiSvg('<path d="M12 3.8 21 19.5H3z"/><path d="M12 9v4.8M12 16.7h.01"/>'),
+    mail: _uiSvg('<rect x="3" y="5.2" width="18" height="13.6" rx="2.2"/><path d="m3.8 6.8 8.2 6 8.2-6"/>'),
+    seat: _uiSvg('<path d="M7.2 11V6.4A2.4 2.4 0 0 1 9.6 4h4.8a2.4 2.4 0 0 1 2.4 2.4V11"/><path d="M4.8 11h14.4v4.5H4.8z"/><path d="M7.5 15.5V20M16.5 15.5V20"/><path d="M8.3 11V8.4h7.4V11"/>'),
+    chart: _uiSvg('<path d="M4.5 20V10M10 20V4.5M15.5 20v-6.5M21 20H3"/>'),
+    photo: _uiSvg('<rect x="3.2" y="5" width="17.6" height="14" rx="2.4"/><circle cx="8.2" cy="9.8" r="1.5"/><path d="m4.4 17 4.8-4.5 3.4 3.1 2.7-2.4 4.8 4.3"/>'),
+    ledger: _uiSvg('<rect x="3.5" y="6.5" width="17" height="13" rx="2.3"/><path d="M3.5 10h17M16 14.5h2.2"/><path d="M6.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 17.5 5v1.5"/>')
+  };
 
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
