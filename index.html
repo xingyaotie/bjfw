@@ -2090,6 +2090,71 @@ body.theme-heicheng .lg-balance{box-shadow:0 15px 34px rgba(0,0,0,.48);border:1p
     box-shadow:none!important;
   }
 
+  /* 黄粉：申布伦黄 #FBD26A → 粉 #FFB7C5 的整页渐变（免费） */
+  body.theme-huangfen{
+    --red:#B84B67; --red-d:#963753; --red-l:#E27F97;
+    --ink:#4A2A25; --ink2:#6E4C3B; --muted:#8B7163;
+    --line:#EBC89A; --bg:#FBD26A; --card:#FFFBF4;
+  }
+  body.theme-huangfen #appView{
+    background:linear-gradient(160deg,#FBD26A 0%,#FFE0AE 34%,#FFC7D0 72%,#FFB7C5 100%)!important;
+    background-attachment:fixed!important;
+  }
+  body.theme-huangfen #modView{background:transparent!important;}
+  body.theme-huangfen .topbar,
+  body.theme-huangfen #modView > header{
+    background:linear-gradient(135deg,#9C415E,#B94E6C)!important;
+    box-shadow:0 4px 16px rgba(156,65,94,.26)!important;
+  }
+
+  /* 苹果青：苹果青 #73AE52 + 奶酪色 #FBF1D7（Pro / ProMax / HP） */
+  body.theme-pingguoqing{
+    --red:#4F802F; --red-d:#3D6623; --red-l:#73AE52;
+    --ink:#263A19; --ink2:#45603A; --muted:#6F8466;
+    --line:#D9D1B1; --bg:#FBF1D7; --card:#FFFDF6;
+  }
+  body.theme-pingguoqing .topbar,
+  body.theme-pingguoqing #modView > header{
+    background:linear-gradient(135deg,#4F802F,#365C20)!important;
+    box-shadow:0 4px 16px rgba(79,128,47,.22)!important;
+  }
+
+  /* 落日夏：荷青 #A1E6DD + 暖橘 #FF6F2C（Pro / ProMax / HP） */
+  body.theme-luorixia{
+    --red:#D55218; --red-d:#AE3D0C; --red-l:#FF6F2C;
+    --ink:#153E39; --ink2:#2C5B55; --muted:#4A786F;
+    --line:#63BFB5; --bg:#A1E6DD; --card:#F7FFFD;
+  }
+  body.theme-luorixia .topbar,
+  body.theme-luorixia #modView > header{
+    background:linear-gradient(135deg,#E35D1F,#B63E0A)!important;
+    box-shadow:0 4px 16px rgba(214,84,22,.24)!important;
+  }
+
+  /* 火烈粉：火烈鸟粉 #FF7B9F + 午夜黑 #000000（Pro / ProMax / HP） */
+  body.theme-huoliefen{
+    --red:#A8274A; --red-d:#841B39; --red-l:#E45C82;
+    --ink:#201014; --ink2:#3E212A; --muted:#5E3341;
+    --line:#D9577C; --bg:#FF7B9F; --card:#FFF5F8;
+  }
+  body.theme-huoliefen .topbar,
+  body.theme-huoliefen #modView > header{
+    background:linear-gradient(135deg,#1D1519,#000)!important;
+    box-shadow:0 4px 16px rgba(0,0,0,.36)!important;
+  }
+
+  /* 申布伦黄：#FBD26A（免费） */
+  body.theme-shenbulunhuang{
+    --red:#8A5A14; --red-d:#6B4310; --red-l:#C38A2A;
+    --ink:#3B2A10; --ink2:#5C4420; --muted:#7D6330;
+    --line:#E0B95C; --bg:#FBD26A; --card:#FFF9E7;
+  }
+  body.theme-shenbulunhuang .topbar,
+  body.theme-shenbulunhuang #modView > header{
+    background:linear-gradient(135deg,#7A5018,#59390D)!important;
+    box-shadow:0 4px 16px rgba(128,82,20,.24)!important;
+  }
+
   /* ---- 极瀑：黑色 #000000 + 瀑布蓝 #51C4D3 ---- */
 body.theme-jipu .btn>svg.ln{
 stroke:currentColor
@@ -3228,6 +3293,1144 @@ body.theme-tanfen #lgWrap{
 body.theme-tanfen .lg-balance{
 box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #452830
 }
+  /* ---- 荧光绿：炭灰 #262626 + 荧光绿 #BFFF00 ---- */
+body.theme-yingguanglv .btn>svg.ln{
+stroke:currentColor
+}
+body.theme-yingguanglv .me-tag.vip-left{
+background:rgba(190,254,0,.14);border-color:#48561e;color:#d0ff44
+}
+body.theme-yingguanglv.app-mode.glass-nav .wrap{
+padding-bottom:132px
+}
+body.theme-yingguanglv .apk-dl{
+background:#38401e;border-color:#3c4819
+}
+body.theme-yingguanglv .warn-note{
+background:rgba(190,254,0,.1);border-color:rgba(190,254,0,.4)
+}
+body.theme-yingguanglv .warn-note b{
+color:#d0ff44
+}
+body.theme-yingguanglv .tut-entry{
+border-color:rgba(190,254,0,.45);background:rgba(190,254,0,.07)
+}
+body.theme-yingguanglv .btn.scan-torch.torch-on{
+background:#dbff70;border-color:#dbff70;color:#38411e
+}
+body.theme-yingguanglv .btn.scan-torch.torch-on{
+background:#3c4719;border-color:#d0ff44;color:#d3ff52
+}
+body.theme-yingguanglv .btn.torch-on{
+background:#303914;border-color:#d0ff44;color:#d3ff52;box-shadow:0 0 0 3px rgba(208,255,68,.22)
+}
+body.theme-yingguanglv .cache-tip{
+background:#373f1e;border-color:#3c4819;color:#b3c57e
+}
+body.theme-yingguanglv .cache-tip.is-off{
+background:#2c3513;border-color:#48561e;color:#d0ff44
+}
+body.theme-yingguanglv .list-more{
+border-color:#3c4819;color:#b3c57e
+}
+body.theme-yingguanglv .cache-tip.is-done{
+background:#0e2418;border-color:#1e4a30;color:#5fd79a
+}
+body.theme-yingguanglv .ci-d{
+background:#3b4420
+}
+body.theme-yingguanglv .ci-d.on{
+background:#0e2418;color:#5fd79a;border-color:#1e4a30
+}
+body.theme-yingguanglv .shop-card{
+background:#333b1c;border-color:#3c4819
+}
+body.theme-yingguanglv .copy-ico svg{
+stroke:currentColor
+}
+body.theme-yingguanglv .vid-card{
+background:#3b4420;border-color:#3c4819
+}
+body.theme-yingguanglv .vid-card:active{
+background:#303914
+}
+body.theme-yingguanglv .vid-play{
+background:#befe00;box-shadow:0 4px 10px rgba(190,254,0,.3)
+}
+body.theme-yingguanglv .vid-detect{
+background:#12200f;border-color:#24401e;color:#8fd9a0
+}
+/* ---------- 黑橙：纯黑打底 + 细网格 + 橙色点缀，灰字用亮灰 ---------- */
+body.theme-yingguanglv{
+--red:#befe00; --red-d:#92c203; --red-l:#cbff31;
+  --ink:#d0ff44; --ink2:#ecf0df; --muted:#b3c57e;
+  --line:#3c4819; --bg:#262626; --card:#31391b;
+  background:#262626;
+}
+body.theme-yingguanglv #appView{
+background:#262626;
+}
+/* 登录页永远纯白，不跟主题走（登出/过期回登录页时会清掉主题类，这里再兜一层） */
+body.theme-yingguanglv #loginView{
+background:#ffffff;
+}
+/* 网格尺寸跟着屏幕走：手机 18–22px，平板/电脑最多 28px，粗线是 5 格一条 */
+body.theme-yingguanglv{
+--grid: clamp(17px, 5.2vw, 28px);
+  --grid5: calc(var(--grid) * 5);
+}
+body.theme-yingguanglv #appView::before{
+content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(190,254,0,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190,254,0,.11) 1px, transparent 1px),
+    linear-gradient(rgba(190,254,0,.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190,254,0,.24) 1px, transparent 1px);
+  background-size:22px 22px, 22px 22px, 110px 110px, 110px 110px;   /* 老 WebView 兜底 */
+  background-size:var(--grid) var(--grid), var(--grid) var(--grid),
+    var(--grid5) var(--grid5), var(--grid5) var(--grid5);
+}
+body.theme-yingguanglv .wrap, body.theme-yingguanglv #modView, body.theme-yingguanglv #mePanel, body.theme-yingguanglv #adminPanel{
+position:relative; z-index:1;
+}
+body.theme-yingguanglv #modView{
+background:transparent!important;
+}
+body.theme-yingguanglv #modBody, body.theme-yingguanglv #mePanel, body.theme-yingguanglv #adminPanel{
+background:transparent;
+}
+body.theme-yingguanglv .card, body.theme-yingguanglv .modal, body.theme-yingguanglv .news-item, body.theme-yingguanglv .cube-card, body.theme-yingguanglv .cube-opt, body.theme-yingguanglv .status-card, body.theme-yingguanglv .member-head, body.theme-yingguanglv .me-rows, body.theme-yingguanglv .home-card{
+background:#333b1c; border-color:#3c4819; color:#ecf0df;
+}
+body.theme-yingguanglv .modal-head h3, body.theme-yingguanglv .card h2, body.theme-yingguanglv .card h3, body.theme-yingguanglv .cube-opt b{
+color:#d0ff44;
+}
+body.theme-yingguanglv .hint, body.theme-yingguanglv .empty, body.theme-yingguanglv .loading, body.theme-yingguanglv .sub, body.theme-yingguanglv .foot, body.theme-yingguanglv .ms{
+color:#b3c57e;
+}
+body.theme-yingguanglv .cube-opt small, body.theme-yingguanglv .me-row .ms{
+color:#b3c57e;
+}
+body.theme-yingguanglv .input, body.theme-yingguanglv .textarea{
+background:#38401e; border-color:#3c4819; color:#ecf0df;
+}
+body.theme-yingguanglv textarea.input, body.theme-yingguanglv input.input{
+color:#ecf0df;
+}
+body.theme-yingguanglv .input::placeholder, body.theme-yingguanglv .textarea::placeholder{
+color:#899f47;
+}
+body.theme-yingguanglv table th{
+background:#39421f; color:#b3c57e; border-color:#3c4819;
+}
+body.theme-yingguanglv table td{
+background:#333b1c; border-color:#343e16; color:#ecf0df;
+}
+body.theme-yingguanglv tbody tr:hover td{
+background:#39421f;
+}
+body.theme-yingguanglv .btn.ghost{
+background:#373f1e; color:#ecf0df; border-color:#3c4819;
+}
+body.theme-yingguanglv .btn.ghost:hover{
+border-color:#befe00; color:#d0ff44;
+}
+body.theme-yingguanglv .btn.primary{
+background:linear-gradient(135deg,#c3ff12,#99cb06); color:#22290e; box-shadow:0 8px 22px rgba(190,254,0,.28);
+}
+body.theme-yingguanglv .chip-btn, body.theme-yingguanglv .seg button, body.theme-yingguanglv .tab{
+background:#373f1e; border-color:#3c4819; color:#d6e0b9;
+}
+body.theme-yingguanglv .chip-btn.on, body.theme-yingguanglv .seg button.on, body.theme-yingguanglv .tab.active{
+background:#2d3613; border-color:#befe00; color:#d0ff44;
+}
+body.theme-yingguanglv .badge.red{
+background:#2f3814; color:#d0ff44; border-color:#586a25;
+}
+body.theme-yingguanglv .badge.gray{
+background:#3d4621; color:#b3c57e; border-color:#3c4819;
+}
+body.theme-yingguanglv .badge.gold{
+background:#303914; color:#d3ff52; border-color:#586a25;
+}
+body.theme-yingguanglv .marquee.on-card{
+background:#333b1c; border-color:#3c4819; color:#ecf0df;
+}
+body.theme-yingguanglv .marquee.on-dark{
+background:rgba(190,254,0,.1); border-color:#48561e; color:#d0ff44;
+}
+body.theme-yingguanglv .me-row{
+color:#ecf0df; border-bottom-color:#343e16; background:none;
+}
+body.theme-yingguanglv .me-row:active{
+background:#3a431f;
+}
+body.theme-yingguanglv .me-row .mi{
+color:#befe00;
+}
+body.theme-yingguanglv .me-hero{
+background:#333b1c; border:1px solid #3c4819; box-shadow:0 10px 26px rgba(0,0,0,.7);
+}
+body.theme-yingguanglv .me-hero .nm{
+color:#d0ff44;
+}
+body.theme-yingguanglv .me-tag{
+background:rgba(190,254,0,.12); border-color:#48561e; color:#d0ff44;
+}
+body.theme-yingguanglv .me-foot{
+color:#899f47;
+}
+body.theme-yingguanglv .perm-row, body.theme-yingguanglv .fb-reply, body.theme-yingguanglv .fb-replies{
+border-color:#343e16;
+}
+body.theme-yingguanglv .fb-reply{
+background:#373f1e; color:#ecf0df;
+}
+body.theme-yingguanglv .fb-head .who{
+color:#d0ff44;
+}
+body.theme-yingguanglv .app-brand{
+color:#d0ff44;
+}
+body.theme-yingguanglv .app-brand em{
+color:#b3c57e;
+}
+body.theme-yingguanglv .app-search-box{
+background:#333b1c; box-shadow:0 8px 22px rgba(0,0,0,.7);
+}
+body.theme-yingguanglv .app-search-box input{
+color:#ecf0df;
+}
+body.theme-yingguanglv .app-search-go{
+background:#befe00; color:#22290e; box-shadow:0 4px 14px rgba(190,254,0,.35);
+}
+body.theme-yingguanglv .rank-row{
+background:#333b1c; box-shadow:none; border:1px solid #343e16;
+}
+body.theme-yingguanglv .rank-row .nm{
+color:#ecf0df;
+}
+body.theme-yingguanglv .rank-row .sc{
+color:#d0ff44;
+}
+body.theme-yingguanglv .rank-row.me{
+background:#293111; outline-color:#befe00;
+}
+body.theme-yingguanglv .rank-off{
+background:#373f1e; color:#b3c57e;
+}
+body.theme-yingguanglv .rich{
+color:#ecf0df;
+}
+body.theme-yingguanglv .page-state .ps-t{
+color:#d0ff44;
+}
+body.theme-yingguanglv #appTabbar{
+background:rgba(44,51,24,.86);
+}
+body.theme-yingguanglv.glass-nav #appTabbar{
+background:rgba(47,54,25,.3);
+}
+body.theme-yingguanglv #appTabbar button{
+color:#ecf0df;
+}
+body.theme-yingguanglv #appTabbar button.on .tl{
+color:#befe00;
+}
+body.theme-yingguanglv.glass-nav #appTabbar .tab-pill{
+background:rgba(190,254,0,.2); box-shadow:0 6px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(203,255,49,.25);
+}
+body.theme-yingguanglv .member-btn{
+background:rgba(190,254,0,.16); border-color:#48561e; color:#d0ff44;
+}
+body.theme-yingguanglv .btn-logout, body.theme-yingguanglv .mail-btn{
+background:rgba(190,254,0,.14); border-color:#48561e; color:#d0ff44;
+}
+body.theme-yingguanglv .chip .dot{
+background:#befe00; color:#22290e;
+}
+body.theme-yingguanglv .suggest{
+background:#333b1c; border-color:#3c4819;
+}
+body.theme-yingguanglv .suggest .sg:hover{
+background:#3a431f;
+}
+body.theme-yingguanglv .fatal, body.theme-yingguanglv .login-card{
+background:#333b1c;
+}
+body.theme-yingguanglv .login-card h1{
+color:#d0ff44;
+}
+/* ---- 黑橙：按钮 / 弹窗 / 勋章 / 资料 / 推广时间轴 / 站内信 ---- */
+body.theme-yingguanglv .btn{
+background:#2a3312; color:#ecf0df; border:1px solid #3c4819;
+}
+body.theme-yingguanglv .btn.primary{
+background:linear-gradient(135deg,#c3ff12,#99cb06); color:#22290e; border:none;
+}
+body.theme-yingguanglv .btn.danger{
+background:#2a0d0d; color:#ff9a8a; border-color:#5a1414;
+}
+body.theme-yingguanglv .modal-head{
+background:#39411f; border-color:#3c4819;
+}
+body.theme-yingguanglv .modal-head h3{
+color:#d0ff44;
+}
+body.theme-yingguanglv .modal-body{
+color:#ecf0df;
+}
+body.theme-yingguanglv .modal-foot{
+background:#333b1c; border-color:#3c4819;
+}
+body.theme-yingguanglv .medal{
+background:#38401e; border-color:#3c4819; color:#ecf0df;
+}
+body.theme-yingguanglv .medal .mn{
+color:#d0ff44;
+}
+body.theme-yingguanglv .medal .ms{
+color:#befe00;
+}
+body.theme-yingguanglv .medal .mq{
+color:#b3c57e;
+}
+body.theme-yingguanglv .pf-label{
+color:#b3c57e;
+}
+body.theme-yingguanglv .pf-val{
+color:#ecf0df;
+}
+body.theme-yingguanglv .pf-hint{
+color:#b3c57e;
+}
+body.theme-yingguanglv .pf-row{
+border-color:#343e16;
+}
+body.theme-yingguanglv .cred{
+background:#373f1e; border-color:#3c4819; color:#ecf0df;
+}
+body.theme-yingguanglv .toast{
+background:rgba(52,63,22,.96); color:#ebffae;
+}
+body.theme-yingguanglv .news-item h4{
+color:#d0ff44;
+}
+body.theme-yingguanglv .news-item p{
+color:#ecf0df;
+}
+body.theme-yingguanglv .news-item .time, body.theme-yingguanglv .time{
+color:#a7bc6a;
+}
+body.theme-yingguanglv .empty strong{
+color:#d0ff44;
+}
+body.theme-yingguanglv .toolbar, body.theme-yingguanglv .table-foot{
+border-color:#343e16; background:transparent;
+}
+body.theme-yingguanglv .tl-text{
+color:#ecf0df;
+}
+body.theme-yingguanglv .tl-date{
+color:#b3c57e;
+}
+body.theme-yingguanglv .tl-item{
+border-left-color:#3c4819;
+}
+body.theme-yingguanglv .tl-item::before{
+background:#befe00; box-shadow:0 0 0 3px rgba(190,254,0,.16);
+}
+body.theme-yingguanglv .tl-meta{
+color:#d0ff44; background:#2c3513; border-color:#48561e;
+}
+body.theme-yingguanglv .promo-tl-axis{
+border-color:#3c4819; color:#b3c57e;
+}
+body.theme-yingguanglv .promo-tl-today{
+border-color:#befe00;
+}
+body.theme-yingguanglv .promo-tl-now{
+background:#befe00; color:#22290e;
+}
+body.theme-yingguanglv .promo-bar{
+color:#2f371a;
+}
+body.theme-yingguanglv .promo-undated .chip-btn{
+color:#ecf0df;
+}
+body.theme-yingguanglv .member-head{
+background:#363e1d; border-color:#3c4819; color:#d0ff44;
+}
+body.theme-yingguanglv .member-head small{
+color:#b3c57e;
+}
+body.theme-yingguanglv .quote-box{
+background:#363e1d; border-left-color:#befe00; color:#b3c57e;
+}
+body.theme-yingguanglv .pick-bar{
+background:#2c3513; border-color:#48561e; color:#d0ff44;
+}
+body.theme-yingguanglv .fb-replies, body.theme-yingguanglv .fb-reply{
+border-color:#343e16;
+}
+body.theme-yingguanglv .fb-reply{
+background:#373f1e; color:#ecf0df;
+}
+body.theme-yingguanglv .fb-body{
+color:#ecf0df;
+}
+body.theme-yingguanglv .rank-row .rk{
+color:#b3c57e;
+}
+body.theme-yingguanglv .me-hero .nm{
+color:#d0ff44;
+}
+body.theme-yingguanglv .status-card b{
+color:#d0ff44;
+}
+body.theme-yingguanglv .status-card small{
+color:#b3c57e;
+}
+body.theme-yingguanglv .status-card.on{
+border-color:#befe00; box-shadow:0 0 0 3px rgba(190,254,0,.14);
+}
+body.theme-yingguanglv .status-banner{
+background:#2c3513; color:#d0ff44; border-color:#48561e;
+}
+body.theme-yingguanglv .app-search-sec, body.theme-yingguanglv .app-search-tip{
+color:#b3c57e;
+}
+body.theme-yingguanglv .app-brand em{
+color:#b3c57e;
+}
+body.theme-yingguanglv .suggest .sg{
+color:#ecf0df;
+}
+body.theme-yingguanglv .suggest .sg small{
+color:#b3c57e;
+}
+/* 黑橙：搜索框、公共/全部按钮的边都是橙色 */
+body.theme-yingguanglv .app-search-box{
+border:1px solid rgba(190,254,0,.55);
+  box-shadow:0 8px 24px rgba(0,0,0,.7), 0 0 0 1px rgba(190,254,0,.12) inset;
+}
+body.theme-yingguanglv .seg button{
+border-color:rgba(190,254,0,.38);
+}
+body.theme-yingguanglv .seg button.on{
+border-color:#befe00; color:#d0ff44;
+}
+body.theme-yingguanglv .forum-cat-head{
+background:#363e1d; border-color:rgba(190,254,0,.3);
+}
+/* 黑橙：我的页面底部导航要看得清（玻璃在纯黑上会「消失」） */
+body.theme-yingguanglv.glass-nav #appTabbar{
+background:rgba(56,65,30,.66);
+  border:1px solid rgba(190,254,0,.2);
+  box-shadow:0 12px 36px rgba(0,0,0,.7), inset 0 1px 0 rgba(203,255,49,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+}
+body.theme-yingguanglv #appTabbar .tab-pill{
+background:rgba(190,254,0,.24);
+  box-shadow:0 0 0 1px rgba(190,254,0,.25), 0 6px 18px rgba(0,0,0,.6);
+}
+body.theme-yingguanglv #mePanel, body.theme-yingguanglv #adminPanel{
+position:relative; z-index:1;
+}
+body.theme-yingguanglv [data-mbody], body.theme-yingguanglv [data-mbody] .rich, body.theme-yingguanglv [data-mbody] .rich *{
+color:#e8edd8
+}
+body.theme-yingguanglv .cube-opt .ico svg.ln{
+stroke:currentColor
+}
+body.theme-yingguanglv .fb-avatar, body.theme-yingguanglv .pf-avatar, body.theme-yingguanglv #meAvatar, body.theme-yingguanglv .av-view, body.theme-yingguanglv .av-view img, body.theme-yingguanglv .av-ring img{
+filter:none!important;background:#ffffff;mix-blend-mode:normal!important;opacity:1!important
+}
+body.theme-yingguanglv .post-flash{
+animation:postFlashDark 2s ease-out
+}
+/* 黑橙主题：弹窗不能白底灰字 */
+body.theme-yingguanglv .mask{
+background:rgba(0,0,0,.74)
+}
+body.theme-yingguanglv .modal{
+background:#39421f;border:1px solid #3c4819;
+  box-shadow:0 24px 60px rgba(0,0,0,.78)
+}
+body.theme-yingguanglv .modal-head{
+background:#39411f;border-bottom-color:#3c4819
+}
+body.theme-yingguanglv .modal-head h3{
+color:#d0ff44
+}
+body.theme-yingguanglv .modal-body{
+background:#39421f;color:#ecf0df
+}
+body.theme-yingguanglv .modal-body .pf-label, body.theme-yingguanglv .modal-body .pf-hint, body.theme-yingguanglv .modal-body .hint{
+color:#b3c57e
+}
+body.theme-yingguanglv .modal-body .pf-val, body.theme-yingguanglv .modal-body .perm-row, body.theme-yingguanglv .modal-body p{
+color:#ecf0df
+}
+body.theme-yingguanglv .modal-foot{
+background:#333b1c;border-top-color:#3c4819
+}
+body.theme-yingguanglv .modal .input, body.theme-yingguanglv .modal .textarea, body.theme-yingguanglv .modal select{
+background:#38401e;border-color:#3c4819;color:#ecf0df
+}
+body.theme-yingguanglv .modal .input::placeholder, body.theme-yingguanglv .modal .textarea::placeholder{
+color:#899f47
+}
+body.theme-yingguanglv .modal .modal-x{
+color:#b3c57e
+}
+body.theme-yingguanglv .modal .modal-x:hover{
+background:#313b15;color:#d0ff44
+}
+body.theme-yingguanglv{
+font-size:15px
+}
+body.theme-yingguanglv .fb-body{
+font-size:13px;line-height:1.82
+}
+body.theme-yingguanglv .fb-reply{
+font-size:12.5px
+}
+body.theme-yingguanglv .news-item h4{
+font-size:14px
+}
+body.theme-yingguanglv .news-item p{
+font-size:13px
+}
+body.theme-yingguanglv .me-row{
+font-size:13.5px
+}
+body.theme-yingguanglv .rank-row .nm{
+font-size:14px
+}
+body.theme-yingguanglv .tut-row{
+font-size:12.5px
+}
+body.theme-yingguanglv .hint{
+font-size:12px
+}
+body.theme-yingguanglv .ci-rw, body.theme-yingguanglv .ci-fr{
+font-size:13px
+}
+body.theme-yingguanglv .input, body.theme-yingguanglv .textarea{
+font-size:13.5px
+}
+body.theme-yingguanglv .btn{
+font-size:13.5px
+}
+body.theme-yingguanglv .btn.sm{
+font-size:12.5px
+}
+body.theme-yingguanglv .modal-body{
+font-size:14px
+}
+body.theme-yingguanglv .my-rank, body.theme-yingguanglv .member-note{
+font-size:12px
+}
+body.theme-yingguanglv .card-bill{
+background:rgba(255,255,255,.07)
+}
+body.theme-yingguanglv .card-bill button.on{
+background:#2f3914;color:#e0ff82
+}
+body.theme-yingguanglv .bill-seg{
+background:rgba(255,255,255,.06)
+}
+body.theme-yingguanglv .bill-seg button.on{
+background:#2f3914;color:#e0ff82
+}
+body.theme-yingguanglv .me-seg{
+background:rgba(255,255,255,.06)
+}
+body.theme-yingguanglv .me-seg button.on{
+background:#2f3914;color:#e0ff82
+}
+body.theme-yingguanglv.glass-nav #appTabbar{
+background:rgba(47,54,25,.1)!important;border-color:rgba(255,255,255,.14)
+}
+body.theme-yingguanglv #lgWrap{
+--lg-in:#63d5a7;--lg-in-bg:rgba(99,213,167,.12);
+  --lg-out:var(--red);--lg-out-bg:rgba(190,254,0,.11);
+  --lg-hero1:#586a25;--lg-hero2:#394518;--lg-hero3:#20260d;
+}
+body.theme-yingguanglv .lg-balance{
+box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #505f21
+}
+  /* ---- 蓝橙：海军蓝 #07254D + 亮橙 #F85A21 ---- */
+body.theme-lancheng .btn>svg.ln{
+stroke:currentColor
+}
+body.theme-lancheng .me-tag.vip-left{
+background:rgba(248,89,32,.14);border-color:#532e21;color:#fa8b63
+}
+body.theme-lancheng.app-mode.glass-nav .wrap{
+padding-bottom:132px
+}
+body.theme-lancheng .apk-dl{
+background:#3f281f;border-color:#46271c
+}
+body.theme-lancheng .warn-note{
+background:rgba(248,89,32,.1);border-color:rgba(248,89,32,.4)
+}
+body.theme-lancheng .warn-note b{
+color:#fa8b63
+}
+body.theme-lancheng .tut-entry{
+border-color:rgba(248,89,32,.45);background:rgba(248,89,32,.07)
+}
+body.theme-lancheng .btn.scan-torch.torch-on{
+background:#fbab8e;border-color:#fbab8e;color:#402820
+}
+body.theme-lancheng .btn.scan-torch.torch-on{
+background:#45271b;border-color:#fa8b63;color:#fa9570
+}
+body.theme-lancheng .btn.torch-on{
+background:#381f16;border-color:#fa8b63;color:#fa9570;box-shadow:0 0 0 3px rgba(250,139,99,.22)
+}
+body.theme-lancheng .cache-tip{
+background:#3e271f;border-color:#46271c;color:#c39280
+}
+body.theme-lancheng .cache-tip.is-off{
+background:#331d14;border-color:#532e21;color:#fa8b63
+}
+body.theme-lancheng .list-more{
+border-color:#46271c;color:#c39280
+}
+body.theme-lancheng .cache-tip.is-done{
+background:#0e2418;border-color:#1e4a30;color:#5fd79a
+}
+body.theme-lancheng .ci-d{
+background:#432a21
+}
+body.theme-lancheng .ci-d.on{
+background:#0e2418;color:#5fd79a;border-color:#1e4a30
+}
+body.theme-lancheng .shop-card{
+background:#3a251d;border-color:#46271c
+}
+body.theme-lancheng .copy-ico svg{
+stroke:currentColor
+}
+body.theme-lancheng .vid-card{
+background:#432a21;border-color:#46271c
+}
+body.theme-lancheng .vid-card:active{
+background:#381f16
+}
+body.theme-lancheng .vid-play{
+background:#f85920;box-shadow:0 4px 10px rgba(248,89,32,.3)
+}
+body.theme-lancheng .vid-detect{
+background:#12200f;border-color:#24401e;color:#8fd9a0
+}
+/* ---------- 黑橙：纯黑打底 + 细网格 + 橙色点缀，灰字用亮灰 ---------- */
+body.theme-lancheng{
+--red:#f85920; --red-d:#d5400b; --red-l:#fa7e51;
+  --ink:#fa8b63; --ink2:#f0e4df; --muted:#c39280;
+  --line:#46271c; --bg:#07254d; --card:#38231c;
+  background:#07254d;
+}
+body.theme-lancheng #appView{
+background:#07254d;
+}
+/* 登录页永远纯白，不跟主题走（登出/过期回登录页时会清掉主题类，这里再兜一层） */
+body.theme-lancheng #loginView{
+background:#ffffff;
+}
+/* 网格尺寸跟着屏幕走：手机 18–22px，平板/电脑最多 28px，粗线是 5 格一条 */
+body.theme-lancheng{
+--grid: clamp(17px, 5.2vw, 28px);
+  --grid5: calc(var(--grid) * 5);
+}
+body.theme-lancheng #appView::before{
+content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(248,89,32,.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248,89,32,.11) 1px, transparent 1px),
+    linear-gradient(rgba(248,89,32,.24) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248,89,32,.24) 1px, transparent 1px);
+  background-size:22px 22px, 22px 22px, 110px 110px, 110px 110px;   /* 老 WebView 兜底 */
+  background-size:var(--grid) var(--grid), var(--grid) var(--grid),
+    var(--grid5) var(--grid5), var(--grid5) var(--grid5);
+}
+body.theme-lancheng .wrap, body.theme-lancheng #modView, body.theme-lancheng #mePanel, body.theme-lancheng #adminPanel{
+position:relative; z-index:1;
+}
+body.theme-lancheng #modView{
+background:transparent!important;
+}
+body.theme-lancheng #modBody, body.theme-lancheng #mePanel, body.theme-lancheng #adminPanel{
+background:transparent;
+}
+body.theme-lancheng .card, body.theme-lancheng .modal, body.theme-lancheng .news-item, body.theme-lancheng .cube-card, body.theme-lancheng .cube-opt, body.theme-lancheng .status-card, body.theme-lancheng .member-head, body.theme-lancheng .me-rows, body.theme-lancheng .home-card{
+background:#3a251d; border-color:#46271c; color:#f0e4df;
+}
+body.theme-lancheng .modal-head h3, body.theme-lancheng .card h2, body.theme-lancheng .card h3, body.theme-lancheng .cube-opt b{
+color:#fa8b63;
+}
+body.theme-lancheng .hint, body.theme-lancheng .empty, body.theme-lancheng .loading, body.theme-lancheng .sub, body.theme-lancheng .foot, body.theme-lancheng .ms{
+color:#c39280;
+}
+body.theme-lancheng .cube-opt small, body.theme-lancheng .me-row .ms{
+color:#c39280;
+}
+body.theme-lancheng .input, body.theme-lancheng .textarea{
+background:#3f281f; border-color:#46271c; color:#f0e4df;
+}
+body.theme-lancheng textarea.input, body.theme-lancheng input.input{
+color:#f0e4df;
+}
+body.theme-lancheng .input::placeholder, body.theme-lancheng .textarea::placeholder{
+color:#9c604a;
+}
+body.theme-lancheng table th{
+background:#412920; color:#c39280; border-color:#46271c;
+}
+body.theme-lancheng table td{
+background:#3a251d; border-color:#3c2118; color:#f0e4df;
+}
+body.theme-lancheng tbody tr:hover td{
+background:#412920;
+}
+body.theme-lancheng .btn.ghost{
+background:#3e271f; color:#f0e4df; border-color:#46271c;
+}
+body.theme-lancheng .btn.ghost:hover{
+border-color:#f85920; color:#fa8b63;
+}
+body.theme-lancheng .btn.primary{
+background:linear-gradient(135deg,#f96732,#dd440d); color:#281610; box-shadow:0 8px 22px rgba(248,89,32,.28);
+}
+body.theme-lancheng .chip-btn, body.theme-lancheng .seg button, body.theme-lancheng .tab{
+background:#3e271f; border-color:#46271c; color:#dfc4ba;
+}
+body.theme-lancheng .chip-btn.on, body.theme-lancheng .seg button.on, body.theme-lancheng .tab.active{
+background:#341d15; border-color:#f85920; color:#fa8b63;
+}
+body.theme-lancheng .badge.red{
+background:#361e15; color:#fa8b63; border-color:#663929;
+}
+body.theme-lancheng .badge.gray{
+background:#452b22; color:#c39280; border-color:#46271c;
+}
+body.theme-lancheng .badge.gold{
+background:#381f16; color:#fa9570; border-color:#663929;
+}
+body.theme-lancheng .marquee.on-card{
+background:#3a251d; border-color:#46271c; color:#f0e4df;
+}
+body.theme-lancheng .marquee.on-dark{
+background:rgba(248,89,32,.1); border-color:#532e21; color:#fa8b63;
+}
+body.theme-lancheng .me-row{
+color:#f0e4df; border-bottom-color:#3c2118; background:none;
+}
+body.theme-lancheng .me-row:active{
+background:#422921;
+}
+body.theme-lancheng .me-row .mi{
+color:#f85920;
+}
+body.theme-lancheng .me-hero{
+background:#3a251d; border:1px solid #46271c; box-shadow:0 10px 26px rgba(0,0,0,.7);
+}
+body.theme-lancheng .me-hero .nm{
+color:#fa8b63;
+}
+body.theme-lancheng .me-tag{
+background:rgba(248,89,32,.12); border-color:#532e21; color:#fa8b63;
+}
+body.theme-lancheng .me-foot{
+color:#9c604a;
+}
+body.theme-lancheng .perm-row, body.theme-lancheng .fb-reply, body.theme-lancheng .fb-replies{
+border-color:#3c2118;
+}
+body.theme-lancheng .fb-reply{
+background:#3e271f; color:#f0e4df;
+}
+body.theme-lancheng .fb-head .who{
+color:#fa8b63;
+}
+body.theme-lancheng .app-brand{
+color:#fa8b63;
+}
+body.theme-lancheng .app-brand em{
+color:#c39280;
+}
+body.theme-lancheng .app-search-box{
+background:#3a251d; box-shadow:0 8px 22px rgba(0,0,0,.7);
+}
+body.theme-lancheng .app-search-box input{
+color:#f0e4df;
+}
+body.theme-lancheng .app-search-go{
+background:#f85920; color:#281610; box-shadow:0 4px 14px rgba(248,89,32,.35);
+}
+body.theme-lancheng .rank-row{
+background:#3a251d; box-shadow:none; border:1px solid #3c2118;
+}
+body.theme-lancheng .rank-row .nm{
+color:#f0e4df;
+}
+body.theme-lancheng .rank-row .sc{
+color:#fa8b63;
+}
+body.theme-lancheng .rank-row.me{
+background:#2f1a13; outline-color:#f85920;
+}
+body.theme-lancheng .rank-off{
+background:#3e271f; color:#c39280;
+}
+body.theme-lancheng .rich{
+color:#f0e4df;
+}
+body.theme-lancheng .page-state .ps-t{
+color:#fa8b63;
+}
+body.theme-lancheng #appTabbar{
+background:rgba(50,32,25,.86);
+}
+body.theme-lancheng.glass-nav #appTabbar{
+background:rgba(53,33,26,.3);
+}
+body.theme-lancheng #appTabbar button{
+color:#f0e4df;
+}
+body.theme-lancheng #appTabbar button.on .tl{
+color:#f85920;
+}
+body.theme-lancheng.glass-nav #appTabbar .tab-pill{
+background:rgba(248,89,32,.2); box-shadow:0 6px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(250,126,81,.25);
+}
+body.theme-lancheng .member-btn{
+background:rgba(248,89,32,.16); border-color:#532e21; color:#fa8b63;
+}
+body.theme-lancheng .btn-logout, body.theme-lancheng .mail-btn{
+background:rgba(248,89,32,.14); border-color:#532e21; color:#fa8b63;
+}
+body.theme-lancheng .chip .dot{
+background:#f85920; color:#281610;
+}
+body.theme-lancheng .suggest{
+background:#3a251d; border-color:#46271c;
+}
+body.theme-lancheng .suggest .sg:hover{
+background:#422921;
+}
+body.theme-lancheng .fatal, body.theme-lancheng .login-card{
+background:#3a251d;
+}
+body.theme-lancheng .login-card h1{
+color:#fa8b63;
+}
+/* ---- 黑橙：按钮 / 弹窗 / 勋章 / 资料 / 推广时间轴 / 站内信 ---- */
+body.theme-lancheng .btn{
+background:#311b13; color:#f0e4df; border:1px solid #46271c;
+}
+body.theme-lancheng .btn.primary{
+background:linear-gradient(135deg,#f96732,#dd440d); color:#281610; border:none;
+}
+body.theme-lancheng .btn.danger{
+background:#2a0d0d; color:#ff9a8a; border-color:#5a1414;
+}
+body.theme-lancheng .modal-head{
+background:#402820; border-color:#46271c;
+}
+body.theme-lancheng .modal-head h3{
+color:#fa8b63;
+}
+body.theme-lancheng .modal-body{
+color:#f0e4df;
+}
+body.theme-lancheng .modal-foot{
+background:#3a251d; border-color:#46271c;
+}
+body.theme-lancheng .medal{
+background:#3f281f; border-color:#46271c; color:#f0e4df;
+}
+body.theme-lancheng .medal .mn{
+color:#fa8b63;
+}
+body.theme-lancheng .medal .ms{
+color:#f85920;
+}
+body.theme-lancheng .medal .mq{
+color:#c39280;
+}
+body.theme-lancheng .pf-label{
+color:#c39280;
+}
+body.theme-lancheng .pf-val{
+color:#f0e4df;
+}
+body.theme-lancheng .pf-hint{
+color:#c39280;
+}
+body.theme-lancheng .pf-row{
+border-color:#3c2118;
+}
+body.theme-lancheng .cred{
+background:#3e271f; border-color:#46271c; color:#f0e4df;
+}
+body.theme-lancheng .toast{
+background:rgba(61,34,24,.96); color:#fdd8ca;
+}
+body.theme-lancheng .news-item h4{
+color:#fa8b63;
+}
+body.theme-lancheng .news-item p{
+color:#f0e4df;
+}
+body.theme-lancheng .news-item .time, body.theme-lancheng .time{
+color:#ba816c;
+}
+body.theme-lancheng .empty strong{
+color:#fa8b63;
+}
+body.theme-lancheng .toolbar, body.theme-lancheng .table-foot{
+border-color:#3c2118; background:transparent;
+}
+body.theme-lancheng .tl-text{
+color:#f0e4df;
+}
+body.theme-lancheng .tl-date{
+color:#c39280;
+}
+body.theme-lancheng .tl-item{
+border-left-color:#46271c;
+}
+body.theme-lancheng .tl-item::before{
+background:#f85920; box-shadow:0 0 0 3px rgba(248,89,32,.16);
+}
+body.theme-lancheng .tl-meta{
+color:#fa8b63; background:#331d14; border-color:#532e21;
+}
+body.theme-lancheng .promo-tl-axis{
+border-color:#46271c; color:#c39280;
+}
+body.theme-lancheng .promo-tl-today{
+border-color:#f85920;
+}
+body.theme-lancheng .promo-tl-now{
+background:#f85920; color:#281610;
+}
+body.theme-lancheng .promo-bar{
+color:#36221b;
+}
+body.theme-lancheng .promo-undated .chip-btn{
+color:#f0e4df;
+}
+body.theme-lancheng .member-head{
+background:#3d261e; border-color:#46271c; color:#fa8b63;
+}
+body.theme-lancheng .member-head small{
+color:#c39280;
+}
+body.theme-lancheng .quote-box{
+background:#3d261e; border-left-color:#f85920; color:#c39280;
+}
+body.theme-lancheng .pick-bar{
+background:#331d14; border-color:#532e21; color:#fa8b63;
+}
+body.theme-lancheng .fb-replies, body.theme-lancheng .fb-reply{
+border-color:#3c2118;
+}
+body.theme-lancheng .fb-reply{
+background:#3e271f; color:#f0e4df;
+}
+body.theme-lancheng .fb-body{
+color:#f0e4df;
+}
+body.theme-lancheng .rank-row .rk{
+color:#c39280;
+}
+body.theme-lancheng .me-hero .nm{
+color:#fa8b63;
+}
+body.theme-lancheng .status-card b{
+color:#fa8b63;
+}
+body.theme-lancheng .status-card small{
+color:#c39280;
+}
+body.theme-lancheng .status-card.on{
+border-color:#f85920; box-shadow:0 0 0 3px rgba(248,89,32,.14);
+}
+body.theme-lancheng .status-banner{
+background:#331d14; color:#fa8b63; border-color:#532e21;
+}
+body.theme-lancheng .app-search-sec, body.theme-lancheng .app-search-tip{
+color:#c39280;
+}
+body.theme-lancheng .app-brand em{
+color:#c39280;
+}
+body.theme-lancheng .suggest .sg{
+color:#f0e4df;
+}
+body.theme-lancheng .suggest .sg small{
+color:#c39280;
+}
+/* 黑橙：搜索框、公共/全部按钮的边都是橙色 */
+body.theme-lancheng .app-search-box{
+border:1px solid rgba(248,89,32,.55);
+  box-shadow:0 8px 24px rgba(0,0,0,.7), 0 0 0 1px rgba(248,89,32,.12) inset;
+}
+body.theme-lancheng .seg button{
+border-color:rgba(248,89,32,.38);
+}
+body.theme-lancheng .seg button.on{
+border-color:#f85920; color:#fa8b63;
+}
+body.theme-lancheng .forum-cat-head{
+background:#3d261e; border-color:rgba(248,89,32,.3);
+}
+/* 黑橙：我的页面底部导航要看得清（玻璃在纯黑上会「消失」） */
+body.theme-lancheng.glass-nav #appTabbar{
+background:rgba(64,40,32,.66);
+  border:1px solid rgba(248,89,32,.2);
+  box-shadow:0 12px 36px rgba(0,0,0,.7), inset 0 1px 0 rgba(250,126,81,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+}
+body.theme-lancheng #appTabbar .tab-pill{
+background:rgba(248,89,32,.24);
+  box-shadow:0 0 0 1px rgba(248,89,32,.25), 0 6px 18px rgba(0,0,0,.6);
+}
+body.theme-lancheng #mePanel, body.theme-lancheng #adminPanel{
+position:relative; z-index:1;
+}
+body.theme-lancheng [data-mbody], body.theme-lancheng [data-mbody] .rich, body.theme-lancheng [data-mbody] .rich *{
+color:#edded8
+}
+body.theme-lancheng .cube-opt .ico svg.ln{
+stroke:currentColor
+}
+body.theme-lancheng .fb-avatar, body.theme-lancheng .pf-avatar, body.theme-lancheng #meAvatar, body.theme-lancheng .av-view, body.theme-lancheng .av-view img, body.theme-lancheng .av-ring img{
+filter:none!important;background:#ffffff;mix-blend-mode:normal!important;opacity:1!important
+}
+body.theme-lancheng .post-flash{
+animation:postFlashDark 2s ease-out
+}
+/* 黑橙主题：弹窗不能白底灰字 */
+body.theme-lancheng .mask{
+background:rgba(0,0,0,.74)
+}
+body.theme-lancheng .modal{
+background:#412920;border:1px solid #46271c;
+  box-shadow:0 24px 60px rgba(0,0,0,.78)
+}
+body.theme-lancheng .modal-head{
+background:#402820;border-bottom-color:#46271c
+}
+body.theme-lancheng .modal-head h3{
+color:#fa8b63
+}
+body.theme-lancheng .modal-body{
+background:#412920;color:#f0e4df
+}
+body.theme-lancheng .modal-body .pf-label, body.theme-lancheng .modal-body .pf-hint, body.theme-lancheng .modal-body .hint{
+color:#c39280
+}
+body.theme-lancheng .modal-body .pf-val, body.theme-lancheng .modal-body .perm-row, body.theme-lancheng .modal-body p{
+color:#f0e4df
+}
+body.theme-lancheng .modal-foot{
+background:#3a251d;border-top-color:#46271c
+}
+body.theme-lancheng .modal .input, body.theme-lancheng .modal .textarea, body.theme-lancheng .modal select{
+background:#3f281f;border-color:#46271c;color:#f0e4df
+}
+body.theme-lancheng .modal .input::placeholder, body.theme-lancheng .modal .textarea::placeholder{
+color:#9c604a
+}
+body.theme-lancheng .modal .modal-x{
+color:#c39280
+}
+body.theme-lancheng .modal .modal-x:hover{
+background:#392017;color:#fa8b63
+}
+body.theme-lancheng{
+font-size:15px
+}
+body.theme-lancheng .fb-body{
+font-size:13px;line-height:1.82
+}
+body.theme-lancheng .fb-reply{
+font-size:12.5px
+}
+body.theme-lancheng .news-item h4{
+font-size:14px
+}
+body.theme-lancheng .news-item p{
+font-size:13px
+}
+body.theme-lancheng .me-row{
+font-size:13.5px
+}
+body.theme-lancheng .rank-row .nm{
+font-size:14px
+}
+body.theme-lancheng .tut-row{
+font-size:12.5px
+}
+body.theme-lancheng .hint{
+font-size:12px
+}
+body.theme-lancheng .ci-rw, body.theme-lancheng .ci-fr{
+font-size:13px
+}
+body.theme-lancheng .input, body.theme-lancheng .textarea{
+font-size:13.5px
+}
+body.theme-lancheng .btn{
+font-size:13.5px
+}
+body.theme-lancheng .btn.sm{
+font-size:12.5px
+}
+body.theme-lancheng .modal-body{
+font-size:14px
+}
+body.theme-lancheng .my-rank, body.theme-lancheng .member-note{
+font-size:12px
+}
+body.theme-lancheng .card-bill{
+background:rgba(255,255,255,.07)
+}
+body.theme-lancheng .card-bill button.on{
+background:#371f16;color:#fcb79f
+}
+body.theme-lancheng .bill-seg{
+background:rgba(255,255,255,.06)
+}
+body.theme-lancheng .bill-seg button.on{
+background:#371f16;color:#fcb79f
+}
+body.theme-lancheng .me-seg{
+background:rgba(255,255,255,.06)
+}
+body.theme-lancheng .me-seg button.on{
+background:#371f16;color:#fcb79f
+}
+body.theme-lancheng.glass-nav #appTabbar{
+background:rgba(53,33,26,.1)!important;border-color:rgba(255,255,255,.14)
+}
+body.theme-lancheng #lgWrap{
+--lg-in:#63d5a7;--lg-in-bg:rgba(99,213,167,.12);
+  --lg-out:var(--red);--lg-out-bg:rgba(248,89,32,.11);
+  --lg-hero1:#663929;--lg-hero2:#42251a;--lg-hero3:#25150f;
+}
+body.theme-lancheng .lg-balance{
+box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
+}
   /* ---------- 新增双色主题：深色系（沿用黑橙的整站适配规则，换成各自双色） ---------- */
   body.theme-jipu{
     --red:#51C4D3; --red-d:#2B97A8; --red-l:#7ADDE8;
@@ -3251,6 +4454,28 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #452830
   body.theme-tanfen #modView > header{
     background:linear-gradient(135deg,#B45B72,#8E3E55)!important;
     box-shadow:0 4px 16px rgba(232,154,174,.25)!important;
+  }
+  body.theme-yingguanglv{
+    --red:#BFFF00; --red-d:#91C400; --red-l:#D6FF4D;
+    --ink:#CFFF4D; --ink2:#E8F5D0; --muted:#A5B588;
+    --line:#314019; --bg:#262626; --card:#303030;
+    background:#262626;
+  }
+  body.theme-lancheng{
+    --red:#F85A21; --red-d:#C74615; --red-l:#FF8054;
+    --ink:#FF996F; --ink2:#F0E6DF; --muted:#BDA8A2;
+    --line:#173A63; --bg:#07254D; --card:#0D2D58;
+    background:#07254D;
+  }
+  body.theme-yingguanglv .topbar,
+  body.theme-yingguanglv #modView > header{
+    background:linear-gradient(135deg,#27350B,#171F06)!important;
+    box-shadow:0 4px 16px rgba(191,255,0,.18)!important;
+  }
+  body.theme-lancheng .topbar,
+  body.theme-lancheng #modView > header{
+    background:linear-gradient(135deg,#0C325F,#041A38)!important;
+    box-shadow:0 4px 16px rgba(248,90,33,.22)!important;
   }
 
 
@@ -3515,6 +4740,147 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #452830
     .cl-emptyart{transform:scale(.92);margin-bottom:13px}
     .cl-deskart .cl-name{font-size:9px}
   }
+
+/* ================= 搜索页天气胶囊 + 天气详情页 ================= */
+.wx-chip{
+  position:fixed; z-index:860; top:104px; right:18px;
+  display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px;
+  border-radius:999px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink);
+  box-shadow:0 7px 20px rgba(17,24,39,.13);
+  font:inherit; font-size:13px; font-weight:700; letter-spacing:.01em;
+  cursor:pointer; white-space:nowrap; user-select:none;
+  transition:transform .14s ease, box-shadow .14s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.wx-chip:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(17,24,39,.17); }
+.wx-chip:active{ transform:scale(.97); }
+.wx-chip .wx-ico{ font-size:17px; line-height:1; flex:none; }
+.wx-chip .wx-city{ font-weight:600; color:var(--ink2); }
+.wx-chip .wx-temp{ font-size:15px; font-weight:800; color:var(--red); }
+.wx-chip .wx-cond{ font-weight:600; color:var(--ink2); }
+.wx-chip.is-loading .wx-temp{ font-size:12px; font-weight:600; color:var(--muted); }
+.wx-chip.is-error .wx-temp{ font-size:12px; font-weight:600; color:var(--muted); }
+
+.wx-page{ max-width:640px; margin:0 auto; padding:2px 2px 22px; }
+.wx-hero{
+  position:relative; overflow:hidden; border-radius:24px; padding:20px 22px 22px;
+  background:var(--card); border:1px solid var(--line); color:var(--ink);
+  box-shadow:var(--sh);
+}
+.wx-hero::after{
+  content:''; position:absolute; right:-46px; top:-58px; width:190px; height:190px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.52), rgba(255,255,255,0) 66%);
+  background-color:rgba(255,255,255,.10); pointer-events:none;
+}
+.wx-hero-top{ position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.wx-loc{ display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--ink2); letter-spacing:.02em; }
+.wx-loc .wx-dot{ width:7px; height:7px; border-radius:50%; background:var(--red); flex:none; }
+.wx-update{ font-size:11.5px; color:var(--muted); white-space:nowrap; }
+.wx-hero-main{ position:relative; z-index:1; display:flex; align-items:center; gap:12px; margin-top:15px; flex-wrap:wrap; }
+.wx-big-icon{ font-size:64px; line-height:1; flex:none; filter:drop-shadow(0 7px 10px rgba(0,0,0,.08)); }
+.wx-big-temp{ font-size:62px; font-weight:800; line-height:.92; letter-spacing:-2px; color:var(--red); display:inline-flex; align-items:flex-start; }
+.wx-big-temp small{ font-size:19px; letter-spacing:0; font-weight:700; margin:7px 0 0 2px; color:var(--ink2); }
+.wx-hero-info{ display:flex; flex-direction:column; gap:4px; min-width:120px; }
+.wx-hero-info b{ font-size:20px; color:var(--ink); letter-spacing:.02em; }
+.wx-hero-info span{ font-size:12.5px; color:var(--ink2); }
+.wx-alert{
+  margin-top:12px; border-radius:13px; padding:10px 13px; font-size:12.5px; line-height:1.65;
+  color:#8A4A00; background:#FFF3D7; border:1px solid #F3D59C;
+}
+.wx-stat-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.wx-stat{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 8px 12px;
+  text-align:center; min-width:0;
+}
+.wx-stat small{ display:block; font-size:11px; color:var(--muted); margin-bottom:4px; letter-spacing:.03em; }
+.wx-stat b{ display:block; font-size:14px; color:var(--ink); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wx-card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px 17px;
+  margin-top:12px; box-shadow:var(--sh);
+}
+.wx-card h3{ font-size:14px; font-weight:800; color:var(--ink); margin-bottom:7px; letter-spacing:.02em; }
+.wx-today-row{ display:flex; flex-wrap:wrap; gap:7px 16px; color:var(--ink2); font-size:13px; line-height:1.7; }
+.wx-today-row b{ color:var(--ink); }
+.wx-day{
+  display:flex; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid var(--line);
+  font-size:13px; color:var(--ink2);
+}
+.wx-day:last-child{ border-bottom:none; padding-bottom:1px; }
+.wx-day.is-today .wx-day-date b{ color:var(--red); }
+.wx-day-date{ width:56px; flex:none; display:flex; flex-direction:column; line-height:1.35; }
+.wx-day-date b{ font-size:13px; color:var(--ink); }
+.wx-day-date small{ font-size:11px; color:var(--muted); }
+.wx-day-ico{ width:30px; font-size:21px; text-align:center; flex:none; }
+.wx-day-txt{ flex:1; min-width:0; line-height:1.45; }
+.wx-day-txt small{ display:block; font-size:11px; color:var(--muted); margin-top:1px; }
+.wx-day-rng{ flex:none; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.wx-day-rng b{ font-size:13.5px; color:var(--ink); }
+.wx-day-rng small{ color:var(--muted); margin-left:4px; font-size:12px; }
+.wx-source{ margin-top:13px; text-align:center; color:var(--muted); font-size:11px; line-height:1.85; }
+.wx-source a{ color:var(--muted); text-decoration:underline; }
+.wx-empty{ text-align:center; padding:32px 20px; }
+.wx-empty .ico{ font-size:42px; line-height:1; margin-bottom:8px; }
+.wx-empty h3{ font-size:16px; color:var(--ink); margin-bottom:5px; }
+.wx-empty p{ font-size:12.5px; color:var(--muted); line-height:1.75; margin-bottom:14px; }
+.wx-loading-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:32px 20px; text-align:center; box-shadow:var(--sh); }
+
+@media (max-width:760px){
+  .wx-page{ padding:0 0 20px; }
+  .wx-hero{ border-radius:20px; padding:17px 17px 19px; }
+  .wx-big-icon{ font-size:55px; }
+  .wx-big-temp{ font-size:55px; }
+  .wx-hero-info b{ font-size:18px; }
+}
+@media (max-width:460px){
+  .wx-chip{ right:12px; height:34px; padding:0 11px; font-size:12.5px; gap:4px; }
+  .wx-chip .wx-temp{ font-size:14px; }
+  .wx-chip .wx-city{ display:none; }
+  .wx-stat-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .wx-stat b{ font-size:13px; }
+  .wx-card{ border-radius:16px; padding:13px 14px; }
+  .wx-day{ gap:6px; }
+  .wx-day-date{ width:46px; }
+  .wx-day-ico{ width:25px; font-size:19px; }
+}
+
+/* ================= 会员身份卡：改为标准卡片比例，芯片移到左侧 ================= */
+/* 原样式占满整行（约 5:1 的扁条）且芯片居中；这里统一成 85.6×54mm 的 ID-1 / 银行卡比例（约 1.585:1）。 */
+.tier-card{
+  width:min(100%, 380px);
+  height:auto;
+  aspect-ratio:1.585 / 1;
+  min-height:0;
+  margin:12px auto 18px;
+  padding:20px 22px 18px;
+  border-radius:22px;
+}
+.tc-top{ flex:none; }
+.tc-mid{ flex:1; margin-top:8px; min-height:0; }
+.tc-chip{
+  left:0; top:10px;
+  width:46px; height:35px; border-radius:8px;
+}
+.tc-chip::before{ top:8px; bottom:8px; }
+.tc-mark{
+  right:0; top:44%;
+  font-size:26px; letter-spacing:4px;
+}
+.tc-bot{ flex:none; margin-top:12px; }
+
+@media (max-width:430px){
+  .tier-card{
+    width:100%;
+    margin:10px 0 16px;
+    padding:16px 18px 14px;
+    border-radius:20px;
+  }
+  .tc-mid{ margin-top:6px; }
+  .tc-chip{ left:0; top:8px; width:40px; height:31px; border-radius:7px; }
+  .tc-chip::before{ top:7px; bottom:7px; }
+  .tc-mark{ right:0; top:42%; font-size:21px; letter-spacing:3px; }
+  .tc-bot{ margin-top:10px; }
+}
 
 </style>
 </head>
@@ -5204,7 +6570,8 @@ window.__supaReady = new Promise(function (resolve) {
 
   var TIER_BENEFITS = {
     pro: [
-      '茶荧蓝、极瀑、朝荷、碳粉、蝶蓝 5 款双色主题',
+      '茶荧蓝、极瀑、朝荷、碳粉、蝶蓝、苹果青、落日夏、火烈粉 8 款双色主题',
+      '银卡身份卡',
       '发帖图片每天 2 张',
       '跟评上限 60 条 / 帖',
       '发帖草稿自动保存',
@@ -5291,11 +6658,11 @@ window.__supaReady = new Promise(function (resolve) {
   var TIER_MATRIX = [
     { k: '毛玻璃底栏',   pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
     { k: '黑橙主题',     pro: '—',        promax: '✓',         work: '—',          hp: '✓' },
-    { k: '新 5 款双色主题', pro: '✓',       promax: '✓',         work: '—',          hp: '✓' },
+    { k: '8 款双色主题', pro: '✓',        promax: '✓',         work: '—',          hp: '✓' },
     { k: '草稿自动保存', pro: '✓',        promax: '✓',         work: '—',          hp: '✓' },
     { k: '发帖图片',     pro: '2 张/天',  promax: '2 张/天',   work: '1 张/天',    hp: '2 张/天' },
     { k: '作业参考答案', pro: '—',        promax: '—',         work: '✓',          hp: '✓' },
-    { k: '身份卡',       pro: '—',        promax: '黑金',      work: '—',          hp: '24K 金' }
+    { k: '身份卡',       pro: '银卡',     promax: '黑金',      work: '—',          hp: '24K 金' }
   ];
 
   function comparisonTableHtml(cur, cycle) {
@@ -5624,7 +6991,7 @@ window.__supaReady = new Promise(function (resolve) {
         appMeRow(MI_ICON.logout, '退出登录', '下次进来要重新输入密码', 'logout', 'danger');
     }
     return appMeRow(MI_ICON.profile, '个人资料', '头像、勋章、二维码、清除缓存', 'profile') +
-      appMeRow(MI_ICON.tools, '主题配色', '11 套主题配色', 'prefs') +
+      appMeRow(MI_ICON.tools, '主题配色', '18 套主题配色', 'prefs') +
       appMeRow(MI_ICON.tools, '发帖草稿', '写一半退出，下次还在', 'draft') +
       appMeRow(MI_ICON.tools, '背景音乐', '打开后单曲循环', 'tools') +
       appMeRow(MI_ICON.update, '检查更新', '看看有没有新版本', 'update') +
@@ -5730,7 +7097,7 @@ window.__supaReady = new Promise(function (resolve) {
     };
   }
 
-  /* 主题配色（免费主题 + 会员专属主题）；发帖草稿开关仍为 Pro 及以上权益 */
+  /* 主题配色（普通主题 + 会员专属主题）；发帖草稿开关仍为 Pro 及以上权益 */
   function openMemberPrefs() {
     currentMod = 'memp';
     $('mePanel').hidden = true;
@@ -5750,7 +7117,7 @@ window.__supaReady = new Promise(function (resolve) {
     var canDraft = !!(myTier() && myTier().key !== 'work');
     body.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
       colorPickerHtml() + (canDraft ? draftToggleHtml() : '') +
-      '<div class="hint" style="font-size:12px;margin-top:6px">配色对所有页面生效；新 5 款双色主题为 Pro / ProMax / HP 专属，黑橙为 ProMax / HP 专属。' + (canDraft ? '' : '发帖草稿自动保存是 Pro 及以上会员权益。') + '</div>' +
+      '<div class="hint" style="font-size:12px;margin-top:6px">配色对所有页面生效；部分双色主题为 Pro / ProMax / HP 专属，黑橙为 ProMax / HP 专属。' + (canDraft ? '' : '发帖草稿自动保存是 Pro 及以上会员权益。') + '</div>' +
       '</div>';
     body.onclick = function (e) {
       var th = e.target.closest('[data-theme]');
@@ -6775,6 +8142,13 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function modBackInner() {
+    if (currentMod === 'weather') {
+      currentMod = 'search';
+      $('modTitle').textContent = '搜索';
+      renderSearchPage();
+      syncAppChrome();
+      return;
+    }
     /* 个人主页：退回点进来的那一页（排行榜 / 论坛 / 搜索 / 好友…） */
     if (currentMod === 'userpage') {
       var prev = navStack.pop();
@@ -6949,6 +8323,7 @@ window.__supaReady = new Promise(function (resolve) {
     $('modView').classList.remove('cl-wide');
     var body = $('modBody');
     if (currentMod === 'search') return renderSearchPage();
+    if (currentMod === 'weather') return renderWeatherPage();
     if (currentMod === 'class') return renderClassPage();
     if (currentMod === 'classroom') return renderClassroomPage();
     if (currentMod === 'grades') return renderGradesPage();
@@ -11888,7 +13263,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function clearThemeClass() {
-    ['wujin', 'danxia', 'tianlan', 'hantan', 'heicheng', 'chayinglan', 'zhaohe', 'dielan', 'jipu', 'tanfen'].forEach(function (k) {
+    ['wujin', 'danxia', 'tianlan', 'hantan', 'heicheng', 'chayinglan', 'zhaohe', 'dielan', 'jipu', 'tanfen', 'huangfen', 'pingguoqing', 'luorixia', 'huoliefen', 'yingguanglv', 'lancheng', 'shenbulunhuang'].forEach(function (k) {
       document.body.classList.remove('theme-' + k);
     });
     document.body.classList.remove('theme-light');
@@ -17312,7 +18687,7 @@ window.__supaReady = new Promise(function (resolve) {
         (mt && mt.card ? tierCardHtml(mt, me) : '') +
         '<div id="memberCards"><div class="loading"><span class="spinner"></span>加载中…</div></div>' +
         '<div class="cmp-title">四档对照</div>' +
-        '<div class="hint" style="font-size:12px;line-height:1.75;margin:-2px 0 10px">主题配色说明：新上架的茶荧蓝、极瀑、朝荷、碳粉、蝶蓝 5 款双色主题为 Pro / ProMax / HP 专属（Work 不含）；「黑橙」仍是 ProMax / HP 专属。</div>' +
+        '<div class="hint" style="font-size:12px;line-height:1.75;margin:-2px 0 10px">主题配色说明：茶荧蓝、极瀑、朝荷、碳粉、蝶蓝、苹果青、落日夏、火烈粉 8 款双色主题为 Pro / ProMax / HP 专属（Work 不含）；「黑橙」为 ProMax / HP 专属；黄粉、荧光绿、蓝橙、申布伦黄可直接使用。</div>' +
         '<div id="memberCmp"></div>' +
         '<div class="sub-actions">' +
           '<button class="btn ghost" type="button" id="memOrdersBtn">我的订单</button>' +
@@ -17376,7 +18751,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* ProMax 黑金卡 / HP 24K 金卡：只给这两档，卡片会上下浮动、有白光扫过 */
   function tierCardHtml(t, me) {
     var mode = t.card === 'gold' ? 'gold' : (t.card === 'silver' ? 'silver' : 'black');
-    var label = mode === 'gold' ? '24K GOLD' : (mode === 'silver' ? 'SILVER' : 'BLACK GOLD');
+    var label = mode === 'gold' ? '24K GOLD' : (mode === 'silver' ? '银卡 · SILVER' : 'BLACK GOLD');
     var mark = mode === 'gold' ? 'HP' : (mode === 'silver' ? 'PRO' : 'PROMAX');
     return '<div class="tier-card ' + mode + '">' +
       '<div class="tc-top"><span class="tc-brand">Xkyctp ' + t.name + '</span>' +
@@ -17391,13 +18766,20 @@ window.__supaReady = new Promise(function (resolve) {
   /* vip专属颜色：只改字色；雪山是背景开关 */
   var THEME_LIST = [
     ['red',     '默认红'],
+    ['huangfen','黄粉'],
+    ['pingguoqing','苹果青'],
+    ['luorixia','落日夏'],
     ['chayinglan','茶荧蓝'],
     ['zhaohe',  '朝荷'],
     ['dielan',  '蝶蓝'],
     ['danxia',  '丹霞色'],
     ['tianlan', '天蓝色'],
     ['hantan',  '寒潭色'],
+    ['shenbulunhuang','申布伦黄'],
+    ['huoliefen','火烈粉'],
     ['wujin',   '乌金'],
+    ['yingguanglv','荧光绿'],
+    ['lancheng','蓝橙'],
     ['jipu',    '极瀑'],
     ['tanfen',  '碳粉'],
     ['heicheng','黑橙']
@@ -17406,8 +18788,8 @@ window.__supaReady = new Promise(function (resolve) {
   function colorPickerHtml() {
     var cur = (S.me && S.me.theme) || 'red';
     var me = S.me || {};
-    var darkIds = ['wujin', 'jipu', 'tanfen', 'heicheng'];
-    var memberThemeIds = ['chayinglan', 'jipu', 'zhaohe', 'tanfen', 'dielan'];
+    var darkIds = ['wujin', 'yingguanglv', 'lancheng', 'jipu', 'tanfen', 'heicheng'];
+    var memberThemeIds = ['chayinglan', 'jipu', 'zhaohe', 'tanfen', 'dielan', 'pingguoqing', 'luorixia', 'huoliefen'];
     var myPlan = myTier();
     var memberNewAllowed = me.role === 'admin' || !!(myPlan && ['pro', 'promax', 'hp'].indexOf(myPlan.key) >= 0);
     var heichengAllowed = me.role === 'admin' || !!me.black_orange;
@@ -17424,7 +18806,7 @@ window.__supaReady = new Promise(function (resolve) {
     return '<div class="card" style="padding:14px 16px;margin-bottom:14px">' +
       '<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
         '<b style="font-size:13.5px;color:var(--ink)">主题配色</b>' +
-        '<span class="hint" style="font-size:12px;line-height:1.65">新 5 款双色主题为 Pro / ProMax / HP 专属；「黑橙」为 ProMax / HP 专属</span>' +
+        '<span class="hint" style="font-size:12px;line-height:1.65">部分双色主题为 Pro / ProMax / HP 专属；「黑橙」为 ProMax / HP 专属</span>' +
       '</div>' +
       '<div class="theme-group">' +
         '<span class="theme-tag">浅色</span>' +
@@ -17452,11 +18834,11 @@ window.__supaReady = new Promise(function (resolve) {
   function applyTheme() {
     var me = S.me || {};
     var theme = me.theme || 'red';
-    ['wujin', 'danxia', 'tianlan', 'hantan', 'heicheng', 'chayinglan', 'zhaohe', 'dielan', 'jipu', 'tanfen'].forEach(function (k) {
+    ['wujin', 'danxia', 'tianlan', 'hantan', 'heicheng', 'chayinglan', 'zhaohe', 'dielan', 'jipu', 'tanfen', 'huangfen', 'pingguoqing', 'luorixia', 'huoliefen', 'yingguanglv', 'lancheng', 'shenbulunhuang'].forEach(function (k) {
       document.body.classList.toggle('theme-' + k, theme === k);
     });
     document.body.classList.toggle('theme-light',
-      theme === 'danxia' || theme === 'tianlan' || theme === 'hantan' || theme === 'chayinglan' || theme === 'zhaohe' || theme === 'dielan');
+      theme === 'danxia' || theme === 'tianlan' || theme === 'hantan' || theme === 'chayinglan' || theme === 'zhaohe' || theme === 'dielan' || theme === 'huangfen' || theme === 'pingguoqing' || theme === 'luorixia' || theme === 'huoliefen' || theme === 'shenbulunhuang');
     /* 雪山背景已彻底移除 */
     document.body.classList.remove('snow-bg-1');
     document.body.classList.remove('snow-bg-2');
@@ -17474,7 +18856,9 @@ window.__supaReady = new Promise(function (resolve) {
     var dark = document.body.classList.contains('theme-wujin') ||
                document.body.classList.contains('theme-heicheng') ||
                document.body.classList.contains('theme-jipu') ||
-               document.body.classList.contains('theme-tanfen');
+               document.body.classList.contains('theme-tanfen') ||
+               document.body.classList.contains('theme-yingguanglv') ||
+               document.body.classList.contains('theme-lancheng');
     try { bridge.setTheme(dark ? 'dark' : 'light'); } catch (e) {}
   }
 
@@ -18238,7 +19622,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (prefs) {
       prefs.innerHTML = (p.role === 'admin' || p.role === 'vip')
         ? colorPickerHtml()
-        : '<div class="hint">主题配色：新 5 款双色主题为 Pro / ProMax / HP 专属；黑橙为 ProMax / HP 专属</div>';
+        : '<div class="hint">主题配色：会员双色主题为 Pro / ProMax / HP 专属；黑橙为 ProMax / HP 专属</div>';
     }
   }
 
@@ -23834,6 +25218,257 @@ window.__supaReady = new Promise(function (resolve) {
     clAdminOpenRename(b.getAttribute('data-renameuser'));
   }
   document.addEventListener('click', clAdminRenameClick, true);
+
+  /* ================= 搜索页天气胶囊（中国气象局 · 沙坪坝站） ================= */
+  /* 数据来自 weather.cma.cn；按北京时间 00/04/08/12/16/20 点分段，每段只取一次。
+     浏览器不直接请求 CMA（会被 CORS 拦），而是调用 Supabase 的 api_weather_begin / poll，
+     由数据库服务器用 pg_net 抓取，再写 app_weather_cache 全站共用；本地缓存让刷新不重复请求。 */
+  var WX_STATION = '57516';
+  var WX_CACHE_KEY = 'xbh_weather_v1_' + WX_STATION;
+
+  function wxPad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function wxCnDate(d) { return new Date((d ? d.getTime() : Date.now()) + 8 * 3600 * 1000); }
+  function wxSlotKey(d) {
+    var t = wxCnDate(d);
+    var h = Math.floor(t.getUTCHours() / 4) * 4;
+    return t.getUTCFullYear() + '-' + wxPad2(t.getUTCMonth() + 1) + '-' + wxPad2(t.getUTCDate()) + '-' + wxPad2(h);
+  }
+  function wxNextSlotText() {
+    var t = wxCnDate();
+    var next = (Math.floor(t.getUTCHours() / 4) + 1) * 4;
+    return next >= 24 ? '00:00（次日）' : wxPad2(next) + ':00';
+  }
+  function wxWeatherOk(d) {
+    return !!(d && d.now && typeof d.now.temperature === 'number' && d.daily && d.daily.length);
+  }
+  function wxReadCache() {
+    try {
+      var x = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null');
+      return (x && x.slot && wxWeatherOk(x.data)) ? x : null;
+    } catch (e) { return null; }
+  }
+  function wxWriteCache(slot, data) {
+    try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ slot: slot, fetchedAt: Date.now(), data: data })); } catch (e) {}
+  }
+  function wxLoadWeather(force) {
+    var slot = wxSlotKey();
+    var cached = wxReadCache();
+    if (!force && cached && cached.slot === slot) return Promise.resolve(cached.data);
+
+    function fallbackOrThrow(err) {
+      if (cached && wxWeatherOk(cached.data)) return cached.data;
+      throw err;
+    }
+    function poll(requestId, attempt) {
+      return api('api_weather_poll', { p_token: S.token, p_station: WX_STATION, p_request_id: requestId }).then(function (r) {
+        if (r && r.ok && r.status === 'hit' && wxWeatherOk(r.payload)) {
+          wxWriteCache(r.slot || slot, r.payload);
+          return r.payload;
+        }
+        if (!r || r.ok === false) throw new Error((r && r.error) || '天气服务暂时不可用');
+        if (attempt >= 28) throw new Error('天气服务响应太慢，请稍后再试');
+        return new Promise(function (resolve) { setTimeout(resolve, 450); }).then(function () {
+          return poll(requestId, attempt + 1);
+        });
+      });
+    }
+
+    return api('api_weather_begin', { p_token: S.token, p_station: WX_STATION }).then(function (r) {
+      if (!r || r.ok === false) throw new Error((r && r.error) || '天气服务暂时不可用');
+      if (r.status === 'hit' && wxWeatherOk(r.payload)) {
+        wxWriteCache(r.slot || slot, r.payload);
+        return r.payload;
+      }
+      if (!r.request_id) throw new Error('天气服务暂时不可用');
+      return poll(r.request_id, 0);
+    }).catch(fallbackOrThrow);
+  }
+  function wxCityName(data, short) {
+    var path = String(((data || {}).location || {}).path || '中国, 重庆, 沙坪坝');
+    var parts = path.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    var city = parts.length >= 2 ? parts[1] : (parts[0] || '重庆');
+    var district = parts.length >= 3 ? parts[2] : '';
+    if (short) return city;
+    return district ? (city + ' · ' + district) : city;
+  }
+  function wxIcon(txt) {
+    var s = String(txt || '');
+    if (/雷/.test(s)) return '⛈️';
+    if (/雪|冰雹/.test(s)) return '❄️';
+    if (/雨/.test(s)) return '🌧️';
+    if (/雾|霾/.test(s)) return '🌫️';
+    if (/阴/.test(s)) return '☁️';
+    if (/多云/.test(s)) return '⛅';
+    if (/晴/.test(s)) return '☀️';
+    return '🌤️';
+  }
+  function wxNum(v, fallback) { var n = Number(v); return isFinite(n) ? n : fallback; }
+  function wxRound(v) { return Math.round(wxNum(v, 0)); }
+  function wxFmtLast(s) {
+    var m = String(s || '').match(/(\d{1,2}):(\d{2})/);
+    if (m) return m[1] + ':' + m[2];
+    return '';
+  }
+  function wxDayLabel(s, idx) {
+    if (idx === 0) return '今天';
+    if (idx === 1) return '明天';
+    var p = String(s || '').split('/');
+    if (p.length < 3) return s || '';
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()] || '';
+  }
+  function wxDayShort(s) {
+    var p = String(s || '').split('/');
+    return p.length >= 3 ? (Number(p[1]) + '/' + Number(p[2])) : String(s || '');
+  }
+  function wxChipHtml(data) {
+    var now = data.now || {};
+    var today = (data.daily && data.daily[0]) || {};
+    var cond = today.dayText || today.nightText || '天气';
+    return '<span class="wx-ico">' + wxIcon(cond) + '</span>' +
+      '<span class="wx-city">' + esc(wxCityName(data, true)) + '</span>' +
+      '<span class="wx-temp">' + wxRound(now.temperature) + '°</span>' +
+      '<span class="wx-cond">' + esc(cond) + '</span>';
+  }
+  function wxPlaceChip() {
+    var btn = document.getElementById('weatherChip');
+    if (!btn) return;
+    var top = 66;
+    try {
+      var nav = document.querySelector('#modView > header');
+      if (nav) top = Math.round(nav.getBoundingClientRect().bottom) + 10;
+      var mq = document.querySelector('#modView > .marquee:not([hidden])');
+      if (mq) {
+        var r = mq.getBoundingClientRect();
+        if (r.height > 0) top = Math.round(r.bottom) + 8;
+      }
+    } catch (e) {}
+    btn.style.top = Math.max(62, top) + 'px';
+  }
+  function wxMountChip() {
+    var host = document.querySelector('#modBody .app-search');
+    if (!host || document.getElementById('weatherChip')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'weatherChip'; btn.className = 'wx-chip is-loading';
+    btn.title = '点击查看详细天气';
+    btn.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-city">重庆</span><span class="wx-temp">天气加载中…</span>';
+    host.insertBefore(btn, host.firstChild);
+    btn.addEventListener('click', openWeatherPage);
+    wxPlaceChip();
+    setTimeout(wxPlaceChip, 80);
+    setTimeout(wxPlaceChip, 350);
+    wxLoadWeather(false).then(function (data) {
+      if (!btn.isConnected) return;
+      btn.classList.remove('is-loading', 'is-error');
+      btn.innerHTML = wxChipHtml(data);
+      wxPlaceChip();
+    }, function () {
+      if (!btn.isConnected) return;
+      btn.classList.remove('is-loading');
+      btn.classList.add('is-error');
+      btn.innerHTML = '<span class="wx-ico">🌤️</span><span class="wx-temp">天气暂时没取到</span>';
+      wxPlaceChip();
+    });
+  }
+  function wxPageHtml(data) {
+    var now = data.now || {};
+    var days = data.daily || [];
+    var today = days[0] || {};
+    var cond = today.dayText || today.nightText || '天气';
+    var hi = wxRound(today.high), lo = wxRound(today.low);
+    var feels = now.feelst == null ? null : wxRound(now.feelst);
+    var wind = String(now.windDirection || '') + (now.windScale ? ' ' + now.windScale : '');
+    var windText = wind.trim() || '—';
+    var updated = wxFmtLast(data.lastUpdate) || wxFmtLast(now.lastUpdate);
+    var alarms = (data.alarm && data.alarm.length) ? data.alarm : [];
+    var alarmHtml = alarms.length
+      ? '<div class="wx-alert">⚠️ 当前有 ' + alarms.length + ' 条气象预警，出门前留意当地最新通知。</div>'
+      : '';
+    var rows = days.map(function (d, i) {
+      var txt = d.dayText || '';
+      if (d.nightText && d.nightText !== txt) txt += (txt ? ' / ' : '') + d.nightText;
+      var wd = String(d.dayWindDirection || '') + (d.dayWindScale ? ' ' + d.dayWindScale : '');
+      return '<div class="wx-day' + (i === 0 ? ' is-today' : '') + '">' +
+        '<span class="wx-day-date"><b>' + esc(wxDayLabel(d.date, i)) + '</b><small>' + esc(wxDayShort(d.date)) + '</small></span>' +
+        '<span class="wx-day-ico">' + wxIcon(d.dayText || d.nightText) + '</span>' +
+        '<span class="wx-day-txt">' + esc(txt || '—') + '<small>' + esc(wd.trim()) + '</small></span>' +
+        '<span class="wx-day-rng"><b>' + wxRound(d.high) + '°</b><small>' + wxRound(d.low) + '°</small></span>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="wx-page">' +
+      '<div class="wx-hero">' +
+        '<div class="wx-hero-top">' +
+          '<span class="wx-loc"><span class="wx-dot"></span>' + esc(wxCityName(data, false)) + '</span>' +
+          '<span class="wx-update">' + (updated ? esc(updated) + ' 更新' : '刚刚更新') + '</span>' +
+        '</div>' +
+        '<div class="wx-hero-main">' +
+          '<div class="wx-big-icon">' + wxIcon(cond) + '</div>' +
+          '<div class="wx-big-temp">' + wxRound(now.temperature) + '<small>°C</small></div>' +
+          '<div class="wx-hero-info">' +
+            '<b>' + esc(cond) + '</b>' +
+            '<span>最高 ' + hi + '° / 最低 ' + lo + '°</span>' +
+            (feels == null ? '' : '<span>体感 ' + feels + '°</span>') +
+          '</div>' +
+        '</div>' +
+        alarmHtml +
+      '</div>' +
+      '<div class="wx-stat-grid">' +
+        '<div class="wx-stat"><small>湿度</small><b>' + wxRound(now.humidity) + '%</b></div>' +
+        '<div class="wx-stat"><small>风力</small><b title="' + esc(windText) + '">' + esc(windText) + '</b></div>' +
+        '<div class="wx-stat"><small>气压</small><b>' + wxRound(now.pressure) + ' hPa</b></div>' +
+        '<div class="wx-stat"><small>降水</small><b>' + (wxNum(now.precipitation, 0)).toFixed(1) + ' mm</b></div>' +
+      '</div>' +
+      '<div class="wx-card">' +
+        '<h3>今天 · ' + esc(wxDayShort(today.date)) + '</h3>' +
+        '<div class="wx-today-row">' +
+          '<span><b>白天</b> ' + esc(today.dayText || '—') + '　' + esc(String(today.dayWindDirection || '')) + (today.dayWindScale ? ' ' + esc(today.dayWindScale) : '') + '</span>' +
+          '<span><b>夜间</b> ' + esc(today.nightText || '—') + '　' + esc(String(today.nightWindDirection || '')) + (today.nightWindScale ? ' ' + esc(today.nightWindScale) : '') + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wx-card">' +
+        '<h3>未来 ' + days.length + ' 天</h3>' + rows +
+      '</div>' +
+      '<div class="wx-source">数据来源：中国气象局 · 中国天气网（weather.cma.cn）<br>' +
+        '每 4 小时更新一次（00 / 04 / 08 / 12 / 16 / 20 点）· 下次约 ' + wxNextSlotText() +
+      '</div>' +
+    '</div>';
+  }
+  function renderWeatherPage() {
+    var body = $('modBody');
+    if (!body) return;
+    body.innerHTML = '<div class="wx-page"><div class="wx-loading-card"><div class="loading"><span class="spinner"></span>正在获取天气…</div></div></div>';
+    wxLoadWeather(false).then(function (data) {
+      if (currentMod !== 'weather') return;
+      body.innerHTML = wxPageHtml(data);
+    }, function () {
+      if (currentMod !== 'weather') return;
+      body.innerHTML = '<div class="wx-page"><div class="wx-card wx-empty">' +
+        '<div class="ico">🌫️</div><h3>天气暂时没取到</h3>' +
+        '<p>中国气象局接口这次没返回数据。<br>过一会儿再试，或者稍后刷新页面。</p>' +
+        '<button type="button" class="btn primary sm" id="wxRetry" style="height:34px">再试一次</button>' +
+        '</div></div>';
+      var r = $('wxRetry');
+      if (r) r.onclick = function () { renderWeatherPage(); };
+    });
+  }
+  function openWeatherPage() {
+    currentMod = 'weather';
+    $('modTitle').textContent = '天气';
+    if ($('modBody')) $('modBody').scrollTop = 0;
+    renderWeatherPage();
+    syncAppChrome();
+  }
+
+  (function () {
+    if (typeof renderSearchPage !== 'function') return;
+    var origRenderSearchPage = renderSearchPage;
+    renderSearchPage = function () {
+      origRenderSearchPage.apply(this, arguments);
+      wxMountChip();
+    };
+    window.addEventListener('resize', function () { wxPlaceChip(); });
+  })();
 
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
