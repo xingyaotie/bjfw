@@ -1,0 +1,407 @@
+[
+  {
+    "order": 1,
+    "original": "001_init.sql",
+    "file": "0001_001_init.sql"
+  },
+  {
+    "order": 2,
+    "original": "作业模块.sql",
+    "file": "0002_作业模块.sql"
+  },
+  {
+    "order": 3,
+    "original": "魔方模块.sql",
+    "file": "0003_魔方模块.sql"
+  },
+  {
+    "order": 4,
+    "original": "平台模块.sql",
+    "file": "0004_平台模块.sql"
+  },
+  {
+    "order": 5,
+    "original": "社区模块.sql",
+    "file": "0005_社区模块.sql"
+  },
+  {
+    "order": 6,
+    "original": "调试模块.sql",
+    "file": "0006_调试模块.sql"
+  },
+  {
+    "order": 7,
+    "original": "付费与更多.sql",
+    "file": "0007_付费与更多.sql"
+  },
+  {
+    "order": 8,
+    "original": "会员与广告.sql",
+    "file": "0008_会员与广告.sql"
+  },
+  {
+    "order": 9,
+    "original": "广告改版.sql",
+    "file": "0009_广告改版.sql"
+  },
+  {
+    "order": 10,
+    "original": "广告排期分类.sql",
+    "file": "0010_广告排期分类.sql"
+  },
+  {
+    "order": 11,
+    "original": "课表模块.sql",
+    "file": "0011_课表模块.sql"
+  },
+  {
+    "order": 12,
+    "original": "v12_类别会员主题.sql",
+    "file": "0012_v12_类别会员主题.sql"
+  },
+  {
+    "order": 13,
+    "original": "v13_急救箱与雪山.sql",
+    "file": "0013_v13_急救箱与雪山.sql"
+  },
+  {
+    "order": 14,
+    "original": "v14_会员方案成员.sql",
+    "file": "0014_v14_会员方案成员.sql"
+  },
+  {
+    "order": 15,
+    "original": "v15_论坛.sql",
+    "file": "0015_v15_论坛.sql"
+  },
+  {
+    "order": 16,
+    "original": "v16_象棋登录隔离.sql",
+    "file": "0016_v16_象棋登录隔离.sql"
+  },
+  {
+    "order": 17,
+    "original": "v17_修复广告设置.sql",
+    "file": "0017_v17_修复广告设置.sql"
+  },
+  {
+    "order": 18,
+    "original": "v18_邮件与论坛已读.sql",
+    "file": "0018_v18_邮件与论坛已读.sql"
+  },
+  {
+    "order": 19,
+    "original": "v19_论坛批量已读.sql",
+    "file": "0019_v19_论坛批量已读.sql"
+  },
+  {
+    "order": 20,
+    "original": "v20_修复魔方类别.sql",
+    "file": "0020_v20_修复魔方类别.sql"
+  },
+  {
+    "order": 21,
+    "original": "v21_资料与勋章.sql",
+    "file": "0021_v21_资料与勋章.sql"
+  },
+  {
+    "order": 22,
+    "original": "v22_找人_已读_状态.sql",
+    "file": "0022_v22_找人_已读_状态.sql"
+  },
+  {
+    "order": 23,
+    "original": "v23_加盟商与搜索.sql",
+    "file": "0023_v23_加盟商与搜索.sql"
+  },
+  {
+    "order": 24,
+    "original": "v24_已读名单修复.sql",
+    "file": "0024_v24_已读名单修复.sql"
+  },
+  {
+    "order": 25,
+    "original": "v25_通用外部登录.sql",
+    "file": "0025_v25_通用外部登录.sql"
+  },
+  {
+    "order": 26,
+    "original": "v26_防攻击.sql",
+    "file": "0026_v26_防攻击.sql"
+  },
+  {
+    "order": 27,
+    "original": "v27_食堂与论坛分类.sql",
+    "file": "0027_v27_食堂与论坛分类.sql"
+  },
+  {
+    "order": 28,
+    "original": "v28_热点投稿与点赞.sql",
+    "file": "0028_v28_热点投稿与点赞.sql"
+  },
+  {
+    "order": 29,
+    "original": "v29_App免登录.sql",
+    "file": "0029_v29_App免登录.sql"
+  },
+  {
+    "order": 30,
+    "original": "v30_毛玻璃导航.sql",
+    "file": "0030_v30_毛玻璃导航.sql"
+  },
+  {
+    "order": 31,
+    "original": "v31_资料提示.sql",
+    "file": "0031_v31_资料提示.sql"
+  },
+  {
+    "order": 32,
+    "original": "v32_排行榜与分页状态.sql",
+    "file": "0032_v32_排行榜与分页状态.sql"
+  },
+  {
+    "order": 33,
+    "original": "v33_作业与会员开关.sql",
+    "file": "0033_v33_作业与会员开关.sql"
+  },
+  {
+    "order": 34,
+    "original": "v34_论坛引用与艾特.sql",
+    "file": "0034_v34_论坛引用与艾特.sql"
+  },
+  {
+    "order": 35,
+    "original": "v35_附属端.sql",
+    "file": "0035_v35_附属端.sql"
+  },
+  {
+    "order": 36,
+    "original": "v36_VIP兑换券.sql",
+    "file": "0036_v36_VIP兑换券.sql"
+  },
+  {
+    "order": 37,
+    "original": "v37_我的兑换记录.sql",
+    "file": "0037_v37_我的兑换记录.sql"
+  },
+  {
+    "order": 38,
+    "original": "v38_签到宝石好友.sql",
+    "file": "0038_v38_签到宝石好友.sql"
+  },
+  {
+    "order": 39,
+    "original": "v39_安全与细节.sql",
+    "file": "0039_v39_安全与细节.sql"
+  },
+  {
+    "order": 40,
+    "original": "v40_核心升级.sql",
+    "file": "0040_v40_核心升级.sql"
+  },
+  {
+    "order": 41,
+    "original": "v41_社交与看板.sql",
+    "file": "0041_v41_社交与看板.sql"
+  },
+  {
+    "order": 42,
+    "original": "v42_账号与相册.sql",
+    "file": "0042_v42_账号与相册.sql"
+  },
+  {
+    "order": 43,
+    "original": "v43_短信验证码.sql",
+    "file": "0043_v43_短信验证码.sql"
+  },
+  {
+    "order": 44,
+    "original": "v44_多账号与密码.sql",
+    "file": "0044_v44_多账号与密码.sql"
+  },
+  {
+    "order": 45,
+    "original": "v45_排行榜扩展.sql",
+    "file": "0045_v45_排行榜扩展.sql"
+  },
+  {
+    "order": 46,
+    "original": "v46_资料头像.sql",
+    "file": "0046_v46_资料头像.sql"
+  },
+  {
+    "order": 47,
+    "original": "v47_跟评上限.sql",
+    "file": "0047_v47_跟评上限.sql"
+  },
+  {
+    "order": 48,
+    "original": "v48_重置资料.sql",
+    "file": "0048_v48_重置资料.sql"
+  },
+  {
+    "order": 49,
+    "original": "v49_保护与上线.sql",
+    "file": "0049_v49_保护与上线.sql"
+  },
+  {
+    "order": 50,
+    "original": "v51_收藏与周报.sql",
+    "file": "0050_v51_收藏与周报.sql"
+  },
+  {
+    "order": 51,
+    "original": "v52_管理端会员与手机号.sql",
+    "file": "0051_v52_管理端会员与手机号.sql"
+  },
+  {
+    "order": 52,
+    "original": "v53_跟评与生日榜.sql",
+    "file": "0052_v53_跟评与生日榜.sql"
+  },
+  {
+    "order": 53,
+    "original": "v54_热点投稿.sql",
+    "file": "0053_v54_热点投稿.sql"
+  },
+  {
+    "order": 54,
+    "original": "v55_我的名次与提醒.sql",
+    "file": "0054_v55_我的名次与提醒.sql"
+  },
+  {
+    "order": 55,
+    "original": "v57_登录地点查看.sql",
+    "file": "0055_v57_登录地点查看.sql"
+  },
+  {
+    "order": 56,
+    "original": "v58_商城与相册删除.sql",
+    "file": "0056_v58_商城与相册删除.sql"
+  },
+  {
+    "order": 57,
+    "original": "v59_商城现金支付.sql",
+    "file": "0057_v59_商城现金支付.sql"
+  },
+  {
+    "order": 58,
+    "original": "v60_商品详情.sql",
+    "file": "0058_v60_商品详情.sql"
+  },
+  {
+    "order": 59,
+    "original": "v61_商城打折.sql",
+    "file": "0059_v61_商城打折.sql"
+  },
+  {
+    "order": 60,
+    "original": "v62_宝石支付档位.sql",
+    "file": "0060_v62_宝石支付档位.sql"
+  },
+  {
+    "order": 61,
+    "original": "v63_现金小数.sql",
+    "file": "0061_v63_现金小数.sql"
+  },
+  {
+    "order": 62,
+    "original": "v64_免费档宝石购买.sql",
+    "file": "0062_v64_免费档宝石购买.sql"
+  },
+  {
+    "order": 63,
+    "original": "v65_管理端改生日.sql",
+    "file": "0063_v65_管理端改生日.sql"
+  },
+  {
+    "order": 64,
+    "original": "v66_软件市场.sql",
+    "file": "0064_v66_软件市场.sql"
+  },
+  {
+    "order": 65,
+    "original": "v67_应用下单修复.sql",
+    "file": "0065_v67_应用下单修复.sql"
+  },
+  {
+    "order": 66,
+    "original": "v68_应用截图.sql",
+    "file": "0066_v68_应用截图.sql"
+  },
+  {
+    "order": 67,
+    "original": "v69_订单确认修复.sql",
+    "file": "0067_v69_订单确认修复.sql"
+  },
+  {
+    "order": 68,
+    "original": "v70_排序调整.sql",
+    "file": "0068_v70_排序调整.sql"
+  },
+  {
+    "order": 69,
+    "original": "v71_订单确认提醒.sql",
+    "file": "0069_v71_订单确认提醒.sql"
+  },
+  {
+    "order": 70,
+    "original": "v72_邮箱绑定.sql",
+    "file": "0070_v72_邮箱绑定.sql"
+  },
+  {
+    "order": 71,
+    "original": "v73_免费领取.sql",
+    "file": "0071_v73_免费领取.sql"
+  },
+  {
+    "order": 72,
+    "original": "v74_邮箱登录.sql",
+    "file": "0072_v74_邮箱登录.sql"
+  },
+  {
+    "order": 73,
+    "original": "v79_会员四档.sql",
+    "file": "0073_v79_会员四档.sql"
+  },
+  {
+    "order": 74,
+    "original": "v80_登录地点只看GPS.sql",
+    "file": "0074_v80_登录地点只看GPS.sql"
+  },
+  {
+    "order": 75,
+    "original": "v81_管理端用户列表带邮箱.sql",
+    "file": "0075_v81_管理端用户列表带邮箱.sql"
+  },
+  {
+    "order": 76,
+    "original": "v82_成绩.sql",
+    "file": "0076_v82_成绩.sql"
+  },
+  {
+    "order": 77,
+    "original": "v83_管理端看成绩.sql",
+    "file": "0077_v83_管理端看成绩.sql"
+  },
+  {
+    "order": 78,
+    "original": "v84_账本.sql",
+    "file": "0078_v84_账本.sql"
+  },
+  {
+    "order": 79,
+    "original": "v85_教室座位.sql",
+    "file": "0079_v85_教室座位.sql"
+  },
+  {
+    "order": 80,
+    "original": "v86_用户改名.sql",
+    "file": "0080_v86_用户改名.sql"
+  },
+  {
+    "order": 81,
+    "original": "v87_同学调整申请.sql",
+    "file": "0081_v87_同学调整申请.sql"
+  }
+]
