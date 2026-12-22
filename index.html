@@ -4957,6 +4957,11 @@ body.teacher-mode #modView > header > b { letter-spacing:2px; }
 /* ===== 主题配色：预览未保存提示 ===== */
 [data-theme-save][disabled]{opacity:.45;cursor:not-allowed}
 
+/* ===== 文字座位表：讲台与讲台边单桌名字同一排 ===== */
+.cl-sheet-table td.cl-sheet-podiumcell{padding:0;border-bottom-color:transparent;vertical-align:middle;text-align:center}
+.cl-sheet-podiumcell .cl-sheet-podium{display:flex;justify-content:center;margin:0}
+.cl-sheet-podiumcell .cl-sheet-podium span{width:100%;min-width:0;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -24352,22 +24357,48 @@ window.__supaReady = new Promise(function (resolve) {
   function clSheetHtml(layout, seats, view) {
     var model = clSheetModel(layout, seats, view);
     if (!model.rows.length) return '<div class="cl-emptyroom cl-emptyroom-small"><h2>还没有桌椅</h2><p>管理员先在「编辑桌椅」里围好教室、摆上桌椅，这里就会出现文字座位表。</p></div>';
-    var podium = '<div class="cl-sheet-podium"><span>讲台</span></div>';
     var ws = model.cols.map(function (c) { return model.seatCols[c] ? 1 : 1.25; });
     var wt = ws.reduce(function (a, b) { return a + b; }, 0);
+    /* 讲台占的 3 列：如果讲台这一排也摆了桌椅（讲台边有单桌），就把讲台按这 3 列
+       合并进同一排，让左右单桌的名字和讲台处于同一条横线上；如果讲台这一排
+       没有桌椅，讲台仍单独一行，宽度同样对齐它占的 3 列。 */
+    var pStart = -1, pRow = -1;
+    if (layout.podium) {
+      var pIdx = [0, 1, 2].map(function (k) { return model.cols.indexOf(Number(layout.podium.c) + k); });
+      if (pIdx.every(function (i) { return i >= 0; })) {
+        pStart = Math.min.apply(null, pIdx);
+        for (var ri = 0; ri < model.seatRows.length; ri++) {
+          if (model.seatRows[ri].length && Number(model.seatRows[ri][0].r) === Number(layout.podium.r)) { pRow = ri; break; }
+        }
+      }
+    }
+    var inlinePodium = pRow >= 0;
+    var podium = '<div class="cl-sheet-podium"><span>讲台</span></div>';
+    if (!inlinePodium && pStart >= 0) {
+      var pW = 0;
+      for (var pk = 0; pk < 3; pk++) pW += ws[pStart + pk];
+      podium = '<div class="cl-sheet-podium"><span style="width:' + (pW / wt * 100).toFixed(3) + '%;min-width:0">讲台</span></div>';
+    }
     var colgroup = '<colgroup>' + ws.map(function (w) { return '<col style="width:' + (w / wt * 100).toFixed(3) + '%">'; }).join('') + '</colgroup>';
     var html = '<div class="cl-sheetwrap"><div class="cl-sheet">' +
       '<div class="cl-sheet-head"><b>' + esc(clState.name) + '</b><span>教室编号 ' + esc(clState.code) + ' · ' + clViewLabel(view) + '</span></div>' +
-      (view === 'teacher' ? '' : podium) +
+      (inlinePodium || view === 'teacher' ? '' : podium) +
       '<table class="cl-sheet-table">' + colgroup + '<tbody>' +
-      model.rows.map(function (row) {
-        return '<tr>' + row.map(function (cell) {
-          if (cell === null) return '<td class="cl-sheet-gap"></td>';
-          return '<td class="cl-sheet-cell' + (cell.name ? '' : ' is-empty') + '">' + esc(cell.name || '') + '</td>';
-        }).join('') + '</tr>';
+      model.rows.map(function (row, rowIdx) {
+        var cells = [];
+        for (var ci = 0; ci < row.length; ci++) {
+          if (inlinePodium && rowIdx === pRow && ci === pStart) {
+            cells.push('<td class="cl-sheet-podiumcell" colspan="3"><div class="cl-sheet-podium"><span>讲台</span></div></td>');
+            ci += 2; continue;
+          }
+          var cell = row[ci];
+          if (cell === null) cells.push('<td class="cl-sheet-gap"></td>');
+          else cells.push('<td class="cl-sheet-cell' + (cell.name ? '' : ' is-empty') + '">' + esc(cell.name || '') + '</td>');
+        }
+        return '<tr>' + cells.join('') + '</tr>';
       }).join('') +
       '</tbody></table>' +
-      (view === 'teacher' ? podium : '') +
+      (inlinePodium || view !== 'teacher' ? '' : podium) +
       '</div></div>';
     return html;
   }
@@ -24895,7 +24926,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<div class="cl-schemebox">' +
         '<div class="cl-schemebox-head"><b>一键调座位</b><span>可连续点方案，每次都会继续变化；点错可「撤销上一步」。满意后点右上角「' + (studentEdit ? '发送' : '保存座位') + '」生效。</span></div>' +
         '<div class="cl-schemegrid">' + schemeButtons + '</div>' +
-        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；' + (pinnedN ? '讲台两侧单桌不参与一键调座位（仍可手动拖动或对调）；' : '') + '遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
+        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；' + (pinnedN ? '讲台两侧单桌不参与一键调座位（不占分组排数，仍可手动拖动或对调）；' : '') + '遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
       '</div>' +
       '<div class="cl-waitbox"><div class="cl-waithead"><b>待放置位</b><span>把同学拖到这里暂存（20 个位置），再拖回桌椅；保存前要全部放回。</span><em>' + waitFilled + ' / 20</em></div><div class="cl-waitgrid">' + waitSlots + '</div></div>' +
       clSceneHtml(layout, seats, clState.view, 'seats') +
@@ -24992,16 +25023,24 @@ window.__supaReady = new Promise(function (resolve) {
     return out;
   }
   function clRotateMatrix(layout, seats, scheme) {
+    var allDesks = layout.desks || [];
+    var pinned = clPinnedDeskIds(layout);
+    var out = {};
+    allDesks.forEach(function (d) {
+      if (pinned[d.id]) { var pn = seats[d.id] || ''; if (pn) out[d.id] = pn; }
+    });
+    /* 一键调座位的“行 / 列”只按参与轮换的桌椅来算：讲台两侧的单桌不参与，
+       讲台这一排不能算进“前三排”，单桌多出来的列也不能改变左右步数。 */
+    var desks = allDesks.filter(function (d) { return !pinned[d.id]; });
     var rows = [], cols = [], seenRow = {}, seenCol = {}, byPos = {};
-    (layout.desks || []).forEach(function (d) {
+    desks.forEach(function (d) {
       if (!seenRow[d.r]) { seenRow[d.r] = 1; rows.push(d.r); }
       if (!seenCol[d.c]) { seenCol[d.c] = 1; cols.push(d.c); }
       byPos[d.r + ',' + d.c] = d.id;
     });
     rows.sort(function (a, b) { return a - b; }); cols.sort(function (a, b) { return a - b; });
-    if (!rows.length || !cols.length) return { ok: false, error: '还没有桌椅' };
-    var R = rows.length, C = cols.length, out = {};
-    var pinned = clPinnedDeskIds(layout);
+    if (!rows.length || !cols.length) return { ok: true, seats: out };
+    var R = rows.length, C = cols.length;
     function mapped(ri, ci) {
       var tr = ri, tc = ci;
       if (scheme === 'B') { tr = (ri - 1 + R) % R; tc = (ci - 2 + C) % C; }
@@ -25016,7 +25055,7 @@ window.__supaReady = new Promise(function (resolve) {
     }
     /* 每排数量可能不一样（例如个别排少一个座位）。先在整个 R×C 网格上按方案
        算目标位置；如果目标格没有桌椅，就沿同一方向继续找下一个有桌椅的格子。
-       把一个排列里缺掉的格子跳过，仍是原座位集合上的双射，不会丢名字。 */
+       把缺失格跳过，仍是参与轮换的座位集合上的双射，不会丢名字、不会撞座。 */
     function nextSeat(ri, ci) {
       var tr = ri, tc = ci, guard = 0;
       while (guard <= R * C) {
@@ -25027,44 +25066,21 @@ window.__supaReady = new Promise(function (resolve) {
       }
       return '';
     }
-    var allIds = (layout.desks || []).map(function (d) { return d.id; });
     var nextMap = {}, targetCount = {};
-    (layout.desks || []).forEach(function (d) {
+    desks.forEach(function (d) {
       var tid = nextSeat(rows.indexOf(d.r), cols.indexOf(d.c));
       if (tid) { nextMap[d.id] = tid; targetCount[tid] = (targetCount[tid] || 0) + 1; }
     });
-    var isPerm = Object.keys(nextMap).length === allIds.length;
-    if (isPerm) allIds.forEach(function (id) { if (targetCount[id] !== 1) isPerm = false; });
+    var isPerm = Object.keys(nextMap).length === desks.length;
+    if (isPerm) desks.forEach(function (d) { if (targetCount[d.id] !== 1) isPerm = false; });
     if (!isPerm) {
-      /* 极端不规整的布局才可能走到这里：退回原先的算法，至少不让固定座位被换掉。 */
-      (layout.desks || []).forEach(function (d) {
-        if (pinned[d.id]) { var pn = seats[d.id] || ''; if (pn) out[d.id] = pn; return; }
-        var nm = seats[d.id] || '';
-        if (!nm) return;
-        var tid = nextMap[d.id];
-        if (tid && !pinned[tid]) out[tid] = nm;
-      });
+      /* 理论上不会走到这里；保守起见整组不动，保证名字不丢失、不撞座。 */
+      allDesks.forEach(function (d) { var nm = seats[d.id] || ''; if (nm) out[d.id] = nm; });
       return { ok: true, seats: out };
     }
-    /* 在轮换的每个闭环里，遇到固定座位直接跳过：固定座位名字不动，
-       其余座位的同学仍然按原方向轮换，不会丢人、不会撞座。 */
-    (layout.desks || []).forEach(function (d) {
-      if (pinned[d.id]) { var pn = seats[d.id] || ''; if (pn) out[d.id] = pn; }
-    });
-    var visited = {};
-    allIds.forEach(function (start) {
-      if (visited[start]) return;
-      var cyc = [], cur = start, guard = 0;
-      while (cur && !visited[cur] && guard++ <= allIds.length + 1) {
-        visited[cur] = 1; cyc.push(cur); cur = nextMap[cur];
-      }
-      if (cur !== start) return;
-      var mobile = cyc.filter(function (id) { return !pinned[id]; });
-      if (!mobile.length) return;
-      for (var i = 0; i < mobile.length; i++) {
-        var nm = seats[mobile[i]] || '';
-        if (nm) out[mobile[(i + 1) % mobile.length]] = nm;
-      }
+    desks.forEach(function (d) {
+      var nm = seats[d.id] || '', tid = nextMap[d.id];
+      if (nm && tid) out[tid] = nm;
     });
     return { ok: true, seats: out };
   }
