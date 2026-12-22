@@ -4888,6 +4888,75 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
 .ci-side .btn .ui-svg{margin-right:2px}
 .cache-tip .ok-ico{display:inline-flex;align-items:center;vertical-align:-2px}
 
+/* ===== 教师端：只有教室座位 + 退出登录，其它入口全部隐藏 ===== */
+body.teacher-mode .topbar,
+body.teacher-mode #appTabbar,
+body.teacher-mode #userSearchWrap,
+body.teacher-mode #adminActions,
+body.teacher-mode #adminPanel,
+body.teacher-mode #mePanel,
+body.teacher-mode #staffPanel,
+body.teacher-mode #userPanel { display:none !important; }
+body.teacher-mode #modView { bottom:0 !important; }
+body.teacher-mode #modView > header { padding-right:16px; }
+body.teacher-mode #modBack { display:none !important; }
+body.teacher-mode #modView > header > b { letter-spacing:2px; }
+
+/* ===== 管理端：用户勋章设置卡片（不能沿用主页 1:1 小格子，否则名称会被控件挤掉） ===== */
+#medalUserBox .medal-grid.medal-admin-grid{
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:10px;
+  align-items:start;
+}
+#medalUserBox .medal{
+  aspect-ratio:auto;
+  min-height:0;
+  align-items:stretch;
+  justify-content:flex-start;
+  text-align:left;
+  padding:12px 13px;
+  overflow:visible;
+  gap:0;
+}
+#medalUserBox .medal .mn{
+  font-size:15px;
+  line-height:1.45;
+  word-break:break-word;
+}
+#medalUserBox .medal .ms{
+  margin-top:4px;
+  font-size:12px;
+  line-height:1.5;
+}
+#medalUserBox .medal [data-medtoggle],
+#medalUserBox .medal [data-meddelta],
+#medalUserBox .medal [data-medset]{ margin-top:10px !important; }
+@media (max-width:430px){
+  #medalUserBox .medal-grid.medal-admin-grid{ grid-template-columns:1fr; }
+}
+
+/* ===== 讲台两侧单桌：仅不参与一键调座位（标签不拦截拖动/对调） ===== */
+.cl-pintag{position:absolute;top:-5px;right:-3px;z-index:22;padding:1px 5px;border-radius:999px;
+  background:#7c5b33;color:#fff8ea;font-size:9px;font-weight:700;line-height:1.55;letter-spacing:0;
+  pointer-events:none;box-shadow:0 1px 3px rgba(60,35,10,.25)}
+.cl-seatbtn.cl-pinned{cursor:pointer}
+.cl-seatbtn.cl-pinned .cl-name{font-weight:700}
+
+/* ===== 编辑桌椅：拖动桌椅（名字随桌走） ===== */
+.cl-ecell.cl-e-desk{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.cl-ecell.cl-e-desk.cl-layout-dragging{opacity:.35;cursor:grabbing}
+.cl-ecell.cl-e-desk .cl-name{pointer-events:none}
+.cl-ecell.cl-drop-target{outline:3px solid var(--red);outline-offset:-3px;border-radius:9px;
+  box-shadow:0 0 0 5px rgba(200,16,46,.13);z-index:25 !important;background:rgba(200,16,46,.09) !important}
+.cl-ecell.cl-drop-swap{outline-color:#c78b2f;box-shadow:0 0 0 5px rgba(199,139,47,.20);
+  background:rgba(199,139,47,.11) !important}
+
+/* ===== 背景图可点开 ===== */
+.pf-bg{cursor:zoom-in}
+
+/* ===== 主题配色：预览未保存提示 ===== */
+[data-theme-save][disabled]{opacity:.45;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -5386,7 +5455,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
     <!-- 身份管理 -->
     <section id="tab-identity" hidden>
       <div class="panel-head">
-        <div><h2>身份管理</h2><div class="hint">点右边的身份直接改；高级用户登录会看到专属标识</div></div>
+        <div><h2>身份管理</h2><div class="hint">点右边的身份直接改；附属端只能管作业/菜单；教师端只能调整教室座位（不计入统计，管理端用户列表可看最近上线）</div></div>
         <span class="hint" id="identityCount"></span>
       </div>
       <div class="card" style="margin-bottom:12px">
@@ -5685,7 +5754,7 @@ box-shadow:0 15px 34px rgba(0,0,0,.48);border:1px solid #5c3325
     <section id="tab-checkin" hidden>
       <div class="panel-head">
         <div><h2>签到</h2>
-          <div class="hint">看每个人今天签没签、连续多少天；连续签到奖励写在这里，学生端签到页能看到</div></div>
+          <div class="hint">登录即自动签到；看每个人今天签没签、连续多少天；可改连续/最长签到天数；连续签到奖励写在这里</div></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <input class="input" id="ciAllGem" type="number" min="1" max="100000" value="10"
             style="width:92px;height:34px;text-align:center;flex:none" title="每人加多少宝石">
@@ -6795,6 +6864,14 @@ window.__supaReady = new Promise(function (resolve) {
     var box = $('modHeadRight');
     if (!box) return;
     var me = S.me || {};
+    if (me.role === 'teacher') {
+      if (box.getAttribute('data-k') === 'teacher-logout') return;
+      box.setAttribute('data-k', 'teacher-logout');
+      box.innerHTML = '<button class="mod-sub-btn" type="button" id="teacherLogoutBtn">退出登录</button>';
+      var tlo = $('teacherLogoutBtn');
+      if (tlo) tlo.onclick = function () { logout(); };
+      return;
+    }
     var st = (S.boot && S.boot.status_member) || 'run';
     var key = (st === 'hidden' ? 'x' : (myTier() ? 'vip' : 'free')) + '|' + (me.avatar_url || '');
     if (box.getAttribute('data-k') === key) return;   /* 每次重画都重建按钮会闪，内容没变就跳过 */
@@ -6815,6 +6892,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   function appTab(t) {
     if (!TAB_UI) return;
+    if (S.me && S.me.role === 'teacher') { openModule('classroom', '教师端'); return; }
     dropKeyboard();
     scrollRemember();
     navStack = [];                    /* 换底栏页，之前的「返回原页」作废 */
@@ -7106,6 +7184,8 @@ window.__supaReady = new Promise(function (resolve) {
   /* 主题配色（普通主题 + 会员专属主题）；发帖草稿开关仍为 Pro 及以上权益 */
   function openMemberPrefs() {
     currentMod = 'memp';
+    themeDraft = null;
+    applyTheme();
     $('mePanel').hidden = true;
     $('userPanel').hidden = true;
     $('adminPanel').hidden = true;
@@ -7120,17 +7200,13 @@ window.__supaReady = new Promise(function (resolve) {
 
   function renderMemberPrefs() {
     var body = $('modBody');
+    themeDraftStart('memp');
     var canDraft = !!(myTier() && myTier().key !== 'work');
     body.innerHTML = '<div style="max-width:600px;margin:0 auto">' +
       colorPickerHtml() + (canDraft ? draftToggleHtml() : '') +
       '<div class="hint" style="font-size:12px;margin-top:6px">配色对所有页面生效；部分双色主题为 Pro / ProMax / HP 专属，黑橙为 ProMax / HP 专属。' + (canDraft ? '' : '发帖草稿自动保存是 Pro 及以上会员权益。') + '</div>' +
       '</div>';
-    body.onclick = function (e) {
-      var th = e.target.closest('[data-theme]');
-      if (th) { setPrefs(th.dataset.theme, null); return; }
-      if (e.target.closest('[data-snow]')) { setPrefs(null, e.target.closest('[data-snow]').dataset.snow); return; }
-      if (e.target.closest('[data-theme-off]')) { setPrefs('red', ''); }
-    };
+    body.onclick = null;   /* 主题点击统一走全局委托：只预览，手动保存 */
     var dt = $('draftToggle');
     if (dt) dt.onchange = function () {
       try {
@@ -7748,6 +7824,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* 二维码名片带过来的 ?u=<uid>：打开对方主页 */
   function openDeepUser() {
     try {
+      if (S.me && (S.me.role === 'admin' || S.me.role === 'staff' || S.me.role === 'teacher')) return;
       var m = /[?&]u=([0-9a-fA-F-]{36})/.exec(location.search || '');
       if (!m) return;
       var uid = m[1];
@@ -7764,7 +7841,7 @@ window.__supaReady = new Promise(function (resolve) {
       var code = m[1].toUpperCase();
       if (history.replaceState) history.replaceState(null, '', location.pathname + (location.hash || ''));
       setTimeout(function () {
-        if (!S.me || S.me.role === 'admin' || S.me.role === 'staff') return;
+        if (!S.me || S.me.role === 'admin' || S.me.role === 'staff' || S.me.role === 'teacher') return;
         openRedeemPage('search', true);
         redeemPreview(code);
       }, 450);
@@ -7797,12 +7874,17 @@ window.__supaReady = new Promise(function (resolve) {
 
   function enter(profile) {    S.me = profile;
     S.ad2Shown = false;
+    themeDraft = null;
+    document.body.classList.remove('teacher-mode');
+    var isTeacherRole = profile.role === 'teacher';
     bannedLoad();
     heartbeatStart();
-    loadFavs();
-    openDeepUser();
-    openDeepCoupon();
-    if (profile.role !== 'admin' && profile.role !== 'staff') {
+    if (!isTeacherRole) {
+      loadFavs();
+      openDeepUser();
+      openDeepCoupon();
+    }
+    if (profile.role !== 'admin' && profile.role !== 'staff' && !isTeacherRole) {
       api('api_member_expiry_notice', { p_token: S.token }).then(function (r) {
         if (r && r.created && r.days) toast('会员还剩 ' + r.days + ' 天，记得续费', 'ok', 4200);
       }, function () {});
@@ -7837,6 +7919,21 @@ window.__supaReady = new Promise(function (resolve) {
       document.body.classList.remove('glass-nav');
       showActions(false);
       stInit();
+    } else if (profile.role === 'teacher') {
+      $('brandSub').textContent = '班级平台 · 教师端';
+      $('userPanel').hidden = true;
+      $('adminPanel').hidden = true;
+      $('mePanel').hidden = true;
+      $('staffPanel').hidden = true;
+      $('btnMember').hidden = true;
+      $('btnFirstAid').hidden = true;
+      $('btnFirstAid').style.display = 'none';
+      $('userSearchWrap').style.display = 'none';
+      $('appTabbar').innerHTML = '';
+      document.body.classList.add('teacher-mode');
+      document.body.classList.remove('glass-nav');
+      showActions(false);
+      openModule('classroom', '教师端');
     } else if (profile.role === 'admin') {
       $('brandSub').textContent = '班级平台 · 管理端';
       $('userPanel').hidden = true;
@@ -7862,10 +7959,13 @@ window.__supaReady = new Promise(function (resolve) {
     // 配色跟着账号走：登录后按 profile 里的 theme / snow_bg 应用
     applyTheme();
 
-    if (profile.role !== 'staff') loadMailBadge();
+    if (profile.role !== 'staff' && profile.role !== 'teacher') loadMailBadge();
 
-    if (TAB_UI && profile.role !== 'staff') { buildTabbar(); appTab(appHomeTab()); }
-    if (profile.role === 'user' || profile.role === 'vip') refreshSignDot();
+    if (TAB_UI && profile.role !== 'staff' && profile.role !== 'teacher') { buildTabbar(); appTab(appHomeTab()); }
+    if (profile.role === 'user' || profile.role === 'vip') {
+      autoCheckinOnEnter();
+      setTimeout(refreshSignDot, 1600);
+    }
     fogReveal();
 
     var welcome = function () {
@@ -7887,6 +7987,7 @@ window.__supaReady = new Promise(function (resolve) {
     };
 
     var afterLogin = function () {
+      if (profile.role === 'teacher') return;   /* 教师端不要广告、公告、资料/手机号/教程弹窗 */
       if (profile.role === 'admin' || profile.role === 'staff') {
         setTimeout(afterNoticeFinal, 260);
       } else {
@@ -7898,7 +7999,7 @@ window.__supaReady = new Promise(function (resolve) {
        只有新版 App（带 checkUpdate 通道）才会回调 __appEntered，老版本不能等，
        否则广告和公告会整段被卡住、再也出不来。 */
     var bridge = window.XkyctpShell;
-    var canDefer = IS_APP && bridge && bridge.showEnter && bridge.checkUpdate;
+    var canDefer = IS_APP && bridge && bridge.showEnter && bridge.checkUpdate && profile.role !== 'teacher';
 
     if (canDefer) {
       APP_AFTER_ENTER = afterLogin;
@@ -8035,6 +8136,8 @@ window.__supaReady = new Promise(function (resolve) {
   function logout() {
     var t = S.token;
     S.token = ''; S.me = null;
+    themeDraft = null;
+    document.body.classList.remove('teacher-mode');
     extraState.msgUnread = 0;          /* 别把上一个号的红点带回来 */
     updateMeBadge();
     clearSession();
@@ -8090,6 +8193,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function openModule(mod, name) {
+    if (S.me && S.me.role === 'teacher' && mod !== 'classroom') return;
     scrollRemember();
     navStack = [];                    /* 从入口进新模块，之前的返回栈作废 */
     currentMod = mod;
@@ -8125,6 +8229,8 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function closeModule() {
+    if (themeDraft && themeDraft.ctx === 'memp') leaveThemePreview();
+    if (S.me && S.me.role === 'teacher') return;
     scrollRemember();
     currentMod = '';
     navStack = [];
@@ -8148,6 +8254,10 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function modBackInner() {
+    if (S.me && S.me.role === 'teacher') {
+      if (currentMod !== 'classroom') openModule('classroom', '教师端');
+      return;
+    }
     if (currentMod === 'weather') {
       currentMod = 'search';
       $('modTitle').textContent = '搜索';
@@ -10247,7 +10357,7 @@ window.__supaReady = new Promise(function (resolve) {
     { kw: '食堂 菜单 吃饭 午饭 晚饭 吃什么', to: 'canteen',   name: '本周食堂菜单', desc: '看看这几天吃什么' },
     { kw: '勋章 徽章 成就 荣誉',             to: 'medal',     name: '勋章',       desc: '我拿到的勋章' },
     { kw: '加盟商 合作 象棋 围棋 音乐 平台', to: 'vendor',    name: '加盟商平台', desc: '象棋、音乐等' },
-    { kw: '签到 打卡 每日签到 日历',          to: 'checkin',   name: '签到',       desc: '签到、连胜、商城' },
+    { kw: '签到 打卡 每日签到 日历',          to: 'checkin',   name: '签到',       desc: '登录自动签到、连胜、商城' },
     { kw: '商城 道具 保护 买 宝石花掉',       to: 'shop',      name: '商城',       desc: '用宝石买道具' },
     { kw: '排行榜 排名 名次 榜单 榜首',       to: 'rank',      name: '排行榜',     desc: '看看谁排在前面' },
     { kw: '班级周报 周报 本周 统计',          to: 'weekly',    name: '班级周报',   desc: '本周发帖、签到和活跃' },
@@ -10994,7 +11104,7 @@ window.__supaReady = new Promise(function (resolve) {
       ['换主题', '我的-设置-主题配色']
     ]],
     ['签到与宝石', [
-      ['每日签到', '我的-签到'],
+      ['每日自动签到', '登录即自动签到；日历在 我的-签到'],
       ['商城', '我的-签到-商城'],
       ['装备忘签到保护', '我的-签到-商城-已装备 加减号'],
       ['签到分享图', '我的-签到-分享']
@@ -11107,7 +11217,7 @@ window.__supaReady = new Promise(function (resolve) {
                   '<span class="hint">' + (x.n || 0) + ' 条</span></div>';
               }).join('')
             : '<div class="hint">这周还没有人发帖</div>') +
-          '<div class="hint" style="margin-top:14px;font-size:11.5px">统计不含管理端和附属端账号</div>' +
+          '<div class="hint" style="margin-top:14px;font-size:11.5px">统计不含管理端、附属端和教师端账号</div>' +
         '</div>';
 
       runWeeklyCounts(body);
@@ -12118,6 +12228,14 @@ window.__supaReady = new Promise(function (resolve) {
       wrap.style.cursor = sc > 1 ? 'grab' : 'default';
     }
     function reset() { sc = 1; tx = 0; ty = 0; apply(); }
+    /* 图片在舞台里是 flex 居中的；缩放时必须以它的实际中心为基准，
+       否则每次放大都会把画面往右下角推。 */
+    function baseCenter() {
+      var x = img.offsetLeft + img.offsetWidth / 2;
+      var y = img.offsetTop + img.offsetHeight / 2;
+      if (!img.offsetWidth || !img.offsetHeight) return { x: wrap.clientWidth / 2, y: wrap.clientHeight / 2 };
+      return { x: x, y: y };
+    }
     function show(i) {
       idx = (i + imgs.length) % imgs.length;
       img.src = imgs[idx];
@@ -12130,10 +12248,13 @@ window.__supaReady = new Promise(function (resolve) {
     function zoomAt(cx, cy, next) {
       next = Math.max(1, Math.min(MAX, next));
       var k = next / sc;
-      tx = cx - (cx - tx) * k;
-      ty = cy - (cy - ty) * k;
+      var bc = baseCenter();
+      /* 让光标/双指中点下面的那个图像像素保持不动： */
+      tx = k * tx + (1 - k) * (cx - bc.x);
+      ty = k * ty + (1 - k) * (cy - bc.y);
       sc = next;
       if (sc <= 1.02) { tx = 0; ty = 0; sc = 1; }
+      clampPan();
       apply();
     }
     function localPt(t) {
@@ -12147,20 +12268,35 @@ window.__supaReady = new Promise(function (resolve) {
     var pan = null;
     var wasPinch = false;
     var lastTap = 0;
+    var lastTouchEnd = 0;
 
     /* 拖动时别把图拖到看不见；图比框小的时候也留一点活动余地 */
     function clampPan() {
       var w = img.offsetWidth, h = img.offsetHeight;
       var cw = wrap.clientWidth, ch = wrap.clientHeight;
       if (!w || !h || !cw || !ch) return;   /* 还没排版好，先不限制 */
-      var mx = w * sc / 2 - cw / 2;
-      var my = h * sc / 2 - ch / 2;
-      var maxX = mx > 0 ? mx + 10 : Math.min(cw * 0.3, 110);
-      var maxY = my > 0 ? my + 10 : Math.min(ch * 0.3, 150);
-      if (tx > maxX) tx = maxX;
-      if (tx < -maxX) tx = -maxX;
-      if (ty > maxY) ty = maxY;
-      if (ty < -maxY) ty = -maxY;
+      var bc = baseCenter();
+      var sw = w * sc, sh = h * sc;
+      if (sw > cw) {
+        var minX = cw - 10 - (bc.x + sw / 2);
+        var maxX = 10 - (bc.x - sw / 2);
+        if (tx > maxX) tx = maxX;
+        if (tx < minX) tx = minX;
+      } else {
+        var limX = Math.min(cw * 0.3, 110);
+        if (tx > limX) tx = limX;
+        if (tx < -limX) tx = -limX;
+      }
+      if (sh > ch) {
+        var minY = ch - 10 - (bc.y + sh / 2);
+        var maxY = 10 - (bc.y - sh / 2);
+        if (ty > maxY) ty = maxY;
+        if (ty < minY) ty = minY;
+      } else {
+        var limY = Math.min(ch * 0.3, 150);
+        if (ty > limY) ty = limY;
+        if (ty < -limY) ty = -limY;
+      }
     }
 
     function startPan(t, moved) {
@@ -12196,9 +12332,13 @@ window.__supaReady = new Promise(function (resolve) {
       if (e.touches.length === 2 && pinch) {
         var a = localPt(e.touches[0]), b = localPt(e.touches[1]);
         var d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinch.d > 0) zoomAt(pinch.cx, pinch.cy, pinch.s * (d / pinch.d));
+        var ncx = (a.x + b.x) / 2, ncy = (a.y + b.y) / 2;
+        if (pinch.d > 0) zoomAt(ncx, ncy, pinch.s * (d / pinch.d));
+        /* 两指一起挪动时，画面也跟着平移 */
+        tx += ncx - pinch.cx; ty += ncy - pinch.cy;
         clampPan();
         apply();
+        pinch.cx = ncx; pinch.cy = ncy;
         e.preventDefault();
       } else if (e.touches.length === 1 && sc > 1.02) {
         var t0 = e.touches[0];
@@ -12214,6 +12354,7 @@ window.__supaReady = new Promise(function (resolve) {
     }, { passive: false });
 
     wrap.addEventListener('touchend', function (e) {
+      lastTouchEnd = Date.now();
       img.style.transition = '';
       /* 双指缩放结束：还剩一根手指就继续当拖动，别把图卡住 */
       if (wasPinch) {
@@ -12244,8 +12385,9 @@ window.__supaReady = new Promise(function (resolve) {
         var now = Date.now();
         if (now - lastTap < 320) {
           lastTap = 0;
+          var tp = localPt(e.changedTouches[0]);
           if (sc > 1.05) reset();
-          else zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 2.4);
+          else zoomAt(tp.x, tp.y, 2.4);
           touchStart = null;
           return;
         }
@@ -12269,6 +12411,13 @@ window.__supaReady = new Promise(function (resolve) {
       var p = localPt(e);
       zoomAt(p.x, p.y, sc * (e.deltaY < 0 ? 1.15 : 0.87));
     }, { passive: false });
+    /* 电脑双击也放大/还原，锚点跟着鼠标位置 */
+    wrap.addEventListener('dblclick', function (e) {
+      if (Date.now() - lastTouchEnd < 700) return;
+      var p = localPt(e);
+      if (sc > 1.05) reset();
+      else zoomAt(p.x, p.y, 2.4);
+    });
 
     var dragging = false, dragStart = null;
     wrap.addEventListener('mousedown', function (e) {
@@ -14171,6 +14320,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function switchTab(name) {
+    if (themeDraft && themeDraft.ctx === 'admin' && name !== 'me') leaveThemePreview();
     ['users', 'identity', 'hw', 'news', 'cube', 'debug', 'hwlib', 'coupon', 'checkin', 'grades', 'mail', 'feedback', 'forum', 'medal', 'vendor', 'member', 'shop', 'ad', 'rank', 'notice', 'status', 'orders', 'security', 'reports', 'dash', 'more', 'me', 'albumadmin', 'apps'].forEach(function (k) {
       var el = $('tab-' + k);
       if (el) el.hidden = (k !== name);
@@ -14650,7 +14800,7 @@ window.__supaReady = new Promise(function (resolve) {
     var vip = planOfUser(u.id) ? ' <span class="badge gold" style="height:18px;font-size:11px">' + planOfUser(u.id) + '</span>' : '';
 
     return (u.bg_url
-        ? '<div class="pf-bg" style="background-image:url(' + "'" + esc(u.bg_url) + "'" + ')"></div>'
+        ? '<div class="pf-bg" data-imgview="' + esc(u.bg_url) + '" title="查看背景图" style="cursor:zoom-in;background-image:url(' + "'" + esc(u.bg_url) + "'" + ')"></div>'
         : '') +
       '<div class="pf-row">' +
         '<img class="pf-avatar" src="' + esc(avatarSrcFor(u.avatar_url)) + '" alt="" title="查看大图" style="cursor:zoom-in" data-av="' + esc(u.avatar_url || '') + '" data-imgview="' + esc(avatarUrlOf(u)) + '" onerror="this.onerror=null;this.src=&quot;' + AVATAR_DEFAULT + '&quot;">' +
@@ -15257,8 +15407,14 @@ window.__supaReady = new Promise(function (resolve) {
           (planOfUser(r.user.id) ? ' <span class="badge gold" style="height:18px;font-size:11px">' + planOfUser(r.user.id) + '</span>' : '') +
         '</div>' +
         (medals.length
-          ? '<div class="medal-grid">' + medals.map(function (m) {
+          ? '<div class="medal-grid medal-admin-grid">' + medals.map(function (m) {
               var ctrl = '';
+              var lvName = '';
+              if (m.kind === 'tiered' && m.level > 0) {
+                (m.levels || []).forEach(function (lv) {
+                  if (Number(lv.level) === Number(m.level)) lvName = lv.name || '';
+                });
+              }
               if (m.kind === 'once') {
                 ctrl = '<button type="button" class="btn ghost sm" data-medtoggle="' + esc(m.id) + '"' +
                   ' data-uid="' + esc(uid) + '" style="height:28px;margin-top:8px">' +
@@ -15281,7 +15437,7 @@ window.__supaReady = new Promise(function (resolve) {
               return '<div class="medal' + (m.awarded ? '' : ' off') + '">' +
                 '<div class="mn">' + esc(m.name) + '</div>' +
                 (m.kind === 'tiered'
-                  ? '<div class="ms">' + (m.level > 0 ? '已获得 ' + m.level + ' 级' : '未获得') + '</div>'
+                  ? '<div class="ms">' + (m.level > 0 ? '已获得 ' + m.level + ' 级' + (lvName ? ' · ' + esc(lvName) : '') : '未获得') + '</div>'
                   : '<div class="ms">' + (m.awarded ? '已获得' : '未获得') + '</div>') +
                 ctrl +
               '</div>';
@@ -15584,7 +15740,7 @@ window.__supaReady = new Promise(function (resolve) {
         banTxt = '<span class="badge st-new" style="height:18px;font-size:11px">' +
           (u.banned_until ? '封禁至 ' + fmtAbs(u.banned_until) : '永久封禁') + '</span>';
       }
-      var roleTxt = u.role === 'admin' ? '管理员' : (u.role === 'vip' ? (tierName(u.member_plan_name) || '会员') : '');
+      var roleTxt = u.role === 'admin' ? '管理员' : (u.role === 'vip' ? (tierName(u.member_plan_name) || '会员') : (u.role === 'staff' ? '附属端' : (u.role === 'teacher' ? '教师端' : '')));
       return '<tr data-id="' + esc(u.id) + '" class="' + (u.id === S.sel ? 'sel' : '') + '">' +
         '<td><span class="name"><span class="avatar">' + esc((u.display_name || u.username || '?').slice(0, 1)) + '</span>' +
           esc(u.display_name || '未命名') +
@@ -15600,6 +15756,9 @@ window.__supaReady = new Promise(function (resolve) {
           (u.vip_days_left ? '　·　会员剩余 ' + u.vip_days_left + ' 天' : '') +
         '</div>' +
         (u.email ? '<div class="hint" style="font-size:11.5px;margin-top:2px;word-break:break-all">' + UI_ICON.mail + ' ' + esc(u.email) + '</div>' : '') +
+        ((u.role === 'staff' || u.role === 'teacher')
+          ? '<div class="hint" style="font-size:11.5px;margin-top:2px">' + (u.online ? '当前在线' : (u.last_seen ? '上次上线 ' + fmt(u.last_seen) : '还没上线过')) + '</div>'
+          : '') +
         '</td>'+
         '<td style="font-family:ui-monospace,Consolas,monospace;font-size:13px">' + esc(u.username) + '</td>' +
         '<td style="text-align:right;font-size:12.5px;color:var(--muted)">' + fmt(u.last_login_at) +
@@ -15829,7 +15988,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     $('identityList').innerHTML = list.map(function (u) {
       var me = S.me && u.id === S.me.id;
-      var chips = [['user', '普通'], ['vip', '会员'], ['admin', '管理员'], ['staff', '附属端']].map(function (p) {
+      var chips = [['user', '普通'], ['vip', '会员'], ['admin', '管理员'], ['staff', '附属端'], ['teacher', '教师端']].map(function (p) {
         return '<button type="button" class="chip-btn ' + (u.role === p[0] ? 'on' : '') + '" data-uid="' + esc(u.id) + '" data-role="' + p[0] + '">' +
           p[1] + '</button>';
       }).join('');
@@ -16694,10 +16853,8 @@ window.__supaReady = new Promise(function (resolve) {
         '<div class="ci-sign">' +
           '<div class="grow">' +
             '<div class="t1">今天 ' + esc(today) + '</div>' +
-            '<div class="t2">' + (checkedToday ? '已签到 ✓ 明天记得再来' : '还没签到，点右边按钮') + '</div>' +
+            '<div class="t2">' + (checkedToday ? '已签到 · 每天登录自动签到' : '登录后自动签到') + '</div>' +
           '</div>' +
-          '<button type="button" class="btn primary" id="ciDo" data-once' +
-            (checkedToday ? ' disabled' : '') + '>' + (checkedToday ? '已签到' : '签到') + '</button>' +
         '</div>' +
         '<div class="ci-top">' +
           '<div class="ci-hero">' +
@@ -16732,9 +16889,6 @@ window.__supaReady = new Promise(function (resolve) {
 
     var shopBtn = $('ciShop');
     if (shopBtn) shopBtn.onclick = function () { openModule('shop', '商城'); };
-
-    var doBtn = $('ciDo');
-    if (doBtn) doBtn.onclick = doCheckin;
 
     var shBtn = $('ciShare');
     if (shBtn) shBtn.onclick = function () { shareCheckin(d); };
@@ -16782,23 +16936,18 @@ window.__supaReady = new Promise(function (resolve) {
     '</div>';
   }
 
-  function doCheckin() {
-    var btn = $('ciDo');
-    if (!btn || btn.disabled) return;
-    if (ciState.info && ciState.info.checked_today) return toast('今天已经签过了', 'ok');
-    busy(btn, true, '签到中…');
+  /* 每天登录即自动签到一次；重复登录 / 多设备由 api_checkin_do 在服务端去重 */
+  function autoCheckinOnEnter() {
+    if (!S.token || !S.me) return;
+    if (S.me.role !== 'user' && S.me.role !== 'vip') return;
     api('api_checkin_do', { p_token: S.token }).then(function (r) {
-      busy(btn, false);
-      var used = (r && r.protected) || 0;
-      toast('签到成功' + (r && r.streak ? '，连续 ' + r.streak + ' 天' : ''), 'ok', 3000);
-      if (used > 0) toast('用掉 ' + used + ' 个忘签到保护，连胜没断', 'ok', 3600);
+      if (!r || !r.ok || r.already) return;
       var sd = $('meTabSign');
       if (sd) sd.hidden = true;
-      renderCheckinPage();
-    }, function (e) {
-      busy(btn, false);
-      toast(e.message || '签到失败', 'err', 3600);
-    });
+      var msg = '已自动签到' + (r.streak ? '，连续 ' + r.streak + ' 天' : '');
+      if (r.protected) msg += '（用掉 ' + r.protected + ' 个忘签到保护）';
+      toast(msg, 'ok', 3200);
+    }, function () {});
   }
 
   /* 签到分享图：画一张竖图，存相册 / 长按发群里 */
@@ -16859,7 +17008,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     x.fillStyle = '#8A9099';
     x.font = '22px "Microsoft YaHei","PingFang SC",sans-serif';
-    x.fillText('每天签到攒宝石，漏签有忘签到保护', W / 2, 812);
+    x.fillText('每天登录自动签到攒宝石，漏签有忘签到保护', W / 2, 812);
 
     x.fillStyle = '#C8102E';
     x.font = 'bold 24px "Microsoft YaHei","PingFang SC",sans-serif';
@@ -16975,7 +17124,7 @@ window.__supaReady = new Promise(function (resolve) {
             '<div class="hint" style="font-size:12px">我现在是：' +
               esc(d.my_plan_id ? shopTierName(d, d.my_plan_id) : '免费用户') + '</div>' +
           '</div>' +
-          '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">去签到</button>' +
+          '<button type="button" class="btn ghost sm" id="shopGoSign" style="height:32px">看签到</button>' +
         '</div>' +
         (function () {
           var groups = [{ id: 'free', name: '免费档', idx: -1 }].concat(plans.map(function (p) {
@@ -17379,6 +17528,35 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  function openCiSetDays(uid) {
+    var u = (CI_ADMIN.users || []).filter(function (x) { return String(x.id) === String(uid); })[0];
+    if (!u) return;
+    var m = modal('修改签到天数',
+      '<div class="hint" style="margin-bottom:10px;line-height:1.7">只改连续签到 / 最长连续天数；今天登录自动签到仍会按规则继续累计。</div>' +
+      '<label class="field"><span>连续签到天数</span>' +
+        '<input class="input" id="ciSetStreak" type="number" min="0" max="3650" value="' + (u.streak || 0) + '"></label>' +
+      '<label class="field"><span>最长连续天数</span>' +
+        '<input class="input" id="ciSetBest" type="number" min="0" max="3650" value="' + (u.best || 0) + '">' +
+        '<span style="display:block;font-size:12px;color:var(--muted);margin-top:6px">保存时会保证最长连续不低于连续天数。</span></label>',
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn primary" type="button" id="ciSetGo">保存</button>', 420);
+    m.querySelector('#ciSetGo').onclick = function () {
+      var btn = this;
+      var streak = parseInt(m.querySelector('#ciSetStreak').value, 10);
+      var best = parseInt(m.querySelector('#ciSetBest').value, 10);
+      if (isNaN(streak) || streak < 0 || streak > 3650) return toast('连续签到天数要在 0–3650 之间', 'err');
+      if (isNaN(best) || best < 0 || best > 3650) return toast('最长连续天数要在 0–3650 之间', 'err');
+      busy(btn, true, '保存中…');
+      api('api_admin_set_checkin_days', {
+        p_token: S.token, p_user_id: uid, p_streak: streak, p_best: best
+      }).then(function (r) {
+        busy(btn, false); closeModal();
+        toast('已改为连续 ' + ((r && r.streak != null) ? r.streak : streak) + ' 天，最长 ' + ((r && r.best != null) ? r.best : best) + ' 天', 'ok', 3200);
+        loadCheckinAdmin();
+      }, function (e) { busy(btn, false); toast(e.message || '保存失败', 'err', 3600); });
+    };
+  }
+
   function renderCiAdminUsers() {
     var box = $('ciAdminBox');
     if (!box) return;
@@ -17402,6 +17580,7 @@ window.__supaReady = new Promise(function (resolve) {
             '保护 ' + (u.protect_equipped || 0) + '/' + (u.protect_owned || 0) +
             (u.last ? ' · 上次 ' + esc(u.last) : '') +
           '</span>' +
+          '<button type="button" class="btn ghost sm" data-ciset="' + esc(u.id) + '" style="height:30px;flex:none">改天数</button>' +
           '<div style="display:flex;align-items:center;gap:6px;flex:none">' +
             '<span class="hint" style="font-size:12px">' + UI_ICON.gem + '</span>' +
             '<input class="input" data-gemin="' + esc(u.id) + '" type="number" min="0" step="1" value="' +
@@ -18896,9 +19075,11 @@ window.__supaReady = new Promise(function (resolve) {
     ['heicheng','黑橙']
   ];
 
+  var themeDraft = null;   /* 主题配色预览草稿：ctx='memp'|'admin'，未保存不写库 */
   function colorPickerHtml() {
-    var cur = (S.me && S.me.theme) || 'red';
+    var cur = (themeDraft && themeDraft.theme) ? themeDraft.theme : ((S.me && S.me.theme) || 'red');
     var me = S.me || {};
+    var themeDirty = themeDraftDirty();
     var darkIds = ['wujin', 'yingguanglv', 'lancheng', 'jipu', 'tanfen', 'heicheng'];
     var memberThemeIds = ['chayinglan', 'jipu', 'zhaohe', 'tanfen', 'dielan', 'pingguoqing', 'luorixia', 'huoliefen'];
     var myPlan = myTier();
@@ -18928,8 +19109,10 @@ window.__supaReady = new Promise(function (resolve) {
         '<span class="theme-tag">深色</span>' +
         '<div class="chips">' + dark.map(chip).join('') + '</div>' +
       '</div>' +
-      '<div style="text-align:right;margin-top:10px">' +
-        '<button type="button" class="btn ghost sm" data-theme-off="1" style="height:30px">关闭配色</button>' +
+      '<div class="hint" style="font-size:11.5px;margin:8px 0 0;line-height:1.7">点配色只会先预览；选好后点「保存主题」才会保存。没保存就离开，会恢复成原来的配色。</div>' +
+      '<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+        '<button type="button" class="btn ghost sm" data-theme-off="1" style="height:30px">恢复默认</button>' +
+        '<button type="button" class="btn primary sm" data-theme-save="1" style="height:30px"' + (themeDirty ? '' : ' disabled') + '>保存主题</button>' +
       '</div>' +
     '</div>';
   }
@@ -18942,9 +19125,9 @@ window.__supaReady = new Promise(function (resolve) {
     return (t === '1' || t === '2') ? t : '';
   }
 
-  function applyTheme() {
+  function applyTheme(themeOverride) {
     var me = S.me || {};
-    var theme = me.theme || 'red';
+    var theme = (themeOverride === undefined || themeOverride === null) ? (me.theme || 'red') : themeOverride;
     ['wujin', 'danxia', 'tianlan', 'hantan', 'heicheng', 'chayinglan', 'zhaohe', 'dielan', 'jipu', 'tanfen', 'huangfen', 'pingguoqing', 'luorixia', 'huoliefen', 'yingguanglv', 'lancheng', 'shenbulunhuang'].forEach(function (k) {
       document.body.classList.toggle('theme-' + k, theme === k);
     });
@@ -18973,19 +19156,77 @@ window.__supaReady = new Promise(function (resolve) {
     try { bridge.setTheme(dark ? 'dark' : 'light'); } catch (e) {}
   }
 
-  function setPrefs(theme, snow) {
+  function themeDraftStart(ctx) {
     var me = S.me || {};
-    var th = (theme === null || theme === undefined) ? (me.theme || 'red') : theme;
-    var sn = (snow === null || snow === undefined) ? snowVal(me.snow_bg) : snowVal(snow);
+    if (themeDraft && themeDraft.ctx !== ctx) leaveThemePreview();
+    if (!themeDraft) {
+      themeDraft = { ctx: ctx, theme: me.theme || 'red', snow: snowVal(me.snow_bg) };
+    }
+    return themeDraft;
+  }
+  function themeDraftDirty() {
+    if (!themeDraft) return false;
+    var me = S.me || {};
+    return themeDraft.theme !== (me.theme || 'red') || snowVal(themeDraft.snow) !== snowVal(me.snow_bg);
+  }
+  function themePickerRerender() {
+    if (!themeDraft) return;
+    if (themeDraft.ctx === 'memp') { if (currentMod === 'memp') renderMemberPrefs(); }
+    else if (themeDraft.ctx === 'admin') renderMe();
+  }
+  /* 点配色：只改预览草稿，不调用保存接口 */
+  function themePreviewClick(e) {
+    if (!themeDraft || !e || !e.target) return false;
+    var t = e.target;
+    var th = t.closest && t.closest('[data-theme]');
+    if (th) {
+      themeDraft.theme = th.dataset.theme;
+      applyTheme(themeDraft.theme);
+      themePickerRerender();
+      return true;
+    }
+    var sn = t.closest && t.closest('[data-snow]');
+    if (sn) {
+      themeDraft.snow = sn.dataset.snow;
+      applyTheme(themeDraft.theme);
+      themePickerRerender();
+      return true;
+    }
+    if (t.closest && t.closest('[data-theme-off]')) {
+      themeDraft.theme = 'red'; themeDraft.snow = '';
+      applyTheme('red');
+      themePickerRerender();
+      return true;
+    }
+    var sv = t.closest && t.closest('[data-theme-save]');
+    if (sv) { themeSaveDraft(sv); return true; }
+    return false;
+  }
+  /* 只有点「保存主题」才写库，写成功后 S.me 才更新 */
+  function themeSaveDraft(btn) {
+    if (!themeDraft || !themeDraftDirty()) { toast('配色还没有改动', 'ok', 1800); return; }
+    var th = themeDraft.theme, sn = snowVal(themeDraft.snow);
+    if (btn) busy(btn, true, '保存中…');
     api('api_set_prefs', { p_token: S.token, p_theme: th, p_snow: sn }).then(function () {
-      me.theme = th;
-      me.snow_bg = sn;
+      if (btn) busy(btn, false);
+      if (S.me) { S.me.theme = th; S.me.snow_bg = sn; }
+      themeDraft = null;
       applyTheme();
       if (currentMod === 'member') renderMember();
       if (currentMod === 'memp') renderMemberPrefs();
-      if ($('mePrefs') && $('mePrefs').innerHTML) renderMe();
-      toast('已保存', 'ok');
-    }, function (e) { toast(e.message, 'err', 3600); });
+      if ($('tab-me') && !$('tab-me').hidden) renderMe();
+      toast('主题配色已保存', 'ok');
+    }, function (e) {
+      if (btn) busy(btn, false);
+      toast((e && e.message) || '保存失败，请稍后再试', 'err', 3600);
+    });
+  }
+  /* 没点保存就离开：撤销预览，恢复 S.me 里保存着的配色 */
+  function leaveThemePreview() {
+    if (!themeDraft) return;
+    var dirty = themeDraftDirty();
+    themeDraft = null;
+    if (dirty) applyTheme();
   }
 
   /* ================= 广告推销（学生端） ================= */
@@ -19731,6 +19972,7 @@ window.__supaReady = new Promise(function (resolve) {
 
     var prefs = $('mePrefs');
     if (prefs) {
+      themeDraftStart('admin');
       prefs.innerHTML = (p.role === 'admin' || p.role === 'vip')
         ? colorPickerHtml()
         : '<div class="hint">主题配色：会员双色主题为 Pro / ProMax / HP 专属；黑橙为 ProMax / HP 专属</div>';
@@ -20209,10 +20451,7 @@ window.__supaReady = new Promise(function (resolve) {
     $('btnFirstAid').addEventListener('click', openFirstAid);
     if ($('btnFirstAidAdmin')) $('btnFirstAidAdmin').addEventListener('click', openFirstAid);
     $('mePrefs').addEventListener('click', function (e) {
-      var th = e.target.closest('[data-theme]');
-      if (th) { setPrefs(th.dataset.theme, null); return; }
-      if (e.target.closest('[data-snow]')) { setPrefs(null, e.target.closest('[data-snow]').dataset.snow); return; }
-      if (e.target.closest('[data-theme-off]')) { setPrefs('red', ''); }
+      if (themeDraft && themeDraft.ctx === 'admin') themePreviewClick(e);
     });
     if ($('btnMemberNew')) $('btnMemberNew').addEventListener('click', function () { openMemberPlanForm(null); });
 
@@ -20408,6 +20647,8 @@ window.__supaReady = new Promise(function (resolve) {
       }, function (e) { toast(e.message, 'err', 3600); });
     });
     if ($('ciAdminBox')) $('ciAdminBox').addEventListener('click', function (e) {
+      var csd = e.target.closest('[data-ciset]');
+      if (csd) { openCiSetDays(csd.getAttribute('data-ciset')); return; }
       var ga = e.target.closest('[data-gemadd]');
       if (ga) {
         ga.disabled = true;
@@ -20917,18 +21158,7 @@ window.__supaReady = new Promise(function (resolve) {
       if (op && op.dataset.open === 'ver') { renderVersion(); return; }
       if (op && op.dataset.open === 'apps') { openModule('apps', '其他 xkyctp 软件'); return; }
 
-      if (e.target.closest('[data-theme]')) {
-        setPrefs(e.target.closest('[data-theme]').dataset.theme, null);
-        return;
-      }
-      if (e.target.closest('[data-snow]')) {
-        setPrefs(null, e.target.closest('[data-snow]').dataset.snow);
-        return;
-      }
-      if (e.target.closest('[data-theme-off]')) {
-        setPrefs('red', '');
-        return;
-      }
+      if (themeDraft && themeDraft.ctx === 'memp' && themePreviewClick(e)) return;
 
       var mt = e.target.closest('[data-mtoggle]');
       if (mt) {
@@ -22570,8 +22800,8 @@ window.__supaReady = new Promise(function (resolve) {
       if (!S.token || !S.me || !window.fetch) return;
       if (geoTriedToken === S.token) return;
       geoTriedToken = S.token;
-      /* 管理端 / 附属端是自己人在测，别来烦 */
-      if (S.me.role === 'admin' || S.me.role === 'staff') return;
+      /* 管理端 / 附属端 / 教师端不弹异地登录 */
+      if (S.me.role === 'admin' || S.me.role === 'staff' || S.me.role === 'teacher') return;
 
       function report(lat, lng, city, src, acc) {
         api('api_geo_report_login', {
@@ -23963,6 +24193,7 @@ window.__supaReady = new Promise(function (resolve) {
     return !!((layout.walls || []).length || (layout.doors || []).length || (layout.desks || []).length || layout.podium);
   }
   function clIsAdmin() { return !!(S.me && S.me.role === 'admin'); }
+  function clCanSeats() { return !!(S.me && (S.me.role === 'admin' || S.me.role === 'teacher')); }
   function clNewDeskId(layout) {
     var id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     var exists = {};
@@ -24017,7 +24248,7 @@ window.__supaReady = new Promise(function (resolve) {
       }
       clState.loaded = true;
       clPaintClassroom();
-      if (clIsAdmin() && clState.exists) clLoadAdminRequests();
+      if (clCanSeats() && clState.exists) clLoadAdminRequests();
     }, function (err) {
       if (seq !== clState.seq || currentMod !== 'classroom') return;
       var msg = (err && err.message) || '教室座位加载失败';
@@ -24207,7 +24438,7 @@ window.__supaReady = new Promise(function (resolve) {
     return out;
   }
   function clCroppedSceneHtml(layout, seats, view, mode, info, box) {
-    var parts = [], R = box.rows, C = box.cols;
+    var parts = [], R = box.rows, C = box.cols, pinnedMap = clPinnedDeskIds(layout);
     for (var dr = 0; dr < R; dr++) for (var dc = 0; dc < C; dc++) {
       var r = view === 'teacher' ? box.r1 - dr : box.r0 + dr;
       var c = view === 'teacher' ? box.c1 - dc : box.c0 + dc;
@@ -24221,10 +24452,14 @@ window.__supaReady = new Promise(function (resolve) {
       ed.doors.forEach(function (side) { pins += '<span class="cl-doortag cl-doortag-' + side + '">门</span>'; });
       if (item && item.t === 'desk') {
         var nm = seats[item.id] || '';
-        cls += ' cl-deskcell';
+        var isPin = !!pinnedMap[item.id];
+        cls += ' cl-deskcell' + (isPin ? ' cl-pinned' : '');
         inner = clDeskArt(item.id, nm, view, mode === 'seats');
+        if (isPin) pins += '<span class="cl-pintag" title="讲台两侧单桌：不参与一键调座位，仍可手动拖动或对调">不调换</span>';
         if (mode === 'seats') {
-          parts.push('<button type="button" class="' + cls + ' cl-seatbtn" style="' + style + '" data-cl-desk="' + esc(item.id) + '" title="' + (nm ? '点按改名 · 按住拖动换座位' : '点按输入名字') + '" aria-label="' + esc((nm ? '修改 ' + nm + ' 的座位，按住可拖到别的桌椅' : '给空座位输入名字')) + '">' + inner + pins + '</button>');
+          var seatTitle = isPin ? '讲台两侧单桌 · 点按改名 · 按住可拖动或对调（不参与一键调座位）' : (nm ? '点按改名 · 按住拖动换座位' : '点按输入名字');
+          var seatAria = isPin ? (nm ? '修改 ' + nm + ' 的座位（不参与一键调座位，可手动拖动）' : '给不参与一键调座位的空座位输入名字') : (nm ? '修改 ' + nm + ' 的座位，按住可拖到别的桌椅' : '给空座位输入名字');
+          parts.push('<button type="button" class="' + cls + ' cl-seatbtn" style="' + style + '" data-cl-desk="' + esc(item.id) + '" title="' + esc(seatTitle) + '" aria-label="' + esc(seatAria) + '">' + inner + pins + '</button>');
         } else {
           parts.push('<div class="' + cls + '" style="' + style + '">' + inner + pins + '</div>');
         }
@@ -24258,7 +24493,7 @@ window.__supaReady = new Promise(function (resolve) {
         if (item) {
           cls += ' cl-e-' + item.t;
           if (item.t === 'door') inner = '<span class="cl-doorlabel">门</span>';
-          else if (item.t === 'desk') inner = clDeskArt(item.id, '', 'student', false);
+          else if (item.t === 'desk') inner = clDeskArt(item.id, seats[item.id] || '', 'student', false);
           else if (item.t === 'pod') {
             if (item.rel === 0) cls += ' cl-podstart'; else if (item.rel === 2) cls += ' cl-podend';
             inner = item.rel === 1 ? '<span class="cl-podtext">讲台</span>' : '';
@@ -24298,20 +24533,21 @@ window.__supaReady = new Promise(function (resolve) {
   /* ---------- 教室图形视图 ---------- */
   function clPaintView() {
     var admin = clIsAdmin();
+    var seatAdmin = clCanSeats();
     var cnt = clLayoutCount(clState.layout);
     var named = Object.keys(clSeatsActive()).length;
     var hasGeom = clHasGeom(clState.layout);
     var actions = '';
-    if (admin) {
+    if (seatAdmin) {
       actions += '<button class="btn ' + (clState.allowStudentEdit ? 'primary' : 'ghost') + ' sm cl-topbtn cl-allowbtn' + (clState.allowStudentEdit ? ' on' : '') + '" type="button" data-cl-action="toggle-allow" aria-pressed="' + (clState.allowStudentEdit ? 'true' : 'false') + '" title="' + (clState.allowStudentEdit ? '点击关闭同学调整' : '点击允许同学提交调整方案') + '">' + (clState.allowStudentEdit ? '✓ 允许同学调整' : '允许同学调整') + '</button>';
-      actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-layout">编辑桌椅</button>';
-      actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-seats"' + (cnt.desks ? '' : ' disabled title="先编辑桌椅，摆一些座位"') + '>编辑座位</button>';
+      if (admin) actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-layout">编辑桌椅</button>';
+      actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-seats"' + (cnt.desks ? '' : ' disabled title="先让管理员布置桌椅"') + '>编辑座位</button>';
     } else if (clState.allowStudentEdit) {
       var minePending = clState.myRequest && clState.myRequest.status === 'pending';
       actions += '<button class="btn primary sm cl-topbtn" type="button" data-cl-action="adjust-seats"' + (minePending ? ' disabled title="你的调整方案还在等待老师处理"' : '') + '>调整座位</button>';
     }
     actions += '<button class="btn primary sm cl-topbtn" type="button" data-cl-action="download"' + (hasGeom ? '' : ' disabled') + '>下载</button>';
-    var notice = admin ? clRequestsHtml() : clMyRequestNotice();
+    var notice = seatAdmin ? clRequestsHtml() : clMyRequestNotice();
 
     var stage = '';
     if (!hasGeom) {
@@ -24393,9 +24629,9 @@ window.__supaReady = new Promise(function (resolve) {
     return '';
   }
   function clLoadAdminRequests() {
-    if (!clIsAdmin() || !clState.exists) return;
+    if (!clCanSeats() || !clState.exists) return;
     api('api_admin_classroom_requests', { p_token: S.token }).then(function (r) {
-      if (!clIsAdmin()) return;
+      if (!clCanSeats()) return;
       var items = (r && r.items) || [];
       var changed = JSON.stringify(items) !== JSON.stringify(clState.requests || []);
       clState.requests = items;
@@ -24403,7 +24639,7 @@ window.__supaReady = new Promise(function (resolve) {
     }, function () {});
   }
   function clToggleAllowStudent(btn) {
-    if (!clIsAdmin() || clState.saving) return;
+    if (!clCanSeats() || clState.saving) return;
     var next = !clState.allowStudentEdit;
     busy(btn, true, '处理中…');
     api('api_admin_classroom_allow_student', { p_token: S.token, p_allow: next }).then(function (r) {
@@ -24418,7 +24654,7 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
   function clOpenRequestPreview(id) {
-    if (!clIsAdmin()) return;
+    if (!clCanSeats()) return;
     var req = (clState.requests || []).filter(function (x) { return x.id === id; })[0];
     if (!req) { toast('这份申请已经处理过了，请刷新。', 'err', 3000); clLoadAndPaint(); return; }
     var changed = clProposalChangedCount(req.seats || {});
@@ -24434,7 +24670,7 @@ window.__supaReady = new Promise(function (resolve) {
     m.querySelector('#clReqApprove').onclick = function () { clDecideRequest(req.id, true, this); };
   }
   function clDecideRequest(id, approve, btn) {
-    if (!clIsAdmin() || clState.requestBusy) return;
+    if (!clCanSeats() || clState.requestBusy) return;
     clState.requestBusy = id;
     var oldText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '处理中…'; }
@@ -24451,7 +24687,7 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
   function clSendProposal(btn) {
-    if (clIsAdmin() || !clState.studentEdit || clState.saving) return;
+    if (clCanSeats() || !clState.studentEdit || clState.saving) return;
     var waitN = (clState.draftWaiting || []).filter(Boolean).length;
     if (waitN) { toast('待放置位还有 ' + waitN + ' 位同学，请先放回桌椅再发送。', 'err', 3600); return; }
     if (clSeatsEqual(clState.draftSeats || {}, clState.seats || {})) { toast('座位还没有改动，不需要发送。', 'err', 2800); return; }
@@ -24499,10 +24735,10 @@ window.__supaReady = new Promise(function (resolve) {
         '<p class="cl-toolhint">' + (tool ? '当前连续放置：<b>' + esc(CL_TOOL_NAMES[tool] || tool) + '</b>。点格子继续放；要停下来就点「逐个选择」。' : '每个空格都有 ＋。点 ＋ 选择要放的东西；也可以先选上面的工具，再连续点格子围墙。') + '</p>' +
       '</div>' +
       '<div class="cl-editstatus">' + status + '</div>' +
-      clSceneHtml(layout, {}, 'student', 'layout') +
+      clSceneHtml(layout, clState.seats || {}, 'student', 'layout') +
       '<div class="cl-editnotes">' +
         '<span><b>墙 ' + cnt.walls + '</b></span><span><b>门 ' + cnt.doors + '</b></span><span><b>桌椅 ' + cnt.desks + '</b></span><span><b>讲台 ' + (layout.podium ? 1 : 0) + '</b></span>' +
-        '<span class="cl-editnote">先用墙和门围成封闭一圈 → 再放桌椅和讲台。墙外和门口不能放；讲台占同一排连续 3 格。</span>' +
+        '<span class="cl-editnote">先用墙和门围成封闭一圈 → 再放桌椅和讲台。墙外和门口不能放；讲台占同一排连续 3 格。拖动已有桌椅可移到空位或与另一张桌椅对调，椅子上的名字会一起移动。</span>' +
       '</div>' +
     '</div>';
   }
@@ -24571,6 +24807,7 @@ window.__supaReady = new Promise(function (resolve) {
     else clPaintLayoutEditor();
   }
   function clCellClick(r, c) {
+    if (Date.now() < (clState.dragClickGuard || 0)) return;
     if (clState.mode !== 'layout') return;
     var L = clState.draftLayout, item = clMakeMap(L)[r * 20 + c], tool = clState.tool;
     if (tool === '') {
@@ -24630,7 +24867,7 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* ---------- 编辑座位 / 调座位方案 ---------- */
   function clPaintSeatEditor() {
-    var admin = clIsAdmin();
+    var admin = clCanSeats();
     if (!admin && !(clState.studentEdit && clState.allowStudentEdit)) {
       clState.mode = 'view'; clState.studentEdit = false; return clPaintView();
     }
@@ -24641,6 +24878,7 @@ window.__supaReady = new Promise(function (resolve) {
       return '<button type="button" class="cl-scheme" data-cl-scheme="' + k + '"><b>' + CL_SCHEMES[k].name + '</b><span>' + CL_SCHEMES[k].desc + '</span></button>';
     }).join('');
     var undo = clState.undo && clState.undo.length;
+    var pinnedN = Object.keys(clPinnedDeskIds(layout)).length;
     var waiting = clState.draftWaiting || [];
     var waitFilled = waiting.filter(Boolean).length;
     var waitSlots = Array.from({ length: 20 }, function (_, i) {
@@ -24657,7 +24895,7 @@ window.__supaReady = new Promise(function (resolve) {
       '<div class="cl-schemebox">' +
         '<div class="cl-schemebox-head"><b>一键调座位</b><span>可连续点方案，每次都会继续变化；点错可「撤销上一步」。满意后点右上角「' + (studentEdit ? '发送' : '保存座位') + '」生效。</span></div>' +
         '<div class="cl-schemegrid">' + schemeButtons + '</div>' +
-        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
+        '<div class="cl-scheme-foot"><button type="button" class="cl-undo" data-cl-undo="1"' + (undo ? '' : ' disabled') + '>↶ 撤销上一步</button><span>桌椅位置不变，只移动名字；' + (pinnedN ? '讲台两侧单桌不参与一键调座位（仍可手动拖动或对调）；' : '') + '遇到没有桌椅的格子会沿同方向自动跳过。可连续点方案，或撤销。方案方向固定按学生视角：向前 = 朝讲台，不受当前切换的老师视角影响。</span></div>' +
       '</div>' +
       '<div class="cl-waitbox"><div class="cl-waithead"><b>待放置位</b><span>把同学拖到这里暂存（20 个位置），再拖回桌椅；保存前要全部放回。</span><em>' + waitFilled + ' / 20</em></div><div class="cl-waitgrid">' + waitSlots + '</div></div>' +
       clSceneHtml(layout, seats, clState.view, 'seats') +
@@ -24665,7 +24903,7 @@ window.__supaReady = new Promise(function (resolve) {
     '</div>';
   }
   function clEnterSeatEdit() {
-    var admin = clIsAdmin();
+    var admin = clCanSeats();
     if (!admin) {
       if (!clState.allowStudentEdit) { toast('老师还没有开启「允许同学调整」。', 'err', 3000); return; }
       if (clState.myRequest && clState.myRequest.status === 'pending') { toast('你发送的调整方案还在等待老师处理。', 'err', 3000); return; }
@@ -24721,6 +24959,38 @@ window.__supaReady = new Promise(function (resolve) {
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveName(inp.value); } });
     setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 80);
   }
+  /* 讲台两侧单桌：从讲台这一排往下看，左右各自最先出现桌椅的那一排如果只有 1 张，
+     这个座位上的同学不参与一键调座位（A/B/C 方案轮换时跳过）；不是永久锁定：
+     仍然可以手动拖动/对调，桌椅也可以移动到别处，之后按新布局重新判断。 */
+  function clPinnedDeskIds(layout) {
+    var out = {};
+    if (!layout || !layout.podium) return out;
+    var pr = Number(layout.podium.r), pc = Number(layout.podium.c);
+    if (!isFinite(pr) || !isFinite(pc)) return out;
+    var desks = layout.desks || [];
+    var rows = [];
+    desks.forEach(function (d) { if (d.r >= pr && rows.indexOf(d.r) < 0) rows.push(d.r); });
+    rows.sort(function (a, b) { return a - b; });
+    var leftSeen = false, rightSeen = false;
+    rows.forEach(function (r) {
+      if (leftSeen && rightSeen) return;
+      var left = [], right = [];
+      desks.forEach(function (d) {
+        if (d.r !== r) return;
+        if (d.c < pc) left.push(d);
+        else if (d.c >= pc + 3) right.push(d);
+      });
+      if (!leftSeen && left.length) {
+        leftSeen = true;
+        if (left.length === 1) out[left[0].id] = 1;
+      }
+      if (!rightSeen && right.length) {
+        rightSeen = true;
+        if (right.length === 1) out[right[0].id] = 1;
+      }
+    });
+    return out;
+  }
   function clRotateMatrix(layout, seats, scheme) {
     var rows = [], cols = [], seenRow = {}, seenCol = {}, byPos = {};
     (layout.desks || []).forEach(function (d) {
@@ -24731,6 +25001,7 @@ window.__supaReady = new Promise(function (resolve) {
     rows.sort(function (a, b) { return a - b; }); cols.sort(function (a, b) { return a - b; });
     if (!rows.length || !cols.length) return { ok: false, error: '还没有桌椅' };
     var R = rows.length, C = cols.length, out = {};
+    var pinned = clPinnedDeskIds(layout);
     function mapped(ri, ci) {
       var tr = ri, tc = ci;
       if (scheme === 'B') { tr = (ri - 1 + R) % R; tc = (ci - 2 + C) % C; }
@@ -24756,12 +25027,44 @@ window.__supaReady = new Promise(function (resolve) {
       }
       return '';
     }
+    var allIds = (layout.desks || []).map(function (d) { return d.id; });
+    var nextMap = {}, targetCount = {};
     (layout.desks || []).forEach(function (d) {
-      var nm = seats[d.id] || '';
-      if (!nm) return;
-      var ri = rows.indexOf(d.r), ci = cols.indexOf(d.c);
-      var tid = nextSeat(ri, ci);
-      if (tid) out[tid] = nm;
+      var tid = nextSeat(rows.indexOf(d.r), cols.indexOf(d.c));
+      if (tid) { nextMap[d.id] = tid; targetCount[tid] = (targetCount[tid] || 0) + 1; }
+    });
+    var isPerm = Object.keys(nextMap).length === allIds.length;
+    if (isPerm) allIds.forEach(function (id) { if (targetCount[id] !== 1) isPerm = false; });
+    if (!isPerm) {
+      /* 极端不规整的布局才可能走到这里：退回原先的算法，至少不让固定座位被换掉。 */
+      (layout.desks || []).forEach(function (d) {
+        if (pinned[d.id]) { var pn = seats[d.id] || ''; if (pn) out[d.id] = pn; return; }
+        var nm = seats[d.id] || '';
+        if (!nm) return;
+        var tid = nextMap[d.id];
+        if (tid && !pinned[tid]) out[tid] = nm;
+      });
+      return { ok: true, seats: out };
+    }
+    /* 在轮换的每个闭环里，遇到固定座位直接跳过：固定座位名字不动，
+       其余座位的同学仍然按原方向轮换，不会丢人、不会撞座。 */
+    (layout.desks || []).forEach(function (d) {
+      if (pinned[d.id]) { var pn = seats[d.id] || ''; if (pn) out[d.id] = pn; }
+    });
+    var visited = {};
+    allIds.forEach(function (start) {
+      if (visited[start]) return;
+      var cyc = [], cur = start, guard = 0;
+      while (cur && !visited[cur] && guard++ <= allIds.length + 1) {
+        visited[cur] = 1; cyc.push(cur); cur = nextMap[cur];
+      }
+      if (cur !== start) return;
+      var mobile = cyc.filter(function (id) { return !pinned[id]; });
+      if (!mobile.length) return;
+      for (var i = 0; i < mobile.length; i++) {
+        var nm = seats[mobile[i]] || '';
+        if (nm) out[mobile[(i + 1) % mobile.length]] = nm;
+      }
     });
     return { ok: true, seats: out };
   }
@@ -24794,7 +25097,7 @@ window.__supaReady = new Promise(function (resolve) {
     toast('已撤销上一步', 'ok', 1600);
   }
   function clSaveSeats() {
-    if (!clIsAdmin() || clState.studentEdit) return;
+    if (!clCanSeats() || clState.studentEdit) return;
     if (clState.saving) return;
     var waitN = (clState.draftWaiting || []).filter(Boolean).length;
     if (waitN) { toast('待放置位还有 ' + waitN + ' 位同学，请先放回桌椅再保存。', 'err', 3600); return; }
@@ -25192,9 +25495,101 @@ window.__supaReady = new Promise(function (resolve) {
     document.addEventListener('pointerup', clPointerEnd);
     document.addEventListener('pointercancel', clPointerEnd);
   }
+
+    /* ----- 编辑桌椅：拖动已有桌椅到空位 / 对调，名字按桌椅 id 跟着走 ----- */
+    var clDeskDrag = null;
+    function clDeskCellAt(x, y) {
+      var u = document.elementFromPoint(x, y);
+      if (!u || !u.closest) return null;
+      var cell = u.closest('[data-cl-cell]');
+      if (!cell) return null;
+      var xy = String(cell.getAttribute('data-cl-cell') || '').split(',');
+      return { r: Number(xy[0]), c: Number(xy[1]), btn: cell };
+    }
+    function clLayoutDropAt(x, y) {
+      var cell = clDeskCellAt(x, y);
+      if (!cell || !clState.draftLayout) return null;
+      if (cell.r === clDeskDrag.r && cell.c === clDeskDrag.c) return null;
+      var L = clState.draftLayout;
+      var here = clMakeMap(L)[cell.r * 20 + cell.c];
+      if (here) {
+        if (here.t === 'desk') return { r: cell.r, c: cell.c, btn: cell.btn, other: here, swap: true };
+        return null;
+      }
+      if (!clInsideInfo(L).inside[cell.r * 20 + cell.c]) return null;
+      return { r: cell.r, c: cell.c, btn: cell.btn, other: null, swap: false };
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (currentMod !== 'classroom' || clState.mode !== 'layout' || clDeskDrag || !clIsAdmin()) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var cell = e.target && e.target.closest ? e.target.closest('[data-cl-cell]') : null;
+      if (!cell) return;
+      var xy = String(cell.getAttribute('data-cl-cell') || '').split(',');
+      var r = Number(xy[0]), c = Number(xy[1]);
+      var item = clMakeMap(clState.draftLayout || clEmptyLayout())[r * 20 + c];
+      if (!item || item.t !== 'desk') return;
+      clDeskDrag = { pointerId: e.pointerId, deskId: item.id, r: r, c: c, startX: e.clientX, startY: e.clientY, active: false, ghost: null, target: null };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!clDeskDrag || (e.pointerId != null && e.pointerId !== clDeskDrag.pointerId)) return;
+      var dx = e.clientX - clDeskDrag.startX, dy = e.clientY - clDeskDrag.startY;
+      if (!clDeskDrag.active) {
+        if (Math.sqrt(dx * dx + dy * dy) < 7) return;
+        clDeskDrag.active = true;
+        var srcCell = document.querySelector('[data-cl-cell="' + clDeskDrag.r + ',' + clDeskDrag.c + '"]');
+        if (srcCell) srcCell.classList.add('cl-layout-dragging');
+        var ghost = document.createElement('div');
+        ghost.className = 'cl-dragghost';
+        ghost.textContent = (clState.seats && clState.seats[clDeskDrag.deskId]) || '桌椅';
+        ghost.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(ghost); clDeskDrag.ghost = ghost;
+      }
+      e.preventDefault();
+      clDeskDrag.ghost.style.left = e.clientX + 'px';
+      clDeskDrag.ghost.style.top = e.clientY + 'px';
+      var edge = 96, vy = 0;
+      if (e.clientY < edge) vy = -Math.max(8, Math.round((edge - e.clientY) / 5));
+      else if (e.clientY > window.innerHeight - edge) vy = Math.max(8, Math.round((e.clientY - (window.innerHeight - edge)) / 5));
+      if (vy) window.scrollBy(0, vy);
+      var tgt = clLayoutDropAt(e.clientX, e.clientY);
+      if (clDeskDrag.target && tgt && clDeskDrag.target.r === tgt.r && clDeskDrag.target.c === tgt.c) { clDeskDrag.target = tgt; return; }
+      if (clDeskDrag.target && clDeskDrag.target.btn) clDeskDrag.target.btn.classList.remove('cl-drop-target', 'cl-drop-swap');
+      clDeskDrag.target = tgt;
+      if (tgt && tgt.btn) {
+        tgt.btn.classList.add('cl-drop-target');
+        if (tgt.swap) tgt.btn.classList.add('cl-drop-swap');
+      }
+    }, { passive: false });
+    function clDeskDragEnd(e) {
+      if (!clDeskDrag || (e.pointerId != null && e.pointerId !== clDeskDrag.pointerId)) return;
+      var d = clDeskDrag; clDeskDrag = null;
+      if (!d.active) return;
+      if (d.ghost) d.ghost.remove();
+      var oldCell = document.querySelector('[data-cl-cell="' + d.r + ',' + d.c + '"]');
+      if (oldCell) oldCell.classList.remove('cl-layout-dragging');
+      if (d.target && d.target.btn) d.target.btn.classList.remove('cl-drop-target', 'cl-drop-swap');
+      clState.dragClickGuard = Date.now() + 450;
+      if (e.type === 'pointercancel' || !d.target || !clState.draftLayout) return;
+      var L = clState.draftLayout, tr = d.target.r, tc = d.target.c;
+      var other = d.target.other || null;
+      var moved = null;
+      L.desks = (L.desks || []).map(function (x) {
+        if (x.id === d.deskId) { moved = { id: x.id, r: tr, c: tc }; return moved; }
+        if (other && x.id === other.id) return { id: x.id, r: d.r, c: d.c };
+        return x;
+      });
+      if (!moved) return;
+      clState.draftLayout = clNormLayout(L);
+      clPaintLayoutEditor();
+      var nm = (clState.seats && clState.seats[d.deskId]) || '';
+      if (other) toast('两张桌椅已对调' + (nm ? '，「' + nm + '」的名字也一起换了位置' : '') + '；记得点「保存桌椅」', 'ok', 3400);
+      else toast('桌椅已移动' + (nm ? '，椅子上的「' + nm + '」也一起带过去了' : '') + '；记得点「保存桌椅」', 'ok', 3400);
+    }
+    document.addEventListener('pointerup', clDeskDragEnd);
+    document.addEventListener('pointercancel', clDeskDragEnd);
   /* 管理员停留在教室页时自动刷新申请（有变化才重画，不打扰阅读）。 */
   setInterval(function () {
-    if (currentMod !== 'classroom' || clState.mode !== 'view' || !clIsAdmin() || !clState.exists || document.hidden) return;
+    if (currentMod !== 'classroom' || clState.mode !== 'view' || !clCanSeats() || !clState.exists || document.hidden) return;
     if (!clState.allowStudentEdit && !(clState.requests || []).length) return;
     clLoadAdminRequests();
   }, 6000);
