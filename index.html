@@ -6559,9 +6559,29 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
 
+  function withTimeout(p, ms, msg) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var tm = setTimeout(function () {
+        if (done) return;
+        done = true;
+        reject(new Error(msg || '连不上数据库：请求超时'));
+      }, ms);
+      p.then(function (v) {
+        if (done) return;
+        done = true; clearTimeout(tm); resolve(v);
+      }, function (e) {
+        if (done) return;
+        done = true; clearTimeout(tm); reject(e);
+      });
+    });
+  }
+
   function apiRaw(fn, params) {
     if (!db) return Promise.reject(new Error('还没连上数据库'));
-    return db.rpc(fn, params || {}).then(function (res) {
+    /* 网络卡住时别让整页等两三分钟：登录 / 续期最多 9 秒，公告 4.5 秒，其余 25 秒 */
+    var wait = fn === 'api_get_boot_info' ? 4500 : ((fn === 'api_resume' || fn === 'api_login_keep') ? 9000 : 25000);
+    return withTimeout(db.rpc(fn, params || {}), wait, '连不上数据库：请求超时，请检查网络后重试').then(function (res) {
       if (res.error) throw new Error(humanize(res.error));
       var d = res.data;
       if (!d || d.ok === false) {
@@ -7251,23 +7271,78 @@ window.__supaReady = new Promise(function (resolve) {
     try { return JSON.parse(localStorage.getItem(SESSION) || 'null'); } catch (e) { return null; }
   }
 
-  /* App 免登录：本地有 token 就直接续期进站，失败才回登录页 */
-  function resumeSession(token) {
-    appSplash(true);
-    /* 公告、广告秒数都在 boot 信息里，必须等它回来再进站，否则登录公告会漏 */
+  /* 只有“登录真的失效”才清登录态；网络没连上不能把本地 token / 资料删掉 */
+  function resumeErrorIsAuth(e) {
+    if (e && e.data && e.data.banned) return false;
+    var m = String((e && e.message) || '');
+    return /登录.{0,6}(过期|失效|无效)|请重新登录|未登录|token.{0,6}(无效|失效)|账号.{0,6}(不存在|已被?删除|被禁用)/i.test(m);
+  }
+  var resumeRetryTimer = null, resumeRetryCount = 0, resumeInFlight = false;
+  function hideResumeRetry() {
+    if (resumeRetryTimer) { clearTimeout(resumeRetryTimer); resumeRetryTimer = null; }
+    var el = $('resumeRetry'); if (el) el.remove();
+  }
+  function showResumeRetry(msg, token) {
+    var el = $('resumeRetry');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'resumeRetry';
+      el.style.cssText = 'position:fixed;inset:0;z-index:10001;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:inherit';
+      el.innerHTML = '<div class="spinner"></div>' +
+        '<div style="margin-top:18px;font-size:21px;font-weight:700;color:#1E2328">网络有点慢</div>' +
+        '<p id="resumeRetryMsg" style="margin:10px 0 0;max-width:520px;font-size:13.5px;line-height:1.7;color:#6F757C"></p>' +
+        '<p style="margin-top:8px;font-size:12.5px;color:#A56A20">登录状态已经保留，不需要重新登录</p>' +
+        '<div style="display:flex;gap:10px;margin-top:24px">' +
+          '<button type="button" id="resumeRetryGo" class="btn primary" style="min-width:132px">重新连接</button>' +
+          '<button type="button" id="resumeRetryPwd" class="btn ghost" style="min-width:132px">用密码登录</button>' +
+        '</div>';
+      document.body.appendChild(el);
+      $('resumeRetryGo').onclick = function () { resumeRetryCount = 0; resumeSession(token, true); };
+      $('resumeRetryPwd').onclick = function () { hideResumeRetry(); showLogin(); };
+    }
+    var m = $('resumeRetryMsg');
+    if (m) m.textContent = msg || '网络暂时没连上，正在重新连接…';
+    if (resumeRetryTimer) { clearTimeout(resumeRetryTimer); resumeRetryTimer = null; }
+    if (resumeRetryCount < 5) {
+      var wait = 2200 + resumeRetryCount * 900;
+      resumeRetryCount++;
+      resumeRetryTimer = setTimeout(function () {
+        resumeRetryTimer = null;
+        if ($('resumeRetry')) resumeSession(token, true);
+      }, wait);
+    }
+  }
+  /* App 免登录：本地有 token 就续期进站；网络失败只重试，绝对不删登录态 */
+  function resumeSession(token, isRetry) {
+    if (resumeInFlight) return;
+    resumeInFlight = true;
+    if (!isRetry) appSplash(true);
+    else if ($('resumeRetryMsg')) $('resumeRetryMsg').textContent = '正在重新连接…';
+    /* 公告、广告秒数都在 boot 信息里；boot 最多等 4.5 秒，不再被它拖住 */
     var bootP = loadBootInfo().catch(function () {});
     Promise.all([bootP, api('api_resume', { p_token: token })]).then(function (arr) {
-      var r = arr[1];
+      resumeInFlight = false;
+      resumeRetryCount = 0;
+      hideResumeRetry();
       appSplash(false);
+      var r = arr[1];
       S.token = r.token;
       saveSession(r.token, r.profile);
       enter(r.profile);
     }, function (e) {
+      resumeInFlight = false;
       appSplash(false);
-      clearSession();
-      showLogin();
-      if (e.data && e.data.banned) { showBanNotice(e.data); return; }
-      toast(e.message || '请重新登录', 'err');
+      if (e.data && e.data.banned) { hideResumeRetry(); clearSession(); showBanNotice(e.data); return; }
+      if (resumeErrorIsAuth(e)) {
+        hideResumeRetry();
+        clearSession();
+        showLogin();
+        toast(e.message || '请重新登录', 'err');
+        return;
+      }
+      /* 关键：网络没连上，保留 localStorage 里的 token / 资料，不清空。
+         自动重连 + 手动重试；用户也可以选择用密码登录。 */
+      showResumeRetry(e.message || '网络没连上，正在重新连接…', token);
     });
   }
 
@@ -7309,16 +7384,29 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   /* 公告 / 平台状态 / 版本，登录前就能拿（不含任何隐私） */
+  var BOOT_CACHE_KEY = 'xbh_boot_info_v1';
   function loadBootInfo() {
-    return api('api_get_boot_info', {}).then(function (r) {
+    var cached = null;
+    try {
+      var c = JSON.parse(localStorage.getItem(BOOT_CACHE_KEY) || 'null');
+      if (c && c.v && Date.now() - (Number(c.t) || 0) < 86400000) cached = c.v;
+    } catch (e) {}
+    if (cached) {
+      /* 先用上次的公告/状态让页面立刻进来，后台再悄悄刷新 */
+      try { S.boot = cached; applyStatus(cached.status); renderLoginNotice(cached.login_notice); } catch (e) {}
+    }
+    var p = api('api_get_boot_info', {}).then(function (r) {
       S.boot = r;
       applyStatus(r.status);
       renderLoginNotice(r.login_notice);
+      try { localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify({ t: Date.now(), v: r })); } catch (e) {}
       return r;
     }, function () {
       S.boot = S.boot || { status: 'run' };
       return S.boot;
     });
+    if (cached) { p.catch(function () {}); return Promise.resolve(cached); }
+    return p;
   }
 
   function applyStatus(status) {
@@ -24570,7 +24658,8 @@ window.__supaReady = new Promise(function (resolve) {
     var hasGeom = clHasGeom(clState.layout);
     var actions = '';
     if (seatAdmin) {
-      actions += '<button class="btn ' + (clState.allowStudentEdit ? 'primary' : 'ghost') + ' sm cl-topbtn cl-allowbtn' + (clState.allowStudentEdit ? ' on' : '') + '" type="button" data-cl-action="toggle-allow" aria-pressed="' + (clState.allowStudentEdit ? 'true' : 'false') + '" title="' + (clState.allowStudentEdit ? '点击关闭同学调整' : '点击允许同学提交调整方案') + '">' + (clState.allowStudentEdit ? '✓ 允许同学调整' : '允许同学调整') + '</button>';
+      /* 「允许同学调整」是管理端的开关：教师端只保留座位编辑、查看申请和下载。 */
+      if (admin) actions += '<button class="btn ' + (clState.allowStudentEdit ? 'primary' : 'ghost') + ' sm cl-topbtn cl-allowbtn' + (clState.allowStudentEdit ? ' on' : '') + '" type="button" data-cl-action="toggle-allow" aria-pressed="' + (clState.allowStudentEdit ? 'true' : 'false') + '" title="' + (clState.allowStudentEdit ? '点击关闭同学调整' : '点击允许同学提交调整方案') + '">' + (clState.allowStudentEdit ? '✓ 允许同学调整' : '允许同学调整') + '</button>';
       if (admin) actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-layout">编辑桌椅</button>';
       actions += '<button class="btn ghost sm cl-topbtn" type="button" data-cl-action="edit-seats"' + (cnt.desks ? '' : ' disabled title="先让管理员布置桌椅"') + '>编辑座位</button>';
     } else if (clState.allowStudentEdit) {
@@ -24670,7 +24759,7 @@ window.__supaReady = new Promise(function (resolve) {
     }, function () {});
   }
   function clToggleAllowStudent(btn) {
-    if (!clCanSeats() || clState.saving) return;
+    if (!clIsAdmin() || clState.saving) return;
     var next = !clState.allowStudentEdit;
     busy(btn, true, '处理中…');
     api('api_admin_classroom_allow_student', { p_token: S.token, p_allow: next }).then(function (r) {
@@ -25974,9 +26063,10 @@ window.__supaReady = new Promise(function (resolve) {
                  navigator.standalone === true;
   } catch (e) {}
 
-  /* 注册离线缓存；安卓 App 壳和 iframe 里不注册，免得和壳的缓存策略打架 */
+  /* 注册离线缓存；App 里也启用，这样再次打开不用每次等整页重新下载。
+     App 壳没有单独的缓存策略，之前不注册会让 APK 每次都比浏览器慢很多。 */
   try {
-    if (!isApp && !standalone && window.top === window.self &&
+    if (window.top === window.self &&
         location.protocol === 'https:' && 'serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
