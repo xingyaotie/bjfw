@@ -27644,8 +27644,10 @@ function openModule(mod, name) {
           '<input class="input" id="bkScanInput" type="text" inputmode="numeric" autocomplete="off" placeholder="输入条形码，或点右边扫码" value="' + esc(bkScan.code || '') + '">' +
           '<button class="btn primary sm" type="button" id="bkScanLookup">查询</button>' +
           '<button class="btn ghost sm" type="button" id="bkScanStart">扫码</button>' +
+          '<button class="btn ghost sm" type="button" id="bkScanPhoto">拍照 / 相册</button>' +
+          '<input type="file" id="bkScanFile" accept="image/*" hidden>' +
         '</div>' +
-        '<div class="bk-form-note">对准书背面的条形码；识别到会自动查询。也支持手动输入数字后点「查询」。</div>' +
+        '<div class="bk-form-note">把书背面价格上方的条形码横着放，离镜头约 15–25 厘米、占满画面中间；识别到会自动查询。扫不出就点「拍照 / 相册」拍清晰条形码，或手动输入数字后点「查询」。</div>' +
       '</div>' +
       '<div id="bkScanResult">' + bkScanResultHtml() + '</div>' +
       '</div>';
@@ -27685,7 +27687,14 @@ function openModule(mod, name) {
             bkStopScan(); toast('没有相机权限，请在浏览器里允许相机，或手动输入条形码', 'err', 4200);
           }
         };
-        sc.start({ facingMode: 'environment' }, { fps: 8, qrbox: { width: 260, height: 150 }, aspectRatio: 1.5, formatsToSupport: fmts, disableFlip: true }, ok, fail).then(function () {
+        sc.start({ facingMode: 'environment' }, {
+          fps: 10,
+          qrbox: function (vw, vh) { return { width: Math.max(160, Math.min(vw - 16, 340)), height: Math.max(100, Math.min(vh - 16, 180)) }; },
+          aspectRatio: 1.5,
+          videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+          formatsToSupport: fmts,
+          disableFlip: true
+        }, ok, fail).then(function () {
           var b = $('bkScanStart'); if (b) b.textContent = '停止扫码';
         }).catch(function (err) {
           bkStopScan();
@@ -27766,6 +27775,18 @@ function openModule(mod, name) {
     if (bkAdmin.tab === 'scan') {
       var inp = $('bkScanInput');
       if (inp) inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); bkScan.code = (inp.value || '').trim(); bkStopScan(); paintBookAdmin(); } };
+      var sf = $('bkScanFile');
+      if (sf) sf.onchange = function () {
+        var file = this.files && this.files[0]; this.value = '';
+        if (!file) return;
+        bkStopScan(); toast('正在识别照片…', 'ok', 1800);
+        bkDecodeBarcodeFile(file, function (err, code) {
+          if (err || !code) { toast('这张图没识别出条形码，重拍一张清晰、条形码完整、没有反光的照片，或手动输入', 'err', 4200); return; }
+          bkScan.code = String(code).trim();
+          if (currentMod === 'bookadmin' && bkAdmin.tab === 'scan') paintBookAdmin();
+          toast('已识别到条形码', 'ok', 2000);
+        });
+      };
     }
   }
   function bkAdminClick(e) {
@@ -27783,6 +27804,7 @@ function openModule(mod, name) {
     if (t.id === 'bkScanLookup') {
       bkStopScan(); var inp = $('bkScanInput'); bkScan.code = ((inp && inp.value) || '').trim(); paintBookAdmin(); return;
     }
+    if (t.id === 'bkScanPhoto') { var pf = $('bkScanFile'); if (pf) pf.click(); return; }
     if (t.id === 'bkScanStart') {
       if (bkScan.scanning) { bkStopScan(); paintBookAdmin(); return; }
       bkStartScan(); return;
@@ -28047,6 +28069,33 @@ function openModule(mod, name) {
 
   /* ---------- 系列 / 分册 表单（添加书籍时可直接扫码） ---------- */
   var bkFormScan = { scanner: null, scanning: false };
+  /* 从照片/相册图片里识别条形码（手机拍书背比实时扫更清楚时用这个兜底） */
+  function bkDecodeBarcodeFile(file, cb) {
+    if (!file) { cb(new Error('没有选图片')); return; }
+    function run() {
+      var old = document.getElementById('bkFileDecodeBox'); if (old) old.remove();
+      var box = document.createElement('div');
+      box.id = 'bkFileDecodeBox';
+      box.style.cssText = 'position:fixed;left:-9999px;top:0;width:340px;height:220px;overflow:hidden;pointer-events:none;opacity:0';
+      document.body.appendChild(box);
+      var sc = null;
+      function cleanup() {
+        try { if (sc) sc.clear(); } catch (e) {}
+        var el = document.getElementById('bkFileDecodeBox'); if (el) el.remove();
+      }
+      try {
+        sc = new Html5Qrcode('bkFileDecodeBox');
+        sc.scanFile(file, true).then(function (text) {
+          cleanup();
+          cb(null, String(text || '').replace(/\s+/g, '').trim());
+        }).catch(function (err) {
+          cleanup();
+          cb(err || new Error('没识别到条形码'));
+        });
+      } catch (e) { cleanup(); cb(e); }
+    }
+    if (window.Html5Qrcode) run(); else loadLocalScript('./html5-qrcode.min.js', run);
+  }
   function bkStopFormScan() {
     var s = bkFormScan.scanner;
     bkFormScan.scanner = null; bkFormScan.scanning = false;
@@ -28058,8 +28107,10 @@ function openModule(mod, name) {
       '<div id="bkFormScanReader" class="bk-scan-reader"></div>' +
       '<div class="bk-scan-row"><input class="input" id="bkFormScanInput" type="text" inputmode="numeric" autocomplete="off" placeholder="输入条形码，或点右边扫码">' +
       '<button class="btn primary sm" type="button" id="bkFormScanUse">使用</button>' +
-      '<button class="btn ghost sm" type="button" id="bkFormScanStart">打开摄像头扫码</button></div>' +
-      '<div class="bk-form-note" style="margin-top:7px">对准书背面的条形码，识别到会自动填入；也可以手动输入数字后点「使用」。</div>' +
+      '<button class="btn ghost sm" type="button" id="bkFormScanStart">打开摄像头扫码</button>' +
+      '<button class="btn ghost sm" type="button" id="bkFormScanPhoto">拍照 / 相册</button>' +
+      '<input type="file" id="bkFormScanFile" accept="image/*" hidden></div>' +
+      '<div class="bk-form-note" style="margin-top:7px">把书背面价格上方的条形码横着放，离镜头约 15–25 厘米、占满画面中间，等 2–3 秒；扫不出就点「拍照 / 相册」拍一张清晰的条形码，也可以手动输入数字。</div>' +
       '</div>';
     var m = modal('扫条形码', html, '<button class="btn ghost" type="button" data-close>取消</button>', 500, { stack: true });
     var closed = false;
@@ -28077,8 +28128,23 @@ function openModule(mod, name) {
       if (!document.body.contains(m)) { bkStopFormScan(); clearInterval(timer); }
     }, 500);
     var buttonUse = $('bkFormScanUse'), buttonStart = $('bkFormScanStart'), input = $('bkFormScanInput');
+    var photoBtn = $('bkFormScanPhoto'), photoFile = $('bkFormScanFile');
     if (buttonUse) buttonUse.onclick = function () { finish(input ? input.value : ''); };
     if (input) input.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); finish(input.value); } };
+    if (photoBtn && photoFile) {
+      photoBtn.onclick = function () { photoFile.click(); };
+      photoFile.onchange = function () {
+        var f = this.files && this.files[0];
+        var inp = this; this.value = '';
+        if (!f) return;
+        if (bkFormScan.scanning) { bkStopFormScan(); if (buttonStart) buttonStart.textContent = '打开摄像头扫码'; }
+        toast('正在识别照片…', 'ok', 1800);
+        bkDecodeBarcodeFile(f, function (err, code) {
+          if (err || !code) { toast('这张图没识别出条形码，重拍一张清晰、条形码完整、没有反光的照片，或手动输入', 'err', 4200); return; }
+          finish(code);
+        });
+      };
+    }
     function start() {
       var reader = $('bkFormScanReader');
       if (!reader) return;
@@ -28090,7 +28156,14 @@ function openModule(mod, name) {
         var fmts = [F.EAN_13, F.EAN_8, F.CODE_128, F.UPC_A, F.UPC_E].filter(function (x) { return x !== undefined; });
         var sc = new Html5Qrcode('bkFormScanReader');
         bkFormScan.scanner = sc; bkFormScan.scanning = true;
-        sc.start({ facingMode: 'environment' }, { fps: 8, qrbox: { width: 260, height: 150 }, aspectRatio: 1.5, formatsToSupport: fmts, disableFlip: true }, function (text) {
+        sc.start({ facingMode: 'environment' }, {
+          fps: 10,
+          qrbox: function (vw, vh) { return { width: Math.max(160, Math.min(vw - 16, 340)), height: Math.max(100, Math.min(vh - 16, 180)) }; },
+          aspectRatio: 1.5,
+          videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+          formatsToSupport: fmts,
+          disableFlip: true
+        }, function (text) {
           finish(text);
         }, function () {}).then(function () {
           if (buttonStart) buttonStart.textContent = '停止扫码';
