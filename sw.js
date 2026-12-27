@@ -1,16 +1,20 @@
 /* 徐中班级平台 · 离线缓存（PWA）
-   策略：页面先抢 1.6 秒最新版，网络慢/断网直接用上次缓存的整页，后台再更新；
-        静态资源走「缓存优先 + 后台更新」；
-        外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
-   改了网页把下面 CACHE 的版本号改一下就行，旧缓存会自动清掉。 */
-var CACHE = 'xkyctp-2026-12-27g';
+   策略（与 APK 同样的缓存体验）：
+   - 页面先拿上次缓存，秒开；同时在后台强制拉最新页并写回缓存（等待后台请求完成）；
+   - 新版本发布后，页面会用 app_version.json 的 webBuild 自动比对，发现变了就自动刷新一次；
+   - 静态资源「缓存优先 + 后台更新」，常用脚本（含扫码库）首次安装就预缓存；
+   - 外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
+   改了网页把下面 CACHE 和 app_version.json 的 webBuild 一起改一下。 */
+var CACHE = 'xkyctp-2026-12-27h';
 
-/* 只预缓存「打开登录页必需」的小文件；二维码扫描等大脚本等用到时再按需缓存 */
 var CORE = [
   './',
   './index.html',
   './manifest.json',
   './supabase.min.js',
+  './html5-qrcode.min.js',
+  './qrcode.js',
+  './jsQR.js',
   './icon-192.png'
 ];
 
@@ -47,26 +51,25 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('.m4a') >= 0) return;
 
   if (req.mode === 'navigate') {
-    /* 先给缓存一个机会：网络 1.6 秒内回来就用新版，慢/断网就直接用上次的页面。
-       网络请求继续在后台跑，成功后写回缓存，下次打开就是新版。
-       这样 APK 再次打开时不用干等 GitHub Pages，也不会因为断网白屏。 */
+    /* 和 APK 的 WebView 缓存一样：先用上次的整页秒开，不在启动时干等慢网。
+       同时后台强制拉最新页（cache: no-store）写回缓存；用 waitUntil 等它跑完。
+       下一次打开就是新页；配合页面里的 webBuild 比对，新版本发布后会自动刷新。 */
     e.respondWith((async function () {
       var cached = null;
       try { cached = await caches.match('./index.html'); } catch (err) {}
       var netP = fetch(req, { cache: 'no-store' }).then(function (r) {
         if (r && r.ok) {
           var copy = r.clone();
-          caches.open(CACHE).then(function (c) { c.put('./index.html', copy); }).catch(function () {});
-          return r;
+          return caches.open(CACHE).then(function (c) { return c.put('./index.html', copy); }).catch(function () {}).then(function () { return r; });
         }
         return cached || r;
       }).catch(function () { return cached; });
-      if (!cached) return netP.then(function (r) {
-        return r || new Response('离线状态：请联网后再打开', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-      });
-      var slow = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 1600); });
-      var first = await Promise.race([netP, slow]);
-      return first || cached;
+      if (cached) {
+        e.waitUntil(netP.catch(function () {}));
+        return cached;
+      }
+      var r = await netP;
+      return r || new Response('离线状态：请联网后再打开', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     })());
     return;
   }
@@ -76,10 +79,11 @@ self.addEventListener('fetch', function (e) {
       var net = fetch(req).then(function (r) {
         if (r && r.ok) {
           var copy = r.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+          caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
         }
         return r;
       }).catch(function () { return hit; });
+      if (hit) e.waitUntil(net.catch(function () {}));
       return hit || net;
     })
   );
