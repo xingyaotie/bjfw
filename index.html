@@ -5100,6 +5100,128 @@ body.theme-heicheng .input,body.theme-heicheng .textarea,body.theme-wujin .input
   .bk-order{flex-wrap:wrap}
   .bk-order-act{flex-direction:row;width:100%;padding-left:53px;align-items:center}
 }
+
+/* ---------- v2：状态 / 商家 / 扫码 / 教程 ---------- */
+.bk-allcount{font-size:11.5px;color:var(--muted);flex:none;white-space:nowrap}
+.bk-headbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bk-helpbtn{width:36px;padding:0!important;font-size:16px!important}
+.bk-cover>.bk-badge{position:absolute;left:8px;top:8px;z-index:2}
+.bk-badge{display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap;line-height:1;border:1px solid transparent}
+.bk-badge.ok{background:#1E9E6A;color:#fff}
+.bk-badge.lent{background:#E5484D;color:#fff}
+.bk-badge.coming{background:#F5B800;color:#4A3500}
+.bk-badge.maint{background:#2F80ED;color:#fff}
+.bk-badge.pending{background:#FFF1D6;color:#986000;border-color:#F1D6A2}
+body.theme-wujin .bk-badge.pending,body.theme-heicheng .bk-badge.pending{background:var(--bg);color:var(--ink2);border-color:var(--line)}
+.bk-detail-badges{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:9px}
+.bk-detail-tip{font-size:10.5px;color:var(--muted)}
+.bk-merchant{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.bk-merchant:active{transform:scale(.99)}
+.bk-merchant .bk-mavatar{width:36px;height:36px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--red-l),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.bk-merchant .bk-mavatar img,.bk-meshop .bk-mavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-mmerchant-txt{flex:1;min-width:0}
+.bk-mmerchant-txt b{display:block;font-size:13.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-mmerchant-txt small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.bk-mavatar{width:38px;height:38px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--red-l),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.bk-meshop{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:14px}
+.bk-meshop.banned{opacity:.75}
+.bk-meshop-txt{flex:1;min-width:0}
+.bk-meshop-txt b{display:block;font-size:13.5px;color:var(--ink);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-meshop-txt small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.bk-becomeshop{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);margin-bottom:15px;flex-wrap:wrap}
+.bk-becomeshop>div{flex:1;min-width:180px}
+.bk-becomeshop b{display:block;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.bk-becomeshop small{display:block;font-size:11px;line-height:1.65;color:var(--muted);margin-top:2px}
+.bk-becomeshop .btn{flex:none}
+.bk-mshopcover{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important}
+.bk-mshopcover img{width:100%;height:100%;object-fit:cover}
+.bk-shophead{display:flex;align-items:center;gap:12px;padding:3px 0 13px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bk-shopavatar{width:48px;height:48px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--red-l),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+.bk-shopavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-shophead b{display:block;font-size:16px;color:var(--ink);line-height:1.4;word-break:break-word}
+.bk-shophead small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.bk-shopgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important;gap:11px!important}
+.bk-shopgrid .bk-name{font-size:12.5px;min-height:35px}
+.bk-guide-lead{font-size:14px;color:var(--ink);margin-bottom:13px;line-height:1.7}
+.bk-guide-step{display:flex;gap:11px;margin-bottom:13px}
+.bk-guide-step>span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-family:Bahnschrift,'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.bk-guide-step b{display:block;font-size:14px;color:var(--ink);line-height:1.5}
+.bk-guide-step small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:3px}
+.bk-guide-note{font-size:11.5px;line-height:1.75;color:var(--muted);padding:9px 11px;border-radius:9px;background:var(--bg);margin-top:4px}
+.bk-fee{display:flex;gap:12px;align-items:flex-start;padding:15px 15px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
+.bk-fee-ico{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-family:Bahnschrift,sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.bk-fee p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink);font-weight:600}
+.bk-scan-modes{margin-bottom:11px!important}
+.bk-scan-tip{font-size:12.5px;line-height:1.7;color:var(--ink2);padding:10px 12px;border-left:3px solid var(--red);background:var(--card);border-radius:9px;margin-bottom:11px}
+.bk-scan-box{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:11px}
+.bk-scan-reader{width:100%;border-radius:11px;overflow:hidden;background:var(--bg)}
+.bk-scan-reader:not(:empty){margin-bottom:8px}
+.bk-scan-reader video{width:100%!important;height:auto!important;max-height:320px;display:block!important;border-radius:11px;object-fit:cover;background:#000}
+.bk-scan-reader img{display:none!important}
+.bk-scan-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bk-scan-row .input{flex:1;min-width:150px}
+.bk-scan-row .btn{height:36px!important;padding:0 13px!important;font-size:12.5px!important}
+.bk-scan-result .bk-scan-book{display:flex;gap:11px;align-items:flex-start}
+.bk-scan-result .bk-mcover{width:46px;height:61px}
+.bk-scan-rt b{display:block;font-size:15px;color:var(--ink)}
+.bk-scan-rt small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;word-break:break-all}
+.bk-scan-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.bk-scan-acts .btn{height:34px!important;padding:0 12px!important;font-size:12.5px!important}
+.bk-scan-sub{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:700;margin:12px 0 4px}
+.bk-scan-none{font-size:12.5px;line-height:1.75;color:var(--muted);margin-top:9px}
+.bk-scan-empty{font-size:12.5px;color:var(--muted);line-height:1.7;padding:12px 2px}
+.bk-mshopcover.bk-mcover{background:var(--bg)!important}
+@media(max-width:600px){
+  .bk-headbtns{flex-wrap:wrap}
+  .bk-shopgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .bk-guide-step>span{width:22px;height:22px;font-size:12px}
+  .bk-fee{padding:12px 12px}
+  .bk-fee p{font-size:13.5px;line-height:1.85}
+  .bk-meshop{flex-wrap:wrap}
+  .bk-meshop-txt{min-width:calc(100% - 52px)}
+  .bk-meshop .btn{margin-left:48px}
+  .bk-scan-row .input{min-width:100%}
+}
+
+/* ---------- v94：结算 / 通知 / 四状态 ---------- */
+.bk-statehint{font-size:10.5px;font-weight:600;color:var(--red);line-height:1.5;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-pay{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap;line-height:1;vertical-align:middle;margin-left:4px}
+.bk-pay.wait{background:#FFF1D6;color:#986000;border:1px solid #F1D6A2}
+.bk-pay.paid{background:rgba(30,158,106,.12);color:#147A50;border:1px solid rgba(30,158,106,.3)}
+.bk-pay.bad{background:#FDE8E8;color:#B91C1C;border:1px solid #F5B5B5}
+.bk-pay.free,.bk-pay.settle{background:rgba(47,128,237,.1);color:#1D5FB8;border:1px solid rgba(47,128,237,.25)}
+body.theme-wujin .bk-pay.wait,body.theme-heicheng .bk-pay.wait{background:var(--bg);color:var(--ink2);border-color:var(--line)}
+body.theme-wujin .bk-pay.paid,body.theme-heicheng .bk-pay.paid{background:rgba(30,158,106,.18);color:#7FE0BC;border-color:rgba(30,158,106,.4)}
+body.theme-wujin .bk-pay.bad,body.theme-heicheng .bk-pay.bad{background:rgba(229,72,77,.18);color:#FF9C9E;border-color:rgba(229,72,77,.4)}
+.bk-dispute-note{font-size:11.5px;line-height:1.65;color:#B91C1C;background:#FEF2F2;border:1px solid #FBD5D5;border-radius:8px;padding:6px 8px;margin-top:5px;word-break:break-word}
+body.theme-wujin .bk-dispute-note,body.theme-heicheng .bk-dispute-note{background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.35);color:#FF9C9E}
+.bk-notice-item{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:11px;background:var(--bg);padding:9px 11px;margin-bottom:8px}
+.bk-notice-item.settle{border-left-color:#2F80ED}
+.bk-notice-item.paid{border-left-color:#1E9E6A}
+.bk-notice-item.bad{border-left-color:#E5484D;background:#FFF7F7}
+body.theme-wujin .bk-notice-item.bad,body.theme-heicheng .bk-notice-item.bad{background:rgba(229,72,77,.08)}
+.bk-notice-top{display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.bk-notice-top .bk-pay{flex:none;margin-left:0}
+.bk-notice-top b{font-size:12.5px;color:var(--ink);word-break:break-word}
+.bk-notice-body{font-size:11.5px;line-height:1.72;color:var(--ink2);margin-top:4px;word-break:break-word}
+.bk-notice-meta{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.bk-notice-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.bk-notice-acts .btn{height:32px!important;padding:0 11px!important;font-size:12px!important}
+.bk-dispute-box{font-size:11.5px;line-height:1.72;color:var(--ink2);margin-top:6px;padding:7px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);word-break:break-word}
+.bk-dispute-box b{color:var(--ink);font-size:12.5px}
+.bk-doubt{margin-top:12px}
+.bk-doubt-opt{display:block;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700}
+.bk-doubt-opt:before{content:'○ ';color:var(--red);font-weight:800}
+.bk-doubt-opt.on{border-color:var(--red);background:rgba(200,16,46,.07)}
+.bk-doubt-opt.on:before{content:'● ';color:var(--red)}
+#bkDoubtBox{margin-top:10px}
+.bk-dispute-box + .bk-notice-acts{margin-top:8px}
+
+/* 落日夏：18 种配色里的落日夏改成渐变（荷青 → 暖橘） */
+body.theme-luorixia{background:linear-gradient(160deg,#FFE7D2 0%,#FFD3B2 14%,#A1E6DD 56%,#79DCD1 100%)!important;background-attachment:fixed}
+body.theme-luorixia .topbar,body.theme-luorixia #modView > header{background:linear-gradient(135deg,#FF8A3D 0%,#D55218 45%,#0E8A80 100%)!important}
+body.theme-luorixia .bk-head{background:linear-gradient(135deg,rgba(255,111,44,.14),rgba(161,230,221,.3));border-radius:16px;padding:11px 13px;margin:-4px -4px 10px}
+body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -6794,6 +6916,7 @@ window.__supaReady = new Promise(function (resolve) {
   var MOD_TITLE = { search: '搜索', 'class': '班级', news: '班级热点', homework: '班级事项', forum: '论坛', rank: '排行榜', more: '更多', hwlib: '参考答案', couponNew: '新建兑换券', redeem: '兑换会员', weekly: '班级周报', apps: '其他 xkyctp 软件', msgs: '消息中心', favs: '我的收藏', shop: '商城' };
   MOD_TITLE.library = '借阅书城';
   MOD_TITLE.bookadmin = '借书管理';
+  MOD_TITLE.merchant = '商家中心';
   /* 底栏布局：网页和 App 用同一套，不再分两边 */
   var TAB_UI = true;
 
@@ -7060,8 +7183,9 @@ window.__supaReady = new Promise(function (resolve) {
     if (ab) ab.onclick = function () { appTab('me'); };
   }
 
-  function appTab(t) {
+function appTab(t) {
     if (!TAB_UI) return;
+    if (typeof bkStopScan === 'function') bkStopScan();
     if (S.me && S.me.role === 'teacher') { openModule('classroom', '教师端'); return; }
     dropKeyboard();
     scrollRemember();
@@ -8430,8 +8554,9 @@ window.__supaReady = new Promise(function (resolve) {
     return { content: content, secs: S.boot.ad2_seconds };
   }
 
-  function openModule(mod, name) {
+function openModule(mod, name) {
     if (S.me && S.me.role === 'teacher' && mod !== 'classroom') return;
+    if (typeof bkStopScan === 'function') bkStopScan();
     scrollRemember();
     navStack = [];                    /* 从入口进新模块，之前的返回栈作废 */
     currentMod = mod;
@@ -8492,6 +8617,7 @@ window.__supaReady = new Promise(function (resolve) {
   }
 
   function modBackInner() {
+    if (typeof bkStopScan === 'function') bkStopScan();
     if (S.me && S.me.role === 'teacher') {
       if (currentMod !== 'classroom') openModule('classroom', '教师端');
       return;
@@ -8611,6 +8737,7 @@ window.__supaReady = new Promise(function (resolve) {
       syncAppChrome();
       return;
     }
+    if (currentMod === 'merchant') { openModule('library', '借阅书城'); return; }
     if (currentMod === 'apps') {            /* 软件库 / 软件详情都退回软件列表 */
       if (appsState.lib) {
         appsState.lib = false;
@@ -8727,6 +8854,7 @@ window.__supaReady = new Promise(function (resolve) {
     if (currentMod === 'apps') return renderAppsPage();
     if (currentMod === 'library') return renderBookStore();
     if (currentMod === 'bookadmin') return renderBookAdmin();
+    if (currentMod === 'merchant') return renderMerchantCenter();
   }
 
   /* ================= 搜索页 ================= */
@@ -26208,20 +26336,51 @@ window.__supaReady = new Promise(function (resolve) {
   else { bind(); boot(); }
 
   /* ============================================================
-   * 借阅书城（并入班级平台 · 统一账号 / 主题 / 管理端底栏）
+   * 借阅书城 v2（多商家 / 条形码 / 可借·已借出 / 商家中心）
+   * 账号 / 主题 / 底栏全部并入班级平台。
    * ============================================================ */
   var BK_STATUS = { pending: '等待确认', active: '借阅中', returned: '已归还', rejected: '未通过', cancelled: '已取消' };
-  var bkState = { items: [], notice: '', orders: [], waits: [], q: '', cat: '__all', loaded: false, loading: false, seq: 0, error: '' };
-  var bkAdmin = { tab: 'orders', items: [], orders: [], notice: '', loaded: false, loading: false, seq: 0, error: '' };
+  var BK_BOOK_STATUS = { available: ['可借', 'ok'], lent: ['已借出', 'lent'], coming: ['即将上架', 'coming'], maintenance: ['维护', 'maint'] };
+  var bkState = { items: [], notice: '', orders: [], waits: [], notices: [], shop: null, q: '', loaded: false, loading: false, seq: 0, error: '' };
+  var bkAdmin = { tab: 'orders', items: [], orders: [], merchants: [], notices: [], notice: '', loaded: false, loading: false, seq: 0, error: '' };
+  var bkMerchant = { tab: 'books', items: [], orders: [], notices: [], shop: null, loaded: false, loading: false, seq: 0, error: '' };
+  var bkScan = { mode: 'out', code: '', scanning: false, scanner: null };
 
   function bkMoney(n) {
     var v = Number(n) || 0;
     if (!isFinite(v)) v = 0;
     return v.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
   }
-  function bkPriceText(n) {
+  function bkPriceText(n) { return (Number(n) || 0) > 0 ? '¥' + bkMoney(n) : '免费'; }
+  function bkDayPrice(n) { return (Number(n) || 0) > 0 ? '¥' + bkMoney(n) + '/天' : '免费'; }
+  function bkTotal(price, days) { return (Number(price) || 0) * (Number(days) || 0); }
+  function bkDayNum(n) {
     var v = Number(n) || 0;
-    return v > 0 ? '¥' + bkMoney(v) : '免费';
+    return String(Number(v.toFixed(2)));
+  }
+  function bkSettleLine(o) {
+    var amt = Number(o.amount) || 0;
+    if (amt > 0) return '借出 ' + bkDayNum(o.actual_days) + ' 天 × ' + bkDayPrice(o.price) + ' = ¥' + bkMoney(amt);
+    return '借出 ' + bkDayNum(o.actual_days) + ' 天 · 免费借阅';
+  }
+  function bkElapsed(o) {
+    if (!o || !o.started_at) return 0;
+    var t = new Date(o.started_at).getTime();
+    if (isNaN(t)) return 0;
+    return Math.max(0, (Date.now() - t) / 86400000);
+  }
+  function bkPayBadge(o) {
+    if (!o || o.status !== 'returned') return '';
+    if (o.pay_status === 'paid') {
+      return (Number(o.amount) || 0) <= 0 ? '<span class="bk-pay free">免费 · 无需收款</span>' : '<span class="bk-pay paid">已收款</span>';
+    }
+    if (o.pay_status === 'disputed') return '<span class="bk-pay bad">逾期未付款</span>';
+    return '<span class="bk-pay wait">待收款</span>';
+  }
+  function bkNoticeKind(kind) {
+    if (kind === 'dispute') return ['逾期上报', 'bad'];
+    if (kind === 'paid') return ['已收款', 'paid'];
+    return ['结算', 'settle'];
   }
   function bkDate(iso) {
     if (!iso) return '';
@@ -26236,19 +26395,28 @@ window.__supaReady = new Promise(function (resolve) {
     return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function bkInitial(title) { return String(title || '书').trim().slice(0, 1) || '书'; }
+  function bkMerchantLabel(shop, username) { return String(shop || '班级书城') + ' · ' + String(username || '同学'); }
+  function bkAvatarHtml(url, name) {
+    return url ? '<img src="' + esc(url) + '" alt="">' : '<b>' + esc(bkInitial(name)) + '</b>';
+  }
   function bkFind(id) {
-    var arr = bkState.items || [];
-    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(id)) return arr[i];
+    var a = bkState.items || [];
+    for (var i = 0; i < a.length; i++) if (String(a[i].id) === String(id)) return a[i];
     return null;
   }
   function bkAdminFind(id) {
-    var arr = bkAdmin.items || [];
-    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(id)) return arr[i];
+    var a = bkAdmin.items || [];
+    for (var i = 0; i < a.length; i++) if (String(a[i].id) === String(id)) return a[i];
+    return null;
+  }
+  function bkMerchantFind(id) {
+    var a = bkMerchant.items || [];
+    for (var i = 0; i < a.length; i++) if (String(a[i].id) === String(id)) return a[i];
     return null;
   }
   function bkOrderFind(id) {
-    var arr = bkState.orders || [];
-    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(id)) return arr[i];
+    var a = bkState.orders || [];
+    for (var i = 0; i < a.length; i++) if (String(a[i].id) === String(id)) return a[i];
     return null;
   }
   function bkMineCount() {
@@ -26256,48 +26424,59 @@ window.__supaReady = new Promise(function (resolve) {
     (bkState.orders || []).forEach(function (o) { if (o.status === 'pending' || o.status === 'active') n++; });
     return n;
   }
-  function bkDueText(o) {
-    if (!o || !o.due_at) return '';
-    var d = new Date(o.due_at);
-    if (isNaN(d)) return '';
-    var left = Math.ceil((d.getTime() - Date.now()) / 86400000);
-    if (left < 0) return '已逾期 ' + Math.abs(left) + ' 天';
-    if (left === 0) return '今天到期';
-    return '还剩 ' + left + ' 天';
+  function bkCanBorrow(b) {
+    return b && b.status === 'available' && !(Number(b.pending_count) > 0) && !b.my_pending && !b.my_active;
+  }
+  function bkBadgeClass(b) {
+    var st = BK_BOOK_STATUS[b && b.status];
+    return st ? st[1] : 'ok';
+  }
+  function bkBadgeText(b) {
+    var st = BK_BOOK_STATUS[b && b.status];
+    return st ? st[0] : '可借';
+  }
+  function bkBadge(b) { return '<span class="bk-badge ' + bkBadgeClass(b) + '">' + esc(bkBadgeText(b)) + '</span>'; }
+  function bkStatusBadge(status) {
+    var st = BK_BOOK_STATUS[status] || ['可借', 'ok'];
+    return '<span class="bk-badge ' + st[1] + '">' + esc(st[0]) + '</span>';
+  }
+  function bkStateHint(b) {
+    if (b.my_pending) return '你已申请，待确认';
+    if (Number(b.pending_count) > 0) return '有人申请中';
+    if (b.my_active) return '你在借阅中';
+    if (b.my_wait) return '候书第 ' + (Number(b.wait_pos) || 1) + ' 位';
+    return '';
   }
 
-  /* ---------- 读者端 ---------- */
+  /* ---------- 读者端：加载与首页 ---------- */
   function bkFetch() {
     var seq = ++bkState.seq;
     return Promise.all([
       api('api_books_list', { p_token: S.token }),
-      api('api_book_orders_mine', { p_token: S.token })
+      api('api_book_orders_mine', { p_token: S.token }),
+      api('api_book_my_shop', { p_token: S.token }),
+      api('api_book_notices_mine', { p_token: S.token })
     ]).then(function (arr) {
       if (seq !== bkState.seq) return false;
-      var a = arr[0], b = arr[1];
-      if (!a || a.ok === false) {
-        bkState.error = (a && a.error) || '书城暂时打不开';
-        bkState.loaded = true;
-        return false;
-      }
+      var a = arr[0], b = arr[1], c = arr[2], d = arr[3];
+      if (!a || a.ok === false) { bkState.error = (a && a.error) || '书城暂时打不开'; bkState.loaded = true; return false; }
       bkState.items = a.items || [];
       bkState.notice = a.notice || '';
       bkState.orders = (b && b.items) || [];
       bkState.waits = (b && b.waits) || [];
-      bkState.loaded = true;
-      bkState.error = '';
+      bkState.shop = (c && c.ok && c.merchant) ? c.merchant : null;
+      bkState.notices = (d && d.items) || [];
+      bkState.loaded = true; bkState.error = '';
       return true;
     }, function (e) {
       if (seq !== bkState.seq) return false;
       bkState.error = (e && e.message) || '书城暂时打不开';
-      bkState.loaded = true;
-      return false;
+      bkState.loaded = true; return false;
     });
   }
   function bkRefresh() {
     if (bkState.loading) return;
-    bkState.loading = true;
-    bkState.error = '';
+    bkState.loading = true; bkState.error = '';
     if (currentMod === 'library') paintBookStore();
     bkFetch().then(function () {
       bkState.loading = false;
@@ -26305,197 +26484,146 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
   function renderBookStore() {
-    if (!bkState.loading) bkRefresh();
-    else paintBookStore();
+    if (!bkState.loading) bkRefresh(); else paintBookStore();
   }
-
+  function bkFiltered() {
+    var q = String(bkState.q || '').trim().toLowerCase();
+    return (bkState.items || []).filter(function (b) {
+      if (!q) return true;
+      return (String(b.title || '') + ' ' + String(b.author || '') + ' ' + String(b.intro || '') + ' ' + String(b.shop_name || '') + ' ' + String(b.seller_username || '')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function bkBookCard(b) {
+    var cover = b.cover_url
+      ? '<img src="' + esc(b.cover_url) + '" alt="" loading="lazy">'
+      : '<div class="bk-cover-ph"><b>' + esc(bkInitial(b.title)) + '</b><small>CLASS LIBRARY</small></div>';
+    return '<button type="button" class="bk-book" data-bk-open="' + esc(b.id) + '">' +
+      '<div class="bk-cover">' + cover + bkBadge(b) + '</div>' +
+      '<div class="bk-info">' +
+        '<div class="bk-name">' + esc(b.title) + '</div>' +
+        '<div class="bk-author">' + esc(b.author || '作者未填写') + '</div>' +
+        (bkStateHint(b) ? '<div class="bk-statehint">' + esc(bkStateHint(b)) + '</div>' : '') +
+        '<div class="bk-meta"><span class="bk-price">' + esc(bkDayPrice(b.price)) + '</span>' +
+          '<span class="bk-stock">' + esc(b.shop_name || '') + '</span></div>' +
+      '</div></button>';
+  }
   function bkHeaderHtml() {
     var n = bkMineCount();
-    return '<div class="bk-head">' +
-      '<div><div class="bk-kicker">CLASS LIBRARY · 班级书城</div>' +
+    return '<div class="bk-head"><div><div class="bk-kicker">CLASS LIBRARY · 班级书城</div>' +
       '<h2 class="bk-title">借阅书城</h2>' +
-      '<div class="bk-sub">选一本想看的书，借回座位上。</div></div>' +
-      '<button class="btn ghost sm bk-mine-btn" type="button" id="bkMineBtn">我的借阅' +
-        (n ? '<span class="bk-count">' + n + '</span>' : '') + '</button>' +
-      '</div>';
+      '<div class="bk-sub">全班的书都在这里，挑一本借回座位上。</div></div>' +
+      '<button class="btn ghost sm bk-mine-btn" type="button" id="bkMineBtn">我的' + (n ? '<span class="bk-count">' + n + '</span>' : '') + '</button></div>';
   }
   function bkNoticeHtml() {
     var n = String(bkState.notice || '').trim();
     if (!n) return '';
     return '<div class="bk-notice"><b>书城公告</b><span>' + esc(n) + '</span></div>';
   }
-  function bkCats() {
-    var seen = {}, out = [];
-    (bkState.items || []).forEach(function (b) {
-      var c = String(b.category || '其他').trim() || '其他';
-      if (!seen[c]) { seen[c] = 1; out.push(c); }
-    });
-    return out;
-  }
-  function bkFiltered() {
-    var q = String(bkState.q || '').trim().toLowerCase();
-    var cat = bkState.cat || '__all';
-    return (bkState.items || []).filter(function (b) {
-      if (cat !== '__all' && String(b.category || '其他').trim() !== cat) return false;
-      if (!q) return true;
-      return (String(b.title || '') + ' ' + String(b.author || '') + ' ' + String(b.category || '') + ' ' + String(b.intro || '')).toLowerCase().indexOf(q) >= 0;
-    });
-  }
-  function bkBookCard(b) {
-    var id = String(b.id);
-    var cover = b.cover_url
-      ? '<img src="' + esc(b.cover_url) + '" alt="" loading="lazy">'
-      : '<div class="bk-cover-ph"><b>' + esc(bkInitial(b.title)) + '</b><small>CLASS LIBRARY</small></div>';
-    var st = '';
-    if (b.my_active) st = '借阅中';
-    else if (b.my_pending) st = '待确认';
-    else if (b.my_wait) st = '候书 ' + (Number(b.wait_pos) || 1);
-    var avail = Number(b.available) || 0;
-    var stock = b.my_active ? '借阅中' : (b.my_pending ? '待确认' : (b.my_wait && avail <= 0 ? '候书中' : (avail > 0 ? '可借 ' + avail : '暂时无书')));
-    return '<button type="button" class="bk-book" data-bk-open="' + esc(id) + '">' +
-      '<div class="bk-cover">' + cover +
-        '<span class="bk-cat">' + esc(b.category || '其他') + '</span>' +
-        (st ? '<span class="bk-st">' + esc(st) + '</span>' : '') +
-      '</div>' +
-      '<div class="bk-info">' +
-        '<div class="bk-name">' + esc(b.title) + '</div>' +
-        '<div class="bk-author">' + esc(b.author || '作者未填写') + '</div>' +
-        '<div class="bk-meta"><span class="bk-price">' + esc(bkPriceText(b.price)) + '</span>' +
-          (Number(b.price) > 0 ? '<span class="bk-unit">/ ' + b.borrow_days + ' 天</span>' : '') +
-          '<span class="bk-stock' + (avail > 0 ? '' : ' none') + '">' + esc(stock) + '</span></div>' +
-      '</div></button>';
-  }
   function bkPaintGrid() {
-    var grid = $('bkGrid');
-    if (!grid) return;
-    var cat = bkState.cat || '__all';
-    var cats = bkCats();
-    if (cat !== '__all' && cats.indexOf(cat) < 0) { bkState.cat = '__all'; cat = '__all'; }
-    var root = $('bkRoot');
-    if (root) Array.prototype.forEach.call(root.querySelectorAll('[data-bk-cat]'), function (btn) {
-      btn.classList.toggle('on', btn.getAttribute('data-bk-cat') === bkState.cat);
-    });
+    var grid = $('bkGrid'); if (!grid) return;
     var arr = bkFiltered();
     if (!arr.length) {
       grid.innerHTML = '<div class="bk-empty" style="grid-column:1/-1"><div class="bk-eico">书</div>' +
-        '<b>没有找到符合条件的书</b><p>换个关键词，或者清除筛选看看全部书目。</p>' +
-        '<button type="button" class="btn ghost sm" data-bk-clearf="1">清除筛选</button></div>';
+        '<b>' + ((bkState.items || []).length ? '没有找到符合条件的书' : '书城还是空的') + '</b>' +
+        '<p>' + ((bkState.items || []).length ? '换个关键词，或者清空搜索看看全部书。' : (S.me && S.me.role === 'admin' ? '在「借书」里添加第一本书，设置价格和状态后，这里就会出现了。' : '还没有商家上书，过一会儿再来看看。')) + '</p>' +
+        ((bkState.items || []).length ? '<button type="button" class="btn ghost sm" data-bk-clearf="1">清空搜索</button>' : (S.me && S.me.role === 'admin' ? '<button type="button" class="btn primary sm" id="bkAdminGo">去借书管理</button>' : '')) +
+        '</div>';
       return;
     }
     grid.innerHTML = arr.map(bkBookCard).join('');
   }
   function paintBookStore() {
-    var body = $('modBody');
-    if (!body) return;
-    body.onclick = null;
-    body.oninput = null;
-    body.onchange = null;
+    var body = $('modBody'); if (!body) return;
+    body.onclick = null; body.oninput = null; body.onchange = null;
     var html = '<div class="bk-wrap" id="bkRoot">' + bkHeaderHtml();
     if (!bkState.loaded && bkState.loading) {
-      html += '<div class="bk-loading"><span class="spinner"></span>正在打开书城…</div></div>';
-      body.innerHTML = html;
+      body.innerHTML = html + '<div class="bk-loading"><span class="spinner"></span>正在打开书城…</div></div>';
       return;
     }
     if (bkState.error && !(bkState.items || []).length) {
-      html += '<div class="bk-errbox"><b>书城暂时打不开</b><br>' + esc(bkState.error) +
+      body.innerHTML = html + '<div class="bk-errbox"><b>书城暂时打不开</b><br>' + esc(bkState.error) +
         '<br><button type="button" class="btn primary sm" id="bkRetry">重新加载</button></div></div>';
-      body.innerHTML = html;
-      var rr = $('bkRoot');
-      if (rr) rr.onclick = bkRootClick;
+      var rr = $('bkRoot'); if (rr) rr.onclick = bkRootClick;
       return;
     }
     html += bkNoticeHtml();
     if (!(bkState.items || []).length) {
-      html += '<div class="bk-empty"><div class="bk-eico">书</div>' +
-        '<b>书城还是空的</b>' +
-        '<p>' + (S.me && S.me.role === 'admin'
-          ? '在「借书」里添加第一本书，设置价格、借期和册数后，这里就会出现了。'
-          : '管理员还没有录入书籍，先去别处逛逛吧。') + '</p>' +
-        (S.me && S.me.role === 'admin' ? '<button type="button" class="btn primary sm" id="bkAdminGo">去借书管理</button>' : '') +
+      html += '<div class="bk-empty"><div class="bk-eico">书</div><b>书城还是空的</b>' +
+        '<p>' + (S.me && S.me.role === 'admin' ? '在「借书」里添加第一本书，或让同学成为商家上书；设置价格和状态后，这里就会出现。' : '还没有商家上书。想把自己的书借给同学？点右上角「我的」成为商家。') + '</p>' +
+        (S.me && S.me.role === 'admin' ? '<button type="button" class="btn primary sm" id="bkAdminGo">去借书管理</button>' : '<button type="button" class="btn primary sm" data-bk-become="1">成为商家</button>') +
         '</div></div>';
       body.innerHTML = html;
-      var rr0 = $('bkRoot');
-      if (rr0) rr0.onclick = bkRootClick;
+      var r0 = $('bkRoot'); if (r0) r0.onclick = bkRootClick;
       return;
     }
-    var cats = bkCats();
-    if (bkState.cat !== '__all' && cats.indexOf(bkState.cat) < 0) bkState.cat = '__all';
     html += '<div class="bk-toolbar"><div class="bk-search">' +
       '<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m20 20-4.6-4.6"/></svg>' +
-      '<input id="bkSearch" type="search" placeholder="搜书名 / 作者 / 分类" autocomplete="off" value="' + esc(bkState.q || '') + '">' +
-      '</div></div>';
-    html += '<div class="seg bk-cats">' +
-      '<button type="button" data-bk-cat="__all" class="' + (bkState.cat === '__all' ? 'on' : '') + '">全部</button>' +
-      cats.map(function (c) {
-        return '<button type="button" data-bk-cat="' + esc(c) + '" class="' + (bkState.cat === c ? 'on' : '') + '">' + esc(c) + '</button>';
-      }).join('') + '</div>';
+      '<input id="bkSearch" type="search" placeholder="搜书名 / 作者 / 商家" autocomplete="off" value="' + esc(bkState.q || '') + '">' +
+      '</div><span class="bk-allcount">共 ' + (bkState.items || []).length + ' 本</span></div>';
     html += '<div class="bk-grid" id="bkGrid"></div></div>';
     body.innerHTML = html;
-    var root = $('bkRoot');
-    if (root) root.onclick = bkRootClick;
-    var inp = $('bkSearch');
-    if (inp) inp.oninput = function () { bkState.q = this.value; bkPaintGrid(); };
+    var root = $('bkRoot'); if (root) root.onclick = bkRootClick;
+    var inp = $('bkSearch'); if (inp) inp.oninput = function () { bkState.q = this.value; bkPaintGrid(); };
     bkPaintGrid();
   }
   function bkRootClick(e) {
     var o = e.target.closest ? e.target.closest('[data-bk-open]') : null;
     if (o) { openBookDetail(o.getAttribute('data-bk-open')); return; }
-    var c = e.target.closest ? e.target.closest('[data-bk-cat]') : null;
-    if (c) {
-      var cat = c.getAttribute('data-bk-cat');
-      if (cat === bkState.cat) return;
-      bkState.cat = cat;
-      bkPaintGrid();
-      return;
-    }
     if (e.target.closest && e.target.closest('#bkMineBtn')) { openBookMine(); return; }
     if (e.target.closest && e.target.closest('#bkAdminGo')) { appTab('bookadmin'); return; }
-    if (e.target.closest && e.target.closest('#bkRetry')) {
-      bkState.loaded = false; bkState.error = ''; bkRefresh(); return;
-    }
-    if (e.target.closest && e.target.closest('[data-bk-clearf]')) {
-      bkState.q = ''; bkState.cat = '__all'; paintBookStore(); return;
-    }
+    if (e.target.closest && e.target.closest('#bkRetry')) { bkState.loaded = false; bkState.error = ''; bkRefresh(); return; }
+    if (e.target.closest && e.target.closest('[data-bk-clearf]')) { bkState.q = ''; paintBookStore(); return; }
+    if (e.target.closest && e.target.closest('[data-bk-become]')) { openBecomeMerchant(); return; }
+    if (e.target.closest && e.target.closest('[data-bk-merchant]')) { openShop(e.target.closest('[data-bk-merchant]').getAttribute('data-bk-merchant')); return; }
   }
 
+  /* ---------- 书籍详情 / 商家店铺 ---------- */
   function bkDetailCover(b) {
-    return b.cover_url
-      ? '<img src="' + esc(b.cover_url) + '" alt="">'
-      : '<b>' + esc(bkInitial(b.title)) + '</b>';
+    return b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : '<b>' + esc(bkInitial(b.title)) + '</b>';
+  }
+  function bkMerchantBlock(b) {
+    return '<button type="button" class="bk-merchant" data-bk-merchant="' + esc(b.seller_id) + '">' +
+      '<span class="bk-mavatar">' + bkAvatarHtml(b.seller_avatar, b.shop_name || b.seller_username) + '</span>' +
+      '<span class="bk-mmerchant-txt"><b>' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + '</b><small>点击进入商家，查看 TA 的全部书籍</small></span>' +
+      '<span class="bk-carrow">›</span></button>';
   }
   function openBookDetail(id) {
     var b = bkFind(id);
     if (!b) { toast('这本书不在了', 'err', 2600); return; }
-    var order = null;
-    (bkState.orders || []).forEach(function (o) {
-      if (String(o.book_id) === String(b.id) && o.status === 'pending' && !order) order = o;
-    });
-    var avail = Number(b.available) || 0;
+    var pendingOrder = null;
+    (bkState.orders || []).forEach(function (o) { if (String(o.book_id) === String(b.id) && o.status === 'pending' && !pendingOrder) pendingOrder = o; });
+    var activeOrder = null;
+    (bkState.orders || []).forEach(function (o) { if (String(o.book_id) === String(b.id) && o.status === 'active' && !activeOrder) activeOrder = o; });
+    var can = bkCanBorrow(b);
     var html = '<div class="bk-detail-top">' +
       '<div class="bk-detail-cover">' + bkDetailCover(b) + '</div>' +
       '<div class="bk-detail-info">' +
         '<h3>' + esc(b.title) + '</h3>' +
         (b.author ? '<div class="bk-detail-author">' + esc(b.author) + '</div>' : '') +
-        '<div class="bk-detail-price"><b>' + esc(bkPriceText(b.price)) + '</b>' +
-          (Number(b.price) > 0 ? '<span>/ ' + b.borrow_days + ' 天</span>' : '') + '</div>' +
-        '<div class="bk-detail-stock">分类 ' + esc(b.category || '其他') +
-          ' · 可借 <b>' + avail + '</b> / 共 ' + (Number(b.copies) || 0) + ' 册' +
-          (b.waiting_count ? ' · 候书 ' + b.waiting_count + ' 人' : '') +
-          (b.my_wait ? ' · 你排第 ' + (Number(b.wait_pos) || 1) + ' 位' : '') + '</div>' +
+        '<div class="bk-detail-price"><b>' + esc(bkDayPrice(b.price)) + '</b>' +
+          '<span>按实际借出时间计费 · 归还时自动结算</span></div>' +
+        '<div class="bk-detail-badges">' + bkBadge(b) +
+          (b.my_pending ? '<span class="bk-detail-tip">你已申请，等待商家确认</span>' : '') +
+          (b.my_active ? '<span class="bk-detail-tip">你正在借阅这本书</span>' : '') +
+          (b.pending_count ? '<span class="bk-detail-tip">' + b.pending_count + ' 人正在申请</span>' : '') +
+          (b.waiting_count ? '<span class="bk-detail-tip">' + b.waiting_count + ' 人候书</span>' : '') +
+          (b.my_wait ? '<span class="bk-detail-tip">你候书第 ' + (Number(b.wait_pos) || 1) + ' 位</span>' : '') +
+        '</div>' +
       '</div></div>' +
       (b.intro ? '<div class="bk-detail-intro">' + esc(b.intro) + '</div>' : '') +
-      '<div class="bk-detail-rules"><b>借阅说明</b><br>' +
-        esc(bkState.notice || '下单后请找管理员线下付款；管理员确认收款后开始计算借期。') + '</div>';
+      '<div class="bk-detail-rules"><b>借阅说明</b><br>' + esc(bkState.notice || '商家确认借出后开始按天计费；归还时按实际借出时间自动结算，再与商家线下付款。') + '</div>' +
+      bkMerchantBlock(b);
     var foot = '';
     if (b.my_active) {
       foot += '<button class="btn ghost" type="button" disabled>借阅中</button>';
     } else if (b.my_pending) {
-      foot += '<button class="btn ghost" type="button" disabled>等待管理员确认</button>';
-      if (order) foot += '<button class="btn ghost" type="button" data-bk-cancel-order="' + esc(order.id) + '">取消申请</button>';
+      foot += '<button class="btn ghost" type="button" disabled>等待商家确认</button>';
+      if (pendingOrder) foot += '<button class="btn ghost" type="button" data-bk-cancel-order="' + esc(pendingOrder.id) + '">取消申请</button>';
     } else {
-      if (avail > 0) foot += '<button class="btn primary" type="button" data-bk-borrow="' + esc(b.id) + '" data-once>借阅 · ' + esc(bkPriceText(b.price)) + '</button>';
-      else if (!b.my_wait) foot += '<button class="btn primary" type="button" data-bk-wait="' + esc(b.id) + '" data-once>候书</button>';
+      if (can) foot += '<button class="btn primary" type="button" data-bk-borrow="' + esc(b.id) + '" data-once>借阅 · ' + esc(bkDayPrice(b.price)) + '</button>';
       if (b.my_wait) foot += '<button class="btn ghost" type="button" data-bk-unwait="' + esc(b.id) + '">取消候书</button>';
+      else if (!can && b.status !== 'maintenance') foot += '<button class="btn primary" type="button" data-bk-wait="' + esc(b.id) + '" data-once>候书</button>';
+      if (!can && b.status === 'maintenance' && !b.my_wait) foot += '<button class="btn ghost" type="button" disabled>维护中，暂不可借</button>';
     }
     foot += '<button class="btn ghost" type="button" data-close>关闭</button>';
     var m = modal('书籍详情', html, foot, 560);
@@ -26506,122 +26634,137 @@ window.__supaReady = new Promise(function (resolve) {
       if (t.hasAttribute('data-bk-wait')) { bkDoWait(b.id, t); return; }
       if (t.hasAttribute('data-bk-unwait')) { bkDoUnwait(b.id, t); return; }
       if (t.hasAttribute('data-bk-cancel-order')) { bkDoCancel(t.getAttribute('data-bk-cancel-order'), t); return; }
+      if (t.hasAttribute('data-bk-merchant')) { closeModal(); openShop(t.getAttribute('data-bk-merchant')); return; }
+    });
+  }
+  function openShop(sellerId) {
+    var arr = (bkState.items || []).filter(function (b) { return String(b.seller_id) === String(sellerId); });
+    if (!arr.length) { toast('这个商家暂时没有书', 'err', 2600); return; }
+    var s = arr[0];
+    var html = '<div class="bk-shophead">' +
+      '<span class="bk-shopavatar">' + bkAvatarHtml(s.seller_avatar, s.shop_name || s.seller_username) + '</span>' +
+      '<div><b>' + esc(bkMerchantLabel(s.shop_name, s.seller_username)) + '</b>' +
+      '<small>' + (s.seller_avatar ? '' : '') + '共 ' + arr.length + ' 本书 · 点击书籍查看详情</small></div></div>' +
+      '<div class="bk-grid bk-shopgrid">' + arr.map(bkBookCard).join('') + '</div>';
+    var m = modal('商家店铺', html, '<button class="btn ghost" type="button" data-close>关闭</button>', 640);
+    m.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-bk-open]') : null;
+      if (t) { var id = t.getAttribute('data-bk-open'); closeModal(); openBookDetail(id); }
     });
   }
 
+  /* ---------- 借阅 / 候书 / 我的 ---------- */
   function bkDoBorrow(id, btn) {
-    var b = bkFind(id);
-    if (!b) return;
-    var price = Number(b.price) > 0 ? '¥' + bkMoney(b.price) : '免费';
-    confirmBox('借阅《' + b.title + '》', '价格：' + price + ' · 借期：' + b.borrow_days + ' 天',
-      '下单后请找管理员线下付款；管理员确认收款后开始计算借期。', '确认下单').then(function (yes) {
+    var b = bkFind(id); if (!b) return;
+    confirmBox('借阅《' + b.title + '》', '价格：' + bkDayPrice(b.price) + '（按实际借出时间计费）',
+      '商家确认借出后开始计时；归还时自动结算，再与商家线下付款。', '确认下单').then(function (yes) {
       if (!yes) return;
       busy(btn, true, '下单中…');
       api('api_book_order', { p_token: S.token, p_book_id: id }).then(function () {
-        busy(btn, false);
-        closeModal();
-        toast('已提交申请，等待管理员确认收款', 'ok', 3200);
-        bkRefresh();
-      }, function (e) {
-        busy(btn, false);
-        toast((e && e.message) || '下单失败', 'err', 3600);
-      });
+        busy(btn, false); closeModal(); toast('已提交申请，等待商家确认借出', 'ok', 3200); bkRefresh();
+      }, function (e) { busy(btn, false); toast((e && e.message) || '下单失败', 'err', 3600); });
     });
   }
   function bkDoWait(id, btn) {
-    var b = bkFind(id);
-    if (!b) return;
-    confirmBox('候书登记', '现在没有可借的书了，要先登记候书吗？',
-      '候书后，管理员能看到排队名单；有书了就可以来借。', '登记候书').then(function (yes) {
+    var b = bkFind(id); if (!b) return;
+    confirmBox('候书登记', '这本书现在还不能直接借（已借出、即将上架或正在等确认），要登记候书吗？',
+      '候书后，商家能看到排队名单；能借了就可以来借。', '登记候书').then(function (yes) {
       if (!yes) return;
       busy(btn, true, '登记中…');
       api('api_book_wait', { p_token: S.token, p_book_id: id }).then(function (r) {
-        busy(btn, false);
-        closeModal();
-        toast('已登记候书，排在第 ' + ((r && r.position) || 1) + ' 位', 'ok', 3200);
-        bkRefresh();
-      }, function (e) {
-        busy(btn, false);
-        toast((e && e.message) || '登记失败', 'err', 3600);
-      });
+        busy(btn, false); closeModal(); toast('已登记候书，排在第 ' + ((r && r.position) || 1) + ' 位', 'ok', 3200); bkRefresh();
+      }, function (e) { busy(btn, false); toast((e && e.message) || '登记失败', 'err', 3600); });
     });
   }
   function bkDoUnwait(id, btn) {
     busy(btn, true, '取消中…');
     api('api_book_unwait', { p_token: S.token, p_book_id: id }).then(function () {
-      busy(btn, false);
-      closeModal();
-      toast('已取消候书', 'ok', 2200);
-      bkRefresh();
-    }, function (e) {
-      busy(btn, false);
-      toast((e && e.message) || '取消失败', 'err', 3400);
-    });
+      busy(btn, false); closeModal(); toast('已取消候书', 'ok', 2200); bkRefresh();
+    }, function (e) { busy(btn, false); toast((e && e.message) || '取消失败', 'err', 3400); });
   }
   function bkDoCancel(orderId, btn) {
     var o = bkOrderFind(orderId);
     confirmBox('取消申请', '确定取消《' + ((o && o.title) || '这本书') + '》的借阅申请吗？',
-      '管理员还没确认收款的话，可以直接取消。', '取消申请').then(function (yes) {
+      '商家还没确认借出的话，可以直接取消。', '取消申请').then(function (yes) {
       if (!yes) return;
       busy(btn, true, '取消中…');
       api('api_book_order_cancel', { p_token: S.token, p_order_id: orderId }).then(function () {
-        busy(btn, false);
-        closeModal();
-        toast('申请已取消', 'ok', 2200);
-        bkRefresh();
-      }, function (e) {
-        busy(btn, false);
-        toast((e && e.message) || '取消失败', 'err', 3400);
-      });
+        busy(btn, false); closeModal(); toast('申请已取消', 'ok', 2200); bkRefresh();
+      }, function (e) { busy(btn, false); toast((e && e.message) || '取消失败', 'err', 3400); });
     });
   }
-
   function bkOrderLine(o) {
-    var price = Number(o.price) > 0 ? '¥' + bkMoney(o.price) : '免费';
-    var base = price + ' · ' + o.days + ' 天';
-    if (o.status === 'pending') return base + ' · 申请于 ' + bkDateTime(o.at);
-    if (o.status === 'active') return base + ' · 借至 ' + bkDate(o.due_at);
-    if (o.status === 'returned') return base + ' · 归还于 ' + bkDateTime(o.returned_at);
-    if (o.status === 'rejected') return base + ' · 未通过';
-    if (o.status === 'cancelled') return base + ' · 已取消';
-    return base;
+    var per = bkDayPrice(o.price);
+    var shop = o.shop_name ? ' · ' + o.shop_name : '';
+    if (o.status === 'pending') return per + ' · 申请于 ' + bkDateTime(o.at) + shop;
+    if (o.status === 'active') return per + ' · 借出时间 ' + bkDateTime(o.started_at) + shop;
+    if (o.status === 'returned') return bkSettleLine(o) + ' · 归还于 ' + bkDateTime(o.returned_at) + shop;
+    if (o.status === 'rejected') return per + ' · 未通过' + shop;
+    if (o.status === 'cancelled') return per + ' · 已取消' + shop;
+    return per + shop;
+  }
+  function bkNoticeCard(n, actions) {
+    var k = bkNoticeKind(n.kind);
+    return '<div class="bk-notice-item ' + k[1] + '">' +
+      '<div class="bk-notice-top"><span class="bk-pay ' + k[1] + '">' + k[0] + '</span><b>' + esc(n.title) + '</b></div>' +
+      '<div class="bk-notice-body">' + esc(n.body) + '</div>' +
+      '<div class="bk-notice-meta">' + esc(bkDateTime(n.created_at)) + (Number(n.amount) > 0 ? ' · ¥' + esc(bkMoney(n.amount)) : '') + '</div>' +
+      (actions || '') + '</div>';
   }
   function bkMyOrderRow(o) {
-    var cover = o.cover_url
-      ? '<img src="' + esc(o.cover_url) + '" alt="">'
-      : esc(bkInitial(o.title));
+    var cover = o.cover_url ? '<img src="' + esc(o.cover_url) + '" alt="">' : esc(bkInitial(o.title));
     var act = '';
     if (o.status === 'pending') act = '<button class="btn ghost sm" type="button" data-bk-cancel-order="' + esc(o.id) + '">取消申请</button>';
     var extra = '';
-    if (o.status === 'active') {
-      var due = bkDueText(o);
-      extra = '<small' + (/逾期/.test(due) ? ' class="bk-overdue"' : '') + '>' + esc(due) + '</small>';
-    }
+    if (o.status === 'active') extra = '<small>已借 ' + esc(bkDayNum(bkElapsed(o))) + ' 天</small>';
     return '<div class="bk-order">' +
       '<div class="bk-order-cover">' + cover + '</div>' +
       '<div class="bk-order-main"><b>' + esc(o.title) + '</b>' +
         '<span class="bk-status ' + esc(o.status) + '">' + esc(BK_STATUS[o.status] || o.status) + '</span>' +
+        bkPayBadge(o) +
         '<small>' + esc(bkOrderLine(o)) + '</small>' + extra + '</div>' +
-      (act ? '<div class="bk-order-act">' + act + '</div>' : '') +
-      '</div>';
+      (act ? '<div class="bk-order-act">' + act + '</div>' : '') + '</div>';
   }
   function openBookMine() {
     var waits = bkState.waits || [];
     var orders = bkState.orders || [];
+    var notices = bkState.notices || [];
     var active = orders.filter(function (o) { return o.status === 'active'; });
     var pending = orders.filter(function (o) { return o.status === 'pending'; });
     var hist = orders.filter(function (o) { return o.status !== 'active' && o.status !== 'pending'; });
+    var shop = bkState.shop;
     var html = '';
+    if (shop) {
+      var banned = shop.status === 'banned';
+      html += '<div class="bk-meshop' + (banned ? ' banned' : '') + '">' +
+        '<span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.username) + '</span>' +
+        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.username)) + '</b>' +
+          '<small>' + (banned ? '商家账号已被封禁，暂时不能管理店铺' : '我的店铺 · ' + (Number(shop.book_count) || 0) + ' 本书') + '</small></div>' +
+        '<button class="btn ghost sm bk-helpbtn" type="button" data-bk-merchant-guide="1" title="商家使用教程">？</button>' +
+        (banned ? '' : '<button class="btn primary sm" type="button" data-bk-entershop="1">进入商家中心</button>') +
+        '</div>';
+    } else {
+      html += '<div class="bk-becomeshop"><div><b>想把自己的书借给其他同学？</b>' +
+        '<small>成为商家后，可以自己上书、定价、确认借阅；点右上角「我的」就能进商家中心。</small></div>' +
+        '<button class="btn primary sm" type="button" data-bk-become="1">成为商家</button></div>';
+    }
+    if (notices.length) {
+      html += '<div class="bk-mysec"><div class="bk-mysec-title">借阅通知 <em>' + notices.length + ' 条</em></div>' +
+        notices.map(function (n) {
+          var pb = n.order_status === 'returned' ? bkPayBadge({ status: n.order_status, pay_status: n.pay_status, amount: n.amount }) : '';
+          return bkNoticeCard(n, pb ? '<div class="bk-notice-acts">' + pb + '</div>' : '');
+        }).join('') + '</div>';
+    }
     if (waits.length) {
       html += '<div class="bk-mysec"><div class="bk-mysec-title">候书队列</div>';
       waits.forEach(function (w) {
         var cover = w.cover_url ? '<img src="' + esc(w.cover_url) + '" alt="">' : esc(bkInitial(w.title));
-        var can = Number(w.available) > 0;
+        var can = w.status === 'available';
         html += '<div class="bk-order">' +
           '<div class="bk-order-cover">' + cover + '</div>' +
           '<div class="bk-order-main"><b>' + esc(w.title) + '</b>' +
-            '<span class="bk-status ' + (can ? 'active' : 'pending') + '">' + (can ? '现在可借' : '候书中') + '</span>' +
-            '<small>排在第 ' + (Number(w.position) || 1) + ' 位 · ' + esc(w.category || '') + '</small></div>' +
+            bkStatusBadge(w.status) +
+            '<small>排在第 ' + (Number(w.position) || 1) + ' 位</small></div>' +
           '<div class="bk-order-act">' +
             (can ? '<button class="btn primary sm" type="button" data-bk-wait-borrow="' + esc(w.book_id) + '">去借阅</button>' : '') +
             '<button class="btn ghost sm" type="button" data-bk-unwait="' + esc(w.book_id) + '">取消候书</button>' +
@@ -26629,65 +26772,415 @@ window.__supaReady = new Promise(function (resolve) {
       });
       html += '</div>';
     }
-    if (active.length) {
-      html += '<div class="bk-mysec"><div class="bk-mysec-title">正在借阅</div>' + active.map(bkMyOrderRow).join('') + '</div>';
-    }
-    if (pending.length) {
-      html += '<div class="bk-mysec"><div class="bk-mysec-title">等待管理员确认</div>' + pending.map(bkMyOrderRow).join('') + '</div>';
-    }
-    if (hist.length) {
-      html += '<div class="bk-mysec"><div class="bk-mysec-title">历史记录</div>' + hist.map(bkMyOrderRow).join('') + '</div>';
-    }
-    if (!html) {
-      html = '<div class="bk-empty"><div class="bk-eico">书</div><b>还没有借阅记录</b>' +
-        '<p>挑一本想看的书，点「借阅」；管理员确认收款后，就会显示在这里。</p></div>';
-    }
-    var m = modal('我的借阅', html, '<button class="btn ghost" type="button" data-close>关闭</button>', 600);
+    if (active.length) html += '<div class="bk-mysec"><div class="bk-mysec-title">正在借阅</div>' + active.map(bkMyOrderRow).join('') + '</div>';
+    if (pending.length) html += '<div class="bk-mysec"><div class="bk-mysec-title">等待商家确认</div>' + pending.map(bkMyOrderRow).join('') + '</div>';
+    if (hist.length) html += '<div class="bk-mysec"><div class="bk-mysec-title">历史记录</div>' + hist.map(bkMyOrderRow).join('') + '</div>';
+    if (!html) html = '<div class="bk-empty"><div class="bk-eico">书</div><b>还没有借阅记录</b><p>挑一本想看的书，点「借阅」；商家确认借出后，就会显示在这里。</p></div>';
+    var m = modal('我的', html, '<button class="btn ghost" type="button" data-close>关闭</button>', 600);
     m.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button') : null;
       if (!t) return;
       if (t.hasAttribute('data-bk-cancel-order')) { bkDoCancel(t.getAttribute('data-bk-cancel-order'), t); return; }
       if (t.hasAttribute('data-bk-unwait')) { bkDoUnwait(t.getAttribute('data-bk-unwait'), t); return; }
-      if (t.hasAttribute('data-bk-wait-borrow')) {
-        var bid = t.getAttribute('data-bk-wait-borrow');
-        closeModal();
-        var bb = bkFind(bid);
-        if (bb) openBookDetail(bid);
-      }
+      if (t.hasAttribute('data-bk-wait-borrow')) { var bid = t.getAttribute('data-bk-wait-borrow'); closeModal(); openBookDetail(bid); return; }
+      if (t.hasAttribute('data-bk-entershop')) { closeModal(); openMerchantCenter(); return; }
+      if (t.hasAttribute('data-bk-become')) { closeModal(); openBecomeMerchant(); return; }
+      if (t.hasAttribute('data-bk-merchant-guide')) { openMerchantGuide('help'); return; }
     });
   }
+  var BK_FEE_TEXT = '书籍如果您设置为收费，则这本系列一个月收费1元，如果您的这个系列不收费，那么我们也不会收费，如果您收费的系列当月没有被借阅（没有收入）则我们不收取费用。';
+  function openBecomeMerchant() {
+    closeModal();
+    var left = 5;
+    var html = '<div class="bk-fee"><div class="bk-fee-ico">!</div>' +
+      '<p>' + esc(BK_FEE_TEXT) + '</p></div>' +
+      '<div class="bk-form-note" style="text-align:center;margin-top:10px">请先完整阅读 5 秒；5 秒后才能继续开店。</div>';
+    var m = modal('开店前请先阅读', html,
+      '<button class="btn primary" type="button" id="bkFeeBtn" disabled>请阅读（5 秒）</button>', 480);
+    var btn = $('bkFeeBtn');
+    var timer = setInterval(function () {
+      left--;
+      if (!btn || !document.body.contains(btn)) { clearInterval(timer); return; }
+      if (left > 0) {
+        btn.textContent = '请阅读（' + left + ' 秒）';
+      } else {
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.textContent = '我已知晓，继续开店';
+      }
+    }, 1000);
+    if (btn) btn.onclick = function () {
+      if (btn.disabled) return;
+      clearInterval(timer);
+      closeModal();
+      openBecomeShopForm();
+    };
+  }
+  function openBecomeShopForm() {
+    closeModal();
+    var html = '<div class="bk-form-note" style="font-size:13px;line-height:1.8">开一个自己的小书店，把闲置的书借给同学。<br>' +
+      '店铺名会显示成「<b>店铺名 · 你的用户名</b>」，同学点进你的店铺能看到你的全部书。</div>' +
+      '<label class="field" style="margin-top:14px"><span>给店铺取个名字 <em>*</em></span>' +
+      '<input class="input" id="bkShopName" type="text" maxlength="20" placeholder="例如：阿明的旧书摊" autocomplete="off"></label>' +
+      '<div class="bk-form-note">创建后名字暂不支持修改；每个账号只能开一个店铺。</div>';
+    var m = modal('成为商家', html,
+      '<button class="btn ghost" type="button" data-close>再想想</button>' +
+      '<button class="btn primary" type="button" id="bkShopCreate">创建店铺</button>', 480);
+    var btn = $('bkShopCreate');
+    if (btn) btn.onclick = function () {
+      var nm = (($('bkShopName') || {}).value || '').trim();
+      if (!nm) { toast('请给店铺取个名字', 'err', 2400); try { $('bkShopName').focus(); } catch (e) {} return; }
+      if (nm.length > 20) { toast('店铺名最多 20 个字', 'err', 2400); return; }
+      busy(btn, true, '开店中…');
+      api('api_book_become_merchant', { p_token: S.token, p_shop_name: nm }).then(function (r) {
+        busy(btn, false); closeModal();
+        toast('店铺开好了，先看一下使用教程', 'ok', 2600);
+        bkState.shop = { id: r.merchant.id, shop_name: r.merchant.shop_name, status: r.merchant.status, is_official: r.merchant.is_official, username: (S.me && S.me.username) || '', avatar_url: (S.me && S.me.avatar_url) || '', book_count: 0 };
+        openMerchantGuide('new');
+        bkRefresh();
+      }, function (e) { busy(btn, false); toast((e && e.message) || '开店失败', 'err', 3600); });
+    };
+  }
+  function openMerchantGuide(mode) {
+    var html = '<div class="bk-guide">' +
+      '<div class="bk-guide-lead">欢迎开店！这里有 <b>5 步</b>，看完就会用。</div>' +
+      '<div class="bk-guide-step"><span>1</span><div><b>进入到你的商家中心</b><small>以后每次进「借阅书城」你还是普通同学；点右上角「我的」→「进入商家中心」。商家中心右上角的「？」可以随时再看这份教程。</small></div></div>' +
+      '<div class="bk-guide-step"><span>2</span><div><b>把你的书上架</b><small>商家中心 →「我的书籍」→「添加书籍」。填书名、作者、价格（元/天，可小数）、简介（同学点开看到的小字）、封面（最多一张）和状态：可借（绿）、已借出（红）、即将上架（黄）、维护（蓝）。不设置借期。</small></div></div>' +
+      '<div class="bk-guide-step"><span>3</span><div><b>确认借出和归还</b><small>同学点「借阅」下单后，到「借阅订单」点「确认借出」，开始按天计时；同学归还时点「已归还」。系统会按实际借出时间自动算天数（可小数）和金额，并同时通知你、同学和管理员。</small></div></div>' +
+      '<div class="bk-guide-step"><span>4</span><div><b>收款 / 逾期上报</b><small>归还后请与同学线下收款：收到了到「已归还 / 结算」或「通知 / 结算」点「已收款」；没收到就点「疑问」→「逾期不给钱」→ 填备注 → 发送给管理端，管理员会看到是谁没给并可封号。</small></div></div>' +
+      '<div class="bk-guide-step"><span>5</span><div><b>让同学找到你</b><small>书详情最下方会显示「店铺名 · 你的用户名」和头像；同学点一下就能进你的店铺，看到你所有书。有人候书时，你也能在书籍列表里看到名单；通知 / 结算里能看到每次结算。</small></div></div>' +
+      '<div class="bk-guide-note">提示：书城是全班共用的，管理员会统一处理违规和异常；店铺名创建后暂不支持修改。需要再看教程，点商家中心右上角「？」。</div>' +
+      '</div>';
+    var foot = mode === 'new'
+      ? '<button class="btn ghost" type="button" data-close>先逛逛</button><button class="btn primary" type="button" id="bkGuideEnter">进入商家中心</button>'
+      : '<button class="btn primary" type="button" data-close>知道了</button>';
+    var m = modal('商家使用教程', html, foot, 620);
+    var b = $('bkGuideEnter');
+    if (b) b.onclick = function () { closeModal(); openMerchantCenter(); };
+  }
+  function openMerchantCenter() {
+    closeModal();
+    openModule('merchant', '商家中心');
+  }
 
-  /* ---------- 管理端 ---------- */
+  /* ---------- 商家中心 ---------- */
+  function bkMerchantFetch() {
+    var seq = ++bkMerchant.seq;
+    return Promise.all([
+      api('api_book_my_shop', { p_token: S.token }),
+      api('api_merchant_books', { p_token: S.token }),
+      api('api_merchant_orders', { p_token: S.token }),
+      api('api_merchant_notices', { p_token: S.token })
+    ]).then(function (arr) {
+      if (seq !== bkMerchant.seq) return false;
+      var a = arr[0], b = arr[1], c = arr[2], d = arr[3];
+      if (!a || !a.merchant) { bkMerchant.error = '你还不是商家，先去「我的」里成为商家'; bkMerchant.loaded = true; return false; }
+      if (!b || b.ok === false) { bkMerchant.error = (b && b.error) || '商家中心打不开'; bkMerchant.loaded = true; return false; }
+      bkMerchant.shop = a.merchant;
+      bkMerchant.items = b.items || [];
+      bkMerchant.orders = (c && c.items) || [];
+      bkMerchant.notices = (d && d.items) || [];
+      bkMerchant.loaded = true; bkMerchant.error = '';
+      return true;
+    }, function (e) {
+      if (seq !== bkMerchant.seq) return false;
+      bkMerchant.error = (e && e.message) || '商家中心打不开'; bkMerchant.loaded = true; return false;
+    });
+  }
+  function bkMerchantRefresh() {
+    if (bkMerchant.loading) return;
+    bkMerchant.loading = true; bkMerchant.error = '';
+    if (currentMod === 'merchant') paintMerchantCenter();
+    bkMerchantFetch().then(function () {
+      bkMerchant.loading = false;
+      if (currentMod === 'merchant') paintMerchantCenter();
+    });
+  }
+  function renderMerchantCenter() {
+    if (!bkMerchant.loading) bkMerchantRefresh(); else paintMerchantCenter();
+  }
+  function bkMerchantStats() {
+    var ok = 0, lent = 0, pending = 0, active = 0, unpaid = 0;
+    (bkMerchant.items || []).forEach(function (b) { if (b.status === 'available') ok++; else if (b.status === 'lent') lent++; });
+    (bkMerchant.orders || []).forEach(function (o) {
+      if (o.status === 'pending') pending++;
+      else if (o.status === 'active') active++;
+      else if (o.status === 'returned' && o.pay_status !== 'paid') unpaid++;
+    });
+    return { ok: ok, lent: lent, pending: pending, active: active, unpaid: unpaid };
+  }
+  function bkMerchantBooksHtml() {
+    var items = bkMerchant.items || [];
+    var h = '<div class="bk-subhead"><h3>我的书籍<em>' + items.length + ' 本</em></h3>' +
+      '<button class="btn primary sm" type="button" data-bk-madd="1">＋ 添加书籍</button></div>';
+    if (!items.length) {
+      return h + '<div class="bk-empty"><div class="bk-eico">书</div><b>还没有书</b>' +
+        '<p>点「添加书籍」，填书名、价格（元/天）和状态，把第一本书放上书架。同学就能在借阅书城里看到它。</p>' +
+        '<button class="btn primary sm" type="button" data-bk-madd="1">＋ 添加第一本书</button></div>';
+    }
+    h += '<div class="bk-secbox">' + items.map(function (b) {
+      var cover = b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : esc(bkInitial(b.title));
+      var waiters = (b.waiters || []).slice(0, 6).map(function (w) { return w.name; }).join('、');
+      if ((b.waiters || []).length > 6) waiters += ' 等 ' + b.waiters.length + ' 人';
+      var extra = '';
+      if (b.pending_count) extra += ' · 待确认 ' + b.pending_count + ' 单';
+      if (b.active_count) extra += ' · 借阅中 ' + b.active_count + ' 本';
+      if (b.waiting_count) extra += ' · 候书 ' + b.waiting_count + ' 人';
+      return '<div class="bk-mrow">' +
+        '<div class="bk-mcover">' + cover + '</div>' +
+        '<div class="bk-mmain"><b>' + esc(b.title) + '</b> ' + bkStatusBadge(b.status) +
+          '<div class="bk-mmeta">' + esc(bkDayPrice(b.price)) + ' · 归还按实际借出时间结算' + extra + '</div>' +
+          (waiters ? '<div class="bk-waiting">候书：' + esc(waiters) + '</div>' : '') +
+        '</div>' +
+        '<div class="bk-mact">' +
+          '<button class="btn ghost sm" type="button" data-bk-medit="' + esc(b.id) + '">编辑</button>' +
+          '<button class="btn ghost sm" type="button" data-bk-mdel="' + esc(b.id) + '">删除</button>' +
+        '</div></div>';
+    }).join('') + '</div>';
+    return h;
+  }
+  function bkMerchantOrdersHtml() {
+    var pending = [], active = [], returned = [], hist = [];
+    (bkMerchant.orders || []).forEach(function (o) {
+      if (o.status === 'pending') pending.push(o);
+      else if (o.status === 'active') active.push(o);
+      else if (o.status === 'returned') returned.push(o);
+      else hist.push(o);
+    });
+    if (!bkMerchant.orders.length) {
+      return '<div class="bk-empty"><div class="bk-eico">单</div><b>还没有借阅申请</b>' +
+        '<p>同学在借阅书城点「借阅」下单后，会出现在这里；确认借出后开始按天计时，归还时自动结算。</p></div>';
+    }
+    var h = '';
+    h += '<div class="bk-subhead"><h3>待确认借出<em>' + pending.length + ' 单</em></h3></div>';
+    h += '<div class="bk-secbox">' + (pending.length ? pending.map(function (o) { return bkMOrderRow(o, 'pending'); }).join('') : '<div class="bk-catlist">没有待确认的申请。同学下单后会出现在这里。</div>') + '</div>';
+    h += '<div class="bk-subhead"><h3>借阅中<em>' + active.length + ' 本</em></h3></div>';
+    h += '<div class="bk-secbox">' + (active.length ? active.map(function (o) { return bkMOrderRow(o, 'active'); }).join('') : '<div class="bk-catlist">现在没有借出去的书。</div>') + '</div>';
+    h += '<div class="bk-subhead"><h3>已归还 / 结算<em>' + returned.length + ' 条</em></h3></div>';
+    h += '<div class="bk-secbox">' + (returned.length ? returned.map(function (o) { return bkMOrderRow(o, 'returned'); }).join('') : '<div class="bk-catlist">还没有归还的借阅。归还时系统会自动算天数、金额并通知三方。</div>') + '</div>';
+    if (hist.length) h += '<details class="bk-hist"><summary>历史记录 <em>' + hist.length + ' 条</em></summary><div class="bk-secbox">' + hist.map(function (o) { return bkMOrderRow(o, 'hist'); }).join('') + '</div></details>';
+    return h;
+  }
+  function bkMOrderRow(o, kind) {
+    var cover = o.cover_url ? '<img src="' + esc(o.cover_url) + '" alt="">' : esc(bkInitial(o.title));
+    var who = esc(o.who || '同学') + (o.username ? '（' + esc(o.username) + '）' : '');
+    var sm = '', extra = '', act = '';
+    if (kind === 'pending') {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · 申请于 ' + esc(bkDateTime(o.at));
+      act = '<button class="btn primary sm" type="button" data-bk-mapprove="' + esc(o.id) + '" data-once>确认借出</button>' +
+            '<button class="btn ghost sm" type="button" data-bk-mreject="' + esc(o.id) + '">不通过</button>';
+    } else if (kind === 'active') {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · 借出于 ' + esc(bkDateTime(o.started_at));
+      extra = '<small>已借 ' + esc(bkDayNum(bkElapsed(o))) + ' 天</small>';
+      act = '<button class="btn primary sm" type="button" data-bk-mreturn="' + esc(o.id) + '">已归还</button>';
+    } else if (kind === 'returned') {
+      sm = who + ' · ' + esc(bkSettleLine(o)) + ' · 归还于 ' + esc(bkDateTime(o.returned_at));
+      extra = bkPayBadge(o);
+      if (o.dispute_note) extra += '<div class="bk-dispute-note">备注：' + esc(o.dispute_note) + '</div>';
+      if (o.pay_status !== 'paid' && Number(o.amount) > 0) {
+        act = '<button class="btn primary sm" type="button" data-bk-mpaid="' + esc(o.id) + '">已收款</button>';
+        if (o.pay_status !== 'disputed') act += '<button class="btn ghost sm" type="button" data-bk-mdoubt="' + esc(o.id) + '">疑问</button>';
+      }
+    } else {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · ' + esc(BK_STATUS[o.status] || o.status);
+      extra = o.status === 'rejected' ? '<small>申请未通过</small>' : '';
+    }
+    return '<div class="bk-order"><div class="bk-order-cover">' + cover + '</div>' +
+      '<div class="bk-order-main"><b>' + esc(o.title) + '</b><span class="bk-status ' + esc(o.status) + '">' + esc(BK_STATUS[o.status] || o.status) + '</span>' +
+      (kind === 'pending' ? '' : bkPayBadge(o)) +
+      '<small>' + sm + '</small>' + extra + '</div>' +
+      (act ? '<div class="bk-order-act">' + act + '</div>' : '') + '</div>';
+  }
+  function bkMerchantNoticesHtml() {
+    var arr = bkMerchant.notices || [];
+    if (!arr.length) {
+      return '<div class="bk-empty"><div class="bk-eico">信</div><b>还没有借阅通知</b>' +
+        '<p>同学归还书后，系统会自动算出借出天数、金额，并把结算消息发到这里。</p></div>';
+    }
+    var h = '<div class="bk-subhead"><h3>借阅通知 / 结算记录<em>' + arr.length + ' 条</em></h3></div><div class="bk-secbox">';
+    h += arr.map(function (n) {
+      var payBadge = n.order_status === 'returned' ? bkPayBadge({ status: n.order_status, pay_status: n.pay_status, amount: n.amount }) : '';
+      var actions = '';
+      if (n.order_status === 'returned' && n.pay_status !== 'paid' && Number(n.amount) > 0) {
+        actions = '<button class="btn primary sm" type="button" data-bk-mpaid="' + esc(n.order_id) + '">已收款</button>' +
+          (n.pay_status !== 'disputed' ? '<button class="btn ghost sm" type="button" data-bk-mdoubt="' + esc(n.order_id) + '">疑问</button>' : '');
+      }
+      return bkNoticeCard(n, (payBadge || actions) ? '<div class="bk-notice-acts">' + payBadge + actions + '</div>' : '');
+    }).join('');
+    h += '</div>';
+    return h;
+  }
+  function paintMerchantCenter() {
+    var body = $('modBody'); if (!body) return;
+    body.onclick = null; body.oninput = null; body.onchange = null;
+    var html = '<div class="bk-wrap" id="bkMRoot">' +
+      '<div class="bk-head"><div><div class="bk-kicker">MERCHANT CENTER</div>' +
+      '<h2 class="bk-title">商家中心</h2><div class="bk-sub">上书、改价、确认借出/归还；归还自动结算。</div></div>' +
+      '<div class="bk-headbtns"><button class="btn ghost sm bk-helpbtn" type="button" id="bkMHelp" title="商家使用教程">？</button>' +
+      '<button class="btn ghost sm" type="button" id="bkMReload">刷新</button></div></div>';
+    if (!bkMerchant.loaded && bkMerchant.loading) {
+      body.innerHTML = html + '<div class="bk-loading"><span class="spinner"></span>正在打开商家中心…</div></div>';
+      return;
+    }
+    if (bkMerchant.error && !(bkMerchant.items || []).length) {
+      body.innerHTML = html + '<div class="bk-errbox"><b>进不去商家中心</b><br>' + esc(bkMerchant.error) +
+        '<br><button class="btn primary sm" type="button" id="bkMReload">重新加载</button></div></div>';
+      var e0 = $('bkMRoot'); if (e0) e0.onclick = bkMerchantClick;
+      return;
+    }
+    var shop = bkMerchant.shop || {};
+    if (shop) {
+      html += '<div class="bk-meshop"><span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.username) + '</span>' +
+        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.username)) + '</b><small>我的店铺 · 共 ' + (Number(shop.book_count) || 0) + ' 本书</small></div></div>';
+    }
+    var st = bkMerchantStats();
+    html += '<div class="bk-admin-stats">' +
+      '<div class="bk-admin-stat"><b>' + st.ok + '</b><span>可借</span></div>' +
+      '<div class="bk-admin-stat"><b>' + st.pending + '</b><span>待确认借出</span></div>' +
+      '<div class="bk-admin-stat"><b>' + st.active + '</b><span>借阅中</span></div>' +
+      '<div class="bk-admin-stat hot"><b>' + st.unpaid + '</b><span>待收款</span></div></div>';
+    html += '<div class="seg bk-admin-tabs">' +
+      '<button type="button" data-bk-mtab="books" class="' + (bkMerchant.tab === 'books' ? 'on' : '') + '">我的书籍</button>' +
+      '<button type="button" data-bk-mtab="orders" class="' + (bkMerchant.tab === 'orders' ? 'on' : '') + '">借阅订单' + (st.pending ? ' ' + st.pending : '') + '</button>' +
+      '<button type="button" data-bk-mtab="notices" class="' + (bkMerchant.tab === 'notices' ? 'on' : '') + '">通知 / 结算' + (st.unpaid ? ' ' + st.unpaid : '') + '</button>' +
+      '</div><div id="bkMBody">' + (bkMerchant.tab === 'orders' ? bkMerchantOrdersHtml() : (bkMerchant.tab === 'notices' ? bkMerchantNoticesHtml() : bkMerchantBooksHtml())) + '</div></div>';
+    body.innerHTML = html;
+    var root = $('bkMRoot'); if (root) root.onclick = bkMerchantClick;
+  }
+  function bkMerchantClick(e) {
+    var t = e.target.closest ? e.target.closest('button') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-bk-mtab')) {
+      var tab = t.getAttribute('data-bk-mtab');
+      if (tab !== bkMerchant.tab) { bkMerchant.tab = tab; paintMerchantCenter(); }
+      return;
+    }
+    if (t.id === 'bkMHelp') { openMerchantGuide('help'); return; }
+    if (t.id === 'bkMReload') { bkMerchantRefresh(); return; }
+    if (t.hasAttribute('data-bk-madd')) { openBookForm(null, 'new', ''); return; }
+    if (t.hasAttribute('data-bk-medit')) { var mb = bkMerchantFind(t.getAttribute('data-bk-medit')); if (mb) openBookForm(mb, 'edit', ''); return; }
+    if (t.hasAttribute('data-bk-mdel')) {
+      var db = bkMerchantFind(t.getAttribute('data-bk-mdel')); if (!db) return;
+      confirmBox('删除《' + db.title + '》', '确定删除这本书吗？候书名单也会一起移除；已经完成的借阅记录会保留。',
+        '还有待确认或借阅中的申请时，需要先处理完才能删除。', '删除').then(function (yes) {
+        if (!yes) return;
+        busy(t, true, '删除中…');
+        api('api_merchant_book_delete', { p_token: S.token, p_book_id: db.id }).then(function () {
+          busy(t, false); toast('已删除', 'ok', 2200); bkMerchantRefresh();
+        }, function (err) { busy(t, false); toast((err && err.message) || '删除失败', 'err', 3800); });
+      });
+      return;
+    }
+    if (t.hasAttribute('data-bk-mapprove')) { bkMDecide(t.getAttribute('data-bk-mapprove'), true, t); return; }
+    if (t.hasAttribute('data-bk-mreject')) { bkMDecide(t.getAttribute('data-bk-mreject'), false, t); return; }
+    if (t.hasAttribute('data-bk-mreturn')) { bkMReturn(t.getAttribute('data-bk-mreturn'), t); return; }
+    if (t.hasAttribute('data-bk-mpaid')) { bkMPaid(t.getAttribute('data-bk-mpaid'), t); return; }
+    if (t.hasAttribute('data-bk-mdoubt')) { bkMOpenDoubt(t.getAttribute('data-bk-mdoubt')); return; }
+  }
+  function bkMOrderById(id) {
+    var o = null;
+    (bkMerchant.orders || []).forEach(function (x) { if (String(x.id) === String(id)) o = x; });
+    return o;
+  }
+  function bkMDecide(id, ok, btn) {
+    var o = bkMOrderById(id);
+    if (!o) return;
+    confirmBox(ok ? '确认借出' : '不通过这份申请',
+      ok ? '确认把《' + o.title + '》借给「' + o.who + '」吗？' : '确定不通过「' + o.who + '」对《' + o.title + '》的申请吗？',
+      ok ? '确认后开始按天计时，不设固定借期；归还时按实际借出时间自动算天数、金额，并通知三方。' : '不通过后，这位同学可以重新申请。',
+      ok ? '确认借出' : '不通过').then(function (yes) {
+      if (!yes) return;
+      busy(btn, true, '处理中…');
+      api('api_merchant_order_decide', { p_token: S.token, p_order_id: o.id, p_ok: ok }).then(function () {
+        busy(btn, false); toast(ok ? '已确认借出，开始计时' : '已不通过', 'ok', 2600); bkMerchantRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3800); });
+    });
+  }
+  function bkMReturn(id, btn) {
+    var o = bkMOrderById(id);
+    if (!o) return;
+    confirmBox('确认归还', '确认「' + o.who + '」已经归还《' + o.title + '》吗？',
+      '归还后系统会按实际借出时间自动算天数、金额，并通知同学、商家和管理员。', '确认归还').then(function (yes) {
+      if (!yes) return;
+      busy(btn, true, '结算中…');
+      api('api_merchant_order_return', { p_token: S.token, p_order_id: o.id }).then(function () {
+        busy(btn, false); toast('已归还，系统已自动结算', 'ok', 2600); bkMerchantRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3600); });
+    });
+  }
+  function bkMPaid(id, btn) {
+    var o = bkMOrderById(id);
+    if (!o) { toast('这笔记录已更新，请刷新', 'err', 2400); bkMerchantRefresh(); return; }
+    confirmBox('确认已收款', '确认已经收到「' + o.who + '」的 ¥' + bkMoney(o.amount || 0) + ' 吗？',
+      '确认后会通知同学和管理端；如果其实没收到，请不要点。', '已收款').then(function (yes) {
+      if (!yes) return;
+      busy(btn, true, '确认中…');
+      api('api_merchant_order_paid', { p_token: S.token, p_order_id: o.id }).then(function () {
+        busy(btn, false); toast('已确认收款', 'ok', 2400); bkMerchantRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3600); });
+    });
+  }
+  function bkMOpenDoubt(id) {
+    var o = bkMOrderById(id);
+    if (!o) { toast('这笔记录已更新，请刷新', 'err', 2400); bkMerchantRefresh(); return; }
+    var html = '<div class="bk-form-note" style="font-size:13px;line-height:1.8">「' + esc(o.who) + '」的《' + esc(o.title) + '》已归还，结算 ¥' + esc(bkMoney(o.amount || 0)) + '。</div>' +
+      '<div class="bk-doubt">' +
+        '<button type="button" class="bk-doubt-opt" id="bkDoubtPick">逾期不给钱</button>' +
+        '<div id="bkDoubtBox" hidden>' +
+          '<label class="field"><span>备注（必填）</span><textarea class="textarea" id="bkDoubtNote" rows="3" maxlength="500" placeholder="例如：催了两次，仍未付款"></textarea></label>' +
+          '<div class="bk-form-note">发送后管理端会看到这位同学、书籍、金额和你的备注，管理员可以封号处理。</div>' +
+        '</div>' +
+      '</div>';
+    var m = modal('疑问 · 未收到款', html,
+      '<button class="btn ghost" type="button" data-close>取消</button>' +
+      '<button class="btn danger" type="button" id="bkDoubtSend" disabled>发送给管理端</button>', 500);
+    var picked = false;
+    var pick = $('bkDoubtPick');
+    if (pick) pick.onclick = function () {
+      picked = true; pick.classList.add('on');
+      var bx = $('bkDoubtBox'); if (bx) bx.hidden = false;
+      var send = $('bkDoubtSend'); if (send) send.disabled = false;
+      try { $('bkDoubtNote').focus(); } catch (e) {}
+    };
+    var send = $('bkDoubtSend');
+    if (send) send.onclick = function () {
+      if (!picked) { toast('请先点「逾期不给钱」', 'err', 2400); return; }
+      var note = (($('bkDoubtNote') || {}).value || '').trim();
+      if (!note) { toast('请填写备注', 'err', 2400); try { $('bkDoubtNote').focus(); } catch (e) {} return; }
+      busy(send, true, '发送中…');
+      api('api_merchant_order_dispute', { p_token: S.token, p_order_id: o.id, p_note: note }).then(function () {
+        busy(send, false); closeModal(); toast('已发送给管理端', 'ok', 2800); bkMerchantRefresh();
+      }, function (err) { busy(send, false); toast((err && err.message) || '发送失败', 'err', 3600); });
+    };
+  }
+
+  /* ---------- 管理端 ---------- */  /* ---------- 管理端 ---------- */
   function bkAdminFetch() {
     var seq = ++bkAdmin.seq;
     return Promise.all([
       api('api_admin_books', { p_token: S.token }),
-      api('api_admin_book_orders', { p_token: S.token })
+      api('api_admin_book_orders', { p_token: S.token }),
+      api('api_admin_merchants', { p_token: S.token }),
+      api('api_admin_book_notices', { p_token: S.token })
     ]).then(function (arr) {
       if (seq !== bkAdmin.seq) return false;
-      var a = arr[0], b = arr[1];
-      if (!a || a.ok === false) {
-        bkAdmin.error = (a && a.error) || '借书管理打不开';
-        bkAdmin.loaded = true;
-        return false;
-      }
+      var a = arr[0], b = arr[1], c = arr[2], d = arr[3];
+      if (!a || a.ok === false) { bkAdmin.error = (a && a.error) || '借书管理打不开'; bkAdmin.loaded = true; return false; }
       bkAdmin.items = a.items || [];
       bkAdmin.notice = a.notice || '';
       bkAdmin.orders = (b && b.items) || [];
-      bkAdmin.loaded = true;
-      bkAdmin.error = '';
+      bkAdmin.merchants = (c && c.items) || [];
+      bkAdmin.notices = (d && d.items) || [];
+      bkAdmin.loaded = true; bkAdmin.error = '';
       return true;
     }, function (e) {
       if (seq !== bkAdmin.seq) return false;
-      bkAdmin.error = (e && e.message) || '借书管理打不开';
-      bkAdmin.loaded = true;
-      return false;
+      bkAdmin.error = (e && e.message) || '借书管理打不开'; bkAdmin.loaded = true; return false;
     });
   }
   function bkAdminRefresh() {
     if (bkAdmin.loading) return;
-    bkAdmin.loading = true;
-    bkAdmin.error = '';
+    bkAdmin.loading = true; bkAdmin.error = '';
     if (currentMod === 'bookadmin') paintBookAdmin();
     bkAdminFetch().then(function () {
       bkAdmin.loading = false;
@@ -26695,245 +27188,489 @@ window.__supaReady = new Promise(function (resolve) {
     });
   }
   function renderBookAdmin() {
-    if (!bkAdmin.loading) bkAdminRefresh();
-    else paintBookAdmin();
+    if (!bkAdmin.loading) bkAdminRefresh(); else paintBookAdmin();
   }
   function bkAdminStats() {
-    var pending = 0, active = 0, waiting = 0, onSale = 0;
+    var pending = 0, active = 0, waiting = 0, avail = 0, unpaid = 0;
     (bkAdmin.orders || []).forEach(function (o) { if (o.status === 'pending') pending++; else if (o.status === 'active') active++; });
-    (bkAdmin.items || []).forEach(function (b) { waiting += Number(b.waiting_count) || 0; if (b.on_sale) onSale++; });
-    return { pending: pending, active: active, waiting: waiting, onSale: onSale };
-  }
-  function bkAdminOrderRow(o, kind) {
-    var cover = o.cover_url ? '<img src="' + esc(o.cover_url) + '" alt="">' : esc(bkInitial(o.title));
-    var meta = esc(o.category || '') + ' · ' + esc(bkPriceText(o.price)) + ' · ' + o.days + ' 天';
-    var who = esc(o.who || '同学') + (o.username ? '（' + esc(o.username) + '）' : '');
-    var small = who + ' · ' + meta + '<br>';
-    var act = '';
-    var extra = '';
-    if (kind === 'pending') {
-      small += '申请于 ' + esc(bkDateTime(o.at));
-      act = '<button class="btn primary sm" type="button" data-bk-approve="' + esc(o.id) + '" data-once>确认收款并借出</button>' +
-            '<button class="btn ghost sm" type="button" data-bk-reject="' + esc(o.id) + '">不通过</button>';
-    } else if (kind === 'active') {
-      small += '借期 ' + o.days + ' 天 · 到期 ' + esc(bkDate(o.due_at));
-      var due = bkDueText(o);
-      extra = '<small' + (/逾期/.test(due) ? ' class="bk-overdue"' : '') + '>' + esc(due) + '</small>';
-      act = '<button class="btn primary sm" type="button" data-bk-return="' + esc(o.id) + '">已归还</button>';
-    } else {
-      small += esc(bkOrderLine(o));
-    }
-    return '<div class="bk-order">' +
-      '<div class="bk-order-cover">' + cover + '</div>' +
-      '<div class="bk-order-main"><b>' + esc(o.title) + '</b>' +
-        '<span class="bk-status ' + esc(o.status) + '">' + esc(BK_STATUS[o.status] || o.status) + '</span>' +
-        '<small>' + small + '</small>' + extra + '</div>' +
-      (act ? '<div class="bk-order-act">' + act + '</div>' : '') +
-      '</div>';
+    (bkAdmin.orders || []).forEach(function (o) { if (o.status === 'returned' && o.pay_status !== 'paid') unpaid++; });
+    (bkAdmin.items || []).forEach(function (b) { waiting += Number(b.waiting_count) || 0; if (b.status === 'available') avail++; });
+    return { pending: pending, active: active, waiting: waiting, avail: avail, unpaid: unpaid };
   }
   function bkAdminOrdersHtml() {
-    var pending = [], active = [], hist = [];
+    var pending = [], active = [], returned = [], hist = [];
     (bkAdmin.orders || []).forEach(function (o) {
       if (o.status === 'pending') pending.push(o);
       else if (o.status === 'active') active.push(o);
+      else if (o.status === 'returned') returned.push(o);
       else hist.push(o);
     });
     if (!bkAdmin.orders.length) {
       return '<div class="bk-empty"><div class="bk-eico">单</div><b>还没有借阅申请</b>' +
-        '<p>同学在「更多 → 借阅书城」下单后，会出现在这里；确认收款后开始计算借期。</p>' +
-        (bkAdmin.items && bkAdmin.items.length ? '' : '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加第一本书</button>') +
-        '</div>';
+        '<p>同学在「更多 → 借阅书城」下单后，会出现在这里；商家可以确认自己的订单，管理员也能管理全部。</p>' +
+        (bkAdmin.items && bkAdmin.items.length ? '' : '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加第一本书</button>') + '</div>';
     }
     var h = '';
-    h += '<div class="bk-subhead"><h3>待确认收款<em>' + pending.length + ' 单</em></h3></div>';
-    h += '<div class="bk-secbox">' + (pending.length ? pending.map(function (o) { return bkAdminOrderRow(o, 'pending'); }).join('') : '<div class="bk-catlist">没有待确认的申请。收到同学的线下付款后，再点确认。</div>') + '</div>';
+    h += '<div class="bk-subhead"><h3>待确认借出<em>' + pending.length + ' 单</em></h3></div>';
+    h += '<div class="bk-secbox">' + (pending.length ? pending.map(function (o) { return bkAdminOrderRow(o, 'pending'); }).join('') : '<div class="bk-catlist">没有待确认的申请。</div>') + '</div>';
     h += '<div class="bk-subhead"><h3>借阅中<em>' + active.length + ' 本</em></h3></div>';
     h += '<div class="bk-secbox">' + (active.length ? active.map(function (o) { return bkAdminOrderRow(o, 'active'); }).join('') : '<div class="bk-catlist">现在没有借出去的书。</div>') + '</div>';
-    if (hist.length) {
-      h += '<details class="bk-hist"><summary>历史记录 <em>' + hist.length + ' 条</em></summary>' +
-        '<div class="bk-secbox">' + hist.map(function (o) { return bkAdminOrderRow(o, 'hist'); }).join('') + '</div></details>';
+    h += '<div class="bk-subhead"><h3>已归还 / 结算<em>' + returned.length + ' 条</em></h3></div>';
+    h += '<div class="bk-secbox">' + (returned.length ? returned.map(function (o) { return bkAdminOrderRow(o, 'returned'); }).join('') : '<div class="bk-catlist">还没有归还的借阅。归还时系统会自动算天数、金额并通知三方。</div>') + '</div>';
+    if (hist.length) h += '<details class="bk-hist"><summary>历史记录 <em>' + hist.length + ' 条</em></summary><div class="bk-secbox">' + hist.map(function (o) { return bkAdminOrderRow(o, 'hist'); }).join('') + '</div></details>';
+    return h;
+  }
+  function bkAdminOrderRow(o, kind) {
+    var cover = o.cover_url ? '<img src="' + esc(o.cover_url) + '" alt="">' : esc(bkInitial(o.title));
+    var who = esc(o.who || '同学') + (o.username ? '（' + esc(o.username) + '）' : '');
+    var shop = o.shop_name ? ' · 商家：' + esc(bkMerchantLabel(o.shop_name, o.seller_username || '')) : '';
+    var sm = '', extra = '', act = '';
+    if (kind === 'pending') {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · 申请于 ' + esc(bkDateTime(o.at)) + shop;
+      act = '<button class="btn primary sm" type="button" data-bk-approve="' + esc(o.id) + '" data-once>确认借出</button>' +
+            '<button class="btn ghost sm" type="button" data-bk-reject="' + esc(o.id) + '">不通过</button>';
+    } else if (kind === 'active') {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · 借出于 ' + esc(bkDateTime(o.started_at)) + shop;
+      extra = '<small>已借 ' + esc(bkDayNum(bkElapsed(o))) + ' 天</small>';
+      act = '<button class="btn primary sm" type="button" data-bk-return="' + esc(o.id) + '">已归还</button>';
+    } else if (kind === 'returned') {
+      sm = who + ' · ' + esc(bkSettleLine(o)) + ' · 归还于 ' + esc(bkDateTime(o.returned_at)) + shop;
+      extra = bkPayBadge(o);
+      if (o.dispute_note) extra += '<div class="bk-dispute-note">备注：' + esc(o.dispute_note) + '</div>';
+      if (o.pay_status !== 'paid' && Number(o.amount) > 0) act = '<button class="btn primary sm" type="button" data-bk-apaid="' + esc(o.id) + '">标记已收款</button>';
+    } else {
+      sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · ' + esc(BK_STATUS[o.status] || o.status) + shop;
     }
+    return '<div class="bk-order"><div class="bk-order-cover">' + cover + '</div>' +
+      '<div class="bk-order-main"><b>' + esc(o.title) + '</b><span class="bk-status ' + esc(o.status) + '">' + esc(BK_STATUS[o.status] || o.status) + '</span>' +
+      (kind === 'pending' ? '' : bkPayBadge(o)) +
+      '<small>' + sm + '</small>' + extra + '</div>' +
+      (act ? '<div class="bk-order-act">' + act + '</div>' : '') + '</div>';
+  }
+  function bkAdminNoticesHtml() {
+    var arr = bkAdmin.notices || [];
+    if (!arr.length) {
+      return '<div class="bk-empty"><div class="bk-eico">信</div><b>还没有借阅通知</b>' +
+        '<p>归还结算、商家上报的逾期未付款、收款确认都会出现在这里。</p></div>';
+    }
+    var h = '<div class="bk-subhead"><h3>借阅通知 / 结算记录<em>' + arr.length + ' 条</em></h3></div><div class="bk-secbox">';
+    h += arr.map(function (n) {
+      var actions = '';
+      var isReturnedUnpaid = n.order_status === 'returned' && n.pay_status !== 'paid' && Number(n.amount) > 0;
+      if (n.kind === 'dispute' && n.borrower_id && !n.banned && n.pay_status !== 'paid') {
+        actions += '<button class="btn danger sm" type="button" data-bk-banuser="' + esc(n.borrower_id) + '" data-bk-banname="' + esc(n.borrower_name || '同学') + '" data-bk-banayamount="' + esc(n.amount || 0) + '">封禁该同学</button>';
+      }
+      if (n.kind === 'dispute' && n.banned) actions += '<span class="bk-pay bad">该同学已封号</span>';
+      if (isReturnedUnpaid) actions += '<button class="btn primary sm" type="button" data-bk-apaid="' + esc(n.order_id) + '">标记已收款</button>';
+      if (n.kind === 'dispute' && n.pay_status === 'paid') actions += '<span class="bk-pay paid">已收款</span>';
+      var meta = '';
+      if (n.kind === 'dispute') {
+        meta = '<div class="bk-dispute-box"><b>未付款同学：' + esc(n.borrower_name || '同学') + (n.borrower_username ? '（' + esc(n.borrower_username) + '）' : '') + '</b>' +
+          '<div>商家：' + esc(bkMerchantLabel(n.merchant_name || '', n.merchant_username || '')) + ' · 《' + esc(n.book_title || '') + '》 · 结算 ¥' + esc(bkMoney(n.amount || 0)) + '</div>' +
+          '<div>备注：' + esc(n.dispute_note || '（没填）') + '</div></div>';
+      }
+      return bkNoticeCard(n, meta + (actions ? '<div class="bk-notice-acts">' + actions + '</div>' : ''));
+    }).join('');
+    h += '</div>';
     return h;
   }
   function bkAdminBooksHtml() {
     var items = bkAdmin.items || [];
-    var h = '<div class="bk-subhead"><h3>书目<em>' + items.length + ' 本</em></h3>' +
-      '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加书籍</button></div>';
+    var h = '<div class="bk-subhead"><h3>全部书籍<em>' + items.length + ' 本</em></h3>' +
+      '<div class="bk-headbtns"><button class="btn ghost sm" type="button" id="bkShuffle">打乱排序</button>' +
+      '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加书籍</button></div></div>';
     if (!items.length) {
       return h + '<div class="bk-empty"><div class="bk-eico">书</div><b>书城还是空的</b>' +
-        '<p>点「添加书籍」录入第一本。可以设置分类、价格、借期、总册数和封面；不填封面会用书名首字生成。</p>' +
+        '<p>点「添加书籍」录入第一本。可以设置价格（元/天）、状态和归属商家；不设借期，归还时自动结算；条形码可以稍后在「扫码」里补。</p>' +
         '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加第一本书</button></div>';
     }
     h += '<div class="bk-secbox">' + items.map(function (b) {
       var cover = b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : esc(bkInitial(b.title));
       var waiters = (b.waiters || []).slice(0, 6).map(function (w) { return w.name; }).join('、');
       if ((b.waiters || []).length > 6) waiters += ' 等 ' + b.waiters.length + ' 人';
-      var meta = esc(b.category || '其他') + (b.author ? ' · ' + esc(b.author) : '') +
-        ' · ' + esc(bkPriceText(b.price)) + ' / ' + b.borrow_days + ' 天' +
-        ' · 总 ' + b.copies + ' 册 · 可借 ' + b.available;
+      var meta = esc(bkDayPrice(b.price)) + ' · 归还按实际借出时间结算 · 商家 ' + esc(bkMerchantLabel(b.shop_name || '未归属', b.seller_username || ''));
       var extra = '';
-      if (b.pending_count) extra += ' · 待确认 ' + b.pending_count + ' 单';
-      if (b.active_count) extra += ' · 借阅中 ' + b.active_count + ' 本';
-      if (b.waiting_count) extra += ' · 候书 ' + b.waiting_count + ' 人';
-      return '<div class="bk-mrow' + (b.on_sale ? '' : ' bk-off') + '">' +
+      if (b.barcode) extra += ' · 条码 ' + esc(b.barcode);
+      if (b.pending_count) extra += ' · 待确认 ' + b.pending_count;
+      if (b.active_count) extra += ' · 借阅中 ' + b.active_count;
+      if (b.waiting_count) extra += ' · 候书 ' + b.waiting_count;
+      return '<div class="bk-mrow">' +
         '<div class="bk-mcover">' + cover + '</div>' +
-        '<div class="bk-mmain"><b>' + esc(b.title) + '</b>' +
-          (b.on_sale ? '' : ' <span class="bk-status">已下架</span>') +
+        '<div class="bk-mmain"><b>' + esc(b.title) + '</b> ' + bkStatusBadge(b.status) +
+          (b.seller_status === 'banned' ? ' <span class="bk-status">商家已封禁</span>' : '') +
           '<div class="bk-mmeta">' + meta + extra + '</div>' +
           (waiters ? '<div class="bk-waiting">候书：' + esc(waiters) + '</div>' : '') +
         '</div>' +
         '<div class="bk-mact">' +
           '<button class="btn ghost sm" type="button" data-bk-edit="' + esc(b.id) + '">编辑</button>' +
           '<button class="btn ghost sm" type="button" data-bk-copy="' + esc(b.id) + '">复制</button>' +
-          '<button class="btn ghost sm" type="button" data-bk-toggle="' + esc(b.id) + '">' + (b.on_sale ? '下架' : '上架') + '</button>' +
+          '<button class="btn ghost sm" type="button" data-bk-quickstatus="' + esc(b.id) + '">' + (b.status === 'available' ? '设为已借出' : '设为可借') + '</button>' +
           '<button class="btn ghost sm" type="button" data-bk-del="' + esc(b.id) + '">删除</button>' +
+        '</div></div>';
+    }).join('') + '</div>';
+    return h;
+  }
+  function bkAdminMerchantsHtml() {
+    var arr = bkAdmin.merchants || [];
+    var h = '<div class="bk-subhead"><h3>商家账号<em>' + arr.length + ' 个</em></h3></div>';
+    if (!arr.length) return h + '<div class="bk-empty"><div class="bk-eico">店</div><b>还没有商家</b><p>同学点「我的 → 成为商家」后，会出现在这里。</p></div>';
+    h += '<div class="bk-secbox">' + arr.map(function (m) {
+      var av = m.avatar_url ? '<img src="' + esc(m.avatar_url) + '" alt="">' : esc(bkInitial(m.shop_name));
+      return '<div class="bk-mrow">' +
+        '<div class="bk-mcover bk-mshopcover">' + av + '</div>' +
+        '<div class="bk-mmain"><b>' + esc(bkMerchantLabel(m.shop_name, m.username)) + '</b> ' +
+          (m.is_official ? '<span class="bk-status">官方</span>' : (m.status === 'banned' ? '<span class="bk-badge lent">已封禁</span>' : '<span class="bk-badge ok">正常</span>')) +
+          '<div class="bk-mmeta">' + esc(m.display_name || '同学') + ' · 书籍 ' + m.book_count + ' 本 · 待确认 ' + m.pending_count + ' 单 · 借阅中 ' + m.active_count + ' 本</div></div>' +
+        '<div class="bk-mact">' +
+          (m.is_official ? '' : '<button class="btn ghost sm" type="button" data-bk-merchant-ban="' + esc(m.id) + '">' + (m.status === 'banned' ? '解封' : '封号') + '</button>' +
+            '<button class="btn ghost sm" type="button" data-bk-merchant-del="' + esc(m.id) + '">删除</button>') +
         '</div></div>';
     }).join('') + '</div>';
     return h;
   }
   function bkAdminSettingsHtml() {
     return '<div class="bk-subhead"><h3>书城设置</h3></div>' +
-      '<div class="bk-secbox">' +
-        '<div class="bk-mysec-title">书城公告 / 借阅说明</div>' +
-        '<textarea class="textarea" id="bkNoticeInput" rows="6" maxlength="2000" placeholder="写借阅规则、开放时间、付款说明等">' + esc(bkAdmin.notice || '') + '</textarea>' +
-        '<div class="bk-form-note" style="margin-top:7px">会显示在借阅书城顶部和每本书的借阅说明里。不要留任何私人联系方式。</div>' +
-        '<div style="margin-top:11px"><button class="btn primary sm" type="button" id="bkNoticeSave">保存公告</button></div>' +
+      '<div class="bk-secbox"><div class="bk-mysec-title">书城公告 / 借阅说明</div>' +
+      '<textarea class="textarea" id="bkNoticeInput" rows="6" maxlength="2000" placeholder="写借阅规则、付款说明等">' + esc(bkAdmin.notice || '') + '</textarea>' +
+      '<div class="bk-form-note" style="margin-top:7px">会显示在借阅书城顶部和每本书的借阅说明里；不要留私人联系方式。</div>' +
+      '<div style="margin-top:11px"><button class="btn primary sm" type="button" id="bkNoticeSave">保存公告</button></div></div>';
+  }
+
+  /* ---------- 管理端：扫码页 ---------- */
+  var BK_SCAN_MODES = [
+    { k: 'out', label: '出库', tip: '扫书背面的条形码 → 找到这本书的待确认申请 → 确认借出。没有申请时可手动设为已借出。' },
+    { k: 'in', label: '入库', tip: '扫书背面的条形码 → 找到这本书借阅中的记录 → 确认归还。没有记录时可手动设为可借。' },
+    { k: 'status', label: '手动更改书籍状态', tip: '扫条形码找到书 → 手动改成「可借」「已借出」「即将上架」或「维护」。' },
+    { k: 'barcode', label: '为书添加条形码', tip: '扫一个新的条形码 → 选择现有书籍，把条码绑定给它。' }
+  ];
+  function bkScanMode() {
+    for (var i = 0; i < BK_SCAN_MODES.length; i++) if (BK_SCAN_MODES[i].k === bkScan.mode) return BK_SCAN_MODES[i];
+    return BK_SCAN_MODES[0];
+  }
+  function bkScanBook() {
+    var code = String(bkScan.code || '').trim();
+    if (!code) return null;
+    var arr = bkAdmin.items || [];
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].barcode || '') === code) return arr[i];
+    return null;
+  }
+  function bkScanOrdersFor(bookId, status) {
+    return (bkAdmin.orders || []).filter(function (o) { return String(o.book_id) === String(bookId) && o.status === status; });
+  }
+  function bkScanResultHtml() {
+    var code = String(bkScan.code || '').trim();
+    if (!code) return '<div class="bk-scan-empty">先扫书背后的条形码，或在上面的输入框里手动输入再点「查询」。</div>';
+    var b = bkScanBook();
+    var mode = bkScan.mode;
+    if (!b) {
+      return '<div class="bk-secbox bk-scan-result"><div class="bk-scan-rt"><b>没有找到这个条形码</b><small>条码：' + esc(code) + '</small></div>' +
+        '<p class="bk-form-note">可以新建一本书，或者把这个条码导入到已有的书籍。</p>' +
+        '<div class="bk-scan-acts"><button class="btn primary sm" type="button" data-bk-scan-new="1">新建书籍</button>' +
+        '<button class="btn ghost sm" type="button" data-bk-scan-import="1">导入到现有书籍</button></div></div>';
+    }
+    var cover = b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : esc(bkInitial(b.title));
+    var h = '<div class="bk-secbox bk-scan-result"><div class="bk-scan-book">' +
+      '<div class="bk-mcover">' + cover + '</div><div class="bk-mmain"><b>' + esc(b.title) + '</b> ' +
+      bkStatusBadge(b.status) +
+      '<div class="bk-mmeta">' + esc(bkDayPrice(b.price)) + ' · 归还按实际借出时间结算 · ' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + '</div>' +
+      '<div class="bk-mmeta">条码：' + esc(b.barcode || code) + '</div></div></div>';
+    if (mode === 'out') {
+      var ps = bkScanOrdersFor(b.id, 'pending');
+      if (ps.length) {
+        h += '<div class="bk-scan-sub">待确认的借阅申请</div>' + ps.map(function (o) {
+          return '<div class="bk-order"><div class="bk-order-main"><b>' + esc(o.who) + '</b><small>' + esc(bkDayPrice(o.price)) + ' · 申请于 ' + esc(bkDateTime(o.at)) + '</small></div>' +
+            '<div class="bk-order-act"><button class="btn primary sm" type="button" data-bk-scan-approve="' + esc(o.id) + '" data-once>确认借出</button></div></div>';
+        }).join('');
+      } else {
+        h += '<div class="bk-scan-none">没有待确认的借阅申请。如果现在要直接把这本书借出去，可以手动设为已借出。</div>' +
+          (b.status === 'lent' ? '<div class="bk-scan-none">这本书现在已经是「已借出」。</div>' : '<div class="bk-scan-acts"><button class="btn primary sm" type="button" data-bk-scan-set="lent">手动设为已借出</button></div>');
+      }
+    } else if (mode === 'in') {
+      var as = bkScanOrdersFor(b.id, 'active');
+      if (as.length) {
+        h += '<div class="bk-scan-sub">借阅中的记录</div>' + as.map(function (o) {
+          return '<div class="bk-order"><div class="bk-order-main"><b>' + esc(o.who) + '</b><small>' + esc(bkDayPrice(o.price)) + ' · 借出于 ' + esc(bkDateTime(o.started_at)) + ' · 已借 ' + esc(bkDayNum(bkElapsed(o))) + ' 天</small></div>' +
+            '<div class="bk-order-act"><button class="btn primary sm" type="button" data-bk-scan-return="' + esc(o.id) + '">确认归还</button></div></div>';
+        }).join('');
+      } else {
+        h += '<div class="bk-scan-none">没有借阅中的记录。如果这本书已经还回来了，可以先手动设为可借。</div>' +
+          (b.status === 'available' ? '<div class="bk-scan-none">这本书现在已经是「可借」。</div>' : '<div class="bk-scan-acts"><button class="btn primary sm" type="button" data-bk-scan-set="available">手动设为可借</button></div>');
+      }
+    } else if (mode === 'status') {
+      h += '<div class="bk-scan-acts">' +
+        '<button class="btn ' + (b.status === 'available' ? 'primary' : 'ghost') + ' sm" type="button" data-bk-scan-set="available"' + (b.status === 'available' ? ' disabled' : '') + '>设为可借</button>' +
+        '<button class="btn ' + (b.status === 'lent' ? 'primary' : 'ghost') + ' sm" type="button" data-bk-scan-set="lent"' + (b.status === 'lent' ? ' disabled' : '') + '>设为已借出</button>' +
+        '<button class="btn ' + (b.status === 'coming' ? 'primary' : 'ghost') + ' sm" type="button" data-bk-scan-set="coming"' + (b.status === 'coming' ? ' disabled' : '') + '>设为即将上架</button>' +
+        '<button class="btn ' + (b.status === 'maintenance' ? 'primary' : 'ghost') + ' sm" type="button" data-bk-scan-set="maintenance"' + (b.status === 'maintenance' ? ' disabled' : '') + '>设为维护</button></div>' +
+        '<div class="bk-form-note">即将上架、维护、已借出都会拒绝待确认申请；有借阅中的记录时，只能保持「已借出」，归还后再改其他状态。</div>';
+    } else if (mode === 'barcode') {
+      h += '<div class="bk-scan-none">这个条形码已经绑定在《' + esc(b.title) + '》上。</div>' +
+        '<div class="bk-scan-acts"><button class="btn ghost sm" type="button" data-bk-scan-unbind="1">换一个条形码</button></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function bkScanHtml() {
+    var mode = bkScanMode();
+    var modes = BK_SCAN_MODES.map(function (m) {
+      return '<button type="button" data-bk-scan-mode="' + m.k + '" class="' + (m.k === bkScan.mode ? 'on' : '') + '">' + esc(m.label) + '</button>';
+    }).join('');
+    return '<div class="bk-scan">' +
+      '<div class="seg bk-scan-modes">' + modes + '</div>' +
+      '<div class="bk-scan-tip">' + esc(mode.tip) + '</div>' +
+      '<div class="bk-scan-box">' +
+        '<div id="bkScanReader" class="bk-scan-reader"></div>' +
+        '<div class="bk-scan-row">' +
+          '<input class="input" id="bkScanInput" type="text" inputmode="numeric" autocomplete="off" placeholder="输入条形码，或点右边扫码" value="' + esc(bkScan.code || '') + '">' +
+          '<button class="btn primary sm" type="button" id="bkScanLookup">查询</button>' +
+          '<button class="btn ghost sm" type="button" id="bkScanStart">扫码</button>' +
+        '</div>' +
+        '<div class="bk-form-note">对准书背面的条形码；识别到会自动查询。也支持手动输入数字后点「查询」。</div>' +
+      '</div>' +
+      '<div id="bkScanResult">' + bkScanResultHtml() + '</div>' +
       '</div>';
   }
+  function bkStopScan() {
+    var s = bkScan.scanner;
+    bkScan.scanner = null;
+    bkScan.scanning = false;
+    if (s) {
+      try {
+        s.stop().then(function () { try { s.clear(); } catch (e) {} }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+  function bkStartScan() {
+    if (bkScan.scanning) return;
+    var run = function () {
+      if (!window.Html5Qrcode || !$('bkScanReader')) { toast('扫码组件加载失败，请手动输入条形码', 'err', 3000); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('这台设备打不开摄像头，请手动输入条形码', 'err', 3000); return; }
+      if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
+      try {
+        var F = window.Html5QrcodeSupportedFormats || {};
+        var fmts = [F.EAN_13, F.EAN_8, F.CODE_128, F.UPC_A, F.UPC_E].filter(function (x) { return x !== undefined; });
+        var sc = new Html5Qrcode('bkScanReader');
+        bkScan.scanner = sc; bkScan.scanning = true;
+        var ok = function (text) {
+          bkStopScan();
+          var code = String(text || '').replace(/\s+/g, '');
+          if (!code) return;
+          bkScan.code = code;
+          if (currentMod === 'bookadmin' && bkAdmin.tab === 'scan') paintBookAdmin();
+        };
+        var fail = function (err) {
+          var msg = String((err && (err.message || err)) || '');
+          if (msg.indexOf('NotAllowed') >= 0 || /permission/i.test(msg)) {
+            bkStopScan(); toast('没有相机权限，请在浏览器里允许相机，或手动输入条形码', 'err', 4200);
+          }
+        };
+        sc.start({ facingMode: 'environment' }, { fps: 8, qrbox: { width: 260, height: 150 }, aspectRatio: 1.5, formatsToSupport: fmts, disableFlip: true }, ok, fail).then(function () {
+          var b = $('bkScanStart'); if (b) b.textContent = '停止扫码';
+        }).catch(function (err) {
+          bkStopScan();
+          toast('打不开摄像头：' + ((err && err.message) || err || '请手动输入'), 'err', 3800);
+          if (currentMod === 'bookadmin' && bkAdmin.tab === 'scan') paintBookAdmin();
+        });
+      } catch (e) {
+        bkStopScan(); toast('打不开摄像头，请手动输入条形码', 'err', 3200);
+      }
+    };
+    if (window.Html5Qrcode) run();
+    else loadLocalScript('./html5-qrcode.min.js', run);
+  }
+  function bkOpenImport(code) {
+    bkStopScan();
+    var items = bkAdmin.items || [];
+    if (!items.length) { toast('还没有书，先新建一本吧', 'err', 2600); return; }
+    var html = '<div class="bk-form-note" style="margin-bottom:10px">把条码 <b>' + esc(code) + '</b> 绑定到哪本书上？</div>' +
+      '<div class="bk-secbox">' + items.map(function (b) {
+        return '<div class="bk-order"><div class="bk-mcover">' + (b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : esc(bkInitial(b.title))) + '</div>' +
+          '<div class="bk-order-main"><b>' + esc(b.title) + '</b><small>' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + ' · ' + (b.barcode ? '现有条码 ' + esc(b.barcode) : '还没有条码') + '</small></div>' +
+          '<div class="bk-order-act"><button class="btn primary sm" type="button" data-bk-import-pick="' + esc(b.id) + '">选这本</button></div></div>';
+      }).join('') + '</div>';
+    var m = modal('导入到现有书籍', html, '<button class="btn ghost" type="button" data-close>取消</button>', 560);
+    m.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-bk-import-pick]') : null;
+      if (!t) return;
+      var b = bkAdminFind(t.getAttribute('data-bk-import-pick')); if (!b) return;
+      var go = function () {
+        busy(t, true, '绑定中…');
+        api('api_admin_book_import_barcode', { p_token: S.token, p_book_id: b.id, p_barcode: code }).then(function () {
+          busy(t, false); closeModal(); toast('条码已绑定到《' + b.title + '》', 'ok', 2600);
+          bkScan.code = code; bkAdminRefresh();
+        }, function (err) { busy(t, false); toast((err && err.message) || '绑定失败', 'err', 3800); });
+      };
+      if (b.barcode && b.barcode !== code) {
+        confirmBox('替换条形码', '《' + b.title + '》已经有条码 ' + b.barcode + '，要替换为 ' + code + ' 吗？', '', '替换').then(function (yes) { if (yes) go(); });
+      } else go();
+    });
+  }
   function paintBookAdmin() {
-    var body = $('modBody');
-    if (!body) return;
-    body.onclick = null;
-    body.oninput = null;
-    body.onchange = null;
+    var body = $('modBody'); if (!body) return;
+    body.onclick = null; body.oninput = null; body.onchange = null;
     var st = bkAdminStats();
     var html = '<div class="bk-wrap" id="bkAdminRoot">' +
-      '<div class="bk-head"><div><div class="bk-kicker">LIBRARY ADMIN</div>' +
-        '<h2 class="bk-title">借书管理</h2>' +
-        '<div class="bk-sub">确认收款、借出与归还，录入书目。</div></div>' +
-        '<button class="btn ghost sm" type="button" id="bkAdminReload">刷新</button></div>';
+      '<div class="bk-head"><div><div class="bk-kicker">LIBRARY ADMIN</div><h2 class="bk-title">借书管理</h2>' +
+      '<div class="bk-sub">订单、扫码、书籍、商家和公告，都在这里。</div></div>' +
+      '<button class="btn ghost sm" type="button" id="bkAdminReload">刷新</button></div>';
     if (!bkAdmin.loaded && bkAdmin.loading) {
-      html += '<div class="bk-loading"><span class="spinner"></span>正在打开借书管理…</div></div>';
-      body.innerHTML = html;
-      return;
+      body.innerHTML = html + '<div class="bk-loading"><span class="spinner"></span>正在打开借书管理…</div></div>'; return;
     }
     if (bkAdmin.error && !(bkAdmin.items || []).length) {
-      html += '<div class="bk-errbox"><b>借书管理暂时打不开</b><br>' + esc(bkAdmin.error) +
-        '<br><button class="btn primary sm" type="button" id="bkAdminReload">重新加载</button></div></div>';
-      body.innerHTML = html;
-      var r0 = $('bkAdminRoot'); if (r0) r0.onclick = bkAdminClick;
-      return;
+      body.innerHTML = html + '<div class="bk-errbox"><b>借书管理暂时打不开</b><br>' + esc(bkAdmin.error) + '<br><button class="btn primary sm" type="button" id="bkAdminReload">重新加载</button></div></div>';
+      var r0 = $('bkAdminRoot'); if (r0) r0.onclick = bkAdminClick; return;
     }
     html += '<div class="bk-admin-stats">' +
-      '<div class="bk-admin-stat hot"><b>' + st.pending + '</b><span>待确认收款</span></div>' +
+      '<div class="bk-admin-stat"><b>' + st.pending + '</b><span>待确认借出</span></div>' +
       '<div class="bk-admin-stat"><b>' + st.active + '</b><span>借阅中</span></div>' +
+      '<div class="bk-admin-stat hot"><b>' + st.unpaid + '</b><span>待收款</span></div>' +
       '<div class="bk-admin-stat"><b>' + st.waiting + '</b><span>候书人数</span></div>' +
-      '<div class="bk-admin-stat"><b>' + st.onSale + '</b><span>在架书目</span></div>' +
       '</div>';
     html += '<div class="seg bk-admin-tabs">' +
       '<button type="button" data-bk-atab="orders" class="' + (bkAdmin.tab === 'orders' ? 'on' : '') + '">借阅订单' + (st.pending ? ' ' + st.pending : '') + '</button>' +
+      '<button type="button" data-bk-atab="notices" class="' + (bkAdmin.tab === 'notices' ? 'on' : '') + '">借阅通知' + (st.unpaid ? ' ' + st.unpaid : '') + '</button>' +
+      '<button type="button" data-bk-atab="scan" class="' + (bkAdmin.tab === 'scan' ? 'on' : '') + '">扫码</button>' +
       '<button type="button" data-bk-atab="books" class="' + (bkAdmin.tab === 'books' ? 'on' : '') + '">书籍管理</button>' +
-      '<button type="button" data-bk-atab="settings" class="' + (bkAdmin.tab === 'settings' ? 'on' : '') + '">书城设置</button>' +
-      '</div><div id="bkAdminBody">';
-    if (bkAdmin.tab === 'orders') html += bkAdminOrdersHtml();
+      '<button type="button" data-bk-atab="merchants" class="' + (bkAdmin.tab === 'merchants' ? 'on' : '') + '">商家管理</button>' +
+      '<button type="button" data-bk-atab="settings" class="' + (bkAdmin.tab === 'settings' ? 'on' : '') + '">书城设置</button></div><div id="bkAdminBody">';
+    if (bkAdmin.tab === 'scan') html += bkScanHtml();
+    else if (bkAdmin.tab === 'notices') html += bkAdminNoticesHtml();
+    else if (bkAdmin.tab === 'books') html += bkAdminBooksHtml();
+    else if (bkAdmin.tab === 'merchants') html += bkAdminMerchantsHtml();
     else if (bkAdmin.tab === 'settings') html += bkAdminSettingsHtml();
-    else html += bkAdminBooksHtml();
+    else html += bkAdminOrdersHtml();
     html += '</div></div>';
     body.innerHTML = html;
-    var root = $('bkAdminRoot');
-    if (root) root.onclick = bkAdminClick;
+    var root = $('bkAdminRoot'); if (root) root.onclick = bkAdminClick;
+    if (bkAdmin.tab === 'scan') {
+      var inp = $('bkScanInput');
+      if (inp) inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); bkScan.code = (inp.value || '').trim(); bkStopScan(); paintBookAdmin(); } };
+    }
   }
   function bkAdminClick(e) {
     var t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
     if (t.hasAttribute('data-bk-atab')) {
       var tab = t.getAttribute('data-bk-atab');
-      if (tab !== bkAdmin.tab) { bkAdmin.tab = tab; paintBookAdmin(); }
+      if (tab !== bkAdmin.tab) { bkStopScan(); bkAdmin.tab = tab; paintBookAdmin(); }
       return;
     }
-    if (t.id === 'bkAdminReload') { bkAdminRefresh(); return; }
-    if (t.hasAttribute('data-bk-add')) { openBookForm(null, 'new'); return; }
-    if (t.hasAttribute('data-bk-edit')) {
-      var eb = bkAdminFind(t.getAttribute('data-bk-edit'));
-      if (eb) openBookForm(eb, 'edit');
+    if (t.id === 'bkAdminReload') { bkStopScan(); bkAdminRefresh(); return; }
+    if (t.hasAttribute('data-bk-scan-mode')) {
+      bkStopScan(); bkScan.mode = t.getAttribute('data-bk-scan-mode'); paintBookAdmin(); return;
+    }
+    if (t.id === 'bkScanLookup') {
+      bkStopScan(); var inp = $('bkScanInput'); bkScan.code = ((inp && inp.value) || '').trim(); paintBookAdmin(); return;
+    }
+    if (t.id === 'bkScanStart') {
+      if (bkScan.scanning) { bkStopScan(); paintBookAdmin(); return; }
+      bkStartScan(); return;
+    }
+    if (t.hasAttribute('data-bk-scan-new')) { bkStopScan(); openBookForm(null, 'new', bkScan.code); return; }
+    if (t.hasAttribute('data-bk-scan-import')) { bkOpenImport(bkScan.code); return; }
+    if (t.hasAttribute('data-bk-scan-unbind')) { bkStopScan(); bkOpenImport(bkScan.code); return; }
+    if (t.hasAttribute('data-bk-scan-set')) {
+      var st = t.getAttribute('data-bk-scan-set');
+      var sb = bkScanBook();
+      if (!sb) return;
+      var stMap = { available: '可借', lent: '已借出', coming: '即将上架', maintenance: '维护' };
+      confirmBox('设为' + (stMap[st] || st), '确定把《' + sb.title + '》改成「' + (stMap[st] || st) + '」吗？',
+        st === 'available' ? '有借阅中的记录时不能直接设为可借，需要先走入库归还。' : '设为该状态会拒绝这本书还在等待确认的申请；有借阅中的记录时，只能保持已借出。', '确定').then(function (yes) {
+        if (!yes) return;
+        api('api_admin_book_status', { p_token: S.token, p_book_id: sb.id, p_status: st }).then(function () {
+          toast('状态已更新', 'ok', 2200); bkAdminRefresh();
+        }, function (err) { toast((err && err.message) || '操作失败', 'err', 3600); });
+      });
       return;
     }
-    if (t.hasAttribute('data-bk-copy')) {
-      var cb = bkAdminFind(t.getAttribute('data-bk-copy'));
-      if (cb) openBookForm(cb, 'copy');
+    if (t.hasAttribute('data-bk-scan-approve')) { bkAdminDecide(t.getAttribute('data-bk-scan-approve'), true, t); return; }
+    if (t.hasAttribute('data-bk-scan-return')) { bkAdminReturn(t.getAttribute('data-bk-scan-return'), t); return; }
+    if (t.id === 'bkShuffle') {
+      busy(t, true, '打乱中…');
+      api('api_admin_book_shuffle', { p_token: S.token }).then(function (r) {
+        busy(t, false); toast('已打乱全部书籍的顺序', 'ok', 2400); bkAdminRefresh();
+      }, function (err) { busy(t, false); toast((err && err.message) || '打乱失败', 'err', 3400); });
       return;
     }
-    if (t.hasAttribute('data-bk-toggle')) {
-      var tb = bkAdminFind(t.getAttribute('data-bk-toggle'));
-      if (!tb) return;
-      busy(t, true, '处理中…');
-      api('api_admin_book_toggle', { p_token: S.token, p_book_id: tb.id, p_on: !tb.on_sale }).then(function () {
-        busy(t, false);
-        toast(tb.on_sale ? '已下架' : '已上架', 'ok', 2200);
-        bkAdminRefresh();
-      }, function (err) {
-        busy(t, false);
-        toast((err && err.message) || '操作失败', 'err', 3400);
+    if (t.hasAttribute('data-bk-add')) { bkStopScan(); openBookForm(null, 'new', ''); return; }
+    if (t.hasAttribute('data-bk-edit')) { bkStopScan(); var eb = bkAdminFind(t.getAttribute('data-bk-edit')); if (eb) openBookForm(eb, 'edit', ''); return; }
+    if (t.hasAttribute('data-bk-copy')) { bkStopScan(); var cb = bkAdminFind(t.getAttribute('data-bk-copy')); if (cb) openBookForm(cb, 'copy', ''); return; }
+    if (t.hasAttribute('data-bk-quickstatus')) {
+      var qb = bkAdminFind(t.getAttribute('data-bk-quickstatus')); if (!qb) return;
+      var to = qb.status === 'available' ? 'lent' : 'available';
+      confirmBox(to === 'lent' ? '设为已借出' : '设为可借', '确定把《' + qb.title + '》改成「' + (to === 'lent' ? '已借出' : '可借') + '」吗？',
+        to === 'lent' ? '设为已借出会拒绝还在等待确认的申请。' : '有借阅中的记录时需要先归还。', '确定').then(function (yes) {
+        if (!yes) return;
+        api('api_admin_book_status', { p_token: S.token, p_book_id: qb.id, p_status: to }).then(function () {
+          toast('状态已更新', 'ok', 2200); bkAdminRefresh();
+        }, function (err) { toast((err && err.message) || '操作失败', 'err', 3600); });
       });
       return;
     }
     if (t.hasAttribute('data-bk-del')) {
-      var db = bkAdminFind(t.getAttribute('data-bk-del'));
-      if (!db) return;
-      confirmBox('删除《' + db.title + '》', '确定删除这本书吗？候书名单也会一起移除；已完成的借阅记录会保留。',
-        '还有待确认或借阅中的申请时，需要先处理完才能删除。', '删除').then(function (yes) {
+      var db = bkAdminFind(t.getAttribute('data-bk-del')); if (!db) return;
+      confirmBox('删除《' + db.title + '》', '确定删除这本书吗？候书名单也会一起移除；已完成的借阅记录会保留。', '还有待确认或借阅中的申请时，需要先处理完才能删除。', '删除').then(function (yes) {
         if (!yes) return;
         busy(t, true, '删除中…');
         api('api_admin_book_delete', { p_token: S.token, p_book_id: db.id }).then(function () {
-          busy(t, false);
-          toast('已删除', 'ok', 2200);
-          bkAdminRefresh();
-        }, function (err) {
-          busy(t, false);
-          toast((err && err.message) || '删除失败', 'err', 3800);
-        });
+          busy(t, false); toast('已删除', 'ok', 2200); bkAdminRefresh();
+        }, function (err) { busy(t, false); toast((err && err.message) || '删除失败', 'err', 3800); });
+      });
+      return;
+    }
+    if (t.hasAttribute('data-bk-merchant-ban')) {
+      var mb = null;
+      (bkAdmin.merchants || []).forEach(function (x) { if (String(x.id) === String(t.getAttribute('data-bk-merchant-ban'))) mb = x; });
+      if (!mb) return;
+      var ban = mb.status !== 'banned';
+      confirmBox(ban ? '封禁商家' : '解封商家', (ban ? '确定封禁「' + bkMerchantLabel(mb.shop_name, mb.username) + '」吗？' : '确定解封「' + bkMerchantLabel(mb.shop_name, mb.username) + '」吗？'),
+        ban ? '封禁后 TA 的书会从借阅书城隐藏，商家中心也不能用；可以再解封。' : '解封后书籍和商家中心会恢复。', ban ? '封禁' : '解封').then(function (yes) {
+        if (!yes) return;
+        api('api_admin_merchant_ban', { p_token: S.token, p_merchant_id: mb.id, p_banned: ban }).then(function () {
+          toast(ban ? '已封禁' : '已解封', 'ok', 2300); bkAdminRefresh();
+        }, function (err) { toast((err && err.message) || '操作失败', 'err', 3600); });
+      });
+      return;
+    }
+    if (t.hasAttribute('data-bk-merchant-del')) {
+      var dm = null;
+      (bkAdmin.merchants || []).forEach(function (x) { if (String(x.id) === String(t.getAttribute('data-bk-merchant-del'))) dm = x; });
+      if (!dm) return;
+      confirmBox('删除商家', '确定删除「' + bkMerchantLabel(dm.shop_name, dm.username) + '」吗？',
+        '会同时删除该商家的全部 ' + dm.book_count + ' 本书、候书名单和借阅订单数据；平台账号保留。', '删除商家').then(function (yes) {
+        if (!yes) return;
+        api('api_admin_merchant_delete', { p_token: S.token, p_merchant_id: dm.id }).then(function (r) {
+          toast('已删除商家及其书籍数据', 'ok', 2600); bkAdminRefresh();
+        }, function (err) { toast((err && err.message) || '删除失败', 'err', 3800); });
       });
       return;
     }
     if (t.hasAttribute('data-bk-approve')) { bkAdminDecide(t.getAttribute('data-bk-approve'), true, t); return; }
     if (t.hasAttribute('data-bk-reject')) { bkAdminDecide(t.getAttribute('data-bk-reject'), false, t); return; }
     if (t.hasAttribute('data-bk-return')) { bkAdminReturn(t.getAttribute('data-bk-return'), t); return; }
+    if (t.hasAttribute('data-bk-apaid')) { bkAdminMarkPaid(t.getAttribute('data-bk-apaid'), t); return; }
+    if (t.hasAttribute('data-bk-banuser')) { bkAdminBanUser(t.getAttribute('data-bk-banuser'), t); return; }
     if (t.id === 'bkNoticeSave') {
-      var ta = $('bkNoticeInput');
-      var v = ta ? ta.value : '';
+      var ta = $('bkNoticeInput'); var v = ta ? ta.value : '';
       busy(t, true, '保存中…');
       api('api_admin_book_notice_save', { p_token: S.token, p_notice: v }).then(function () {
-        busy(t, false);
-        toast('公告已保存', 'ok', 2200);
-        bkAdminRefresh();
-      }, function (err) {
-        busy(t, false);
-        toast((err && err.message) || '保存失败', 'err', 3400);
-      });
+        busy(t, false); toast('公告已保存', 'ok', 2200); bkAdminRefresh();
+      }, function (err) { busy(t, false); toast((err && err.message) || '保存失败', 'err', 3400); });
     }
   }
   function bkAdminDecide(id, ok, btn) {
     var o = null;
     (bkAdmin.orders || []).forEach(function (x) { if (String(x.id) === String(id)) o = x; });
     if (!o) return;
-    var isPaid = Number(o.price) > 0;
-    var due = bkDate(new Date(Date.now() + (Number(o.days) || 1) * 86400000).toISOString());
-    var title = ok ? (isPaid ? '确认收款并借出' : '确认免费借出') : '不通过这份申请';
-    var text = ok
-      ? (isPaid ? '确认已经收到「' + o.who + '」的 ¥' + bkMoney(o.price) + ' 吗？' : '《' + o.title + '》是免费借阅，确认通过「' + o.who + '」的申请吗？')
-      : '确定不通过「' + o.who + '」对《' + o.title + '》的申请吗？';
-    var hint = ok ? '确认后开始计算 ' + o.days + ' 天借期，到期日 ' + due + '。' : '不通过后，这位同学可以重新申请。';
-    confirmBox(title, text, hint, ok ? (isPaid ? '确认收款' : '确认借出') : '不通过').then(function (yes) {
+    confirmBox(ok ? '确认借出' : '不通过这份申请',
+      ok ? '确认把《' + o.title + '》借给「' + o.who + '」吗？' : '确定不通过「' + o.who + '」对《' + o.title + '》的申请吗？',
+      ok ? '确认后开始按天计时，不设固定借期；归还时按实际借出时间自动算天数、金额，并通知三方。' : '不通过后，这位同学可以重新申请。',
+      ok ? '确认借出' : '不通过').then(function (yes) {
       if (!yes) return;
-      busy(btn, true, ok ? '确认中…' : '处理中…');
+      busy(btn, true, '处理中…');
       api('api_admin_book_order_decide', { p_token: S.token, p_order_id: o.id, p_ok: ok }).then(function () {
-        busy(btn, false);
-        toast(ok ? '已确认，开始计算借期' : '已不通过', 'ok', 2600);
-        bkAdminRefresh();
-      }, function (err) {
-        busy(btn, false);
-        toast((err && err.message) || '操作失败', 'err', 3800);
-      });
+        busy(btn, false); toast(ok ? '已确认借出，开始计时' : '已不通过', 'ok', 2600); bkAdminRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3800); });
     });
   }
   function bkAdminReturn(id, btn) {
@@ -26941,107 +27678,133 @@ window.__supaReady = new Promise(function (resolve) {
     (bkAdmin.orders || []).forEach(function (x) { if (String(x.id) === String(id)) o = x; });
     if (!o) return;
     confirmBox('确认归还', '确认「' + o.who + '」已经归还《' + o.title + '》吗？',
-      '归还后库存会加回 1 本，候书的同学就可以借了。', '确认归还').then(function (yes) {
+      '归还后系统会按实际借出时间自动算天数、金额，并通知同学、商家和管理员；书籍变回可借。', '确认归还').then(function (yes) {
       if (!yes) return;
-      busy(btn, true, '处理中…');
+      busy(btn, true, '结算中…');
       api('api_admin_book_order_return', { p_token: S.token, p_order_id: o.id }).then(function () {
-        busy(btn, false);
-        toast('已归还', 'ok', 2300);
-        bkAdminRefresh();
-      }, function (err) {
-        busy(btn, false);
-        toast((err && err.message) || '操作失败', 'err', 3600);
-      });
+        busy(btn, false); toast('已归还，系统已自动结算', 'ok', 2600); bkAdminRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3600); });
+    });
+  }
+  function bkAdminMarkPaid(id, btn) {
+    var o = null;
+    (bkAdmin.orders || []).forEach(function (x) { if (String(x.id) === String(id)) o = x; });
+    var amount = o ? Number(o.amount) || 0 : 0;
+    var who = o ? o.who : '同学';
+    var title = o ? o.title : '这本书';
+    confirmBox('标记已收款', '确认已经收到「' + who + '」的 ¥' + bkMoney(amount) + ' 吗？',
+      o ? '《' + title + '》已归还结算；标记后会通知同学和商家。' : '标记后会通知同学和商家。', '已收款').then(function (yes) {
+      if (!yes) return;
+      busy(btn, true, '确认中…');
+      api('api_admin_book_order_paid', { p_token: S.token, p_order_id: id }).then(function () {
+        busy(btn, false); toast('已标记为已收款', 'ok', 2400); bkAdminRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '操作失败', 'err', 3600); });
+    });
+  }
+  function bkAdminBanUser(uid, btn) {
+    var n = null;
+    (bkAdmin.notices || []).forEach(function (x) {
+      if (!n && String(x.borrower_id) === String(uid) && x.kind === 'dispute') n = x;
+    });
+    var nm = n ? (n.borrower_name || '该同学') : '该同学';
+    var reason = n && n.dispute_note ? ('借阅逾期未付款：' + n.dispute_note) : '借阅逾期未付款';
+    confirmBox('封禁该同学', '确定封禁「' + nm + '」吗？',
+      '依据：借阅逾期未付款。封禁后 TA 不能登录平台；可以在「管理 → 用户管理」里解封。', '封禁').then(function (yes) {
+      if (!yes) return;
+      busy(btn, true, '封禁中…');
+      api('api_admin_ban_users', { p_token: S.token, p_user_ids: [uid], p_minutes: null, p_reason: reason }).then(function () {
+        busy(btn, false); toast('已封禁该同学，可在用户管理里解封', 'ok', 3000); bkAdminRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '封禁失败', 'err', 3800); });
     });
   }
 
-  /* ---------- 书籍表单 ---------- */
-  function bkCoverThumbHtml(url) {
-    return url ? '<img src="' + esc(url) + '" alt="">' : '无封面';
-  }
-  function openBookForm(book, mode) {
+  /* ---------- 书籍表单（管理员 / 商家共用） ---------- */
+  function bkCoverThumbHtml(url) { return url ? '<img src="' + esc(url) + '" alt="">' : '无封面'; }
+  function openBookForm(book, mode, barcodePrefill) {
     var isEdit = mode === 'edit';
-    var b = book || { title: '', author: '', category: 'A级', intro: '', cover_url: '', price: 0, borrow_days: 7, copies: 1, on_sale: true, sort: 100 };
-    var title = isEdit ? '编辑书籍' : (mode === 'copy' ? '复制为新书' : '添加书籍');
-    var cats = ['A级', 'B级', 'C级', '爱护', '其他'];
+    var isMerchant = currentMod === 'merchant';
+    var isCopy = mode === 'copy';
+    var b = book ? Object.assign({}, book) : { title: '', author: '', intro: '', cover_url: '', price: 0, status: 'available', barcode: barcodePrefill || '' };
+    if (isCopy) { b.status = 'available'; b.barcode = ''; }
+    if (!b.barcode && barcodePrefill) b.barcode = barcodePrefill;
+    var title = isEdit ? '编辑书籍' : (isCopy ? '复制为新书' : '添加书籍');
+    var merchants = bkAdmin.merchants || [];
+    var official = null;
+    merchants.forEach(function (m) { if (m.is_official) official = m; });
+    var ownerHtml = '';
+    if (!isMerchant) {
+      ownerHtml = '<label class="field full"><span>归属商家</span><select class="input" id="bkfSeller">' +
+        merchants.map(function (m) {
+          var sel = (isEdit && String(b.seller_id) === String(m.id)) || (!isEdit && official && String(m.id) === String(official.id));
+          return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(bkMerchantLabel(m.shop_name, m.username)) + (m.is_official ? '（官方）' : (m.status === 'banned' ? '（已封禁）' : '')) + '</option>';
+        }).join('') + '</select></label>';
+    }
+    var barcodeHtml = '';
+    if (!isMerchant) {
+      barcodeHtml = '<label class="field full"><span>条形码</span><input class="input" id="bkfBarcode" type="text" maxlength="40" autocomplete="off" value="' + esc(isCopy ? '' : (b.barcode || barcodePrefill || '')) + '" placeholder="可稍后在「扫码 → 为书添加条形码」里补"></label>';
+    }
     var html = '<div class="bk-form-grid">' +
       '<label class="field full"><span>书名 <em>*</em></span><input class="input" id="bkfTitle" type="text" maxlength="120" autocomplete="off" value="' + esc(b.title || '') + '" placeholder="例如：我不是戏神 1"></label>' +
-      '<label class="field"><span>作者</span><input class="input" id="bkfAuthor" type="text" maxlength="80" autocomplete="off" value="' + esc(b.author || '') + '" placeholder="可不填"></label>' +
-      '<label class="field"><span>分类</span><input class="input" id="bkfCategory" type="text" maxlength="30" list="bkCatList" autocomplete="off" value="' + esc(b.category || '其他') + '" placeholder="A级 / B级 / C级 / 爱护"><datalist id="bkCatList">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label>' +
-      '<label class="field"><span>价格（元）</span><input class="input" id="bkfPrice" type="number" step="0.01" min="0" max="99999" value="' + esc(bkMoney(b.price)) + '" placeholder="0 = 免费"></label>' +
-      '<label class="field"><span>借期（天）</span><input class="input" id="bkfDays" type="number" min="1" max="365" step="1" value="' + esc(String(Number(b.borrow_days) || 7)) + '"></label>' +
-      '<label class="field"><span>总册数</span><input class="input" id="bkfCopies" type="number" min="0" max="999" step="1" value="' + esc(String(Number(b.copies) || 0)) + '"></label>' +
-      '<label class="field"><span>排序（越小越前）</span><input class="input" id="bkfSort" type="number" step="1" value="' + esc(String(Number(b.sort) || 100)) + '"></label>' +
-      '<div class="field full"><span>封面</span><div class="bk-cover-pick">' +
+      '<label class="field full"><span>作者</span><input class="input" id="bkfAuthor" type="text" maxlength="80" autocomplete="off" value="' + esc(b.author || '') + '" placeholder="可不填"></label>' +
+      '<label class="field"><span>价格（元 / 天）</span><input class="input" id="bkfPrice" type="number" step="0.01" min="0" max="99999" value="' + esc(bkMoney(b.price)) + '" placeholder="0 = 免费；支持小数"></label>' +
+      '<label class="field"><span>状态</span><select class="input" id="bkfStatus">' +
+        ['available','lent','coming','maintenance'].map(function (st) { return '<option value="' + st + '"' + (b.status === st ? ' selected' : '') + '>' + BK_BOOK_STATUS[st][0] + '</option>'; }).join('') +
+      '</select></label>' +
+      '<div class="field full"><div class="bk-form-note">不设置借期。归还时按实际借出时间自动算天数、金额，并同时通知同学、商家和管理员（支持小数天）。</div></div>' +
+      ownerHtml + barcodeHtml +
+      '<div class="field full"><span>封面（最多一张）</span><div class="bk-cover-pick">' +
         '<div class="bk-cover-thumb" id="bkfThumb">' + bkCoverThumbHtml(b.cover_url || '') + '</div>' +
-        '<input class="input" id="bkfCover" type="text" maxlength="800" autocomplete="off" value="' + esc(b.cover_url || '') + '" placeholder="图片地址；可点右边上传">' +
+        '<input class="input" id="bkfCover" type="text" maxlength="800" autocomplete="off" value="' + esc(isCopy ? '' : (b.cover_url || '')) + '" placeholder="图片地址；可点右边上传">' +
         '<div class="bk-cover-btns"><button class="btn ghost sm" type="button" id="bkfPick">上传图片</button></div>' +
         '<input type="file" id="bkfFile" accept="image/*" hidden>' +
-      '</div><div class="bk-form-note">可上传图片，也可以粘贴图片地址；不填就用书名首字生成封面。</div></div>' +
-      '<label class="field full"><span>简介</span><textarea class="textarea" id="bkfIntro" rows="4" maxlength="3000" placeholder="写一点内容介绍，同学借书时能看到">' + esc(b.intro || '') + '</textarea></label>' +
-      '<label class="bk-check full"><input type="checkbox" id="bkfOn"' + (b.on_sale === false ? '' : ' checked') + '> 上架（同学能看到并借阅）</label>' +
+      '</div><div class="bk-form-note">可上传一张图片，或粘贴图片地址；不填就用书名首字生成封面。</div></div>' +
+      '<label class="field full"><span>简介 / 小字</span><textarea class="textarea" id="bkfIntro" rows="4" maxlength="3000" placeholder="同学点开书时能看到的小字介绍">' + esc(b.intro || '') + '</textarea></label>' +
       '</div>';
     var m = modal(title, html,
       '<button class="btn ghost" type="button" data-close>取消</button>' +
       '<button class="btn primary" type="button" id="bkfSave">' + (isEdit ? '保存修改' : '添加') + '</button>', 640);
-    function coverPreview(url) {
-      var th = $('bkfThumb');
-      if (th) th.innerHTML = bkCoverThumbHtml(url);
-    }
+    function coverPreview(url) { var th = $('bkfThumb'); if (th) th.innerHTML = bkCoverThumbHtml(url); }
     var coverInp = $('bkfCover'), pick = $('bkfPick'), fileInp = $('bkfFile');
     if (coverInp) coverInp.oninput = function () { coverPreview(this.value.trim()); };
     if (pick && fileInp) {
       pick.onclick = function () { fileInp.click(); };
       fileInp.onchange = function () {
-        var f = this.files && this.files[0];
-        if (!f) return;
+        var f = this.files && this.files[0]; if (!f) return;
         busy(pick, true, '上传中…');
         uploadToStorage(f, 'books', function (err, url) {
           busy(pick, false);
           if (err) { toast(storageErrText(err), 'err', 4200); return; }
           if (!$('bkfCover')) return;
-          $('bkfCover').value = url;
-          coverPreview(url);
-          toast('封面上传成功', 'ok', 2000);
+          $('bkfCover').value = url; coverPreview(url); toast('封面上传成功', 'ok', 2000);
         });
       };
     }
     var saveBtn = $('bkfSave');
     if (saveBtn) saveBtn.onclick = function () {
-      var titleV = ($('bkfTitle') || {}).value || '';
-      titleV = titleV.trim();
+      var titleV = (($('bkfTitle') || {}).value || '').trim();
       if (!titleV) { toast('请填写书名', 'err', 2400); try { $('bkfTitle').focus(); } catch (e) {} return; }
       var price = Number(($('bkfPrice') || {}).value);
       if (!isFinite(price) || price < 0 || price > 99999) { toast('价格要填 0–99999', 'err', 2600); return; }
-      var days = parseInt(($('bkfDays') || {}).value, 10);
-      if (!isFinite(days) || days < 1 || days > 365) { toast('借期要填 1–365 天', 'err', 2600); return; }
-      var copies = parseInt(($('bkfCopies') || {}).value, 10);
-      if (!isFinite(copies) || copies < 0 || copies > 999) { toast('册数要填 0–999', 'err', 2600); return; }
-      var sort = parseInt(($('bkfSort') || {}).value, 10);
-      if (!isFinite(sort)) sort = 100;
       var payload = {
         title: titleV,
         author: (($('bkfAuthor') || {}).value || '').trim(),
-        category: ((($('bkfCategory') || {}).value || '').trim()) || '其他',
         intro: ($('bkfIntro') || {}).value || '',
-        cover_url: ((($('bkfCover') || {}).value || '').trim()),
+        cover_url: (($('bkfCover') || {}).value || '').trim(),
         price: price,
-        borrow_days: days,
-        copies: copies,
-        on_sale: !!($('bkfOn') && $('bkfOn').checked),
-        sort: sort
+        status: ($('bkfStatus') || {}).value || 'available'
       };
-      var btn = this;
-      busy(btn, true, '保存中…');
-      api('api_admin_book_save', { p_token: S.token, p_id: isEdit ? b.id : null, p_data: payload }).then(function () {
-        busy(btn, false);
-        closeModal();
+      if (!isMerchant) {
+        payload.seller_id = ($('bkfSeller') || {}).value || '';
+        payload.barcode = (($('bkfBarcode') || {}).value || '').trim();
+      }
+      var btn = this; busy(btn, true, '保存中…');
+      var fn = isMerchant ? 'api_merchant_book_save' : 'api_admin_book_save';
+      var idForSave = isEdit ? b.id : null;
+      api(fn, { p_token: S.token, p_id: idForSave, p_data: payload }).then(function () {
+        busy(btn, false); closeModal();
         toast(isEdit ? '书籍已保存' : '书籍已添加', 'ok', 2300);
-        bkAdminRefresh();
-      }, function (err) {
-        busy(btn, false);
-        toast((err && err.message) || '保存失败', 'err', 3600);
-      });
+        if (isMerchant) bkMerchantRefresh(); else bkAdminRefresh();
+      }, function (err) { busy(btn, false); toast((err && err.message) || '保存失败', 'err', 3800); });
     };
   }
 
