@@ -5266,6 +5266,17 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 .bk-ve-scanrow .btn{flex:none;height:36px!important;padding:0 11px!important;font-size:12px!important}
 .bk-form-scan .bk-scan-reader{margin-bottom:8px}
 .bk-form-scan .bk-scan-row .input{flex:1;min-width:130px}
+.bk-draft-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);margin-bottom:8px}
+.bk-draft-row .bk-mmain{flex:1;min-width:170px}
+.bk-draft-row .bk-mact{display:flex;gap:6px;flex-wrap:wrap}
+.bk-draft-state{color:var(--muted);font-size:11px}
+.bk-book-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bk-book-filter .bk-search{flex:1;min-width:190px}
+.bk-book-filter-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bk-book-filter-actions .btn{height:32px!important;padding:0 9px!important;font-size:11.5px!important}
+.bk-series-admin.is-open{border-color:var(--red)}
+.bk-series-admin .bk-stoggle{font-weight:600}
+.bk-subhead h3 em{white-space:nowrap}
 @media(max-width:520px){
   .bk-ve-grid{grid-template-columns:1fr 105px}
   .bk-series-admin .bk-mact{flex-direction:row;flex-wrap:wrap}
@@ -5283,6 +5294,83 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 .modal-foot{flex:none;flex-wrap:wrap;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
 .modal-foot .btn{flex:0 0 auto}
 #modView .bk-wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+
+/* ---------- 整页跳转（非公告类弹窗）/ 小弹窗保留 ---------- */
+.mask.bk-page{
+  background:var(--bg)!important;
+  padding:0!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  z-index:9400!important;
+}
+.mask.bk-page .modal{
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  max-height:100%!important;
+  border-radius:0!important;
+  border:none!important;
+  box-shadow:none!important;
+  background:var(--bg)!important;
+  transform:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.mask.bk-page .modal-head{
+  flex:none!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  padding:calc(9px + env(safe-area-inset-top,0px)) 14px 9px!important;
+  background:var(--card)!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.mask.bk-page .modal-head h3{
+  flex:1!important;
+  margin:0!important;
+  font-size:17px!important;
+  color:var(--ink)!important;
+  text-align:left!important;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.modal-back{
+  flex:none;
+  border:none;
+  background:none;
+  color:var(--ink);
+  font:inherit;
+  font-size:32px;
+  line-height:.75;
+  padding:2px 9px 5px 2px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.modal-back:active{background:var(--bg)}
+.mask.bk-page .modal-body{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  background:var(--bg)!important;
+  color:var(--ink2);
+  padding:16px 16px 26px!important;
+}
+.mask.bk-page .modal-foot{
+  flex:none!important;
+  flex-wrap:wrap;
+  background:var(--card)!important;
+  border-top:1px solid var(--line)!important;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;
+}
+.mask.bk-page .modal-foot .btn{min-height:38px}
+@media(min-width:900px){
+  .mask.bk-page .modal-body{padding-left:max(16px,calc((100vw - 880px)/2))!important;padding-right:max(16px,calc((100vw - 880px)/2))!important}
+  .mask.bk-page .modal-head{padding-left:max(14px,calc((100vw - 880px)/2))!important;padding-right:max(14px,calc((100vw - 880px)/2))!important}
+  .mask.bk-page .modal-foot{padding-left:max(16px,calc((100vw - 880px)/2))!important;padding-right:max(16px,calc((100vw - 880px)/2))!important}
+}
 </style>
 </head>
 <body>
@@ -6735,17 +6823,31 @@ window.__supaReady = new Promise(function (resolve) {
     dropModal(m);
     modalEl = modalStack.length ? modalStack[modalStack.length - 1] : null;
   }
+  /* 弹窗只保留真正需要“盖在上面”的：公告、引导、提示、确认、小选择器；
+     其他内容/表单/详情/扫码一律走整页跳转，点空白不会关闭，返回键回上一页。 */
+  function bkPopupModalTitle(title) {
+    var s = String(title || '');
+    if (/^收到 .* 封新通知$/.test(s)) return true;
+    if (/^找到 .* 个人$/.test(s)) return true;
+    return /^(公告|欢迎|账号已被封禁|位置变化提醒|提示|第一次用？30 秒看懂|选择生日|添加|@ 某人|引用一条|设为高级用户|选择放置|座位名字|下载座位表|绑定手机号|完善一下资料)$/.test(s);
+  }
   function modal(title, body, foot, width, opts) {
-    /* 默认一个换一个；opts.stack = true 时叠在上面（看图时别把详情页关掉） */
-    if (!(opts && opts.stack)) {
+    opts = opts || {};
+    var isPopup = !!opts.popup || bkPopupModalTitle(title);
+    /* 页面可以叠小弹窗（确认/选生日等）；普通页面默认换一页，和原来一样。
+       opts.stack = true 时叠在上面（扫描页叠在表单页上，返回不会丢表单）。 */
+    var stack = !!(opts.stack || (isPopup && modalStack.length));
+    if (!stack) {
       while (modalStack.length) dropModal(modalStack.pop());
     }
     var mask = document.createElement('div');
-    mask.className = 'mask';
+    mask.className = 'mask ' + (isPopup ? 'bk-popup' : 'bk-page');
+    var headHtml = isPopup
+      ? '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="modal-x" type="button" data-close aria-label="关闭">&times;</button></div>'
+      : '<div class="modal-head"><button class="modal-back" type="button" data-close aria-label="返回">‹</button><h3>' + esc(title) + '</h3></div>';
     mask.innerHTML =
       '<div class="modal" style="max-width:' + (width || 500) + 'px">' +
-        '<div class="modal-head"><h3>' + esc(title) + '</h3>' +
-          '<button class="modal-x" type="button" data-close>&times;</button></div>' +
+        headHtml +
         '<div class="modal-body">' + body + '</div>' +
         (foot ? '<div class="modal-foot">' + foot + '</div>' : '') +
       '</div>';
@@ -6753,7 +6855,9 @@ window.__supaReady = new Promise(function (resolve) {
     modalStack.push(mask);
     modalEl = mask;
     mask.addEventListener('click', function (e) {
-      if (e.target === mask || e.target.hasAttribute('data-close')) closeModal();
+      var closeBtn = e.target.closest ? e.target.closest('[data-close]') : null;
+      if (isPopup) { if (e.target === mask || closeBtn) closeModal(); }
+      else if (closeBtn) closeModal();
     });
     requestAnimationFrame(function () { mask.classList.add('show'); });
     return mask;
@@ -6766,7 +6870,7 @@ window.__supaReady = new Promise(function (resolve) {
         '<p style="color:var(--ink);font-size:14.5px">' + esc(text) + '</p>' +
         (hint ? '<p style="font-size:13px;color:var(--muted);margin-top:8px">' + esc(hint) + '</p>' : ''),
         '<button class="btn ghost" type="button" data-no>取消</button>' +
-        '<button class="btn danger" type="button" data-yes>' + esc(okText || '确定') + '</button>');
+        '<button class="btn danger" type="button" data-yes>' + esc(okText || '确定') + '</button>', 500, { popup: true, stack: true });
       m.querySelector('[data-no]').onclick = function () { fin(false); };
       m.querySelector('[data-yes]').onclick = function () { fin(true); };
       m.addEventListener('click', function (e) { if (e.target === m) fin(false); });
@@ -7373,6 +7477,7 @@ function appTab(t) {
   /* 给安卓返回键用：能往上退就退，退到顶返回 false（交给系统退出） */
   window.__appBack = function () {
     if (!IS_APP) return false;
+    if (modalStack.length) { closeModal(); return true; }
     if (!$('modView').hidden) {
       if (!modAtRoot()) { modBack(); return true; }
       if (currentMod !== APP_TAB) { appTab(APP_TAB); return true; }
@@ -8679,6 +8784,7 @@ function openModule(mod, name) {
 
   function modBackInner() {
     if (typeof bkStopScan === 'function') bkStopScan();
+    if (modalStack.length) { closeModal(); return; }
     if (S.me && S.me.role === 'teacher') {
       if (currentMod !== 'classroom') openModule('classroom', '教师端');
       return;
@@ -14614,7 +14720,7 @@ function openModule(mod, name) {
         modal(esc(data.title),
           '<div class="rich">' + esc(data.content) + '</div>' +
           '<p class="hint" style="margin-top:12px">' + fmtAbs(data.created_at) + ' · ' + esc(data.author || '') + '</p>',
-          '<button class="btn ghost" type="button" data-close>关闭</button>', 520);
+          '<button class="btn ghost" type="button" data-close>关闭</button>', 520, { popup: true });
       });
     }, function (e) {
       body.innerHTML = '<div class="empty"><strong>加载失败</strong>' + esc(e.message) + '</div>';
@@ -21680,6 +21786,7 @@ function openModule(mod, name) {
     $('modBack').addEventListener('click', modBack);
     window.addEventListener('popstate', function () {
       if (IS_APP) return;                    /* App 里返回键走 __appBack，不用历史记录 */
+      if (modalStack.length) { closeModal(); return; }
       if ($('modView').hidden === false) closeModule();
     });
 
@@ -26403,9 +26510,32 @@ function openModule(mod, name) {
   var BK_STATUS = { pending: '等待确认', active: '借阅中', returned: '已归还', rejected: '未通过', cancelled: '已取消' };
   var BK_BOOK_STATUS = { available: ['可借', 'ok'], lent: ['已借出', 'lent'], coming: ['即将上架', 'coming'], maintenance: ['维护', 'maint'] };
   var bkState = { items: [], notice: '', orders: [], waits: [], notices: [], shop: null, q: '', loaded: false, loading: false, seq: 0, error: '' };
-  var bkAdmin = { tab: 'orders', items: [], orders: [], merchants: [], notices: [], notice: '', loaded: false, loading: false, seq: 0, error: '' };
-  var bkMerchant = { tab: 'books', items: [], orders: [], notices: [], shop: null, loaded: false, loading: false, seq: 0, error: '' };
+  var bkAdmin = { tab: 'orders', items: [], orders: [], merchants: [], notices: [], notice: '', loaded: false, loading: false, seq: 0, error: '', q: '', expanded: {} };
+  var bkMerchant = { tab: 'books', items: [], orders: [], notices: [], shop: null, loaded: false, loading: false, seq: 0, error: '', q: '', expanded: {} };
   var bkScan = { mode: 'out', code: '', scanning: false, scanner: null };
+  var bkDraftCache = [];
+  function bkDraftKeyName() { return 'xbh_bk_series_drafts_' + ((S.me && S.me.id) || 'anon'); }
+  function bkDraftList() {
+    try {
+      var a = JSON.parse(localStorage.getItem(bkDraftKeyName()) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function bkDraftStore(list) {
+    try { localStorage.setItem(bkDraftKeyName(), JSON.stringify((list || []).slice(0, 30))); } catch (e) {}
+  }
+  function bkDraftGet(key) {
+    var a = bkDraftList();
+    for (var i = 0; i < a.length; i++) if (a[i] && a[i].key === key) return a[i];
+    return null;
+  }
+  function bkDraftPut(d) {
+    var a = bkDraftList().filter(function (x) { return x && x.key !== d.key; });
+    a.unshift(d); bkDraftStore(a);
+  }
+  function bkDraftDelete(key) {
+    bkDraftStore(bkDraftList().filter(function (x) { return x && x.key !== key; }));
+  }
 
   function bkMoney(n) {
     var v = Number(n) || 0;
@@ -26456,7 +26586,7 @@ function openModule(mod, name) {
     return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function bkInitial(title) { return String(title || '书').trim().slice(0, 1) || '书'; }
-  function bkMerchantLabel(shop, username) { return String(shop || '班级书城') + ' · ' + String(username || '同学'); }
+  function bkMerchantLabel(shop, username) { return String(shop || '班级书城') + '+' + String(username || '同学'); }
   function bkAvatarHtml(url, name) {
     return url ? '<img src="' + esc(url) + '" alt="">' : '<b>' + esc(bkInitial(name)) + '</b>';
   }
@@ -26625,7 +26755,7 @@ function openModule(mod, name) {
     var q = String(bkState.q || '').trim().toLowerCase();
     return (bkState.items || []).filter(function (b) {
       if (!q) return true;
-      return (String(b.title || '') + ' ' + String(b.author || '') + ' ' + String(b.intro || '') + ' ' + String(b.shop_name || '') + ' ' + String(b.seller_username || '')).toLowerCase().indexOf(q) >= 0;
+      return (String(b.title || '') + ' ' + String(b.author || '') + ' ' + String(b.intro || '') + ' ' + String(b.shop_name || '') + ' ' + String(b.seller_display || b.seller_username || '')).toLowerCase().indexOf(q) >= 0;
     });
   }
   function bkBookCard(b) {
@@ -26720,8 +26850,8 @@ function openModule(mod, name) {
   }
   function bkMerchantBlock(b) {
     return '<button type="button" class="bk-merchant" data-bk-merchant="' + esc(b.seller_id) + '">' +
-      '<span class="bk-mavatar">' + bkAvatarHtml(b.seller_avatar, b.shop_name || b.seller_username) + '</span>' +
-      '<span class="bk-mmerchant-txt"><b>' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + '</b><small>点击进入商家，查看 TA 的全部书籍</small></span>' +
+      '<span class="bk-mavatar">' + bkAvatarHtml(b.seller_avatar, b.shop_name || b.seller_display || b.seller_username) + '</span>' +
+      '<span class="bk-mmerchant-txt"><b>' + esc(bkMerchantLabel(b.shop_name, b.seller_display || b.seller_username)) + '</b><small>点击进入商家，查看 TA 的全部书籍</small></span>' +
       '<span class="bk-carrow">›</span></button>';
   }
   function bkVolumeRow(b) {
@@ -26846,8 +26976,8 @@ function openModule(mod, name) {
     var s = arr[0];
     var groups = bkGroupVolumes(arr);
     var html = '<div class="bk-shophead">' +
-      '<span class="bk-shopavatar">' + bkAvatarHtml(s.seller_avatar, s.shop_name || s.seller_username) + '</span>' +
-      '<div><b>' + esc(bkMerchantLabel(s.shop_name, s.seller_username)) + '</b>' +
+      '<span class="bk-shopavatar">' + bkAvatarHtml(s.seller_avatar, s.shop_name || s.seller_display || s.seller_username) + '</span>' +
+      '<div><b>' + esc(bkMerchantLabel(s.shop_name, s.seller_display || s.seller_username)) + '</b>' +
       '<small>共 ' + groups.length + ' 个系列 · ' + arr.length + ' 册 · 点击系列看分册</small></div></div>' +
       '<div class="bk-grid bk-shopgrid">' + groups.map(bkSeriesCard).join('') + '</div>';
     var m = modal('商家店铺', html, '<button class="btn ghost" type="button" data-close>关闭</button>', 640);
@@ -26941,8 +27071,8 @@ function openModule(mod, name) {
     if (shop) {
       var banned = shop.status === 'banned';
       html += '<div class="bk-meshop' + (banned ? ' banned' : '') + '">' +
-        '<span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.username) + '</span>' +
-        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.username)) + '</b>' +
+        '<span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.display_name || shop.username) + '</span>' +
+        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.display_name || shop.username)) + '</b>' +
           '<small>' + (banned ? '商家账号已被封禁，暂时不能管理店铺' : '我的店铺 · ' + (Number(shop.book_count) || 0) + ' 本书') + '</small></div>' +
         '<button class="btn ghost sm bk-helpbtn" type="button" data-bk-merchant-guide="1" title="商家使用教程">？</button>' +
         (banned ? '' : '<button class="btn primary sm" type="button" data-bk-entershop="1">进入商家中心</button>') +
@@ -27023,10 +27153,10 @@ function openModule(mod, name) {
   function openBecomeShopForm() {
     closeModal();
     var html = '<div class="bk-form-note" style="font-size:13px;line-height:1.8">开一个自己的小书店，把闲置的书借给同学。<br>' +
-      '店铺名会显示成「<b>店铺名 · 你的用户名</b>」，同学点进你的店铺能看到你的全部书。</div>' +
+      '书店名会显示成「<b>书店名+用户名</b>」，这里的用户名是你的显示名（个人资料里的名字），不是登录名；同学点进你的店铺能看到你的全部书。</div>' +
       '<label class="field" style="margin-top:14px"><span>给店铺取个名字 <em>*</em></span>' +
       '<input class="input" id="bkShopName" type="text" maxlength="20" placeholder="例如：阿明的旧书摊" autocomplete="off"></label>' +
-      '<div class="bk-form-note">创建后名字暂不支持修改；每个账号只能开一个店铺。</div>';
+      '<div class="bk-form-note">创建后可以改书店名，一个月（30 天）最多改一次；每个账号只能开一个店铺。</div>';
     var m = modal('成为商家', html,
       '<button class="btn ghost" type="button" data-close>再想想</button>' +
       '<button class="btn primary" type="button" id="bkShopCreate">创建店铺</button>', 480);
@@ -27039,7 +27169,7 @@ function openModule(mod, name) {
       api('api_book_become_merchant', { p_token: S.token, p_shop_name: nm }).then(function (r) {
         busy(btn, false); closeModal();
         toast('店铺开好了，先看一下使用教程', 'ok', 2600);
-        bkState.shop = { id: r.merchant.id, shop_name: r.merchant.shop_name, status: r.merchant.status, is_official: r.merchant.is_official, username: (S.me && S.me.username) || '', avatar_url: (S.me && S.me.avatar_url) || '', book_count: 0 };
+        bkState.shop = { id: r.merchant.id, shop_name: r.merchant.shop_name, status: r.merchant.status, is_official: r.merchant.is_official, username: (S.me && S.me.username) || '', display_name: (S.me && (S.me.display_name || S.me.username)) || '', avatar_url: (S.me && S.me.avatar_url) || '', book_count: 0, can_rename: true, next_rename_at: null };
         openMerchantGuide('new');
         bkRefresh();
       }, function (e) { busy(btn, false); toast((e && e.message) || '开店失败', 'err', 3600); });
@@ -27049,11 +27179,11 @@ function openModule(mod, name) {
     var html = '<div class="bk-guide">' +
       '<div class="bk-guide-lead">欢迎开店！这里有 <b>5 步</b>，看完就会用。</div>' +
       '<div class="bk-guide-step"><span>1</span><div><b>进入到你的商家中心</b><small>以后每次进「借阅书城」你还是普通同学；点右上角「我的」→「进入商家中心」。商家中心右上角的「？」可以随时再看这份教程。</small></div></div>' +
-      '<div class="bk-guide-step"><span>2</span><div><b>把你的书上架（系列 + 分册）</b><small>商家中心 →「我的书籍」→「添加书籍 / 系列」。填系列名、作者、价格（元/天，可小数）、简介、封面；再逐个填分册名，点分册旁的「扫码」直接扫这本书的条形码，并选状态：可借（绿）、已借出（红）、即将上架（黄）、维护（蓝）。一个系列可以加很多分册，每册单独扫码、单独借阅；不设置借期。</small></div></div>' +
+      '<div class="bk-guide-step"><span>2</span><div><b>把你的书上架（系列 + 分册）</b><small>商家中心 →「我的书籍」→「添加书籍 / 系列」。填系列名、作者、价格（元/天，可小数）、简介、封面；再逐个填分册名，点分册旁的「扫码」直接扫这本书的条形码（<b>条形码不是必填，可以留空</b>），并选状态：可借（绿）、已借出（红）、即将上架（黄）、维护（蓝）。一个系列可以加很多分册，每册单独扫码、单独借阅；不设置借期。</small></div></div>' +
       '<div class="bk-guide-step"><span>3</span><div><b>确认借出和归还</b><small>同学点进系列、选分册点「借阅」下单后，到「借阅订单」点「确认借出」，开始按天计时；同学归还时点「已归还」。系统会按实际借出时间自动算天数（可小数）和金额，并同时通知你、同学和管理员。</small></div></div>' +
       '<div class="bk-guide-step"><span>4</span><div><b>收款 / 逾期上报</b><small>归还后请与同学线下收款：收到了到「已归还 / 结算」或「通知 / 结算」点「已收款」；没收到就点「疑问」→「逾期不给钱」→ 填备注 → 发送给管理端，管理员会看到是谁没给并可封号。</small></div></div>' +
-      '<div class="bk-guide-step"><span>5</span><div><b>让同学找到你</b><small>书详情最下方会显示「店铺名 · 你的用户名」和头像；同学点一下就能进你的店铺，看到你所有书。有人候书时，你也能在书籍列表里看到名单；通知 / 结算里能看到每次结算。</small></div></div>' +
-      '<div class="bk-guide-note">提示：书城是全班共用的，管理员会统一处理违规和异常；店铺名创建后暂不支持修改。需要再看教程，点商家中心右上角「？」。</div>' +
+      '<div class="bk-guide-step"><span>5</span><div><b>让同学找到你</b><small>书详情最下方会显示「书店名+用户名（显示名）」和头像；同学点一下就能进你的店铺，看到你所有书。有人候书时，你也能在书籍列表里看到名单；通知 / 结算里能看到每次结算。</small></div></div>' +
+      '<div class="bk-guide-note">提示：书城是全班共用的，管理员会统一处理违规和异常；书店名可以改，一个月（30 天）最多改一次。需要再看教程，点商家中心右上角「？」。</div>' +
       '</div>';
     var foot = mode === 'new'
       ? '<button class="btn ghost" type="button" data-close>先逛逛</button><button class="btn primary" type="button" id="bkGuideEnter">进入商家中心</button>'
@@ -27065,6 +27195,43 @@ function openModule(mod, name) {
   function openMerchantCenter() {
     closeModal();
     openModule('merchant', '商家中心');
+  }
+  function openShopRename() {
+    var shop = bkMerchant.shop || {};
+    var uname = shop.display_name || (S.me && (S.me.display_name || S.me.username)) || shop.username || '';
+    var can = shop.can_rename !== false && (!shop.next_rename_at || new Date(shop.next_rename_at).getTime() <= Date.now());
+    var html = '<div class="bk-form-note" style="line-height:1.8">书店名会显示成「<b>' + esc(shop.shop_name || '') + '+' + esc(uname) + '</b>」。<br>用户名是你的显示名（不是登录名），这里不能改；要改显示名请去「我的 → 设置 → 个人资料」。</div>' +
+      '<label class="field" style="margin-top:14px"><span>新的书店名 <em>*</em></span>' +
+      '<input class="input" id="bkRenameInput" type="text" maxlength="20" autocomplete="off" value="' + esc(can ? (shop.shop_name || '') : '') + '" placeholder="例如：阿明的旧书摊"' + (can ? '' : ' disabled') + '></label>' +
+      '<div class="bk-form-note">' + (can ? '一个月最多改一次；改名成功后 <b>30 天内不能再改</b>。' : '你最近已经改过书店名，<b>下次可改：' + esc(bkDate(shop.next_rename_at)) + '</b>。') + '</div>';
+    var foot = '<button class="btn ghost" type="button" data-close>返回</button>' +
+      (can ? '<button class="btn primary" type="button" id="bkRenameSave">保存新书店名</button>' : '');
+    var m = modal('修改书店名', html, foot, 500);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b || b.id !== 'bkRenameSave') return;
+      var nm = (($('bkRenameInput') || {}).value || '').trim();
+      if (!nm) { toast('请填写书店名', 'err', 2400); try { $('bkRenameInput').focus(); } catch (e) {} return; }
+      if (nm.length > 20) { toast('书店名最多 20 个字', 'err', 2400); return; }
+      if (nm === shop.shop_name) { toast('新书店名和现在的一样', 'err', 2400); return; }
+      busy(b, true, '保存中…');
+      api('api_book_rename_shop', { p_token: S.token, p_shop_name: nm }).then(function (r) {
+        busy(b, false); closeModal();
+        if (bkMerchant.shop) {
+          bkMerchant.shop.shop_name = r.shop_name || nm;
+          bkMerchant.shop.can_rename = false;
+          bkMerchant.shop.next_rename_at = r.next_rename_at || null;
+          bkMerchant.shop.name_changed_at = r.name_changed_at || null;
+        }
+        if (bkState.shop) {
+          bkState.shop.shop_name = r.shop_name || nm;
+          bkState.shop.can_rename = false;
+          bkState.shop.next_rename_at = r.next_rename_at || null;
+        }
+        toast('书店名已改；下次可改：' + bkDate(r.next_rename_at), 'ok', 3400);
+        bkMerchantRefresh(); bkRefresh();
+      }, function (err) { busy(b, false); toast((err && err.message) || '改名失败', 'err', 3800); });
+    });
   }
 
   /* ---------- 商家中心 ---------- */
@@ -27129,23 +27296,60 @@ function openModule(mod, name) {
         '</div></div>';
     }).join('') + '</div>';
   }
-  function bkSeriesManageHtml(groups, isAdmin) {
-    if (!groups.length) {
-      return '<div class="bk-empty"><div class="bk-eico">书</div><b>书城还是空的</b>' +
-        '<p>点「添加书籍 / 系列」录入第一套书：填系列名、价格（元/天），再给每个分册填分册名和条形码（可以直接扫码），每个分册单独管理状态。</p>' +
-        '<button class="btn primary sm" type="button" data-bk-' + (isAdmin ? 'add' : 'madd') + '="1">＋ 添加第一套书</button></div>';
+  function bkBookSearchRows(groups, q) {
+    q = String(q || '').trim().toLowerCase();
+    if (!q) return groups.map(function (g) { return { vols: g, show: g }; });
+    var rows = [];
+    groups.forEach(function (g) {
+      var first = g[0];
+      var meta = [bkSeriesName(g), first.author || '', first.shop_name || '', first.seller_display || first.seller_username || ''].join(' ').toLowerCase();
+      if (meta.indexOf(q) >= 0) { rows.push({ vols: g, show: g }); return; }
+      var mv = g.filter(function (v) {
+        return [v.title || '', v.volume_label || '', v.barcode || '', '第' + (v.volume_no || 1) + '册'].join(' ').toLowerCase().indexOf(q) >= 0;
+      });
+      if (mv.length) rows.push({ vols: g, show: mv });
+    });
+    return rows;
+  }
+  function bkBookCountText(st, groups) {
+    var rows = bkBookSearchRows(groups, st.q || '');
+    return String(st.q || '').trim() ? ('匹配 ' + rows.length + ' / ' + groups.length + ' 个系列') : ('共 ' + groups.length + ' 个系列 · ' + (st.items || []).length + ' 册');
+  }
+  function bkBookSearchBarHtml(isAdmin) {
+    var st = isAdmin ? bkAdmin : bkMerchant;
+    var id = isAdmin ? 'bkAdminBookSearch' : 'bkMerchantBookSearch';
+    var cid = isAdmin ? 'bkAdminBooksCount' : 'bkMerchantBooksCount';
+    return '<div class="bk-book-filter"><div class="bk-search">' +
+      '<svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m20 20-4.6-4.6"/></svg>' +
+      '<input id="' + id + '" type="search" placeholder="搜系列 / 分册 / 条码 / 作者 / 商家" autocomplete="off" value="' + esc(st.q || '') + '">' +
+      '</div><div class="bk-book-filter-actions"><span class="bk-allcount" id="' + cid + '">' + esc(bkBookCountText(st, bkGroupVolumes(st.items || []))) + '</span>' +
+      '<button class="btn ghost sm" type="button" data-bk-bookexpand="1">全部展开</button>' +
+      '<button class="btn ghost sm" type="button" data-bk-bookcollapse="1">全部折叠</button></div></div>';
+  }
+  function bkSeriesListHtml(groups, isAdmin) {
+    var st = isAdmin ? bkAdmin : bkMerchant;
+    var q = String(st.q || '').trim();
+    var rows = bkBookSearchRows(groups, q);
+    if (!rows.length) {
+      return '<div class="bk-empty"><div class="bk-eico">搜</div><b>没找到</b><p>换个关键词试试，可以搜系列名、分册名、条码、作者或商家。</p></div>';
     }
-    var h = '<div class="bk-secbox">' + groups.map(function (vols) {
-      var first = vols[0];
+    return '<div class="bk-secbox">' + rows.map(function (item) {
+      var vols = item.vols, first = vols[0];
       var sid = first.series_id || first.id;
+      var open = !!st.expanded[sid];
       var coverVol = first;
       for (var i = 0; i < vols.length; i++) if (vols[i].cover_url) { coverVol = vols[i]; break; }
       var cover = coverVol.cover_url ? '<img src="' + esc(coverVol.cover_url) + '" alt="">' : esc(bkInitial(bkSeriesName(vols)));
       var pending = 0, active = 0, waiting = 0;
       vols.forEach(function (v) { pending += Number(v.pending_count) || 0; active += Number(v.active_count) || 0; waiting += Number(v.waiting_count) || 0; });
-      var meta = esc(bkSeriesPriceText(vols)) + ' · 共 ' + vols.length + ' 册 · 归还按实际借出时间结算' + (isAdmin ? ' · 商家 ' + esc(bkMerchantLabel(first.shop_name || '未归属', first.seller_username || '')) : '');
+      var meta = esc(bkSeriesPriceText(vols)) + ' · 共 ' + vols.length + ' 册 · 归还按实际借出时间结算' + (isAdmin ? ' · 商家 ' + esc(bkMerchantLabel(first.shop_name || '未归属', first.seller_display || first.seller_username || '')) : '');
       if (first.seller_status === 'banned') meta += ' · 商家已封禁';
-      return '<div class="bk-series-admin">' +
+      var lines = '';
+      if (open) {
+        lines = bkSeriesVolLines(item.show);
+        if (q && item.show.length < vols.length) lines += '<div class="bk-form-note" style="padding:6px 11px 8px">找到 ' + item.show.length + ' 册匹配，只显示匹配的分册；点「收起分册」看全部。</div>';
+      }
+      return '<div class="bk-series-admin' + (open ? ' is-open' : '') + '">' +
         '<div class="bk-mrow">' +
           '<div class="bk-mcover">' + cover + '</div>' +
           '<div class="bk-mmain"><b>' + esc(bkSeriesName(vols)) + '</b> ' + bkSeriesBadges(vols) +
@@ -27154,22 +27358,51 @@ function openModule(mod, name) {
             '<div class="bk-mmeta">' + (pending ? '待确认 ' + pending + ' · ' : '') + (active ? '借阅中 ' + active + ' · ' : '') + (waiting ? '候书 ' + waiting + ' 人' : '') + '</div>' +
           '</div>' +
           '<div class="bk-mact">' +
+            '<button class="btn ghost sm bk-stoggle" type="button" data-bk-stoggle="' + esc(sid) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '收起分册 ▴' : '展开 ' + vols.length + ' 册 ▾') + '</button>' +
             '<button class="btn ghost sm" type="button" data-bk-sedit="' + esc(sid) + '">编辑系列 / 分册</button>' +
             '<button class="btn ghost sm" type="button" data-bk-sdel="' + esc(sid) + '">删除系列</button>' +
           '</div>' +
-        '</div>' + bkSeriesVolLines(vols) + '</div>';
+        '</div>' + lines + '</div>';
     }).join('') + '</div>';
-    return h;
+  }
+  function bkPaintBookList(isAdmin) {
+    var st = isAdmin ? bkAdmin : bkMerchant;
+    var groups = bkGroupVolumes(st.items || []);
+    var box = $(isAdmin ? 'bkAdminBooksList' : 'bkMerchantBooksList');
+    if (box) box.innerHTML = bkSeriesListHtml(groups, isAdmin);
+    var cnt = $(isAdmin ? 'bkAdminBooksCount' : 'bkMerchantBooksCount');
+    if (cnt) cnt.textContent = bkBookCountText(st, groups);
+  }
+  function bkBindBookSearch(isAdmin) {
+    var st = isAdmin ? bkAdmin : bkMerchant;
+    var inp = $(isAdmin ? 'bkAdminBookSearch' : 'bkMerchantBookSearch');
+    if (!inp) return;
+    inp.oninput = function () {
+      st.q = this.value;
+      if (String(st.q || '').trim()) {
+        var groups = bkGroupVolumes(st.items || []);
+        bkBookSearchRows(groups, st.q).forEach(function (it) {
+          var f = it.vols[0];
+          st.expanded[f.series_id || f.id] = true;
+        });
+      }
+      bkPaintBookList(isAdmin);
+    };
   }
   function bkMerchantBooksHtml() {
     var items = bkMerchant.items || [];
     var groups = bkGroupVolumes(items);
+    var dn = bkDraftList().length;
     var h = '<div class="bk-subhead"><h3>我的书籍<em>' + groups.length + ' 个系列 · ' + items.length + ' 册</em></h3>' +
-      '<button class="btn primary sm" type="button" data-bk-madd="1">＋ 添加书籍 / 系列</button></div>';
-    if (!items.length) return h + bkSeriesManageHtml(groups, false);
-    return h + bkSeriesManageHtml(groups, false);
+      '<div class="bk-headbtns"><button class="btn ghost sm" type="button" data-bk-drafts="1">草稿箱' + (dn ? ' ' + dn : '') + '</button>' +
+      '<button class="btn primary sm" type="button" data-bk-madd="1">＋ 添加书籍 / 系列</button></div></div>';
+    if (!items.length) {
+      return h + '<div class="bk-empty"><div class="bk-eico">书</div><b>还没有书</b>' +
+        '<p>点「添加书籍 / 系列」录入第一套书：填系列名、价格（元/天），再给每个分册填分册名和条形码（可以直接扫码），每个分册单独管理状态。</p>' +
+        '<button class="btn primary sm" type="button" data-bk-madd="1">＋ 添加第一套书</button></div>';
+    }
+    return h + bkBookSearchBarHtml(false) + '<div id="bkMerchantBooksList">' + bkSeriesListHtml(groups, false) + '</div>';
   }
-
   function bkMerchantOrdersHtml() {
     var pending = [], active = [], returned = [], hist = [];
     (bkMerchant.orders || []).forEach(function (o) {
@@ -27261,8 +27494,11 @@ function openModule(mod, name) {
     }
     var shop = bkMerchant.shop || {};
     if (shop) {
-      html += '<div class="bk-meshop"><span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.username) + '</span>' +
-        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.username)) + '</b><small>我的店铺 · 共 ' + (Number(shop.book_count) || 0) + ' 本书</small></div></div>';
+      var canRename = shop.can_rename !== false && (!shop.next_rename_at || new Date(shop.next_rename_at).getTime() <= Date.now());
+      html += '<div class="bk-meshop"><span class="bk-mavatar">' + bkAvatarHtml(shop.avatar_url, shop.shop_name || shop.display_name || shop.username) + '</span>' +
+        '<div class="bk-meshop-txt"><b>' + esc(bkMerchantLabel(shop.shop_name, shop.display_name || shop.username)) + '</b><small>我的店铺 · 共 ' + (Number(shop.book_count) || 0) + ' 本书' +
+          (canRename ? '' : ' · 下次改名 ' + esc(bkDate(shop.next_rename_at))) + '</small></div>' +
+        '<button class="btn ghost sm" type="button" id="bkRenameShop"' + (canRename ? '' : ' disabled') + '>' + (canRename ? '改书店名' : '改名冷却中') + '</button></div>';
     }
     var st = bkMerchantStats();
     html += '<div class="bk-admin-stats">' +
@@ -27277,10 +27513,22 @@ function openModule(mod, name) {
       '</div><div id="bkMBody">' + (bkMerchant.tab === 'orders' ? bkMerchantOrdersHtml() : (bkMerchant.tab === 'notices' ? bkMerchantNoticesHtml() : bkMerchantBooksHtml())) + '</div></div>';
     body.innerHTML = html;
     var root = $('bkMRoot'); if (root) root.onclick = bkMerchantClick;
+    if (bkMerchant.tab === 'books') bkBindBookSearch(false);
   }
   function bkMerchantClick(e) {
     var t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
+    if (t.hasAttribute('data-bk-stoggle')) {
+      var stId = t.getAttribute('data-bk-stoggle');
+      bkMerchant.expanded[stId] = !bkMerchant.expanded[stId];
+      bkPaintBookList(false); return;
+    }
+    if (t.hasAttribute('data-bk-bookexpand')) {
+      var stRows = bkBookSearchRows(bkGroupVolumes(bkMerchant.items || []), bkMerchant.q || '');
+      stRows.forEach(function (it) { var f = it.vols[0]; bkMerchant.expanded[f.series_id || f.id] = true; });
+      bkPaintBookList(false); return;
+    }
+    if (t.hasAttribute('data-bk-bookcollapse')) { bkMerchant.expanded = {}; bkPaintBookList(false); return; }
     if (t.hasAttribute('data-bk-mtab')) {
       var tab = t.getAttribute('data-bk-mtab');
       if (tab !== bkMerchant.tab) { bkMerchant.tab = tab; paintMerchantCenter(); }
@@ -27288,6 +27536,8 @@ function openModule(mod, name) {
     }
     if (t.id === 'bkMHelp') { openMerchantGuide('help'); return; }
     if (t.id === 'bkMReload') { bkMerchantRefresh(); return; }
+    if (t.id === 'bkRenameShop') { openShopRename(); return; }
+    if (t.hasAttribute('data-bk-drafts')) { openSeriesDraftBox(); return; }
     if (t.hasAttribute('data-bk-madd')) { openSeriesForm(null, 'new', ''); return; }
     if (t.hasAttribute('data-bk-sedit')) { var sg = bkGroupVolumes(bkMerchant.items || []).filter(function (g) { return String(g[0].series_id || g[0].id) === String(t.getAttribute('data-bk-sedit')); })[0]; if (sg) openSeriesForm(sg, 'edit'); return; }
     if (t.hasAttribute('data-bk-sdel')) {
@@ -27299,6 +27549,7 @@ function openModule(mod, name) {
         if (!yes) return;
         busy(t, true, '删除中…');
         api('api_merchant_series_delete', { p_token: S.token, p_series_id: sd }).then(function () {
+          bkDraftDelete('edit:' + sd);
           busy(t, false); toast('系列已删除', 'ok', 2300); bkMerchantRefresh();
         }, function (err) { busy(t, false); toast((err && err.message) || '删除失败', 'err', 3800); });
       });
@@ -27469,7 +27720,7 @@ function openModule(mod, name) {
   function bkAdminOrderRow(o, kind) {
     var cover = o.cover_url ? '<img src="' + esc(o.cover_url) + '" alt="">' : esc(bkInitial(o.title));
     var who = esc(o.who || '同学') + (o.username ? '（' + esc(o.username) + '）' : '');
-    var shop = o.shop_name ? ' · 商家：' + esc(bkMerchantLabel(o.shop_name, o.seller_username || '')) : '';
+    var shop = o.shop_name ? ' · 商家：' + esc(bkMerchantLabel(o.shop_name, o.seller_display || o.seller_username || '')) : '';
     var sm = '', extra = '', act = '';
     if (kind === 'pending') {
       sm = who + ' · ' + esc(bkDayPrice(o.price)) + ' · 申请于 ' + esc(bkDateTime(o.at)) + shop;
@@ -27512,7 +27763,7 @@ function openModule(mod, name) {
       var meta = '';
       if (n.kind === 'dispute') {
         meta = '<div class="bk-dispute-box"><b>未付款同学：' + esc(n.borrower_name || '同学') + (n.borrower_username ? '（' + esc(n.borrower_username) + '）' : '') + '</b>' +
-          '<div>商家：' + esc(bkMerchantLabel(n.merchant_name || '', n.merchant_username || '')) + ' · 《' + esc(n.book_title || '') + '》 · 结算 ¥' + esc(bkMoney(n.amount || 0)) + '</div>' +
+          '<div>商家：' + esc(bkMerchantLabel(n.merchant_name || '', n.merchant_display || n.merchant_username || '')) + ' · 《' + esc(n.book_title || '') + '》 · 结算 ¥' + esc(bkMoney(n.amount || 0)) + '</div>' +
           '<div>备注：' + esc(n.dispute_note || '（没填）') + '</div></div>';
       }
       return bkNoticeCard(n, meta + (actions ? '<div class="bk-notice-acts">' + actions + '</div>' : ''));
@@ -27523,13 +27774,18 @@ function openModule(mod, name) {
   function bkAdminBooksHtml() {
     var items = bkAdmin.items || [];
     var groups = bkGroupVolumes(items);
+    var dn = bkDraftList().length;
     var h = '<div class="bk-subhead"><h3>全部书籍<em>' + groups.length + ' 个系列 · ' + items.length + ' 册</em></h3>' +
-      '<div class="bk-headbtns"><button class="btn ghost sm" type="button" id="bkShuffle">打乱排序</button>' +
+      '<div class="bk-headbtns"><button class="btn ghost sm" type="button" data-bk-drafts="1">草稿箱' + (dn ? ' ' + dn : '') + '</button>' +
+      '<button class="btn ghost sm" type="button" id="bkShuffle">打乱排序</button>' +
       '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加书籍 / 系列</button></div></div>';
-    if (!items.length) return h + bkSeriesManageHtml(groups, true);
-    return h + bkSeriesManageHtml(groups, true);
+    if (!items.length) {
+      return h + '<div class="bk-empty"><div class="bk-eico">书</div><b>书城还是空的</b>' +
+        '<p>点「添加书籍 / 系列」录入第一套书：填系列名、价格（元/天），再给每个分册填分册名和条形码（可以直接扫码），每个分册单独管理状态。</p>' +
+        '<button class="btn primary sm" type="button" data-bk-add="1">＋ 添加第一套书</button></div>';
+    }
+    return h + bkBookSearchBarHtml(true) + '<div id="bkAdminBooksList">' + bkSeriesListHtml(groups, true) + '</div>';
   }
-
   function bkAdminMerchantsHtml() {
     var arr = bkAdmin.merchants || [];
     var h = '<div class="bk-subhead"><h3>商家账号<em>' + arr.length + ' 个</em></h3></div>';
@@ -27538,9 +27794,9 @@ function openModule(mod, name) {
       var av = m.avatar_url ? '<img src="' + esc(m.avatar_url) + '" alt="">' : esc(bkInitial(m.shop_name));
       return '<div class="bk-mrow">' +
         '<div class="bk-mcover bk-mshopcover">' + av + '</div>' +
-        '<div class="bk-mmain"><b>' + esc(bkMerchantLabel(m.shop_name, m.username)) + '</b> ' +
+        '<div class="bk-mmain"><b>' + esc(bkMerchantLabel(m.shop_name, m.display_name || m.username)) + '</b> ' +
           (m.is_official ? '<span class="bk-status">官方</span>' : (m.status === 'banned' ? '<span class="bk-badge lent">已封禁</span>' : '<span class="bk-badge ok">正常</span>')) +
-          '<div class="bk-mmeta">' + esc(m.display_name || '同学') + ' · 书籍 ' + m.book_count + ' 本 · 待确认 ' + m.pending_count + ' 单 · 借阅中 ' + m.active_count + ' 本</div></div>' +
+          '<div class="bk-mmeta">书籍 ' + m.book_count + ' 本 · 待确认 ' + m.pending_count + ' 单 · 借阅中 ' + m.active_count + ' 本</div></div>' +
         '<div class="bk-mact">' +
           (m.is_official ? '' : '<button class="btn ghost sm" type="button" data-bk-merchant-ban="' + esc(m.id) + '">' + (m.status === 'banned' ? '解封' : '封号') + '</button>' +
             '<button class="btn ghost sm" type="button" data-bk-merchant-del="' + esc(m.id) + '">删除</button>') +
@@ -27592,7 +27848,7 @@ function openModule(mod, name) {
     var h = '<div class="bk-secbox bk-scan-result"><div class="bk-scan-book">' +
       '<div class="bk-mcover">' + cover + '</div><div class="bk-mmain"><b>' + esc(b.title) + '</b> ' +
       bkStatusBadge(b.status) +
-      '<div class="bk-mmeta">' + esc(bkDayPrice(b.price)) + ' · 归还按实际借出时间结算 · ' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + '</div>' +
+      '<div class="bk-mmeta">' + esc(bkDayPrice(b.price)) + ' · 归还按实际借出时间结算 · ' + esc(bkMerchantLabel(b.shop_name, b.seller_display || b.seller_username)) + '</div>' +
       '<div class="bk-mmeta">条码：' + esc(b.barcode || code) + '</div></div></div>';
     if (mode === 'out') {
       var ps = bkScanOrdersFor(b.id, 'pending');
@@ -27647,7 +27903,7 @@ function openModule(mod, name) {
           '<button class="btn ghost sm" type="button" id="bkScanPhoto">拍照 / 相册</button>' +
           '<input type="file" id="bkScanFile" accept="image/*" hidden>' +
         '</div>' +
-        '<div class="bk-form-note">把书背面价格上方的条形码横着放，离镜头约 15–25 厘米、占满画面中间；识别到会自动查询。扫不出就点「拍照 / 相册」拍清晰条形码，或手动输入数字后点「查询」。</div>' +
+        '<div class="bk-form-note">只识别一维条形码（书背面价格上方的 ISBN 条码），不识别二维码。把条形码横着放，离镜头约 15–25 厘米、占满画面中间；识别到会自动查询。扫不出就点「拍照 / 相册」拍清晰条形码，或手动输入数字后点「查询」。</div>' +
       '</div>' +
       '<div id="bkScanResult">' + bkScanResultHtml() + '</div>' +
       '</div>';
@@ -27670,9 +27926,7 @@ function openModule(mod, name) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('这台设备打不开摄像头，请手动输入条形码', 'err', 3000); return; }
       if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
       try {
-        var F = window.Html5QrcodeSupportedFormats || {};
-        var fmts = [F.EAN_13, F.EAN_8, F.CODE_128, F.UPC_A, F.UPC_E].filter(function (x) { return x !== undefined; });
-        var sc = new Html5Qrcode('bkScanReader');
+        var sc = bkNewBarcodeScanner('bkScanReader');
         bkScan.scanner = sc; bkScan.scanning = true;
         var ok = function (text) {
           bkStopScan();
@@ -27692,7 +27946,6 @@ function openModule(mod, name) {
           qrbox: function (vw, vh) { return { width: Math.max(160, Math.min(vw - 16, 340)), height: Math.max(100, Math.min(vh - 16, 180)) }; },
           aspectRatio: 1.5,
           videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
-          formatsToSupport: fmts,
           disableFlip: true
         }, ok, fail).then(function () {
           var b = $('bkScanStart'); if (b) b.textContent = '停止扫码';
@@ -27715,7 +27968,7 @@ function openModule(mod, name) {
     var html = '<div class="bk-form-note" style="margin-bottom:10px">把条码 <b>' + esc(code) + '</b> 绑定到哪本书上？</div>' +
       '<div class="bk-secbox">' + items.map(function (b) {
         return '<div class="bk-order"><div class="bk-mcover">' + (b.cover_url ? '<img src="' + esc(b.cover_url) + '" alt="">' : esc(bkInitial(b.title))) + '</div>' +
-          '<div class="bk-order-main"><b>' + esc(b.title) + '</b><small>' + esc(bkMerchantLabel(b.shop_name, b.seller_username)) + ' · ' + (b.barcode ? '现有条码 ' + esc(b.barcode) : '还没有条码') + '</small></div>' +
+          '<div class="bk-order-main"><b>' + esc(b.title) + '</b><small>' + esc(bkMerchantLabel(b.shop_name, b.seller_display || b.seller_username)) + ' · ' + (b.barcode ? '现有条码 ' + esc(b.barcode) : '还没有条码') + '</small></div>' +
           '<div class="bk-order-act"><button class="btn primary sm" type="button" data-bk-import-pick="' + esc(b.id) + '">选这本</button></div></div>';
       }).join('') + '</div>';
     var m = modal('导入到现有书籍', html, '<button class="btn ghost" type="button" data-close>取消</button>', 560);
@@ -27772,6 +28025,7 @@ function openModule(mod, name) {
     html += '</div></div>';
     body.innerHTML = html;
     var root = $('bkAdminRoot'); if (root) root.onclick = bkAdminClick;
+    if (bkAdmin.tab === 'books') bkBindBookSearch(true);
     if (bkAdmin.tab === 'scan') {
       var inp = $('bkScanInput');
       if (inp) inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); bkScan.code = (inp.value || '').trim(); bkStopScan(); paintBookAdmin(); } };
@@ -27792,6 +28046,17 @@ function openModule(mod, name) {
   function bkAdminClick(e) {
     var t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
+    if (t.hasAttribute('data-bk-stoggle')) {
+      var stIdA = t.getAttribute('data-bk-stoggle');
+      bkAdmin.expanded[stIdA] = !bkAdmin.expanded[stIdA];
+      bkPaintBookList(true); return;
+    }
+    if (t.hasAttribute('data-bk-bookexpand')) {
+      var stRowsA = bkBookSearchRows(bkGroupVolumes(bkAdmin.items || []), bkAdmin.q || '');
+      stRowsA.forEach(function (it) { var f = it.vols[0]; bkAdmin.expanded[f.series_id || f.id] = true; });
+      bkPaintBookList(true); return;
+    }
+    if (t.hasAttribute('data-bk-bookcollapse')) { bkAdmin.expanded = {}; bkPaintBookList(true); return; }
     if (t.hasAttribute('data-bk-atab')) {
       var tab = t.getAttribute('data-bk-atab');
       if (tab !== bkAdmin.tab) { bkStopScan(); bkAdmin.tab = tab; paintBookAdmin(); }
@@ -27836,6 +28101,7 @@ function openModule(mod, name) {
       return;
     }
     if (t.hasAttribute('data-bk-add')) { bkStopScan(); openSeriesForm(null, 'new', ''); return; }
+    if (t.hasAttribute('data-bk-drafts')) { openSeriesDraftBox(); return; }
     if (t.hasAttribute('data-bk-sedit')) { bkStopScan(); var ag = bkGroupVolumes(bkAdmin.items || []).filter(function (g) { return String(g[0].series_id || g[0].id) === String(t.getAttribute('data-bk-sedit')); })[0]; if (ag) openSeriesForm(ag, 'edit'); return; }
     if (t.hasAttribute('data-bk-sdel')) {
       bkStopScan();
@@ -27847,6 +28113,7 @@ function openModule(mod, name) {
         if (!yes) return;
         busy(t, true, '删除中…');
         api('api_admin_series_delete', { p_token: S.token, p_series_id: asid }).then(function () {
+          bkDraftDelete('edit:' + asid);
           busy(t, false); toast('系列已删除', 'ok', 2300); bkAdminRefresh();
         }, function (err) { busy(t, false); toast((err && err.message) || '删除失败', 'err', 3800); });
       });
@@ -27882,7 +28149,7 @@ function openModule(mod, name) {
       (bkAdmin.merchants || []).forEach(function (x) { if (String(x.id) === String(t.getAttribute('data-bk-merchant-ban'))) mb = x; });
       if (!mb) return;
       var ban = mb.status !== 'banned';
-      confirmBox(ban ? '封禁商家' : '解封商家', (ban ? '确定封禁「' + bkMerchantLabel(mb.shop_name, mb.username) + '」吗？' : '确定解封「' + bkMerchantLabel(mb.shop_name, mb.username) + '」吗？'),
+      confirmBox(ban ? '封禁商家' : '解封商家', (ban ? '确定封禁「' + bkMerchantLabel(mb.shop_name, mb.display_name || mb.username) + '」吗？' : '确定解封「' + bkMerchantLabel(mb.shop_name, mb.display_name || mb.username) + '」吗？'),
         ban ? '封禁后 TA 的书会从借阅书城隐藏，商家中心也不能用；可以再解封。' : '解封后书籍和商家中心会恢复。', ban ? '封禁' : '解封').then(function (yes) {
         if (!yes) return;
         api('api_admin_merchant_ban', { p_token: S.token, p_merchant_id: mb.id, p_banned: ban }).then(function () {
@@ -27895,7 +28162,7 @@ function openModule(mod, name) {
       var dm = null;
       (bkAdmin.merchants || []).forEach(function (x) { if (String(x.id) === String(t.getAttribute('data-bk-merchant-del'))) dm = x; });
       if (!dm) return;
-      confirmBox('删除商家', '确定删除「' + bkMerchantLabel(dm.shop_name, dm.username) + '」吗？',
+      confirmBox('删除商家', '确定删除「' + bkMerchantLabel(dm.shop_name, dm.display_name || dm.username) + '」吗？',
         '会同时删除该商家的全部 ' + dm.book_count + ' 本书、候书名单和借阅订单数据；平台账号保留。', '删除商家').then(function (yes) {
         if (!yes) return;
         api('api_admin_merchant_delete', { p_token: S.token, p_merchant_id: dm.id }).then(function (r) {
@@ -27995,7 +28262,7 @@ function openModule(mod, name) {
       ownerHtml = '<label class="field full"><span>归属商家</span><select class="input" id="bkfSeller">' +
         merchants.map(function (m) {
           var sel = (isEdit && String(b.seller_id) === String(m.id)) || (!isEdit && official && String(m.id) === String(official.id));
-          return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(bkMerchantLabel(m.shop_name, m.username)) + (m.is_official ? '（官方）' : (m.status === 'banned' ? '（已封禁）' : '')) + '</option>';
+          return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(bkMerchantLabel(m.shop_name, m.display_name || m.username)) + (m.is_official ? '（官方）' : (m.status === 'banned' ? '（已封禁）' : '')) + '</option>';
         }).join('') + '</select></label>';
     }
     var barcodeHtml = '';
@@ -28069,6 +28336,19 @@ function openModule(mod, name) {
 
   /* ---------- 系列 / 分册 表单（添加书籍时可直接扫码） ---------- */
   var bkFormScan = { scanner: null, scanning: false };
+  /* 扫码只认一维条形码（书背 ISBN / EAN-13 等），不再识别二维码；
+     强制走 ZXing（不走会自己优先扫二维码的原生识别），并在格式里排除 QR/DataMatrix 等。 */
+  function bkBarcodeFormats() {
+    var F = window.Html5QrcodeSupportedFormats || {};
+    return [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.CODE_93, F.CODABAR, F.ITF].filter(function (x) { return x !== undefined; });
+  }
+  function bkNewBarcodeScanner(elementId) {
+    return new Html5Qrcode(elementId, {
+      formatsToSupport: bkBarcodeFormats(),
+      experimentalFeatures: { useBarCodeDetectorIfSupported: false },
+      verbose: false
+    });
+  }
   /* 从照片/相册图片里识别条形码（手机拍书背比实时扫更清楚时用这个兜底） */
   function bkDecodeBarcodeFile(file, cb) {
     if (!file) { cb(new Error('没有选图片')); return; }
@@ -28084,7 +28364,7 @@ function openModule(mod, name) {
         var el = document.getElementById('bkFileDecodeBox'); if (el) el.remove();
       }
       try {
-        sc = new Html5Qrcode('bkFileDecodeBox');
+        sc = bkNewBarcodeScanner('bkFileDecodeBox');
         sc.scanFile(file, true).then(function (text) {
           cleanup();
           cb(null, String(text || '').replace(/\s+/g, '').trim());
@@ -28110,7 +28390,7 @@ function openModule(mod, name) {
       '<button class="btn ghost sm" type="button" id="bkFormScanStart">打开摄像头扫码</button>' +
       '<button class="btn ghost sm" type="button" id="bkFormScanPhoto">拍照 / 相册</button>' +
       '<input type="file" id="bkFormScanFile" accept="image/*" hidden></div>' +
-      '<div class="bk-form-note" style="margin-top:7px">把书背面价格上方的条形码横着放，离镜头约 15–25 厘米、占满画面中间，等 2–3 秒；扫不出就点「拍照 / 相册」拍一张清晰的条形码，也可以手动输入数字。</div>' +
+      '<div class="bk-form-note" style="margin-top:7px">只识别一维条形码（书背面价格上方的 ISBN 条码），不识别二维码。把条形码横着放，离镜头约 15–25 厘米、占满画面中间，等 2–3 秒；扫不出就点「拍照 / 相册」拍一张清晰的条形码，也可以手动输入数字。</div>' +
       '</div>';
     var m = modal('扫条形码', html, '<button class="btn ghost" type="button" data-close>取消</button>', 500, { stack: true });
     var closed = false;
@@ -28152,16 +28432,13 @@ function openModule(mod, name) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('这台设备打不开摄像头，请手动输入条形码', 'err', 3000); return; }
       if (window.XkyctpShell && window.XkyctpShell.askCamera) { try { window.XkyctpShell.askCamera(); } catch (e) {} }
       try {
-        var F = window.Html5QrcodeSupportedFormats || {};
-        var fmts = [F.EAN_13, F.EAN_8, F.CODE_128, F.UPC_A, F.UPC_E].filter(function (x) { return x !== undefined; });
-        var sc = new Html5Qrcode('bkFormScanReader');
+        var sc = bkNewBarcodeScanner('bkFormScanReader');
         bkFormScan.scanner = sc; bkFormScan.scanning = true;
         sc.start({ facingMode: 'environment' }, {
           fps: 10,
           qrbox: function (vw, vh) { return { width: Math.max(160, Math.min(vw - 16, 340)), height: Math.max(100, Math.min(vh - 16, 180)) }; },
           aspectRatio: 1.5,
           videoConstraints: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
-          formatsToSupport: fmts,
           disableFlip: true
         }, function (text) {
           finish(text);
@@ -28182,12 +28459,79 @@ function openModule(mod, name) {
       if (window.Html5Qrcode) start(); else loadLocalScript('./html5-qrcode.min.js', start);
     };
   }
-  function bkOpenSeriesForm(volsOrNull, mode, barcodePrefill) {
+  function openSeriesDraftBox() {
+    bkStopScan();
+    var list = bkDraftList().slice().sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+    var html = '';
+    if (!list.length) {
+      html = '<div class="bk-empty"><div class="bk-eico">稿</div><b>草稿箱是空的</b><p>添加 / 编辑系列时，改动会自动存进草稿箱；也可以点「存草稿」手动保存。</p></div>';
+    } else {
+      html = '<div class="bk-form-note" style="margin-bottom:10px">这里保存着还没正式提交的系列草稿；继续编辑后保存系列，草稿会自动清除。</div><div class="bk-secbox">' +
+        list.map(function (d) {
+          var p = d.payload || {};
+          var vols = p.volumes || [];
+          var title = p.series_name || '（未填系列名）';
+          return '<div class="bk-draft-row"><div class="bk-mmain"><b>' + esc(title) + '</b> ' +
+            '<span class="bk-pay ' + (d.seriesId ? 'settle' : 'free') + '">' + (d.seriesId ? '编辑系列' : '新建系列') + '</span>' +
+            '<div class="bk-mmeta">' + vols.length + ' 个分册 · 保存于 ' + esc(bkDateTime(d.savedAt)) + '</div>' +
+            (vols.length ? '<div class="bk-mmeta">' + vols.slice(0, 4).map(function (v) { return esc(v.label || '分册') + (v.barcode ? '（' + esc(v.barcode) + '）' : ''); }).join('、') + (vols.length > 4 ? '…' : '') + '</div>' : '') +
+            '</div><div class="bk-mact">' +
+            '<button class="btn primary sm" type="button" data-draft-open="' + esc(d.key) + '">继续编辑</button>' +
+            '<button class="btn ghost sm" type="button" data-draft-del="' + esc(d.key) + '">删除草稿</button>' +
+            '</div></div>';
+        }).join('') + '</div>';
+    }
+    var m = modal('书籍草稿箱', html, '<button class="btn ghost" type="button" data-close>返回</button>', 640);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.hasAttribute('data-draft-open')) {
+        var d = bkDraftGet(b.getAttribute('data-draft-open'));
+        if (!d) { toast('这个草稿不在了', 'err', 2400); return; }
+        closeModal(); openSeriesDraft(d); return;
+      }
+      if (b.hasAttribute('data-draft-del')) {
+        var key = b.getAttribute('data-draft-del');
+        var dd = bkDraftGet(key);
+        confirmBox('删除草稿', '确定删除草稿「' + ((dd && dd.payload && dd.payload.series_name) || '未命名系列') + '」吗？', '删除后不能恢复。', '删除').then(function (yes) {
+          if (!yes) return;
+          bkDraftDelete(key);
+          closeModal(); openSeriesDraftBox();
+          toast('草稿已删除', 'ok', 2000);
+        });
+      }
+    });
+  }
+  function openSeriesDraft(d) {
+    if (!d || !d.payload) { toast('草稿内容不完整', 'err', 2400); return; }
+    var p = d.payload, sid = d.seriesId || null;
+    var vols = (p.volumes || []).map(function (v) {
+      return { id: v.id || '', label: v.label || '', barcode: v.barcode || '', status: v.status || 'available', series_id: sid, series_name: p.series_name || '' };
+    });
+    bkStopScan();
+    bkOpenSeriesForm(vols, sid ? 'edit' : 'new', '', d);
+  }
+  function bkOpenSeriesForm(volsOrNull, mode, barcodePrefill, draft) {
     var isEdit = mode === 'edit';
     var isMerchant = currentMod === 'merchant';
     var src = (volsOrNull && volsOrNull.length) ? volsOrNull : [];
     var first = src[0] || {};
     var sid = isEdit ? (first.series_id || first.id) : null;
+    var draftData = draft || null;
+    if (!draftData) {
+      var autoKey = sid ? ('edit:' + sid) : (isEdit ? null : 'new');
+      if (autoKey) draftData = bkDraftGet(autoKey);
+    }
+    var restoredDraft = !!draftData;
+    if (draftData && draftData.payload) {
+      var dp = draftData.payload;
+      isEdit = !!draftData.seriesId;
+      sid = draftData.seriesId || null;
+      src = (dp.volumes || []).map(function (v) {
+        return { id: v.id || '', label: v.label || '', barcode: v.barcode || '', status: v.status || 'available', series_id: sid, series_name: dp.series_name || '' };
+      });
+      first = { author: dp.author || '', intro: dp.intro || '', cover_url: dp.cover_url || '', price: dp.price || 0, seller_id: dp.seller_id || '', series_name: dp.series_name || '', status: 'available' };
+    }
     var merchants = bkAdmin.merchants || [];
     var official = null;
     merchants.forEach(function (m) { if (m.is_official) official = m; });
@@ -28195,18 +28539,18 @@ function openModule(mod, name) {
     if (!isMerchant) {
       ownerHtml = '<label class="field full"><span>归属商家</span><select class="input" id="bkfSeller">' +
         merchants.map(function (m) {
-          var sel = (isEdit && String(first.seller_id) === String(m.id)) || (!isEdit && official && String(m.id) === String(official.id));
-          return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(bkMerchantLabel(m.shop_name, m.username)) + (m.is_official ? '（官方）' : (m.status === 'banned' ? '（已封禁）' : '')) + '</option>';
+          var sel = String(first.seller_id || (official && official.id) || '') === String(m.id);
+          return '<option value="' + esc(m.id) + '"' + (sel ? ' selected' : '') + '>' + esc(bkMerchantLabel(m.shop_name, m.display_name || m.username)) + (m.is_official ? '（官方）' : (m.status === 'banned' ? '（已封禁）' : '')) + '</option>';
         }).join('') + '</select></label>';
     }
-    var initialVols = isEdit ? src.map(function (v) {
+    var initialVols = (isEdit || restoredDraft) ? src.map(function (v) {
       return { id: v.id, label: bkVolumeLabel(v), barcode: v.barcode || '', status: v.status || 'available' };
     }) : [{ id: '', label: '第1册', barcode: barcodePrefill || '', status: 'available' }];
 
     var html = '<div class="bk-form-grid">' +
-      '<label class="field full"><span>系列名 / 书名 <em>*</em></span><input class="input" id="bkfTitle" type="text" maxlength="120" autocomplete="off" value="' + esc(isEdit ? bkSeriesName(src) : '') + '" placeholder="例如：我不是戏神"></label>' +
+      '<label class="field full"><span>系列名 / 书名 <em>*</em></span><input class="input" id="bkfTitle" type="text" maxlength="120" autocomplete="off" value="' + esc((isEdit || restoredDraft) ? (first.series_name || bkSeriesName(src)) : '') + '" placeholder="例如：我不是戏神"></label>' +
       '<label class="field full"><span>作者</span><input class="input" id="bkfAuthor" type="text" maxlength="80" autocomplete="off" value="' + esc(first.author || '') + '" placeholder="可不填"></label>' +
-      '<label class="field"><span>价格（元 / 天）</span><input class="input" id="bkfPrice" type="number" step="0.01" min="0" max="99999" value="' + esc(isEdit ? bkMoney(first.price) : '0') + '" placeholder="0 = 免费；支持小数"></label>' +
+      '<label class="field"><span>价格（元 / 天）</span><input class="input" id="bkfPrice" type="number" step="0.01" min="0" max="99999" value="' + esc((isEdit || restoredDraft) ? bkMoney(first.price) : '0') + '" placeholder="0 = 免费；支持小数"></label>' +
       '<div class="field"><span>分册</span><div class="bk-series-count" id="bkVolCount">共 1 册</div></div>' +
       ownerHtml +
       '<div class="field full"><span>封面（整个系列最多一张）</span><div class="bk-cover-pick">' +
@@ -28220,9 +28564,10 @@ function openModule(mod, name) {
       '<div class="bk-series-editor">' +
         '<div class="bk-subhead"><h3>分册列表<em id="bkVolCount2">共 1 册</em></h3><button class="btn ghost sm" type="button" id="bkVolAdd">＋ 添加分册</button></div>' +
         '<div id="bkVolList"></div>' +
-        '<div class="bk-form-note">每个分册单独一条记录、单独一个条形码。点分册右边的「扫码」可直接扫书背面的条码，也可以手动输入；条形码可以稍后在管理端「扫码 → 为书添加条形码」补。</div>' +
+        '<div class="bk-form-note"><b>条形码不是必填，可以留空</b>；之后可以再编辑补上，管理端也能在「扫码 → 为书添加条形码」里补。每个分册单独一条记录、单独一个条形码；点分册右边的「扫码」可直接扫书背面的条码，也可以手动输入。<br><span id="bkfDraftState" class="bk-draft-state">' + (restoredDraft ? '已恢复上次未保存的草稿；改动会自动存进草稿箱。' : '改动会自动存进草稿箱，也可以点下面的「存草稿」。') + '</span></div>' +
       '</div>';
     var m = modal(isEdit ? '编辑系列 / 分册' : '添加书籍 / 系列', html,
+      '<button class="btn ghost" type="button" id="bkfDraftBtn">存草稿</button>' +
       '<button class="btn ghost" type="button" data-close>取消</button>' +
       '<button class="btn primary" type="button" id="bkfSave">' + (isEdit ? '保存系列' : '添加系列') + '</button>', 680);
 
@@ -28237,8 +28582,8 @@ function openModule(mod, name) {
             '<label class="field"><span>状态</span><select class="input bk-ve-status">' +
               ['available','lent','coming','maintenance'].map(function (st) { return '<option value="' + st + '"' + (v.status === st ? ' selected' : '') + '>' + BK_BOOK_STATUS[st][0] + '</option>'; }).join('') +
             '</select></label>' +
-            '<label class="field bk-ve-code"><span>条形码</span><div class="bk-ve-scanrow">' +
-              '<input class="input bk-ve-barcode" type="text" maxlength="40" inputmode="numeric" autocomplete="off" value="' + escAttr(v.barcode) + '" placeholder="扫码或手动输入">' +
+            '<label class="field bk-ve-code"><span>条形码（非必填）</span><div class="bk-ve-scanrow">' +
+              '<input class="input bk-ve-barcode" type="text" maxlength="40" inputmode="numeric" autocomplete="off" value="' + escAttr(v.barcode) + '" placeholder="扫码或手动输入，可留空">' +
               '<button class="btn ghost sm" type="button" data-vol-scan>扫码</button>' +
             '</div></label>' +
           '</div></div>';
@@ -28261,12 +28606,38 @@ function openModule(mod, name) {
       }
       return out;
     }
+    var draftKey = sid ? ('edit:' + sid) : 'new';
+    function currentDraftPayload() {
+      var list = collectVols().map(function (v, i) {
+        return { id: v.id || null, label: (v.label || '').trim() || ('第' + (i + 1) + '册'), barcode: v.barcode || '', status: v.status || 'available' };
+      });
+      return {
+        series_name: (($('bkfTitle') || {}).value || '').trim(),
+        author: (($('bkfAuthor') || {}).value || '').trim(),
+        intro: ($('bkfIntro') || {}).value || '',
+        cover_url: (($('bkfCover') || {}).value || '').trim(),
+        price: (($('bkfPrice') || {}).value === '' ? 0 : Number(($('bkfPrice') || {}).value || 0)),
+        seller_id: (($('bkfSeller') || {}).value || first.seller_id || ''),
+        volumes: list
+      };
+    }
+    function saveDraft(silent) {
+      var payload = currentDraftPayload();
+      bkDraftPut({ key: draftKey, seriesId: sid || null, mode: sid ? 'edit' : 'new', savedAt: Date.now(), payload: payload });
+      var st = $('bkfDraftState');
+      if (st) {
+        var d = new Date();
+        st.textContent = '草稿已自动保存 ' + (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes() + '；可在书籍管理 → 草稿箱里找到。';
+      }
+      if (silent) toast('已存入草稿箱', 'ok', 2000);
+    }
     renderVols(initialVols);
     var addBtn = $('bkVolAdd');
     if (addBtn) addBtn.onclick = function () {
       var list = collectVols();
       list.push({ id: '', label: '第' + (list.length + 1) + '册', barcode: '', status: 'available' });
       renderVols(list);
+      saveDraft();
     };
     m.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('button') : null;
@@ -28278,6 +28649,7 @@ function openModule(mod, name) {
         var idx = Array.prototype.indexOf.call(document.querySelectorAll('#bkVolList [data-vol-row]'), row);
         if (idx >= 0) list.splice(idx, 1);
         renderVols(list);
+        saveDraft();
         return;
       }
       if (t.hasAttribute('data-vol-scan')) {
@@ -28286,11 +28658,14 @@ function openModule(mod, name) {
           if (!document.body.contains(scanRow)) return;
           var inp = scanRow.querySelector('.bk-ve-barcode');
           if (inp) { inp.value = code; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+          saveDraft();
           toast('条码已填入', 'ok', 1800);
         });
         return;
       }
     });
+    m.addEventListener('input', function () { saveDraft(); });
+    m.addEventListener('change', function () { saveDraft(); });
 
     function coverPreview(url) { var th = $('bkfThumb'); if (th) th.innerHTML = bkCoverThumbHtml(url); }
     var coverInp = $('bkfCover'), pick = $('bkfPick'), fileInp = $('bkfFile');
@@ -28304,10 +28679,12 @@ function openModule(mod, name) {
           busy(pick, false);
           if (err) { toast(storageErrText(err), 'err', 4200); return; }
           if (!$('bkfCover')) return;
-          $('bkfCover').value = url; coverPreview(url); toast('封面上传成功', 'ok', 2000);
+          $('bkfCover').value = url; coverPreview(url); saveDraft(); toast('封面上传成功', 'ok', 2000);
         });
       };
     }
+    var draftBtn = $('bkfDraftBtn');
+    if (draftBtn) draftBtn.onclick = function () { saveDraft(true); };
     var saveBtn = $('bkfSave');
     if (saveBtn) saveBtn.onclick = function () {
       var titleV = (($('bkfTitle') || {}).value || '').trim();
@@ -28336,7 +28713,9 @@ function openModule(mod, name) {
       var btn = this; busy(btn, true, '保存中…');
       var fn = isMerchant ? 'api_merchant_series_save' : 'api_admin_series_save';
       api(fn, { p_token: S.token, p_series_id: sid, p_data: payload }).then(function () {
-        busy(btn, false); closeModal();
+        busy(btn, false);
+        bkDraftDelete(draftKey);
+        closeModal();
         toast(isEdit ? '系列已保存' : '系列已添加', 'ok', 2300);
         if (!isMerchant && barcodePrefill) {
           bkScan.code = barcodePrefill;
