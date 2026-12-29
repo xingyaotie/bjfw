@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="preload" as="script" href="./supabase.min.js">
-<link rel="preconnect" href="https://hkmxmkujzikcgrnlrxit.supabase.co" crossorigin>
+<link rel="preconnect" href="https://drytploqlsnszyvsvlgd.supabase.co" crossorigin>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="xkyctp">
@@ -6525,7 +6525,7 @@ window.__supaReady = new Promise(function (resolve) {
   /* 数据库地址：默认直连 Supabase。
      挂代理后不用改代码——网址后面加 ?api=https://你的代理地址 即可（记在本机）。
      清除：?api=reset */
-  var DEFAULT_URL = 'https://hkmxmkujzikcgrnlrxit.supabase.co';
+  var DEFAULT_URL = 'https://drytploqlsnszyvsvlgd.supabase.co';
   var API_KEY_STORE = 'xbh_api_base';
 
   var URL = (function () {
@@ -6539,7 +6539,7 @@ window.__supaReady = new Promise(function (resolve) {
     return DEFAULT_URL;
   })();
 
-  var KEY = 'sb_publishable_eK9SJy7QLl9WLpcXKncHmw_U0GTsPVw';
+  var KEY = 'sb_publishable__YJGKlz_4Wh9uSWvJ9txmQ_CtGXMApL';
   var SESSION = 'xbh_session_v2';
 
   var db = null;
@@ -26277,6 +26277,113 @@ function openModule(mod, name) {
       return poll(r.request_id, 0);
     }).catch(fallbackOrThrow);
   }
+  var WX_EXT_CACHE_KEY = 'xbh_weather_ext_v1_' + WX_STATION;
+  function wxExtSlotKey() {
+    var t = wxCnDate();
+    return t.getUTCFullYear() + '-' + wxPad2(t.getUTCMonth() + 1) + '-' + wxPad2(t.getUTCDate()) + '-' + wxPad2(t.getUTCHours());
+  }
+  function wxReadExtCache() {
+    try {
+      var x = JSON.parse(localStorage.getItem(WX_EXT_CACHE_KEY) || 'null');
+      return (x && x.slot && x.data && (x.data.forecast || x.data.air)) ? x : null;
+    } catch (e) { return null; }
+  }
+  function wxWriteExtCache(slot, data) {
+    try { localStorage.setItem(WX_EXT_CACHE_KEY, JSON.stringify({ slot: slot, fetchedAt: Date.now(), data: data })); } catch (e) {}
+  }
+  function wxLoadWeatherExt(force) {
+    var slot = wxExtSlotKey();
+    var cached = wxReadExtCache();
+    if (!force && cached && cached.slot === slot) return Promise.resolve(cached.data);
+    function fallback(err) { if (cached && cached.data) return cached.data; throw err; }
+    function poll(requestId, attempt) {
+      return api('api_weather_ext_poll', { p_token: S.token, p_station: WX_STATION, p_request_id: requestId }).then(function (r) {
+        if (r && r.ok && r.status === 'hit' && r.payload && (r.payload.forecast || r.payload.air)) {
+          wxWriteExtCache(r.slot || slot, r.payload);
+          return r.payload;
+        }
+        if (!r || r.ok === false) throw new Error((r && r.error) || '扩展天气服务暂时不可用');
+        if (attempt >= 28) throw new Error('扩展天气响应太慢，请稍后再试');
+        return new Promise(function (resolve) { setTimeout(resolve, 450); }).then(function () { return poll(requestId, attempt + 1); });
+      });
+    }
+    return api('api_weather_ext_begin', { p_token: S.token, p_station: WX_STATION }).then(function (r) {
+      if (!r || r.ok === false) throw new Error((r && r.error) || '扩展天气服务暂时不可用');
+      if (r.status === 'hit' && r.payload && (r.payload.forecast || r.payload.air)) {
+        wxWriteExtCache(r.slot || slot, r.payload);
+        return r.payload;
+      }
+      if (!r.request_id) throw new Error('扩展天气服务暂时不可用');
+      return poll(r.request_id, 0);
+    }).catch(fallback);
+  }
+  function wxCodeIcon(code) {
+    var c = Number(code);
+    if (c === 0) return WX_ICON.sun;
+    if (c === 1 || c === 2) return WX_ICON.partly;
+    if (c === 3) return WX_ICON.cloud;
+    if (c === 45 || c === 48) return WX_ICON.fog;
+    if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return WX_ICON.rain;
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return WX_ICON.snow;
+    if (c >= 95) return WX_ICON.thunder;
+    return WX_ICON.partly;
+  }
+  function wxAqiInfo(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return { label: '—', cls: '' };
+    if (n <= 50) return { label: '优', cls: 'wx-aqi-good' };
+    if (n <= 100) return { label: '良', cls: 'wx-aqi-ok' };
+    if (n <= 150) return { label: '轻度污染', cls: 'wx-aqi-light' };
+    if (n <= 200) return { label: '中度污染', cls: 'wx-aqi-mid' };
+    if (n <= 300) return { label: '重度污染', cls: 'wx-aqi-bad' };
+    return { label: '严重污染', cls: 'wx-aqi-bad' };
+  }
+  function wxUvInfo(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '—';
+    if (n <= 2) return '低';
+    if (n <= 5) return '中等';
+    if (n <= 7) return '高';
+    if (n <= 10) return '很高';
+    return '极高';
+  }
+  function wxExtHtml(ext) {
+    ext = ext || {};
+    var f = ext.forecast || {}, a = ext.air || {};
+    var cur = a.current || {};
+    var days = f.daily || {}, hourly = f.hourly || {};
+    var parts = [];
+    var env = [];
+    if (cur.us_aqi != null || cur.pm2_5 != null) {
+      var ai = wxAqiInfo(cur.us_aqi);
+      env.push('<div class="wx-env-item"><small>空气质量</small><b class="' + ai.cls + '">' + (cur.us_aqi != null ? wxRound(cur.us_aqi) + ' · ' + esc(ai.label) : '—') + '</b><span>PM2.5 ' + (cur.pm2_5 != null ? Math.round(wxNum(cur.pm2_5, 0)) : '—') + ' μg/m³' + (cur.pm10 != null ? ' · PM10 ' + Math.round(wxNum(cur.pm10, 0)) : '') + '</span><em>US AQI 参考</em></div>');
+    }
+    var uv = days.uv_index_max && days.uv_index_max[0];
+    if (uv != null) env.push('<div class="wx-env-item"><small>紫外线</small><b>' + wxRound(uv) + ' · ' + esc(wxUvInfo(uv)) + '</b><span>今日最高</span><em>出门注意防晒</em></div>');
+    var sr = (days.sunrise || [])[0], ss = (days.sunset || [])[0];
+    if (sr || ss) env.push('<div class="wx-env-item"><small>日出 / 日落</small><b>' + esc(String(sr || '—').slice(11, 16)) + ' / ' + esc(String(ss || '—').slice(11, 16)) + '</b><span>今天</span><em>' + esc(wxCityName(ext.__data || {}, true)) + '</em></div>');
+    if (env.length) parts.push('<div class="wx-card wx-env"><h3>空气 · 紫外线 · 日出日落</h3><div class="wx-env-grid">' + env.join('') + '</div></div>');
+    var times = hourly.time || [];
+    if (times.length) {
+      var nowCn = wxCnDate();
+      var curIso = nowCn.getUTCFullYear() + '-' + wxPad2(nowCn.getUTCMonth() + 1) + '-' + wxPad2(nowCn.getUTCDate()) + 'T' + wxPad2(nowCn.getUTCHours()) + ':00';
+      var start = 0;
+      for (var i = 0; i < times.length; i++) { if (String(times[i]) >= curIso) { start = i; break; } start = i; }
+      var rows = [], maxP = 0, maxH = '', nextRain = '';
+      for (var j = start; j < Math.min(times.length, start + 12); j++) {
+        var prob = wxNum((hourly.precipitation_probability || [])[j], 0);
+        var mm = wxNum((hourly.precipitation || [])[j], 0);
+        var code = (hourly.weather_code || [])[j];
+        var hh = String(times[j]).slice(11, 16);
+        if (prob > maxP) { maxP = prob; maxH = hh; }
+        if (!nextRain && (mm >= 0.1 || prob >= 50)) nextRain = hh;
+        rows.push('<div class="wx-hr' + (mm >= 0.1 ? ' has-rain' : '') + '"><span class="wx-hr-t">' + (j === start ? '现在' : esc(hh)) + '</span><span class="wx-hr-ico">' + wxCodeIcon(code) + '</span><span class="wx-hr-prob">' + Math.round(prob) + '%</span><span class="wx-hr-mm">' + (mm > 0 ? mm.toFixed(1) + 'mm' : '—') + '</span></div>');
+      }
+      var rainTip = nextRain ? ('预计 <b>' + esc(nextRain) + '</b> 前后有雨，未来 12 小时最高降雨概率 <b>' + Math.round(maxP) + '%</b>') : ('未来 12 小时降雨概率不高（最高 ' + Math.round(maxP) + '%）');
+      parts.push('<div class="wx-card wx-rain-card"><h3>未来 12 小时降雨</h3><div class="wx-rain-tip">' + rainTip + '</div><div class="wx-hr-list">' + rows.join('') + '</div></div>');
+    }
+    return parts.join('');
+  }
   function wxCityName(data, short) {
     var path = String(((data || {}).location || {}).path || '中国, 重庆, 沙坪坝');
     var parts = path.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -26364,7 +26471,8 @@ function openModule(mod, name) {
       wxPlaceChip();
     });
   }
-  function wxPageHtml(data) {
+  function wxPageHtml(data, ext) {
+    var extHtml = ext ? wxExtHtml(ext) : '';
     var now = data.now || {};
     var days = data.daily || [];
     var today = days[0] || {};
@@ -26413,6 +26521,7 @@ function openModule(mod, name) {
         '<div class="wx-stat"><small>气压</small><b>' + wxRound(now.pressure) + ' hPa</b></div>' +
         '<div class="wx-stat"><small>降水</small><b>' + (wxNum(now.precipitation, 0)).toFixed(1) + ' mm</b></div>' +
       '</div>' +
+      extHtml +
       '<div class="wx-card">' +
         '<h3>今天 · ' + esc(wxDayShort(today.date)) + '</h3>' +
         '<div class="wx-today-row">' +
@@ -26425,6 +26534,7 @@ function openModule(mod, name) {
       '</div>' +
       '<div class="wx-source">数据来源：中国气象局 · 中国天气网（weather.cma.cn）<br>' +
         '每 4 小时更新一次（00 / 04 / 08 / 12 / 16 / 20 点）· 下次约 ' + wxNextSlotText() +
+        (ext ? '<br>空气质量 / 紫外线 / 逐小时降雨 / 日出日落：Open-Meteo（每小时更新）' : '') +
       '</div>' +
     '</div>';
   }
@@ -26432,9 +26542,12 @@ function openModule(mod, name) {
     var body = $('modBody');
     if (!body) return;
     body.innerHTML = '<div class="wx-page"><div class="wx-loading-card"><div class="loading"><span class="spinner"></span>正在获取天气…</div></div></div>';
-    wxLoadWeather(false).then(function (data) {
+    Promise.all([
+      wxLoadWeather(false),
+      wxLoadWeatherExt(false).catch(function () { return null; })
+    ]).then(function (arr) {
       if (currentMod !== 'weather') return;
-      body.innerHTML = wxPageHtml(data);
+      body.innerHTML = wxPageHtml(arr[0], arr[1]);
     }, function () {
       if (currentMod !== 'weather') return;
       body.innerHTML = '<div class="wx-page"><div class="wx-card wx-empty">' +
@@ -28550,6 +28663,83 @@ function openModule(mod, name) {
     bkStopScan();
     bkOpenSeriesForm(vols, sid ? 'edit' : 'new', '', d);
   }
+  /* ---------- ISBN 查书（只在录入 / 编辑商店图书时使用；服务端也限制管理员/已开店商家） ---------- */
+  function bkStripTags(s) { return String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+  function bkFromDouban(payload) {
+    var d = payload && payload.douban;
+    if (!d || Number(d.status) !== 200 || !d.body) return null;
+    try {
+      var doc = new DOMParser().parseFromString(d.body, 'text/html');
+      var te = doc.querySelector('span[property="v:itemreviewed"]') || doc.querySelector('h1');
+      var title = te ? String(te.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (!title) return null;
+      var info = doc.querySelector('#info');
+      var ih = info ? info.innerHTML : '';
+      var author = '';
+      var ma = ih.match(/作者\s*<\/span>\s*[:：]?([\s\S]*?)<br/i);
+      if (ma) { author = bkStripTags(ma[1]); author = author.replace(/\s*\/\s*/g, ' / ').trim(); }
+      var coverEl = doc.querySelector('#mainpic img');
+      var cover = coverEl ? String(coverEl.getAttribute('src') || '') : '';
+      cover = cover.replace('/view/subject/s/', '/view/subject/l/');
+      var introEl = doc.querySelector('#link-report .intro') || doc.querySelector('.intro');
+      var intro = introEl ? String(introEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      if (intro.length > 1000) intro = intro.slice(0, 1000);
+      return { title: title, author: author, cover_url: cover, intro: intro, source: '豆瓣' };
+    } catch (e) { return null; }
+  }
+  function bkFromOpenLibrary(payload, isbn) {
+    var o = payload && payload.open;
+    if (!o || Number(o.status) !== 200 || !o.body) return null;
+    try {
+      var d = JSON.parse(o.body), b = d['ISBN:' + String(isbn || '').toUpperCase()];
+      if (!b || !b.title) return null;
+      var authors = (b.authors || []).map(function (a) { return a && a.name; }).filter(Boolean).join(' / ');
+      var cover = (b.cover && (b.cover.large || b.cover.medium || b.cover.small)) || '';
+      var notes = b.notes || b.description || '';
+      if (notes && typeof notes === 'object') notes = notes.value || '';
+      var intro = String(notes || '').replace(/\s+/g, ' ').trim();
+      if (intro.length > 1000) intro = intro.slice(0, 1000);
+      return { title: String(b.title || '').trim(), author: authors, cover_url: cover, intro: intro, source: 'Open Library' };
+    } catch (e) { return null; }
+  }
+  function bkParseIsbnPayload(payload, isbn) {
+    return bkFromDouban(payload) || bkFromOpenLibrary(payload, isbn);
+  }
+  function bkFetchIsbn(isbn, cb) {
+    var done = false;
+    function finish(err, book) { if (done) return; done = true; cb(err, book); }
+    function fail(msg) { finish(new Error(msg || 'ISBN 查询失败')); }
+    api('api_isbn_begin', { p_token: S.token, p_isbn: isbn }).then(function (r) {
+      if (!r || r.ok === false) { fail((r && r.error) || 'ISBN 查询失败'); return; }
+      if (r.status === 'hit') {
+        var b = bkParseIsbnPayload(r.payload, r.isbn || isbn);
+        if (b) finish(null, b); else fail('没查到这本书的 ISBN 资料，请手动填写');
+        return;
+      }
+      if (r.status === 'fetch' && r.job_id) {
+        var tries = 0;
+        (function poll() {
+          if (tries >= 36) { fail('ISBN 查询超时，请稍后再试或手动填写'); return; }
+          tries++;
+          setTimeout(function () {
+            api('api_isbn_poll', { p_token: S.token, p_job_id: r.job_id }).then(function (q) {
+              if (!q || q.ok === false) { fail((q && q.error) || 'ISBN 查询失败'); return; }
+              if (q.status === 'wait') { poll(); return; }
+              if (q.status === 'empty') { fail('没查到这本书的 ISBN 资料，请手动填写'); return; }
+              if (q.status === 'hit') {
+                var bk = bkParseIsbnPayload(q.payload, q.isbn || isbn);
+                if (bk) finish(null, bk); else fail('没查到这本书的 ISBN 资料，请手动填写');
+                return;
+              }
+              fail('ISBN 查询失败');
+            }).catch(function (e) { fail((e && e.message) || 'ISBN 查询失败'); });
+          }, 450);
+        })();
+        return;
+      }
+      fail('ISBN 查询失败');
+    }).catch(function (e) { fail((e && e.message) || 'ISBN 查询失败'); });
+  }
   function bkOpenSeriesForm(volsOrNull, mode, barcodePrefill, draft) {
     var isEdit = mode === 'edit';
     var isMerchant = currentMod === 'merchant';
@@ -28588,6 +28778,7 @@ function openModule(mod, name) {
 
     var html = '<div class="bk-form-grid">' +
       '<label class="field full"><span>系列名 / 书名 <em>*</em></span><input class="input" id="bkfTitle" type="text" maxlength="120" autocomplete="off" value="' + esc((isEdit || restoredDraft) ? (first.series_name || bkSeriesName(src)) : '') + '" placeholder="例如：我不是戏神"></label>' +
+      '<div class="bk-isbn-row"><button class="btn ghost sm" type="button" id="bkIsbnLookup">按 ISBN 查书</button><span class="bk-isbn-hint">只在录入 / 编辑商店图书时可用：先在任一分册的「条形码」里填写或扫码 ISBN（978 开头），再点这里带出书名、作者、封面、简介；已填的字段不会被覆盖。</span></div>' +
       '<label class="field full"><span>作者</span><input class="input" id="bkfAuthor" type="text" maxlength="80" autocomplete="off" value="' + esc(first.author || '') + '" placeholder="可不填"></label>' +
       '<label class="field"><span>价格（元 / 天）</span><input class="input" id="bkfPrice" type="number" step="0.01" min="0" max="99999" value="' + esc((isEdit || restoredDraft) ? bkMoney(first.price) : '0') + '" placeholder="0 = 免费；支持小数"></label>' +
       '<div class="field"><span>分册</span><div class="bk-series-count" id="bkVolCount">共 1 册</div></div>' +
@@ -28722,6 +28913,38 @@ function openModule(mod, name) {
         });
       };
     }
+    var isbnBtn = $('bkIsbnLookup');
+    if (isbnBtn) isbnBtn.onclick = function () {
+      if (isbnBtn.disabled) return;
+      var isbn = '';
+      collectVols().forEach(function (v) {
+        if (isbn) return;
+        var c = String(v.barcode || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+        if (/^97[89][0-9]{10}$/.test(c) || /^[0-9]{9}[0-9X]$/.test(c)) isbn = c;
+      });
+      if (!isbn) { toast('请先在任一分册的「条形码」里填写或扫码图书 ISBN（978 开头）', 'err', 3200); return; }
+      var oldTxt = isbnBtn.textContent;
+      isbnBtn.disabled = true; isbnBtn.textContent = '查书中…';
+      bkFetchIsbn(isbn, function (err, book) {
+        isbnBtn.disabled = false; isbnBtn.textContent = oldTxt;
+        if (err || !book) { toast((err && err.message) || '没查到这本书的 ISBN 资料，请手动填写', 'err', 3400); return; }
+        var filled = [];
+        function put(id, val, label) {
+          var el = $(id); if (!el || !val) return;
+          if (String(el.value || '').trim()) return;
+          el.value = val; el.dispatchEvent(new Event('input', { bubbles: true }));
+          filled.push(label);
+        }
+        put('bkfTitle', book.title, '书名');
+        put('bkfAuthor', book.author, '作者');
+        put('bkfCover', book.cover_url, '封面');
+        put('bkfIntro', book.intro, '简介');
+        if (book.cover_url) coverPreview(book.cover_url);
+        saveDraft();
+        if (filled.length) toast('已按 ISBN 填入：' + filled.join('、') + '（来源：' + book.source + '）', 'ok', 3600);
+        else toast('查到《' + book.title + '》（' + book.source + '），已有内容没有覆盖', 'ok', 3600);
+      });
+    };
     var draftBtn = $('bkfDraftBtn');
     if (draftBtn) draftBtn.onclick = function () { saveDraft(true); };
     var saveBtn = $('bkfSave');
@@ -28796,6 +29019,33 @@ function openModule(mod, name) {
 
 })();
 </script>
+<style>
+/* 天气扩展：空气/紫外线/日出日落 + 逐小时降雨 */
+.wx-env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wx-env-item{padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.wx-env-item small{display:block;font-size:11px;color:var(--muted)}
+.wx-env-item b{display:block;font-size:17px;line-height:1.5;margin:2px 0;color:var(--ink)}
+.wx-env-item span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.wx-env-item em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.wx-aqi-good{color:#1E9E6A!important}
+.wx-aqi-ok{color:#B8860B!important}
+.wx-aqi-light{color:#D97706!important}
+.wx-aqi-mid{color:#DC2626!important}
+.wx-aqi-bad{color:#991B1B!important}
+.wx-rain-tip{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-bottom:8px}
+.wx-hr-list{display:flex;flex-direction:column;gap:2px}
+.wx-hr{display:grid;grid-template-columns:52px 24px 56px 1fr;align-items:center;gap:4px;padding:6px 4px;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--ink2)}
+.wx-hr:last-child{border-bottom:none}
+.wx-hr.has-rain{background:rgba(47,128,237,.07);border-radius:8px}
+.wx-hr-t{color:var(--ink);font-weight:600}
+.wx-hr-ico{display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink2)}
+.wx-hr-prob{font-variant-numeric:tabular-nums}
+.wx-hr-mm{font-variant-numeric:tabular-nums;text-align:right}
+.wx-hr.has-rain .wx-hr-prob,.wx-hr.has-rain .wx-hr-mm{color:#1D6FE0;font-weight:700}
+/* ISBN 查书（仅商店图书录入表单） */
+.bk-isbn-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 2px}
+.bk-isbn-hint{flex:1;min-width:190px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+</style>
 <script>
 /* ---------- 添加到桌面（PWA） ---------- */
 (function () {
@@ -28952,14 +29202,14 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-27-2';
+  var WEB_BUILD = '2026-12-29-2';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
   function checkFresh() {
     if (checking || !window.fetch) return;
     checking = true;
-    fetch('https://xingyaotie.cn/app_version.json?_=' + Date.now(), { cache: 'no-store' })
+    fetch('./app_version.json?_=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         checking = false;
