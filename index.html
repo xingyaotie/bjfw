@@ -26479,7 +26479,8 @@ function openModule(mod, name) {
     var cond = today.dayText || today.nightText || '天气';
     var hi = wxRound(today.high), lo = wxRound(today.low);
     var feels = now.feelst == null ? null : wxRound(now.feelst);
-    var wind = String(now.windDirection || '') + (now.windScale ? ' ' + now.windScale : '');
+    var wd = String(now.windDirection || ''); if (wd === '9999' || wd === 'null') wd = '';
+    var wind = wd + (now.windScale ? ' ' + now.windScale : '');
     var windText = wind.trim() || '—';
     var updated = wxFmtLast(data.lastUpdate) || wxFmtLast(now.lastUpdate);
     var alarms = (data.alarm && data.alarm.length) ? data.alarm : [];
@@ -28684,7 +28685,7 @@ function openModule(mod, name) {
       var introEl = doc.querySelector('#link-report .intro') || doc.querySelector('.intro');
       var intro = introEl ? String(introEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
       if (intro.length > 1000) intro = intro.slice(0, 1000);
-      return { title: title, author: author, cover_url: cover, intro: intro, source: '豆瓣' };
+      return { title: title, author: author, cover_url: '', intro: intro, source: '豆瓣' };
     } catch (e) { return null; }
   }
   function bkFromOpenLibrary(payload, isbn) {
@@ -28699,7 +28700,7 @@ function openModule(mod, name) {
       if (notes && typeof notes === 'object') notes = notes.value || '';
       var intro = String(notes || '').replace(/\s+/g, ' ').trim();
       if (intro.length > 1000) intro = intro.slice(0, 1000);
-      return { title: String(b.title || '').trim(), author: authors, cover_url: cover, intro: intro, source: 'Open Library' };
+      return { title: String(b.title || '').trim(), author: authors, cover_url: '', intro: intro, source: 'Open Library' };
     } catch (e) { return null; }
   }
   function bkParseIsbnPayload(payload, isbn) {
@@ -28937,12 +28938,10 @@ function openModule(mod, name) {
         }
         put('bkfTitle', book.title, '书名');
         put('bkfAuthor', book.author, '作者');
-        put('bkfCover', book.cover_url, '封面');
         put('bkfIntro', book.intro, '简介');
-        if (book.cover_url) coverPreview(book.cover_url);
         saveDraft();
-        if (filled.length) toast('已按 ISBN 填入：' + filled.join('、') + '（来源：' + book.source + '）', 'ok', 3600);
-        else toast('查到《' + book.title + '》（' + book.source + '），已有内容没有覆盖', 'ok', 3600);
+        if (filled.length) toast('已按 ISBN 填入：' + filled.join('、') + '（来源：' + book.source + '）；封面请手动上传', 'ok', 3800);
+        else toast('查到《' + book.title + '》（' + book.source + '），已有内容没有覆盖；封面请手动上传', 'ok', 3800);
       });
     };
     var draftBtn = $('bkfDraftBtn');
