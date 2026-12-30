@@ -5,7 +5,7 @@
    - 静态资源「缓存优先 + 后台更新」，常用脚本（含扫码库）首次安装就预缓存；
    - 外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
    改了网页把下面 CACHE 和 app_version.json 的 webBuild 一起改一下。 */
-var CACHE = 'xkyctp-2026-12-29b';
+var CACHE = 'xkyctp-2026-12-30a';
 
 var CORE = [
   './',
@@ -34,7 +34,14 @@ self.addEventListener('activate', function (e) {
       return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) {
         return caches.delete(k);
       }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(function () { return self.clients.claim(); }).then(function () {
+      /* 新 SW 生效后，把还停在旧页面/旧后端的窗口强制刷到新页面；旧版首页没带 webBuild 检查时就靠这里 */
+      return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+        return Promise.all(list.map(function (c) {
+          try { return c.navigate(c.url).catch(function () {}); } catch (err) { return Promise.resolve(); }
+        }));
+      });
+    }).catch(function () {})
   );
 });
 
