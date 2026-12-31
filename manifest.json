@@ -1,7 +1,7 @@
 {
   "name": "xkyctp 班级服务平台",
   "short_name": "xkyctp",
-  "description": "班级通知、软件库、商城与同学圈",
+  "description": "xkyctp 班级服务平台｜公告、作业、课表、相册、论坛、借阅书城与班费账本",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",

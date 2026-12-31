@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>xkyctp 班级服务平台</title>
-<link rel="icon" href="./logo.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="preload" as="script" href="./supabase.min.js">
@@ -5382,7 +5382,7 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 <div id="loginLanding">
   <header class="ll-nav">
     <a class="ll-brand" href="#ll-top" aria-label="xkyctp 班级服务平台">
-      <img src="./logo.png" alt="" class="ll-logo" onerror="this.style.display='none'">
+      <img src="./icon-192.png" alt="" class="ll-logo" onerror="this.style.display='none'">
       <span><b>xkyctp</b><small>班级服务平台</small></span>
     </a>
     <nav class="ll-links" aria-label="页面导航">
@@ -5545,7 +5545,7 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
   </main>
 
   <footer class="ll-footer">
-    <div><img src="./logo.png" alt="" class="ll-logo" onerror="this.style.display='none'"><span><b>xkyctp</b><small>班级服务平台 · 为班级而生</small></span></div>
+    <div><img src="./icon-192.png" alt="" class="ll-logo" onerror="this.style.display='none'"><span><b>xkyctp</b><small>班级服务平台 · 为班级而生</small></span></div>
     <div class="ll-foot-links"><a href="https://github.com/xingyaotie/bjfw" target="_blank" rel="noopener">GitHub</a><a href="#ll-about">关于</a><a href="#ll-features">功能</a><a href="#ll-tech">技术</a></div>
     <small class="ll-copy">© 2027 xkyctp 班级服务平台 · 让班级生活更简单一点。</small>
   </footer>
@@ -5562,8 +5562,8 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
       <div class="status-banner" id="statusBanner"></div>
 
       <div class="login-card">
-        <h1 id="loginTitle">班级服务平台</h1>
-        <div class="sub">请输入登录名和密码</div>
+        <h1 id="loginTitle">登录班级平台</h1>
+        <div class="sub">欢迎回来，请输入登录名和密码</div>
         <form id="loginForm" novalidate>
           <div class="float-field">
             <input class="input float-input" id="username" autocomplete="off" placeholder=" " maxlength="32">
@@ -5617,7 +5617,7 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 <div id="appView" hidden>
   <header class="topbar">
     <div class="inner">
-      <div class="brand-mark">x</div>
+      <div class="brand-mark"><img src="./icon-192.png" alt="xkyctp"></div>
       <div class="brand-text">
         <b>xkyctp</b>
         <small id="brandSub">班级平台</small>
@@ -8109,40 +8109,24 @@ function appTab(t) {
 
   /* ---------- 登录落地页 → 登录按钮放大到全屏 → 进入登录表单 ---------- */
   function lgOpenLogin(btn) {
-    if (document.body.classList.contains('lg-expanding')) return;
+    var lv = $('loginView'); if (!lv || document.body.classList.contains('lg-login-on')) return;
     document.body.classList.remove('lg-landing-on');
-    var r = btn.getBoundingClientRect();
-    var ov = document.createElement('div');
-    ov.className = 'lg-expand';
-    ov.innerHTML = '<span class="lg-expand-txt">登录班级平台</span>';
-    ov.style.left = r.left + 'px'; ov.style.top = r.top + 'px';
-    ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
-    ov.style.borderRadius = '999px'; ov.style.fontSize = '13px';
-    document.body.appendChild(ov);
-    document.body.classList.add('lg-expanding');
-    void ov.offsetWidth;
-    setTimeout(function () {
-      ov.style.left = '0px'; ov.style.top = '0px'; ov.style.width = '100vw'; ov.style.height = '100vh';
-      ov.style.borderRadius = '0px'; ov.style.fontSize = (window.innerWidth > 900 ? '36px' : '26px');
-    }, 40);
-    setTimeout(function () {
-      var lv = $('loginView');
-      if (lv) lv.classList.remove('lg-landing');
-      document.body.classList.remove('lg-expanding');
-      try { window.scrollTo(0, 0); } catch (e) {}
-      setTimeout(function () { ov.classList.add('fade'); setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 430); }, 90);
-      setTimeout(function () { if (lv && lv.classList.contains('lg-landing')) return; var u = $('username'); if (u) { try { u.focus(); } catch (e) {} } }, 160);
-    }, 1260);
+    document.body.classList.add('lg-login-on');
+    lv.classList.remove('lg-landing');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    /* 介绍页作为半透明背景保留（模糊+压暗），登录面板直接从下方浮入；不再有红色全屏遮罩 */
+    setTimeout(function () { if (lv.classList.contains('lg-landing')) return; var u = $('username'); if (u) { try { u.focus({ preventScroll: true }); } catch (e) {} } }, 520);
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-lg-login]') : null;
     if (b) { e.preventDefault(); lgOpenLogin(b); return; }
     var back = e.target.closest ? e.target.closest('#lgBackToLanding') : null;
-    if (back) { var lv = $('loginView'); if (lv) lv.classList.add('lg-landing'); document.body.classList.add('lg-landing-on'); try { window.scrollTo(0, 0); } catch (err) {} }
+    if (back) { var lv = $('loginView'); if (lv) lv.classList.add('lg-landing'); document.body.classList.remove('lg-login-on'); document.body.classList.add('lg-landing-on'); try { window.scrollTo(0, 0); } catch (err) {} }
   });
   function showLogin() {
+    document.body.classList.remove('lg-login-on');
     document.body.classList.add('lg-landing-on');
-    /* 登录页必须纯白：先把主题相关的 class 全清掉，防止登出后还留着黑橙/黑金 */
+    /* 登录页先显示介绍页；点「登录」后才进入半透明登录面板 */
     try { clearThemeClass(); } catch (e) {}
     $('appView').hidden = true;
     $('loginView').hidden = false;
@@ -8628,6 +8612,7 @@ function appTab(t) {
 
     var name = profile.display_name || profile.username;
     $('loginView').hidden = true;
+    try { document.body.classList.remove('lg-login-on','lg-landing-on'); } catch (e) {}
     $('staffPanel').hidden = true;
     $('appView').hidden = false;
     $('userName').textContent = name;
@@ -29572,7 +29557,7 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-31-1';
+  var WEB_BUILD = '2026-12-31-3';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
@@ -29802,6 +29787,51 @@ body.lg-landing-on #pwaTip,body.lg-landing-on #installTip,body.lg-landing-on .pw
 }
 @media(prefers-reduced-motion:reduce){
   .ll-hero,.ll-card{transition:none}
+}
+</style>
+
+<style>
+.brand-mark{overflow:hidden;background:#fff!important;padding:0!important}
+.brand-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.ll-logo{object-fit:contain!important;border-radius:8px}
+</style>
+
+<style>
+/* ===== 登录第二步：介绍页做半透明背景，登录面板玻璃拟态直接浮入（无红色全屏） ===== */
+#loginView:not(.lg-landing){display:flex!important;flex-direction:column;position:relative;min-height:100vh;overflow:hidden;background:#141115}
+#loginView:not(.lg-landing) #loginLanding{display:block!important;position:fixed;inset:0;height:100vh;overflow:hidden;pointer-events:none;z-index:0;animation:lgBackdropIn .85s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 20%}
+#loginView:not(.lg-landing) #loginLanding .ll-nav{display:none!important}
+#loginView:not(.lg-landing)::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(148deg,rgba(14,11,11,.66) 0%,rgba(48,22,19,.46) 48%,rgba(15,12,13,.74) 100%);animation:lgVeilIn .8s both}
+#loginView:not(.lg-landing) .login-top{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:22px 26px 8px;animation:lgTopIn .6s .1s both}
+#loginView:not(.lg-landing) .login-top .school{color:#FFF6E7;font-size:21px;letter-spacing:2.5px}
+#loginView:not(.lg-landing) .login-top .cls{color:rgba(255,240,220,.72);font-size:12.5px;letter-spacing:1.5px}
+#loginView:not(.lg-landing) .login-top .lg-back{color:rgba(255,238,214,.82);border:1px solid rgba(255,235,205,.28);border-radius:999px;padding:5px 12px;font-size:11.5px;margin-left:auto;background:rgba(255,248,238,.08);backdrop-filter:blur(10px)}
+#loginView:not(.lg-landing) .login-top .lg-back:hover{color:#fff;border-color:rgba(255,225,180,.55)}
+#loginView:not(.lg-landing) .login-main{position:relative;z-index:2;flex:1;display:flex;justify-content:center;align-items:center;padding:14px 18px calc(40px + env(safe-area-inset-bottom,0px));min-height:calc(100vh - 80px);animation:lgPanelIn .72s cubic-bezier(.2,.7,.2,1) both}
+#loginView:not(.lg-landing) .login-stack{width:100%;max-width:392px}
+#loginView:not(.lg-landing) .login-card{width:100%;background:rgba(255,250,242,.78);-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border:1px solid rgba(255,255,255,.58);border-radius:26px;padding:32px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.72)}
+#loginView:not(.lg-landing) .login-card h1{color:#2A1D18;font-family:'Songti SC','SimSun',Georgia,serif;font-size:27px;letter-spacing:2px;margin-bottom:5px}
+#loginView:not(.lg-landing) .login-card .sub{color:#8A7A68;font-size:12px;margin-bottom:22px;letter-spacing:.4px}
+#loginView:not(.lg-landing) .login-card .foot{color:#9D8D7B}
+#loginView:not(.lg-landing) .login-card .input{background:rgba(255,255,255,.68);border-color:rgba(255,255,255,.9)}
+#loginView:not(.lg-landing) .login-card .btn.primary{background:linear-gradient(135deg,#D21C35,#A60F25);box-shadow:0 10px 26px rgba(200,16,46,.3)}
+#loginView:not(.lg-landing) .login-card .float-label{color:#8A7A68}
+#loginView:not(.lg-landing) .marquee.on-dark{background:rgba(30,18,16,.62);border:1px solid rgba(255,235,210,.16);backdrop-filter:blur(14px)}
+#loginView:not(.lg-landing) .status-banner:not(:empty){background:rgba(255,249,240,.82);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.55);border-radius:14px}
+@keyframes lgBackdropIn{from{filter:blur(0px) brightness(.98) saturate(1);transform:scale(1)}to{filter:blur(8px) brightness(.68) saturate(1.08);transform:scale(1.045)}}
+@keyframes lgVeilIn{from{opacity:0}to{opacity:1}}
+@keyframes lgPanelIn{from{opacity:0;transform:translateY(34px) scale(.968)}to{opacity:1;transform:none}}
+@keyframes lgTopIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+body.lg-login-on #pwaTip{display:none!important}
+@media(max-width:620px){
+  #loginView:not(.lg-landing) .login-top{padding:16px 16px 6px}
+  #loginView:not(.lg-landing) .login-main{padding:10px 14px 34px;min-height:calc(100vh - 64px)}
+  #loginView:not(.lg-landing) .login-card{padding:26px 22px 22px;border-radius:22px}
+  #loginView:not(.lg-landing) .login-card h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginView:not(.lg-landing) #loginLanding{animation:none;filter:blur(8px) brightness(.68);transform:scale(1.045)}
+  #loginView:not(.lg-landing) .login-main,#loginView:not(.lg-landing) .login-top{animation:none}
 }
 </style>
 

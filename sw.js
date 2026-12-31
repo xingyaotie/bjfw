@@ -5,7 +5,7 @@
    - 静态资源「缓存优先 + 后台更新」，常用脚本（含扫码库）首次安装就预缓存；
    - 外域请求（Supabase、邮件推送）一律不拦截，避免影响登录和数据。
    改了网页把下面 CACHE 和 app_version.json 的 webBuild 一起改一下。 */
-var CACHE = 'xkyctp-2026-12-31a';
+var CACHE = 'xkyctp-2026-12-31c';
 
 var CORE = [
   './',
