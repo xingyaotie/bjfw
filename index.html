@@ -29557,7 +29557,7 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-31-4';
+  var WEB_BUILD = '2026-12-31-5';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
@@ -29871,5 +29871,10 @@ body.lg-login-on #pwaTip{display:none!important}
 }
 </style>
 
+
+<style>
+/* 登录成功后必须真正隐藏登录页（覆盖 :not(.lg-landing) 的 display:block!important） */
+#loginView[hidden]{display:none!important}
+</style>
 </body>
 </html>
