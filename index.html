@@ -5375,13 +5375,186 @@ body.theme-luorixia .bk-head .bk-sub{color:var(--ink2)}
 }
 </style>
 </head>
-<body>
+<body class="lg-landing-on">
 
 <!-- ========== 登录 ========== -->
-<div id="loginView">
+<div id="loginView" class="lg-landing">
+<div id="loginLanding">
+  <header class="ll-nav">
+    <a class="ll-brand" href="#ll-top" aria-label="xkyctp 班级服务平台">
+      <img src="./logo.png" alt="" class="ll-logo" onerror="this.style.display='none'">
+      <span><b>xkyctp</b><small>班级服务平台</small></span>
+    </a>
+    <nav class="ll-links" aria-label="页面导航">
+      <a href="#ll-about">关于</a><a href="#ll-features">功能</a><a href="#ll-tech">技术</a>
+      <a href="https://github.com/xingyaotie/bjfw" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <button type="button" class="ll-login-btn ll-nav-login" data-lg-login>登录 <span>→</span></button>
+  </header>
+
+  <main id="ll-top">
+    <section class="ll-hero">
+      <div class="ll-hero-copy">
+        <div class="ll-eyebrow"><i></i> XKYCTP · CLASS PLATFORM</div>
+        <h1>让班级生活，<br><em>更简单一点。</em></h1>
+        <p class="ll-lead">公告、作业、课表、相册、论坛、借阅书城、班费账本……把班级里每天发生的事，轻轻收进一个地方。</p>
+        <div class="ll-hero-actions">
+          <button type="button" class="ll-login-btn ll-big" data-lg-login>立即登录 <span>→</span></button>
+          <a class="ll-text-link" href="#ll-about">先看看班级平台 <span>↓</span></a>
+        </div>
+        <div class="ll-trust"><span>公告</span><span>作业</span><span>课表</span><span>相册</span><span>论坛</span><span>书城</span></div>
+      </div>
+      <div class="ll-hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 620 540" class="ll-art" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="llg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1B22"/><stop offset=".55" stop-color="#241A20"/><stop offset="1" stop-color="#6C2520"/></linearGradient>
+            <linearGradient id="llg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2AC"/><stop offset="1" stop-color="#F08A4B"/></linearGradient>
+            <linearGradient id="llg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF9F1"/><stop offset="1" stop-color="#F3E7D6"/></linearGradient>
+            <linearGradient id="llg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#F26A3D"/></linearGradient>
+            <filter id="llsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#4A1A14" flood-opacity=".22"/></filter>
+          </defs>
+          <rect x="40" y="34" width="540" height="472" rx="34" fill="url(#llg1)"/>
+          <circle cx="512" cy="98" r="112" fill="#FF9B57" opacity=".28"/>
+          <circle cx="474" cy="88" r="62" fill="#FFD48C" opacity=".22"/>
+          <circle cx="88" cy="446" r="120" fill="#8B2B25" opacity=".4"/>
+          <g opacity=".55" stroke="#FFE1AE" stroke-width="1"><path d="M452 70l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#FFE1AE"/><path d="M530 200l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#FFE1AE"/><circle cx="494" cy="160" r="2.5" fill="#FFE1AE"/><circle cx="434" cy="138" r="2" fill="#FFE1AE"/></g>
+          <text x="78" y="105" fill="#FFD89B" font-size="13" letter-spacing="3" font-weight="700" font-family="Arial, sans-serif">XKYCTP · 2027</text>
+          <text x="78" y="158" fill="#FFF4DF" font-size="33" font-weight="800" font-family="'Songti SC','SimSun',serif" letter-spacing="1.5">班级，就在一起。</text>
+          <rect x="78" y="186" width="250" height="9" rx="4.5" fill="#FFF4DF" opacity=".22"/><rect x="78" y="207" width="196" height="9" rx="4.5" fill="#FFF4DF" opacity=".14"/>
+          <g filter="url(#llsh)"><rect x="74" y="252" width="286" height="184" rx="22" fill="url(#llg3)"/>
+            <circle cx="106" cy="286" r="14" fill="url(#llg4)"/><text x="100" y="291" font-size="14" fill="#fff" font-weight="800" font-family="Arial">!</text>
+            <text x="130" y="292" fill="#2B211B" font-size="15" font-weight="800" font-family="'Microsoft YaHei',sans-serif">班级公告</text>
+            <rect x="98" y="318" width="220" height="8" rx="4" fill="#DCCBB7"/><rect x="98" y="338" width="184" height="8" rx="4" fill="#E8DCCB"/>
+            <rect x="98" y="372" width="74" height="30" rx="15" fill="#2A211C"/><text x="114" y="392" fill="#FFF3DE" font-size="11" font-weight="700" font-family="'Microsoft YaHei',sans-serif">查看详情</text>
+            <circle cx="313" cy="382" r="21" fill="#FFF0DF"/><path d="M313 370v24M301 382h24" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g filter="url(#llsh)"><rect x="330" y="292" width="226" height="122" rx="20" fill="url(#llg2)"/>
+            <text x="352" y="324" fill="#4A2412" font-size="11" font-weight="800" letter-spacing="1.5" font-family="Arial">TODAY</text>
+            <text x="352" y="352" fill="#3B1B0D" font-size="19" font-weight="800" font-family="'Microsoft YaHei',sans-serif">今日作业</text>
+            <rect x="352" y="368" width="132" height="7" rx="3.5" fill="#7A4527" opacity=".38"/><rect x="352" y="383" width="96" height="7" rx="3.5" fill="#7A4527" opacity=".24"/>
+            <circle cx="512" cy="358" r="23" fill="#3B1B0D"/><path d="M503 358l6 6 12-13" fill="none" stroke="#FFE3AE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g filter="url(#llsh)"><rect x="392" y="118" width="164" height="150" rx="20" fill="#FFF9F0"/>
+            <rect x="392" y="118" width="164" height="82" rx="20" fill="url(#llg4)"/><rect x="392" y="160" width="164" height="40" fill="url(#llg4)"/>
+            <circle cx="434" cy="156" r="17" fill="#FFE8B7" opacity=".95"/><circle cx="462" cy="148" r="11" fill="#FFE8B7" opacity=".7"/><circle cx="492" cy="160" r="14" fill="#FFE8B7" opacity=".85"/>
+            <text x="412" y="226" fill="#342019" font-size="13" font-weight="800" font-family="'Microsoft YaHei',sans-serif">班级相册</text>
+            <rect x="412" y="240" width="88" height="7" rx="3.5" fill="#E4D4C2"/>
+          </g>
+          <g filter="url(#llsh)"><rect x="68" y="448" width="264" height="42" rx="21" fill="#FFF7EA"/>
+            <circle cx="94" cy="469" r="10" fill="#31A36B"/><path d="M89 469l4 4 7-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="114" y="474" fill="#3A2C22" font-size="12" font-weight="700" font-family="'Microsoft YaHei',sans-serif">作业已提交 · 明天见</text>
+          </g>
+          <g filter="url(#llsh)"><rect x="352" y="430" width="200" height="60" rx="18" fill="#1E1C22" stroke="#FFDDA1" stroke-opacity=".28"/>
+            <text x="372" y="456" fill="#FFE3AE" font-size="11" letter-spacing="1" font-weight="700" font-family="Arial">XKYCTP</text>
+            <text x="372" y="474" fill="#FFF7EA" font-size="12" font-family="'Microsoft YaHei',sans-serif">把班级装进口袋</text>
+            <circle cx="520" cy="460" r="14" fill="#C8102E"/><path d="M514 460h11m-4-4 4 4-4 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="ll-strip" aria-label="平台特点">
+      <div><b>一个入口</b><small>公告、作业、相册、书城……不用来回切换</small></div>
+      <div><b>为班级而生</b><small>围绕真实班级日常设计，打开就知道看什么</small></div>
+      <div><b>轻量好用</b><small>手机、电脑、App 都能用，随时随地回到班级</small></div>
+      <div><b>持续更新</b><small>每一点改进，都来自同学们的真实使用</small></div>
+    </section>
+
+    <section class="ll-about" id="ll-about">
+      <div class="ll-about-visual" aria-hidden="true">
+        <svg viewBox="0 0 560 500" class="ll-art" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="llb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9CB"/><stop offset="1" stop-color="#F3C58E"/></linearGradient><linearGradient id="llb2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#8E1023"/></linearGradient><filter id="llsh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#6B3A18" flood-opacity=".18"/></filter></defs>
+          <rect x="20" y="20" width="520" height="460" rx="30" fill="url(#llb1)"/>
+          <circle cx="446" cy="96" r="86" fill="#FFF7E8" opacity=".7"/><path d="M40 390c92-72 178-80 262-28s150 50 234-14v112H40z" fill="#F7DFC1" opacity=".7"/>
+          <g filter="url(#llsh2)"><rect x="84" y="94" width="224" height="282" rx="18" fill="#FFFBF4" transform="rotate(-5 196 235)"/>
+            <rect x="110" y="124" width="170" height="110" rx="12" fill="#F0DCC4"/><path d="M118 210l38-38 26 24 34-44 38 48v20H118z" fill="#D9B998"/><circle cx="163" cy="152" r="14" fill="#FFF2D9"/>
+            <rect x="110" y="256" width="124" height="11" rx="5.5" fill="#3A2A20"/><rect x="110" y="280" width="166" height="8" rx="4" fill="#DDCBB9"/><rect x="110" y="298" width="140" height="8" rx="4" fill="#E7D9C9"/>
+            <rect x="110" y="330" width="86" height="24" rx="12" fill="#C8102E"/><text x="126" y="346" fill="#FFF8EE" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei',sans-serif">班级活动</text>
+          </g>
+          <g filter="url(#llsh2)"><rect x="276" y="160" width="212" height="248" rx="18" fill="#FFFBF4" transform="rotate(6 382 284)"/>
+            <rect x="302" y="190" width="158" height="86" rx="12" fill="url(#llb2)"/><text x="324" y="226" fill="#FFE8B7" font-size="11" letter-spacing="2" font-family="Arial">XKYCTP · 公告</text><text x="324" y="251" fill="#FFF8EE" font-size="15" font-weight="700" font-family="'Microsoft YaHei',sans-serif">今天，也要加油。</text>
+            <circle cx="330" cy="314" r="15" fill="#F3E2CE"/><rect x="356" y="304" width="92" height="9" rx="4.5" fill="#3A2A20"/><rect x="356" y="320" width="68" height="7" rx="3.5" fill="#DDCBB9"/>
+            <circle cx="330" cy="360" r="15" fill="#F3E2CE"/><rect x="356" y="350" width="104" height="9" rx="4.5" fill="#3A2A20"/><rect x="356" y="366" width="80" height="7" rx="3.5" fill="#DDCBB9"/>
+          </g>
+          <g filter="url(#llsh2)"><rect x="118" y="382" width="286" height="58" rx="16" fill="#231D1A"/><circle cx="150" cy="411" r="14" fill="#FFDDA1"/><path d="M144 411l4 4 7-8" stroke="#3A2412" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="174" y="416" fill="#FFF6E7" font-size="12" font-weight="700" font-family="'Microsoft YaHei',sans-serif">把每一天，都留在班级里。</text></g>
+        </svg>
+      </div>
+      <div class="ll-about-copy">
+        <div class="ll-eyebrow dark"><i></i> ABOUT · 关于班级平台</div>
+        <h2>为班级而生的<br>数字空间。</h2>
+        <p>班级平台（xkyctp）是一个面向同学和老师的轻量级班级服务空间。它不追求复杂，只希望把每天真正会用到的信息，放在离大家最近的地方。</p>
+        <p>从早上的课表、今天的作业，到班会公告、班级相册、课间讨论，再到借阅书城和班费账本——打开一次，就知道班级里发生了什么。</p>
+        <div class="ll-about-points">
+          <div><span>01</span><b>打开就能看</b><small>首页搜索直达各个功能，常用信息一眼找到</small></div>
+          <div><span>02</span><b>每个班都不一样</b><small>公告、相册、书城、账本，记录属于我们班自己的故事</small></div>
+          <div><span>03</span><b>一直在变好</b><small>根据大家的反馈持续打磨，越用越顺手</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ll-features" id="ll-features">
+      <div class="ll-sec-head"><div class="ll-eyebrow dark"><i></i> FEATURES · 功能</div><h2>每天会用到的，都在这里。</h2><p>不用记很多网址，不用在群聊里翻记录。班级的事，有一个固定的地方。</p></div>
+      <div class="ll-cards">
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 5l8 4.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M8 15h8M8 12h5"/></svg></div><h3>班级公告</h3><p>重要通知不再被聊天消息刷走，一打开就能看到班级的最新消息。</p><span>01</span></article>
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>作业与课表</h3><p>今天有什么作业、下一节是什么课，清清楚楚；重要事项还会提醒。</p><span>02</span></article>
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h7a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-7a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h7z"/></svg></div><h3>班级论坛</h3><p>分享见闻、讨论问题、互相帮忙。让班级里每一个声音都被听见。</p><span>03</span></article>
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m5.5 17 4.4-4.2 3 2.6 2.3-2 3.2 3.2"/></svg></div><h3>班级相册</h3><p>运动会、班会、春游……把属于我们班的每一个瞬间留下来。</p><span>04</span></article>
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18M9 8.5h6M9 12h4"/></svg></div><h3>借阅书城</h3><p>班级自己的线上书架，扫码借书、看简介、了解店铺，让好书流动起来。</p><span>05</span></article>
+        <article class="ll-card"><div class="ll-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14v11H5z"/><path d="M8 10h8M8 13.5h5"/><circle cx="17" cy="17" r="4.5" fill="#FBF7F0"/><path d="M17 14.8v4.4M14.8 17h4.4"/></svg></div><h3>班费账本</h3><p>每一笔收入与支出都有记录，余额和本月汇总随时可查，干净明白。</p><span>06</span></article>
+      </div>
+    </section>
+
+    <section class="ll-tech" id="ll-tech">
+      <div class="ll-tech-copy">
+        <div class="ll-eyebrow light"><i></i> OPEN SOURCE · 技术与开源</div>
+        <h2>透明、轻量，<br>持续生长。</h2>
+        <p>xkyctp 班级服务平台基于单文件前端与 Supabase 构建，前端部署在 GitHub Pages。我们相信，好的班级工具应该简单、透明，也应该听得见使用它的人的声音。</p>
+        <p>源码已经公开在 GitHub，欢迎来看看我们是怎么做的，也欢迎提出建议、问题和想法。每一次改进，都会变成下一次打开时的顺手。</p>
+        <div class="ll-tech-actions">
+          <a class="ll-github-btn" href="https://github.com/xingyaotie/bjfw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.4 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.3 11.3 0 0 0 12 .8z"/></svg> 查看 GitHub 仓库 <span>↗</span></a>
+          <span class="ll-repo">github.com/xingyaotie/bjfw</span>
+        </div>
+      </div>
+      <div class="ll-tech-art" aria-hidden="true">
+        <svg viewBox="0 0 520 430" class="ll-art" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="llt1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17262B"/><stop offset="1" stop-color="#0B1217"/></linearGradient><linearGradient id="llt2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F26A3D"/><stop offset="1" stop-color="#FFD48C"/></linearGradient></defs>
+          <rect x="18" y="18" width="484" height="394" rx="26" fill="url(#llt1)"/>
+          <circle cx="76" cy="68" r="6" fill="#FF6B57"/><circle cx="98" cy="68" r="6" fill="#FFD36E"/><circle cx="120" cy="68" r="6" fill="#65D6A6"/>
+          <text x="48" y="116" fill="#8CA2A7" font-size="11" letter-spacing="1.5" font-family="Consolas,monospace">// xkyctp · class platform</text>
+          <text x="48" y="154" fill="#FFE3AE" font-size="17" font-family="Consolas,monospace">const classLife = {</text>
+          <text x="70" y="184" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">notice: <tspan fill="#FFD48C">'公告'</tspan>,</text>
+          <text x="70" y="212" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">homework: <tspan fill="#FFD48C">'作业'</tspan>,</text>
+          <text x="70" y="240" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">forum: <tspan fill="#FFD48C">'论坛'</tspan>,</text>
+          <text x="70" y="268" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">gallery: <tspan fill="#FFD48C">'相册'</tspan>,</text>
+          <text x="70" y="296" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">books: <tspan fill="#FFD48C">'借阅书城'</tspan>,</text>
+          <text x="70" y="324" fill="#8BE0C3" font-size="14" font-family="Consolas,monospace">ledger: <tspan fill="#FFD48C">'账本'</tspan></text>
+          <text x="48" y="358" fill="#FFE3AE" font-size="17" font-family="Consolas,monospace">};</text>
+          <rect x="48" y="378" width="148" height="24" rx="12" fill="url(#llt2)" opacity=".9"/><text x="68" y="394" fill="#23150C" font-size="10.5" font-weight="800" font-family="'Microsoft YaHei',sans-serif">让班级生活更简单</text>
+          <g opacity=".5" stroke="#7DD3FC" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M430 130l18 18-18 18"/><path d="M454 130l18 18-18 18" opacity=".5"/></g>
+          <g opacity=".35" stroke="#FFD48C" stroke-width="1.2"><path d="M430 230h38M430 246h26M430 262h33"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="ll-cta">
+      <div class="ll-eyebrow dark"><i></i> 2027 · 元旦快乐</div>
+      <h2>新的一年，<br>回到你的班级。</h2>
+      <p>公告、作业、朋友和那些共同度过的时光，都在这里等你。</p>
+      <button type="button" class="ll-login-btn ll-big ll-cta-btn" data-lg-login>登录班级平台 <span>→</span></button>
+    </section>
+  </main>
+
+  <footer class="ll-footer">
+    <div><img src="./logo.png" alt="" class="ll-logo" onerror="this.style.display='none'"><span><b>xkyctp</b><small>班级服务平台 · 为班级而生</small></span></div>
+    <div class="ll-foot-links"><a href="https://github.com/xingyaotie/bjfw" target="_blank" rel="noopener">GitHub</a><a href="#ll-about">关于</a><a href="#ll-features">功能</a><a href="#ll-tech">技术</a></div>
+    <small class="ll-copy">© 2027 xkyctp 班级服务平台 · 让班级生活更简单一点。</small>
+  </footer>
+</div>
+
   <div class="login-top">
     <span class="school">xkyctp</span>
     <span class="cls">班级平台</span>
+    <button type="button" id="lgBackToLanding" class="lg-back">‹ 返回介绍</button>
   </div>
   <div class="login-main">
     <div class="login-stack">
@@ -7297,18 +7470,8 @@ window.__supaReady = new Promise(function (resolve) {
 
   /* 模块自己的一级页面不显示「返回」，二级才显示 */
   function modAtRoot() {
-    if (currentMod === 'search' || currentMod === 'forum') return true;
-    if (currentMod === 'class') return hwState.view === 'home';
-    if (currentMod === 'rank') return rankState.view === 'list' && !rankFrom;
-    if (currentMod === 'homework') return hwState.view === 'home';
-    if (currentMod === 'cube') return cubeState.view === 'home';
-    if (currentMod === 'more') return moreState.view === 'info';
-    if (currentMod === 'bookadmin') return true;
-    if (currentMod === 'hwlib') return false;
-    if (currentMod === 'compose') return false;
-    if (currentMod === 'couponNew') return false;
-    if (currentMod === 'redeem') return false;
-    return false;                    /* 会员、我的资料这些二级页要能返回 */
+    /* 只有搜索首页不显示返回；其余模块（含论坛、借书、班级首页等）统一显示返回，缺返回的页面一并补上 */
+    return currentMod === 'search';
   }
   function syncAppChrome() {
     if (!TAB_UI) return;
@@ -7944,11 +8107,46 @@ function appTab(t) {
       '</div></div>';
   }
 
+  /* ---------- 登录落地页 → 登录按钮放大到全屏 → 进入登录表单 ---------- */
+  function lgOpenLogin(btn) {
+    if (document.body.classList.contains('lg-expanding')) return;
+    document.body.classList.remove('lg-landing-on');
+    var r = btn.getBoundingClientRect();
+    var ov = document.createElement('div');
+    ov.className = 'lg-expand';
+    ov.innerHTML = '<span class="lg-expand-txt">登录班级平台</span>';
+    ov.style.left = r.left + 'px'; ov.style.top = r.top + 'px';
+    ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
+    ov.style.borderRadius = '999px'; ov.style.fontSize = '13px';
+    document.body.appendChild(ov);
+    document.body.classList.add('lg-expanding');
+    void ov.offsetWidth;
+    setTimeout(function () {
+      ov.style.left = '0px'; ov.style.top = '0px'; ov.style.width = '100vw'; ov.style.height = '100vh';
+      ov.style.borderRadius = '0px'; ov.style.fontSize = (window.innerWidth > 900 ? '36px' : '26px');
+    }, 40);
+    setTimeout(function () {
+      var lv = $('loginView');
+      if (lv) lv.classList.remove('lg-landing');
+      document.body.classList.remove('lg-expanding');
+      try { window.scrollTo(0, 0); } catch (e) {}
+      setTimeout(function () { ov.classList.add('fade'); setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 430); }, 90);
+      setTimeout(function () { if (lv && lv.classList.contains('lg-landing')) return; var u = $('username'); if (u) { try { u.focus(); } catch (e) {} } }, 160);
+    }, 1260);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-lg-login]') : null;
+    if (b) { e.preventDefault(); lgOpenLogin(b); return; }
+    var back = e.target.closest ? e.target.closest('#lgBackToLanding') : null;
+    if (back) { var lv = $('loginView'); if (lv) lv.classList.add('lg-landing'); document.body.classList.add('lg-landing-on'); try { window.scrollTo(0, 0); } catch (err) {} }
+  });
   function showLogin() {
+    document.body.classList.add('lg-landing-on');
     /* 登录页必须纯白：先把主题相关的 class 全清掉，防止登出后还留着黑橙/黑金 */
     try { clearThemeClass(); } catch (e) {}
     $('appView').hidden = true;
     $('loginView').hidden = false;
+    try { $('loginView').classList.add('lg-landing'); } catch (e) {}
     document.body.classList.remove('glass-nav');
     syncStatusBar();                     /* 登录页是白的，状态栏也跟着变白 */
     showActions(false);
@@ -7956,7 +8154,7 @@ function appTab(t) {
     renderLoginNotice(S.boot && S.boot.login_notice);
     /* 从短信登录状态退出/过期回来，先切回账号密码表单 */
     if ($('smsLoginForm')) switchSmsLogin(false);
-    setTimeout(function () { var u = $('username'); if (u) u.focus(); }, 150);
+    setTimeout(function () { if ($('loginView').classList.contains('lg-landing')) return; var u = $('username'); if (u) u.focus(); }, 150);
   }
 
   /* ---------- 登录 ---------- */
@@ -9045,6 +9243,199 @@ function openModule(mod, name) {
     try { localStorage.setItem(SEARCH_HIST_KEY, JSON.stringify(a.slice(0, 8))); } catch (e) {}
   }
 
+  /* ================= 2027 元旦 · 搜索页横幅 / 倒计时 / 礼包 / 烟花 ================= */
+  var NY_TARGET_MS = Date.parse('2027-01-01T00:00:00+08:00');
+  var NY_END_MS = Date.parse('2027-01-02T00:00:00+08:00');
+  var nySearchTimer = null;
+  function nyNowMs() {
+    try {
+      var q = new URLSearchParams(location.search).get('nytest');
+      if (q) { if (q === '1') return Date.parse('2027-01-01T12:00:00+08:00'); var x = Date.parse(q); if (isFinite(x)) return x; }
+    } catch (e) {}
+    return Date.now();
+  }
+  function nyPhase(ms) { ms = (ms == null ? nyNowMs() : ms); return ms < NY_TARGET_MS ? 'before' : (ms < NY_END_MS ? 'day' : 'after'); }
+  function nyP2(n) { return n < 10 ? '0' + n : '' + n; }
+  function nyFmtTs(s) { if (!s) return ''; try { var d = new Date(s); if (!isFinite(d.getTime())) return String(s).replace('T', ' ').slice(0, 16); var c = new Date(d.getTime() + 8 * 3600 * 1000); return c.getUTCFullYear() + '-' + nyP2(c.getUTCMonth() + 1) + '-' + nyP2(c.getUTCDate()) + ' ' + nyP2(c.getUTCHours()) + ':' + nyP2(c.getUTCMinutes()); } catch (e) { return String(s || '').slice(0, 16); } }
+  function nyCountdownText(ms) {
+    ms = (ms == null ? nyNowMs() : ms);
+    if (ms >= NY_END_MS) return '元旦快乐 · 2027';
+    if (ms >= NY_TARGET_MS) return '今天就是元旦！';
+    var sec = Math.max(0, Math.floor((NY_TARGET_MS - ms) / 1000));
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return (d ? d + ' 天 ' : '') + nyP2(h) + ':' + nyP2(m) + ':' + nyP2(s);
+  }
+  function nyHeroHtml() {
+    var ms = nyNowMs(), ph = nyPhase(ms);
+    var cta = ph === 'day' ? '领取元旦礼品 ›' : (ph === 'after' ? '查看元旦活动 ›' : '查看元旦活动 ›');
+    return '<button type="button" class="ny-hero" id="nyHeroBtn" aria-label="查看元旦活动">' +
+      '<span class="ny-hero-glow"></span><span class="ny-hero-year">2027</span>' +
+      '<span class="ny-hero-kicker">2027 · HAPPY NEW YEAR</span>' +
+      '<h2>元旦快乐</h2>' +
+      '<p class="ny-hero-sub">愿新岁胜旧年，所愿皆成真</p>' +
+      '<span class="ny-hero-cd"><small>距离元旦还有</small><b id="nyHeroCount">' + esc(nyCountdownText(ms)) + '</b></span>' +
+      '<span class="ny-hero-cta' + (ph === 'day' ? ' hot' : '') + '" id="nyHeroCta">' + cta + '</span>' +
+      '</button>';
+  }
+  function nyTickSearch() {
+    var el = $('nyHeroCount');
+    if (!el) { if (nySearchTimer) { clearInterval(nySearchTimer); nySearchTimer = null; } return; }
+    var ms = nyNowMs(), ph = nyPhase(ms);
+    el.textContent = nyCountdownText(ms);
+    var cta = $('nyHeroCta'); if (cta) { cta.textContent = ph === 'day' ? '领取元旦礼品 ›' : '查看元旦活动 ›'; cta.classList.toggle('hot', ph === 'day'); }
+  }
+  function nyMountSearch() {
+    var b = $('nyHeroBtn'); if (b) b.onclick = nyOpenActivity;
+    if (nySearchTimer) clearInterval(nySearchTimer);
+    nySearchTimer = setInterval(nyTickSearch, 1000);
+    nyTickSearch();
+  }
+  function nyGiftDefs() {
+    return { cash: { label: '1.9 元现金红包', sub: '直接存入账本余额，可随时使用', icon: '¥', tag: '现金' }, gems: { label: '227 宝石', sub: '平台通用宝石，商城 / 兑换都能用', icon: '◆', tag: '人气' }, vip: { label: 'Pro 会员 4 天券', sub: '领取后生成一张 Pro 4 天会员券，点立即兑换激活', icon: 'P', tag: '会员' } };
+  }
+  function nyActivityHtml(state) {
+    var ph = nyPhase(), claimed = !!state.claimed, c = state.claim || null;
+    var defs = nyGiftDefs();
+    var sel = claimed ? c.gift : (state.__sel || '');
+    var cards = ['cash', 'gems', 'vip'].map(function (k) {
+      var d = defs[k], on = sel === k;
+      return '<button type="button" class="ny-gift' + (on ? ' on' : '') + (claimed ? ' locked' : '') + '" data-ny-gift="' + k + '"' + (claimed ? ' disabled' : '') + '>' +
+        '<span class="ny-gift-ico ' + k + '">' + d.icon + '</span>' +
+        '<span class="ny-gift-txt"><b>' + d.label + '</b><small>' + d.sub + '</small></span>' +
+        '<span class="ny-gift-tag">' + d.tag + '</span>' +
+        '<span class="ny-gift-radio">' + (on ? '✓' : '') + '</span></button>';
+    }).join('');
+    var claimArea;
+    if (claimed) {
+      var body = '';
+      if (c.gift === 'cash') body = '<b>1.9 元现金红包已存入账本余额</b><small>可以在「更多 → 账本」里查看这笔收入</small>';
+      else if (c.gift === 'gems') body = '<b>227 宝石已到账</b><small>当前宝石：' + (state.gems != null ? state.gems : '—') + '</small>';
+      else body = '<b>Pro 会员 4 天券已发放</b><small>券码：<code>' + esc(c.coupon_code || '') + '</code></small>' +
+          (c.coupon_redeemed ? '<small class="ny-redeemed">已兑换，Pro 会员有效期至 ' + esc(nyFmtTs(state.vip_until)) + '</small>'
+            : '<span class="ny-coupon-btns"><button type="button" class="btn primary sm" id="nyRedeemBtn">立即兑换 Pro 4 天</button><button type="button" class="btn ghost sm" id="nyCopyBtn">复制券码</button></span>');
+      claimArea = '<div class="ny-result"><div class="ny-result-ico">' + (c.gift === 'vip' && !c.coupon_redeemed ? '🎟️' : '🎉') + '</div><div class="ny-result-txt">' + body + '</div></div>';
+    } else {
+      var can = ph === 'day';
+      var btnTxt = can ? (sel ? '领取元旦礼包' : '先选择一种礼包') : (ph === 'after' ? '活动已结束' : '元旦当天开放领取');
+      claimArea = '<button type="button" class="ny-claim-btn' + (can && sel ? ' is-hot' : '') + '" id="nyClaimBtn"' + (!can || !sel ? ' disabled' : '') + '>' + btnTxt + '</button>' +
+        '<div class="ny-claim-tip">' + (ph === 'before' ? '每个账号限领 1 次，3 选 1；1 月 1 日当天 00:00 开放，23:59 截止' : (ph === 'day' ? '每个账号限领 1 次，3 选 1；今天 23:59 截止' : '本次元旦礼包已结束，谢谢参与')) + '</div>';
+    }
+    return '<div class="ny-act">' +
+      '<div class="ny-act-hero"><span class="ny-act-k">2027 · NEW YEAR GIFT</span><h2>元旦快乐</h2><p>新的一岁，愿你有光可追，有梦可赴。</p>' +
+        '<div class="ny-act-cd"><small>' + (ph === 'before' ? '距离元旦还有' : (ph === 'day' ? '今天是元旦' : '活动已结束')) + '</small><b id="nyActCount">' + esc(nyCountdownText()) + '</b></div></div>' +
+      '<div class="ny-act-sec"><h3>选一份新年礼包</h3><div class="ny-gifts">' + cards + '</div></div>' +
+      '<div class="ny-act-claim">' + claimArea + '</div>' +
+      '<div class="ny-act-note">元旦礼包仅限 2027 年 1 月 1 日当天领取，每个账号只能选择一种；<br>礼包领取后立即到账（会员券需点「立即兑换」激活）。</div>' +
+      '</div>';
+  }
+  function nyActivityPaint(m, state) {
+    var root = m.querySelector('#nyActivity'); if (!root) return;
+    state = state || m._nyState || {}; state.__sel = m._nySel || state.__sel || '';
+    root.innerHTML = nyActivityHtml(state);
+    var ph = nyPhase(); m._nyPhase = ph;
+    root.querySelectorAll('.ny-gift').forEach(function (b) {
+      b.onclick = function () {
+        if (state.claimed || b.disabled) return;
+        m._nySel = b.getAttribute('data-ny-gift'); state.__sel = m._nySel; nyActivityPaint(m, state);
+      };
+    });
+    var cb = root.querySelector('#nyClaimBtn');
+    if (cb) cb.onclick = function () {
+      if (cb.disabled || m._nyBusy) return;
+      var gift = m._nySel; if (!gift) { toast('先选一种礼包', 'err', 1800); return; }
+      m._nyBusy = true; cb.disabled = true; cb.textContent = '领取中…';
+      api('api_ny_claim', { p_token: S.token, p_gift: gift }).then(function (r) {
+        m._nyBusy = false;
+        if (!r || r.ok === false) { toast((r && r.error) || '领取失败，请稍后再试', 'err', 3000); nyActivityRefresh(m); return; }
+        toast(r.message || '领取成功，元旦快乐！', 'ok', 3200);
+        m._nySel = '';
+        nyActivityRefresh(m);
+      }, function (e) { m._nyBusy = false; toast((e && e.message) || '领取失败，请稍后再试', 'err', 3000); nyActivityRefresh(m); });
+    };
+    var rb = root.querySelector('#nyRedeemBtn');
+    if (rb) rb.onclick = function () {
+      var code = state.claim && state.claim.coupon_code; if (!code || rb.disabled) return;
+      rb.disabled = true; rb.textContent = '兑换中…';
+      api('api_coupon_redeem', { p_token: S.token, p_code: code }).then(function (r) {
+        if (!r || r.ok === false) { toast((r && r.error) || '兑换失败，请稍后再试', 'err', 3000); rb.disabled = false; rb.textContent = '立即兑换 Pro 4 天'; return; }
+        toast('Pro 会员 4 天已到账，有效期至 ' + nyFmtTs(r.until), 'ok', 3200);
+        try { S.me = S.me || {}; S.me.role = 'vip'; if (r.until) S.me.vip_until = r.until; } catch (e) {}
+        api('api_resume', { p_token: S.token }).then(function (rr) { if (rr && rr.profile) { S.me = rr.profile; try { saveSession(rr.token || S.token, rr.profile); } catch (e) {} } }).catch(function () {});
+        nyActivityRefresh(m);
+      }, function (e) { toast((e && e.message) || '兑换失败，请稍后再试', 'err', 3000); rb.disabled = false; rb.textContent = '立即兑换 Pro 4 天'; });
+    };
+    var cp = root.querySelector('#nyCopyBtn');
+    if (cp) cp.onclick = function () {
+      var code = state.claim && state.claim.coupon_code; if (!code) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code); else { var ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+        toast('券码已复制', 'ok', 1600);
+      } catch (e) { toast('复制失败，请记下券码：' + code, 'err', 2800); }
+    };
+    if (m._nyTimer) clearInterval(m._nyTimer);
+    m._nyTimer = setInterval(function () {
+      if (!document.body.contains(m)) { clearInterval(m._nyTimer); m._nyTimer = null; return; }
+      var n = m.querySelector('#nyActCount'); if (n) n.textContent = nyCountdownText();
+      var p2 = nyPhase(); if (p2 !== m._nyPhase) { m._nyPhase = p2; if (!m._nyBusy) nyActivityRefresh(m); }
+    }, 1000);
+  }
+  function nyActivityRefresh(m) {
+    api('api_ny_my_claim', { p_token: S.token }).then(function (r) {
+      if (!document.body.contains(m)) return;
+      if (!r || r.ok === false) { var rt = m.querySelector('#nyActivity'); if (rt) rt.innerHTML = '<div class="ny-act-error">' + esc((r && r.error) || '活动数据没取到') + '<button type="button" class="btn primary sm" id="nyRetry">再试一次</button></div>'; var b = m.querySelector('#nyRetry'); if (b) b.onclick = function () { nyActivityRefresh(m); }; return; }
+      if (S.me && r.gems != null) { try { S.me.gems = r.gems; } catch (e) {} }
+      m._nyState = r; nyActivityPaint(m, r);
+    }, function (e) {
+      var rt = m.querySelector('#nyActivity'); if (rt) rt.innerHTML = '<div class="ny-act-error">' + esc((e && e.message) || '活动数据没取到，请稍后再试') + '<button type="button" class="btn primary sm" id="nyRetry">再试一次</button></div>'; var b = m.querySelector('#nyRetry'); if (b) b.onclick = function () { nyActivityRefresh(m); };
+    });
+  }
+  function nyOpenActivity() {
+    var m = modal('元旦快乐', '<div id="nyActivity"><div class="loading"><span class="spinner"></span>正在准备元旦活动…</div></div>', '', 720);
+    m._nySel = ''; nyActivityRefresh(m);
+  }
+  /* 元旦当天全站烟花 + 祝福语（所有用户，1 月 1 日当天有效） */
+  var nyFwTimer = null, nyFwBits = [];
+  function nyFwStop() { if (nyFwTimer) { clearInterval(nyFwTimer); nyFwTimer = null; } var c = document.getElementById('nyFwCanvas'); if (c) c.remove(); nyFwBits = []; }
+  function nyFwStart() {
+    if (document.getElementById('nyFwCanvas')) return;
+    var c = document.createElement('canvas'); c.id = 'nyFwCanvas'; document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    function size() { c.width = window.innerWidth; c.height = window.innerHeight; }
+    size(); window.addEventListener('resize', size);
+    var colors = ['#FFD36E', '#FF7A59', '#FF4D6D', '#7EE8FA', '#F6E7B4', '#C4B5FD'];
+    nyFwBits = [];
+    function burst() {
+      var x = c.width * (0.15 + Math.random() * 0.7), y = c.height * (0.12 + Math.random() * 0.35);
+      var col = colors[Math.floor(Math.random() * colors.length)], n = 26 + Math.floor(Math.random() * 18);
+      for (var i = 0; i < n; i++) {
+        var a = Math.PI * 2 * i / n + Math.random() * 0.35, sp = 1.2 + Math.random() * 3.6;
+        nyFwBits.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col, sz: 1.2 + Math.random() * 1.8 });
+      }
+    }
+    for (var k = 0; k < 3; k++) burst();
+    nyFwTimer = setInterval(function () {
+      if (!document.body.contains(c)) { clearInterval(nyFwTimer); nyFwTimer = null; return; }
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.globalCompositeOperation = 'lighter';
+      if (Math.random() < 0.32) burst();
+      for (var i = nyFwBits.length - 1; i >= 0; i--) {
+        var b = nyFwBits[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.045; b.vx *= 0.985; b.vy *= 0.985; b.life -= 0.016;
+        if (b.life <= 0) { nyFwBits.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, b.sz, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }, 32);
+  }
+  function nyFestivalCheck() {
+    var day = nyPhase() === 'day';
+    if (day) {
+      if (!document.body.classList.contains('ny-day')) document.body.classList.add('ny-day');
+      nyFwStart();
+      if (!document.getElementById('nyGreet')) { var g = document.createElement('div'); g.id = 'nyGreet'; g.innerHTML = '<span>🎆</span><b>元旦快乐 · 2027 新年快乐</b><span>🎇</span>'; document.body.appendChild(g); }
+    } else {
+      document.body.classList.remove('ny-day'); nyFwStop(); var gg = document.getElementById('nyGreet'); if (gg) gg.remove();
+    }
+  }
   function renderSearchPage() {
     function entry(go, icon, title, sub) {
       return '<button type="button" class="entry-card" data-go="' + go + '">' +
@@ -9054,7 +9445,7 @@ function openModule(mod, name) {
     }
     $('modBody').innerHTML =
       '<div class="app-search">' +
-        '<div class="app-brand">xkyctp<em>班级服务平台</em></div>' +
+        '<div class="ny-hero-wrap">' + nyHeroHtml() + '</div>' +
         '<div class="app-search-box">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
@@ -9089,25 +9480,6 @@ function openModule(mod, name) {
             '<span>下载安卓版 App<small>装上不用每次登录，打开更快</small></span>' +
             '<span class="arrow">↓</span>' +
           '</a>') +
-        '<div class="search-entries">' +
-          ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
-            ((S.boot && S.boot.status_member === 'hidden') ? '' :
-              '<button type="button" class="entry-card" data-go="member">' +
-                '<span class="ec-ico">' + UI_ICON.gem + '</span>' +
-                '<span class="ec-txt"><b>会员</b><small>方案、会员权益、我的订单</small></span>' +
-                '<span class="arrow">›</span></button>')) +
-          ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ? '' :
-            '<button type="button" class="entry-card" data-go="redeem">' +
-              '<span class="ec-ico">' + UI_ICON.ticket + '</span>' +
-              '<span class="ec-txt"><b>奖券兑换</b><small>扫 会员兑换券，马上开通</small></span>' +
-              '<span class="arrow">›</span></button>') +
-          entry('classroom', UI_ICON.seat, '教室座位', '教室平面图、调座位、座位表') +
-          entry('grades', UI_ICON.chart, '成绩分析', '三次考试的分数、排名和趋势') +
-          entry('album', UI_ICON.photo, '班级相册', '大家传的照片') +
-          entry('favs', UI_ICON.star, '我的收藏', '收藏过的帖子') +
-          entry('ledger', UI_ICON.ledger, '账本', '个人收支、余额和本月汇总') +
-          entry('hwlib', UI_ICON.book, '参考答案', '老师整理的参考答案') +
-        '</div>' +
       '</div>';
 
     var input = $('appSearchInput');
@@ -9117,22 +9489,14 @@ function openModule(mod, name) {
     function paintHome() {
       if (!home) return;
       var hist = searchHist();
-      var hot = ['签到', '商城', '排行榜', '班级周报', '班级热点', '课表', '食堂菜单', '我的二维码', '成绩分析', '教室座位', '班级相册', '我的收藏', '消息中心', '好友', '信箱', '账本', '参考答案', '软件市场', '使用教程'];
-      home.innerHTML =
-        (hist.length
-          ? '<div class="app-search-sec">最近搜索' +
-              '<button type="button" class="link" data-hist-clear="1" style="float:right;font-size:12px">清空</button>' +
-            '</div>' +
-            '<div class="chips">' + hist.map(function (k) {
-              return '<button type="button" class="chip-btn" data-hist="' + esc(k) + '">' + esc(k) + '</button>';
-            }).join('') + '</div>'
-          : '') +
-        '<div class="app-search-sec">常用功能</div>' +
-        '<div class="chips">' + hot.map(function (k) {
-          return '<button type="button" class="chip-btn" data-hot="' + esc(k) + '">' + esc(k) + '</button>';
-        }).join('') + '</div>';
+      home.innerHTML = hist.length
+        ? '<div class="app-search-sec">最近搜索<button type="button" class="link" data-hist-clear="1" style="float:right;font-size:12px">清空</button></div>' +
+          '<div class="chips">' + hist.map(function (k) { return '<button type="button" class="chip-btn" data-hist="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>'
+        : '';
     }
     paintHome();
+    $('modTitle').textContent = '元旦快乐';
+    nyMountSearch();
 
     if (home) home.addEventListener('click', function (e) {
       if (e.target.closest('[data-hist-clear]')) {
@@ -26436,6 +26800,8 @@ function openModule(mod, name) {
     if (!btn) return;
     var top = 66;
     try {
+      var nyh = document.getElementById('nyHeroBtn');
+      if (nyh) { var nr = nyh.getBoundingClientRect(); if (nr.height > 0) top = Math.round(nr.bottom) + 8; }
       var nav = document.querySelector('#modView > header');
       if (nav) top = Math.round(nav.getBoundingClientRect().bottom) + 10;
       var mq = document.querySelector('#modView > .marquee:not([hidden])');
@@ -26443,6 +26809,10 @@ function openModule(mod, name) {
         var r = mq.getBoundingClientRect();
         if (r.height > 0) top = Math.round(r.bottom) + 8;
       }
+    } catch (e) {}
+    try {
+      var nyh2 = document.getElementById('nyHeroBtn');
+      if (nyh2) { var nr2 = nyh2.getBoundingClientRect(); if (nr2.height > 0) top = Math.round(nr2.bottom) + 8; }
     } catch (e) {}
     btn.style.top = Math.max(62, top) + 'px';
   }
@@ -26618,6 +26988,7 @@ function openModule(mod, name) {
   /* ---------- go ---------- */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { bind(); boot(); });
   else { bind(); boot(); }
+  setTimeout(function () { try { nyFestivalCheck(); setInterval(nyFestivalCheck, 30000); } catch (e) {} }, 500);
 
   /* ============================================================
    * 借阅书城 v2（多商家 / 条形码 / 可借·已借出 / 商家中心）
@@ -29201,7 +29572,7 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-29-2';
+  var WEB_BUILD = '2026-12-31-1';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
@@ -29231,5 +29602,208 @@ function openModule(mod, name) {
   window.addEventListener('pageshow', function (e) { if (e.persisted) checkFresh(); });
 })();
 </script>
+
+<style>
+/* ===== 2027 元旦：搜索横幅 / 活动页 / 礼包 / 烟花 ===== */
+.ny-hero-wrap{padding:2px 0 12px}
+.ny-hero{position:relative;display:block;width:100%;border:1px solid rgba(255,214,150,.25);border-radius:20px;padding:20px 18px 18px;text-align:left;background:linear-gradient(135deg,#15141b 0%,#261a20 52%,#4a2020 100%);color:#fff;overflow:hidden;box-shadow:0 16px 36px rgba(80,20,20,.22);cursor:pointer;font-family:inherit}
+.ny-hero-glow{position:absolute;right:-55px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,145,75,.62),rgba(255,90,60,.15) 52%,transparent 70%);pointer-events:none}
+.ny-hero::before{content:"";position:absolute;right:22px;top:28px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,226,150,.9) 0 1.5px,transparent 2px),radial-gradient(circle,rgba(255,180,120,.85) 0 1.4px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.65) 0 1.2px,transparent 2px);background-size:37px 41px,53px 47px,29px 31px;background-position:0 0,14px 9px,7px 20px;opacity:.55;transform:rotate(10deg);pointer-events:none}
+.ny-hero-year{position:absolute;right:8px;bottom:-26px;font-family:Georgia,'Times New Roman',serif;font-size:104px;font-weight:900;letter-spacing:-6px;color:transparent;-webkit-text-stroke:1.2px rgba(255,225,170,.2);line-height:1;pointer-events:none}
+.ny-hero-kicker{position:relative;display:inline-block;font-size:9.5px;letter-spacing:2.4px;color:#FFD79A;font-weight:700;margin-bottom:5px}
+.ny-hero h2{position:relative;font-family:'Songti SC','SimSun','Noto Serif SC',Georgia,serif;font-size:38px;line-height:1.15;letter-spacing:2px;font-weight:900;color:#FFE9B8;margin:0 0 5px;text-shadow:0 2px 18px rgba(255,160,90,.28)}
+.ny-hero-sub{position:relative;margin:0 0 14px;font-size:13px;color:rgba(255,241,222,.82);letter-spacing:1px}
+.ny-hero-cd{position:relative;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(255,215,160,.18);margin-right:8px}
+.ny-hero-cd small{font-size:10.5px;color:rgba(255,232,205,.72)}
+.ny-hero-cd b{font-size:15px;color:#FFE2A8;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.ny-hero-cta{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:800;color:#2A1710;background:linear-gradient(135deg,#FFE3A8,#FFB35C);box-shadow:0 5px 16px rgba(255,150,70,.28);vertical-align:middle}
+.ny-hero-cta.hot{background:linear-gradient(135deg,#FFF0B8,#FFB347 48%,#FF6A4A);color:#36150A;animation:nyPulse 1.7s infinite}
+.ny-hero:active{transform:translateY(1px)}
+@keyframes nyPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,170,90,.55),0 5px 16px rgba(255,150,70,.28)}50%{box-shadow:0 0 0 8px rgba(255,170,90,0),0 5px 18px rgba(255,150,70,.4)}}
+/* 活动页 */
+.ny-act{padding:2px 0 8px}
+.ny-act-hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 20px 20px;text-align:center;background:linear-gradient(150deg,#17141c 0%,#34201e 55%,#6B251F 100%);color:#fff;margin-bottom:14px;border:1px solid rgba(255,210,140,.22)}
+.ny-act-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 20%,rgba(255,200,120,.22),transparent 35%),radial-gradient(circle at 84% 16%,rgba(255,110,80,.25),transparent 40%);pointer-events:none}
+.ny-act-k{position:relative;font-size:9.5px;letter-spacing:2.6px;color:#FFD79A;font-weight:700}
+.ny-act-hero h2{position:relative;margin:7px 0 2px;font-family:'Songti SC','SimSun','Noto Serif SC',Georgia,serif;font-size:36px;letter-spacing:3px;color:#FFE9B8;font-weight:900}
+.ny-act-hero p{position:relative;margin:0 0 14px;font-size:12.5px;color:rgba(255,241,222,.8);letter-spacing:.5px}
+.ny-act-cd{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:8px 20px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,215,160,.2)}
+.ny-act-cd small{font-size:10.5px;color:rgba(255,232,205,.7)}
+.ny-act-cd b{font-size:22px;color:#FFE2A8;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.ny-act-sec h3{margin:0 0 8px;font-size:14px;color:var(--ink);letter-spacing:.5px}
+.ny-gifts{display:flex;flex-direction:column;gap:8px}
+.ny-gift{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:border-color .18s,background .18s,transform .12s}
+.ny-gift:active{transform:scale(.992)}
+.ny-gift.on{border-color:#E6A14B;background:linear-gradient(135deg,#FFF9EB,#FFF2DC);box-shadow:0 4px 16px rgba(230,161,75,.16)}
+.ny-gift.locked{cursor:default;opacity:.86}
+.ny-gift-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex:none;color:#fff}
+.ny-gift-ico.cash{background:linear-gradient(135deg,#F59E0B,#EA580C)}
+.ny-gift-ico.gems{background:linear-gradient(135deg,#6366F1,#0EA5E9)}
+.ny-gift-ico.vip{background:linear-gradient(135deg,#B91C1C,#7C2D12);font-family:Georgia,serif}
+.ny-gift-txt{flex:1;min-width:0}
+.ny-gift-txt b{display:block;font-size:13.5px;color:var(--ink);line-height:1.4}
+.ny-gift-txt small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.ny-gift-tag{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(200,16,46,.08);color:#A33;flex:none}
+.ny-gift-radio{width:20px;height:20px;border-radius:50%;border:1.5px solid #D9C9B2;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none}
+.ny-gift.on .ny-gift-radio{background:#E6A14B;border-color:#E6A14B}
+.ny-act-claim{margin-top:14px;text-align:center}
+.ny-claim-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:999px;border:none;background:#E7DED0;color:#9B8D7A;font-size:15px;font-weight:800;letter-spacing:.8px;font-family:inherit;cursor:not-allowed;transition:all .25s}
+.ny-claim-btn.is-hot{background:linear-gradient(135deg,#FFE39A,#FFB340 42%,#FF6A4A);color:#3A170A;cursor:pointer;box-shadow:0 10px 26px rgba(255,130,60,.42),0 0 0 3px rgba(255,215,140,.32);animation:nyPulse 1.7s infinite}
+.ny-claim-tip{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+.ny-result{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,#FFF9EB,#FFF3DE);border:1px solid #F1D6A8;text-align:left}
+.ny-result-ico{font-size:28px;flex:none}
+.ny-result-txt b{display:block;font-size:13.5px;color:var(--ink);line-height:1.5}
+.ny-result-txt small{display:block;font-size:11px;color:var(--ink2);line-height:1.6;margin-top:2px}
+.ny-result-txt code{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:800;color:#8A3A1B;background:rgba(255,255,255,.7);padding:1px 5px;border-radius:5px;letter-spacing:.5px}
+.ny-coupon-btns{display:inline-flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.ny-coupon-btns .btn{height:32px;font-size:12px;padding:0 12px}
+.ny-redeemed{color:#1E8A5A!important;font-weight:700}
+.ny-act-note{font-size:10.5px;color:var(--muted);line-height:1.8;text-align:center;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+.ny-act-error{text-align:center;padding:28px 12px;color:var(--ink2);font-size:13px;line-height:1.8}
+.ny-act-error .btn{margin:10px auto 0;display:flex}
+/* 元旦当天烟花 + 祝福语（所有用户） */
+#nyFwCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:9300;pointer-events:none}
+#nyGreet{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9301;pointer-events:none;display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:linear-gradient(135deg,rgba(38,20,20,.94),rgba(118,30,28,.94));color:#FFE9B8;font-size:12px;font-weight:700;letter-spacing:.6px;border:1px solid rgba(255,210,130,.45);box-shadow:0 8px 24px rgba(0,0,0,.28);white-space:nowrap;animation:nyGin .8s both}
+#nyGreet span{font-size:14px}
+@keyframes nyGin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+
+
+<style>
+/* ===== 登录页：高级感落地页（不显示管理端） ===== */
+body.lg-expanding{overflow:hidden!important}
+#loginView.lg-landing{display:block!important;background:#F5F1EA;min-height:100vh;overflow-x:hidden;padding:0}
+body.lg-landing-on #pwaTip,body.lg-landing-on #installTip,body.lg-landing-on .pwa-tip,body.lg-landing-on .pwa-banner,body.lg-expanding #pwaTip{display:none!important}
+#loginView.lg-landing > .login-top,#loginView.lg-landing > .login-main{display:none!important}
+#loginLanding{display:none}
+#loginView.lg-landing #loginLanding{display:block}
+#loginLanding{color:#1C1915;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;overflow:hidden}
+.ll-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 5.5vw;background:rgba(245,241,234,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(28,25,21,.08)}
+.ll-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#1C1915;flex:none}
+.ll-logo{width:32px;height:32px;border-radius:9px;object-fit:contain}
+.ll-brand span{display:flex;flex-direction:column;line-height:1.15}
+.ll-brand b{font-size:17px;letter-spacing:.3px;font-weight:800}
+.ll-brand small{font-size:9.5px;color:#857B6C;letter-spacing:1.6px;margin-top:2px}
+.ll-links{display:flex;align-items:center;gap:24px;font-size:12.5px;font-weight:600}
+.ll-links a{color:#4B4439;text-decoration:none;transition:color .18s}
+.ll-links a:hover{color:#C8102E}
+.ll-login-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;background:#1C1915;color:#FFF9EE;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.3px;padding:0 20px;height:38px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.ll-login-btn span{font-size:14px;transition:transform .2s}
+.ll-login-btn:hover{background:#C8102E;box-shadow:0 8px 22px rgba(200,16,46,.22)}
+.ll-login-btn:hover span{transform:translateX(3px)}
+.ll-big{height:48px;padding:0 28px;font-size:14px;background:linear-gradient(135deg,#D21C35,#A60F25)}
+.ll-big:hover{background:linear-gradient(135deg,#E02840,#B50F28);box-shadow:0 12px 28px rgba(200,16,46,.28)}
+.ll-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:3vw;padding:56px 6vw 42px;max-width:1320px;margin:0 auto}
+.ll-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:2.4px;color:#9B7B4F}
+.ll-eyebrow i{display:inline-block;width:22px;height:1px;background:#C8102E}
+.ll-eyebrow.dark{color:#9A7C58}.ll-eyebrow.light{color:#E9B773}.ll-eyebrow.light i{background:#E9B773}
+.ll-hero h1{font-family:'Songti SC','SimSun','Noto Serif SC',Georgia,serif;font-size:clamp(42px,5.1vw,74px);line-height:1.16;letter-spacing:-1px;font-weight:900;margin:16px 0 20px;color:#1A1714}
+.ll-hero h1 em{font-style:normal;color:#C8102E}
+.ll-lead{font-size:15px;line-height:1.95;color:#5A5146;max-width:470px;margin:0 0 26px}
+.ll-hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.ll-text-link{font-size:12.5px;font-weight:700;color:#2D2822;text-decoration:none;border-bottom:1px solid rgba(28,25,21,.28);padding-bottom:3px}
+.ll-text-link span{margin-left:4px;font-size:13px}
+.ll-trust{display:flex;flex-wrap:wrap;gap:7px}
+.ll-trust span{font-size:10.5px;color:#6D6355;padding:4px 10px;border:1px solid rgba(28,25,21,.12);border-radius:999px;background:rgba(255,255,255,.4)}
+.ll-hero-visual{position:relative}
+.ll-art{display:block;width:100%;height:auto}
+.ll-hero-visual .ll-art{filter:drop-shadow(0 28px 46px rgba(72,35,20,.16))}
+.ll-hero-visual::before{content:"";position:absolute;inset:8% -4% -8% 8%;z-index:-1;background:radial-gradient(circle at 60% 45%,rgba(244,172,105,.3),transparent 65%);filter:blur(20px)}
+.ll-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1200px;margin:8px auto 0;padding:0 4vw 18px}
+.ll-strip>div{padding:20px 26px;border-left:1px solid rgba(28,25,21,.1)}
+.ll-strip>div:first-child{border-left:none}
+.ll-strip b{display:block;font-size:16px;font-family:'Songti SC','SimSun',serif;letter-spacing:.5px;color:#211C17;margin-bottom:4px}
+.ll-strip small{display:block;font-size:11px;line-height:1.7;color:#7A7061}
+.ll-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:80px 6vw 86px;max-width:1260px;margin:0 auto}
+.ll-about-visual .ll-art{border-radius:28px;overflow:hidden}
+.ll-about-copy h2,.ll-sec-head h2,.ll-tech h2,.ll-cta h2{font-family:'Songti SC','SimSun','Noto Serif SC',Georgia,serif;font-weight:900;color:#1B1714;letter-spacing:-.5px;line-height:1.28;margin:14px 0 18px}
+.ll-about-copy h2{font-size:clamp(32px,3.6vw,46px)}
+.ll-about-copy p{font-size:13.5px;line-height:1.95;color:#5B5246;margin:0 0 12px;max-width:510px}
+.ll-about-points{display:flex;flex-direction:column;gap:14px;margin-top:25px}
+.ll-about-points>div{display:grid;grid-template-columns:30px 110px 1fr;align-items:baseline;gap:10px;border-top:1px solid rgba(28,25,21,.1);padding-top:12px}
+.ll-about-points span{font-size:10px;font-weight:800;color:#C8102E;letter-spacing:1px}
+.ll-about-points b{font-size:12.5px;color:#2B2520}
+.ll-about-points small{font-size:11px;line-height:1.7;color:#7C7262}
+.ll-features{padding:80px 5vw 86px;background:#EFEAE1;border-top:1px solid rgba(28,25,21,.06);border-bottom:1px solid rgba(28,25,21,.06)}
+.ll-sec-head{max-width:780px;margin:0 auto 36px;text-align:center}
+.ll-sec-head h2{font-size:clamp(30px,3.5vw,44px)}
+.ll-sec-head p{font-size:13px;line-height:1.9;color:#6A6053;margin:0}
+.ll-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:1140px;margin:0 auto}
+.ll-card{position:relative;padding:23px 22px 20px;background:rgba(255,253,248,.72);border:1px solid rgba(28,25,21,.09);border-radius:17px;transition:transform .22s,box-shadow .22s,background .22s;overflow:hidden}
+.ll-card:hover{transform:translateY(-4px);background:#FFFDF8;box-shadow:0 18px 40px rgba(70,45,20,.1)}
+.ll-fico{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#F3E6D4;color:#A24A24;margin-bottom:14px}
+.ll-fico svg{width:19px;height:19px}
+.ll-card h3{font-family:'Songti SC','SimSun',serif;font-size:19px;letter-spacing:.3px;margin:0 0 7px;color:#211B16}
+.ll-card p{font-size:11.5px;line-height:1.85;color:#6B6153;margin:0;max-width:280px}
+.ll-card>span{position:absolute;right:16px;top:15px;font-family:Georgia,serif;font-size:12px;font-weight:700;color:#C9BBA6;letter-spacing:1px}
+.ll-tech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:86px 6vw;max-width:1260px;margin:0 auto}
+.ll-tech-copy h2{font-size:clamp(32px,3.7vw,48px);color:#FFE9B8;margin:14px 0 18px}
+.ll-tech-copy p{font-size:13.5px;line-height:1.95;color:rgba(255,243,227,.74);margin:0 0 13px;max-width:500px}
+.ll-tech-art .ll-art{border-radius:24px;box-shadow:0 26px 60px rgba(9,15,17,.2)}
+.ll-tech-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.ll-github-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:#FFF4E2;color:#1A1714;font-size:12.5px;font-weight:800;text-decoration:none;transition:transform .2s,background .2s}
+.ll-github-btn:hover{background:#FFDDA1;transform:translateY(-1px)}
+.ll-github-btn span{font-size:13px}
+.ll-repo{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:rgba(255,233,200,.55);letter-spacing:.2px}
+.ll-tech{background:linear-gradient(135deg,#141317 0%,#1D1918 50%,#2B1C18 100%);max-width:none;padding-left:max(6vw,calc((100vw - 1140px)/2));padding-right:max(6vw,calc((100vw - 1140px)/2))}
+.ll-cta{text-align:center;padding:84px 5vw 78px;background:radial-gradient(ellipse at 50% 0%,#FFF6E7 0%,#F5F1EA 55%,#EEE8DD 100%)}
+.ll-cta h2{font-size:clamp(34px,4.2vw,54px);margin:14px 0 12px}
+.ll-cta p{font-size:13.5px;color:#6B6153;line-height:1.8;margin:0 0 24px}
+.ll-cta-btn{height:52px;padding:0 34px;font-size:15px}
+.ll-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:26px 6vw 34px;background:#ECE5DA;border-top:1px solid rgba(28,25,21,.08)}
+.ll-footer>div:first-child{display:flex;align-items:center;gap:9px}
+.ll-footer b{display:block;font-size:14px}.ll-footer small{display:block;font-size:9.5px;color:#857A69;letter-spacing:.4px;margin-top:2px}
+.ll-foot-links{display:flex;gap:18px;font-size:11px;font-weight:600}
+.ll-foot-links a{color:#4E463A;text-decoration:none}
+.ll-copy{flex-basis:100%;font-size:10px;color:#918676;letter-spacing:.2px;border-top:1px solid rgba(28,25,21,.08);padding-top:16px}
+.lg-back{border:none;background:none;color:#8A7E6E;font-size:12px;font-family:inherit;cursor:pointer;margin-left:auto;padding:6px 2px}
+.lg-back:hover{color:#C8102E}
+/* 登录按钮放大到全屏 */
+.lg-expand{position:fixed;z-index:12000;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#D21C35 0%,#B30E26 48%,#5B0D1A 100%);color:#FFF8EA;font-weight:800;letter-spacing:1px;overflow:hidden;box-shadow:0 18px 50px rgba(120,10,24,.35);transition:left 1.25s cubic-bezier(.65,0,.2,1),top 1.25s cubic-bezier(.65,0,.2,1),width 1.25s cubic-bezier(.65,0,.2,1),height 1.25s cubic-bezier(.65,0,.2,1),border-radius 1.25s cubic-bezier(.65,0,.2,1),font-size .85s ease,opacity .4s ease}
+.lg-expand::before{content:"";position:absolute;width:64vmax;height:64vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.35),transparent 62%);transform:translate(30%,-30%)}
+.lg-expand.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0!important;font-size:clamp(24px,3.4vw,38px)!important}
+.lg-expand.fade{opacity:0}
+@media(max-width:900px){
+  .ll-links{gap:16px;font-size:12px}
+  .ll-hero{grid-template-columns:1fr;gap:30px;padding:44px 5vw 34px}
+  .ll-hero-visual{max-width:560px;margin:0 auto;width:100%}
+  .ll-strip{grid-template-columns:1fr 1fr;padding:0 4vw 16px}
+  .ll-strip>div{border-left:none;border-top:1px solid rgba(28,25,21,.1);padding:16px 8px}
+  .ll-strip>div:nth-child(1),.ll-strip>div:nth-child(2){border-top:none}
+  .ll-about,.ll-tech{grid-template-columns:1fr;gap:34px;padding:56px 5vw}
+  .ll-about-visual{order:2;max-width:560px;margin:0 auto;width:100%}
+  .ll-about-copy{order:1}
+  .ll-cards{grid-template-columns:1fr 1fr}
+  .ll-features{padding:56px 4vw}
+  .ll-tech-art{max-width:560px;margin:0 auto;width:100%}
+}
+@media(max-width:620px){
+  .ll-nav{padding:12px 16px;gap:8px}
+  .ll-links{display:none}
+  .ll-nav-login{height:34px;padding:0 14px;font-size:11.5px}
+  .ll-logo{width:28px;height:28px}.ll-brand b{font-size:15px}.ll-brand small{font-size:8.5px;letter-spacing:1.2px}
+  .ll-hero{padding:30px 16px 26px;gap:22px}
+  .ll-hero h1{font-size:42px;margin:12px 0 14px}
+  .ll-lead{font-size:13px;line-height:1.85;margin-bottom:20px}
+  .ll-hero-actions{gap:14px;margin-bottom:20px}.ll-big{height:44px;padding:0 22px;font-size:13px}
+  .ll-hero-visual{padding:0 2px}
+  .ll-strip{padding:0 8px 10px}.ll-strip>div{padding:14px 10px}.ll-strip b{font-size:14px}.ll-strip small{font-size:10px}
+  .ll-about,.ll-tech{padding:44px 16px;gap:26px}
+  .ll-about-copy h2,.ll-tech-copy h2,.ll-sec-head h2{font-size:31px}
+  .ll-about-copy p,.ll-tech-copy p{font-size:12.5px;line-height:1.9}
+  .ll-about-points>div{grid-template-columns:24px 96px 1fr;gap:6px}.ll-about-points b{font-size:11.5px}.ll-about-points small{font-size:10.5px}
+  .ll-features{padding:42px 14px 46px}.ll-sec-head{margin-bottom:24px}
+  .ll-cards{grid-template-columns:1fr;gap:10px}.ll-card{padding:18px 18px 16px}.ll-card p{max-width:none}
+  .ll-tech{border-radius:0}
+  .ll-tech-actions{gap:10px;margin-top:18px}.ll-github-btn{height:40px;padding:0 16px;font-size:12px}.ll-repo{font-size:9.5px}
+  .ll-cta{padding:48px 16px 44px}.ll-cta h2{font-size:34px}.ll-cta p{font-size:12.5px}
+  .ll-footer{padding:22px 16px 28px;gap:14px}.ll-foot-links{gap:14px}
+  #nyGreet{font-size:11px;padding:6px 12px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .ll-hero,.ll-card{transition:none}
+}
+</style>
+
 </body>
 </html>
