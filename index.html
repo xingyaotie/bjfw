@@ -29557,7 +29557,7 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-31-3';
+  var WEB_BUILD = '2026-12-31-4';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
@@ -29832,6 +29832,42 @@ body.lg-login-on #pwaTip{display:none!important}
 @media(prefers-reduced-motion:reduce){
   #loginView:not(.lg-landing) #loginLanding{animation:none;filter:blur(8px) brightness(.68);transform:scale(1.045)}
   #loginView:not(.lg-landing) .login-main,#loginView:not(.lg-landing) .login-top{animation:none}
+}
+</style>
+
+
+<style>
+/* ===== 登录第二步（性能修正版）：介绍页作为静态背景，无模糊/滤镜动画；只对登录面板做轻量 transform/opacity 动画 ===== */
+#loginView:not(.lg-landing){display:block!important;position:relative!important;height:100vh!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(135deg,#1b1514,#4a211d)!important}
+#loginView:not(.lg-landing) #loginLanding{display:block!important;position:relative!important;inset:auto!important;height:100vh!important;min-height:0!important;overflow:hidden!important;pointer-events:none!important;z-index:0!important;opacity:1!important;filter:none!important;-webkit-filter:none!important;transform:none!important;animation:none!important}
+#loginView:not(.lg-landing) #loginLanding .ll-nav{display:none!important}
+#loginView:not(.lg-landing)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,8,.58) 0,rgba(10,8,8,0) 110px),linear-gradient(150deg,rgba(16,13,13,.62) 0%,rgba(48,22,19,.36) 50%,rgba(15,12,13,.66) 100%);animation:lgVeilIn2 .32s ease-out both;will-change:opacity}
+#loginView:not(.lg-landing) .login-top{position:absolute!important;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:18px 24px 8px!important;animation:lgTopIn2 .48s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+#loginView:not(.lg-landing) .login-top .school{color:#FFF6E7!important;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+#loginView:not(.lg-landing) .login-top .cls{color:rgba(255,240,220,.82)!important;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+#loginView:not(.lg-landing) .login-top .lg-back{color:#FFF1DC!important;border:1px solid rgba(255,235,205,.34)!important;border-radius:999px!important;padding:5px 12px!important;font-size:11.5px!important;margin-left:auto;background:rgba(28,20,18,.42)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#loginView:not(.lg-landing) .login-main{position:absolute!important;inset:0!important;z-index:3;display:flex!important;align-items:flex-start!important;justify-content:center!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding:74px 18px calc(34px + env(safe-area-inset-bottom,0px))!important;min-height:0!important;animation:lgPanelIn2 .6s cubic-bezier(.16,1,.3,1) both!important;will-change:transform,opacity}
+#loginView:not(.lg-landing) .login-stack{width:100%;max-width:392px;margin:auto}
+#loginView:not(.lg-landing) .login-card{width:100%;background:linear-gradient(165deg,rgba(255,252,247,.93) 0%,rgba(250,242,231,.86) 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:26px!important;padding:32px 28px 26px!important;box-shadow:0 26px 64px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.72)!important}
+#loginView:not(.lg-landing) .login-card h1{color:#2A1D18!important;font-family:'Songti SC','SimSun',Georgia,serif;font-size:27px;letter-spacing:2px;margin-bottom:5px}
+#loginView:not(.lg-landing) .login-card .sub{color:#8A7A68!important;font-size:12px;margin-bottom:22px;letter-spacing:.4px}
+#loginView:not(.lg-landing) .login-card .foot{color:#9D8D7B!important}
+#loginView:not(.lg-landing) .login-card .input{background:rgba(255,255,255,.74)!important;border-color:rgba(255,255,255,.92)!important}
+#loginView:not(.lg-landing) .login-card .btn.primary{background:linear-gradient(135deg,#D21C35,#A60F25)!important;box-shadow:0 10px 26px rgba(200,16,46,.3)}
+#loginView:not(.lg-landing) .login-card .float-label{color:#8A7A68!important}
+#loginView:not(.lg-landing) .marquee.on-dark{background:rgba(30,18,16,.7)!important;border:1px solid rgba(255,235,210,.16);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#loginView:not(.lg-landing) .status-banner:not(:empty){background:rgba(255,249,240,.9)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.55);border-radius:14px}
+@keyframes lgVeilIn2{from{opacity:0}to{opacity:1}}
+@keyframes lgPanelIn2{from{opacity:0;transform:translate3d(0,32px,0) scale(.98)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes lgTopIn2{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:620px){
+  #loginView:not(.lg-landing) .login-top{padding:14px 14px 6px!important}
+  #loginView:not(.lg-landing) .login-main{padding:62px 13px calc(28px + env(safe-area-inset-bottom,0px))!important}
+  #loginView:not(.lg-landing) .login-card{padding:26px 22px 22px!important;border-radius:22px!important}
+  #loginView:not(.lg-landing) .login-card h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginView:not(.lg-landing) .login-main,#loginView:not(.lg-landing) .login-top,#loginView:not(.lg-landing)::before{animation:none!important}
 }
 </style>
 
