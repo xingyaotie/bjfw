@@ -6798,6 +6798,19 @@ window.__supaReady = new Promise(function (resolve) {
     });
     return s;
   }
+  /* 富文本渲染钩子：features/editor.js 加载 DOMPurify 后接管；未加载/普通文本回退到原样转义 */
+  function xkyRichRender(text) {
+    if (window.XKY_RICH_RENDER) {
+      try { var h = window.XKY_RICH_RENDER(text); if (h !== null && h !== undefined) return h; } catch (e) {}
+    }
+    return esc(text);
+  }
+  function xkyPlain(text) {
+    if (window.XKY_RICH_PLAIN) {
+      try { var p = window.XKY_RICH_PLAIN(text); if (p !== null && p !== undefined) return p; } catch (e) {}
+    }
+    return String(text == null ? '' : text);
+  }
   /* ---------- 图文编辑：图片收成短占位，输入框里不再是几万个字母 ---------- */
   /* 数据里还是 ![说明](data:...) ，但编辑时显示〔图片1〕，同时下面出缩略图。
      这样手机上「全选删除」不用再跟几百 KB 的 base64 较劲，也不会看花眼。 */
@@ -9556,11 +9569,14 @@ function openModule(mod, name) {
         var hits = (r.items || []).filter(function (x) {
           return (String(x.body || '') + ' ' + String(x.author || '')).toLowerCase().indexOf(kwl) >= 0;
         }).slice(0, 12);
+        if (!hits.length && window.XKY_FUSE_SEARCH) {
+          try { hits = window.XKY_FUSE_SEARCH(r.items || [], kw, ['body', 'author'], 12); } catch (e) {}
+        }
         if (!hits.length) return searchScope === 'forum' ? '<div class="empty"><strong>论坛里没有</strong>换个词试试</div>' : '';
         return '<div class="app-search-sec">论坛里的帖子</div>' +
           hits.map(function (x) {
             return '<button type="button" class="me-row" data-goforum="' + esc(x.id) + '">' +
-              '<span class="mi">›</span><span style="flex:1">' + esc(String(x.body || '').slice(0, 40)) +
+              '<span class="mi">›</span><span style="flex:1">' + esc(xkyPlain(String(x.body || '')).slice(0, 40)) +
               '<span class="ms" style="display:block">' + esc(x.author || '') + ' · ' + esc(x.created_at || '') + '</span></span></button>';
           }).join('');
       }, function () { return ''; });
@@ -9573,12 +9589,15 @@ function openModule(mod, name) {
           return (String(x.title || '') + ' ' + String(x.sub || '') + ' ' + String(x.content || ''))
             .toLowerCase().indexOf(kwl) >= 0;
         }).slice(0, 12);
+        if (!hits.length && window.XKY_FUSE_SEARCH) {
+          try { hits = window.XKY_FUSE_SEARCH(r.items || [], kw, ['title', 'sub', 'content'], 12); } catch (e) {}
+        }
         if (!hits.length) return searchScope === 'news' ? '<div class="empty"><strong>热点里没有</strong>换个词试试</div>' : '';
         return '<div class="app-search-sec">热点里的公告</div>' +
           hits.map(function (x) {
             return '<button type="button" class="me-row" data-gonews="1">' +
               '<span class="mi">›</span><span style="flex:1">' + esc(x.title) +
-              '<span class="ms" style="display:block">' + esc(x.sub || String(x.content || '').slice(0, 30)) + '</span></span></button>';
+              '<span class="ms" style="display:block">' + esc(x.sub || xkyPlain(String(x.content || '')).slice(0, 30)) + '</span></span></button>';
           }).join('');
       }, function () { return ''; });
     }
@@ -11086,6 +11105,13 @@ function openModule(mod, name) {
         moreBtn(LINE_ICON.hw, '参考答案', '作业讲解和参考答案', 'hwlib') +
         moreBtn(LINE_ICON.apps || LINE_ICON.update || LINE_ICON.ver, '其他 xkyctp 软件', '我做的其他软件，按类型购买下载', 'apps') +
         moreBtn(LINE_ICON.ver, '版本信息', '版本号、更新日志、赞赏', 'ver') +
+        '<button class="cube-opt" type="button" id="moreDashboardBtn" style="margin-bottom:12px">' +
+          '<span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 16V10M11.5 16V5.5M16.5 16v-8"/></svg></span>' +
+          '<span><b>数据看板</b><small>成绩趋势 · 账本收支 · 借阅统计</small></span><span class="arrow">›</span></button>' +
+        ((S.me && (S.me.role === 'admin' || S.me.role === 'staff')) ?
+          '<button class="cube-opt" type="button" id="moreVisitBtn" style="margin-bottom:12px">' +
+          '<span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.6-6.4 9.5-6.4S21.5 12 21.5 12s-3.6 6.4-9.5 6.4S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span>' +
+          '<span><b>访问统计</b><small>看看哪些功能真的有人用</small></span><span class="arrow">›</span></button>' : '') +
 
         '<div style="display:flex;align-items:center;gap:10px;margin:20px 0 14px">' +
           '<div style="flex:1;height:1px;background:var(--line)"></div>' +
@@ -11288,6 +11314,13 @@ function openModule(mod, name) {
       // 两个字以上的词做一次包含判断，容忍语序不同
       if (k.length >= 2 && hay.indexOf(k.slice(0, 2)) >= 0) hits.push(f);
     });
+    /* Fuse.js 模糊匹配：错别字 / 漏字也能命中（features/tools.js 提供） */
+    if (window.XKY_FUSE_MATCH) {
+      try {
+        var fz = window.XKY_FUSE_MATCH(k, hits) || [];
+        fz.forEach(function (f) { if (hits.indexOf(f) < 0) hits.push(f); });
+      } catch (e) {}
+    }
     return hits;
   }
 
@@ -11555,6 +11588,9 @@ function openModule(mod, name) {
 
   /* 正文里有视频链接：链接从文字里摘掉，换成一整张卡片 */
   function fbBodyHtml(text) {
+    if (window.XKY_RICH_RENDER) {
+      try { var rh = window.XKY_RICH_RENDER(text); if (rh !== null && rh !== undefined) return '<div class="fb-body xky-rich-body">' + rh + '</div>'; } catch (e) {}
+    }
     var s = String(text == null ? '' : text);
     var v = videoLinkOf(s);
     if (!v) return '<div class="fb-body">' + esc(s) + '</div>';
@@ -13688,10 +13724,10 @@ function openModule(mod, name) {
     $('modBody').innerHTML =
       '<div style="max-width:640px;margin:0 auto">' +
         quoteHtml +
-        '<label class="field"><span>内容（最多 200 字）</span>' +
-          '<textarea class="textarea" id="composeBody" rows="7" maxlength="200"' +
+        '<label class="field"><span>内容（富文本 / Markdown，支持公式、表格、代码）</span>' +
+          '<textarea class="textarea" id="composeBody" rows="7" maxlength="5000"' +
             ' placeholder="说点什么\u2026">' + esc(st.body) + '</textarea>' +
-          '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 200</span>' +
+          '<span class="hint" id="composeCount" style="font-size:12px">' + st.body.length + ' / 5000</span>' +
           '<div class="hint" style="font-size:12px;margin-top:6px">想发视频：把 B 站 / 视频号 / 抖音的链接粘进内容里，会自动变成一张视频卡片</div>' +
           '<div id="composeVid"></div></label>' +
         '<div class="field"><span>发到哪个区</span>' +
@@ -13730,7 +13766,7 @@ function openModule(mod, name) {
     ta.addEventListener('input', function () {
       composeState.body = ta.value;
       var c = $('composeCount');
-      if (c) c.textContent = ta.value.length + ' / 200';
+      if (c) c.textContent = ta.value.length + ' / 5000';
       paintComposeVid();
       clearTimeout(draftTimer);
       draftTimer = setTimeout(saveDraft, 600);
@@ -14181,7 +14217,7 @@ function openModule(mod, name) {
           ? items.map(function (x) {
               return '<div class="fb-reply"><b data-uid="' + esc(x.user_id || '') + '" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted">' + esc(x.author) +
                 (planOfUser(x.user_id) ? ' · ' + planOfUser(x.user_id) : '') + '</b>' +
-                statusTag(x.author_banned, x.author_banned_forever, x.author_muted, x.author_muted_forever) + ' ' + esc(x.body) +
+                statusTag(x.author_banned, x.author_banned_forever, x.author_muted, x.author_muted_forever) + ' ' + xkyRichRender(x.body) +
                 '<div style="font-size:11px;color:var(--muted);margin-top:3px">' + esc(x.created_at) +
                   (x.user_id && S.me && x.user_id === S.me.id ? '' :
                     ' <button type="button" class="link" data-report-reply="' + esc(x.id) + '"' +
@@ -14442,7 +14478,7 @@ function openModule(mod, name) {
         (x.allow_reply ? '' : '<span class="badge gray" style="height:18px;font-size:11px">已关回复</span>') +
         '<span class="time">' + fmt(x.created_at) + '</span>' +
       '</div>' +
-      '<div class="fb-body">' + esc(x.body) + '</div>' +
+      '<div class="fb-body">' + xkyRichRender(x.body) + '</div>' +
       (x.reply_count ? '<div style="margin-top:6px;font-size:12px;color:var(--muted)">' + x.reply_count + ' 条回复</div>' : '') +
     '</div>';
   }
@@ -15007,7 +15043,7 @@ function openModule(mod, name) {
             '<h4>' + esc(fmtAbs(h.created_at)) + '</h4>' +
             '<span class="time">' + fmt(h.created_at) + '</span>' +
           '</div>' +
-          '<p>' + esc(h.content) + '</p>' +
+          '<div class="xky-rich-slot">' + xkyRichRender(h.content) + '</div>' +
           '<div style="margin-top:6px">' +
             '<button type="button" class="copy-ico" data-hwcopy="' + i + '" aria-label="复制作业" title="复制作业">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
@@ -15025,7 +15061,7 @@ function openModule(mod, name) {
         if (!h) return;
         var d = new Date(String(h.created_at || '').replace(' ', 'T'));
         var ds = isNaN(d) ? '' : (d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
-        var text = 'xkyctp班级平台·作业·' + ds + '·' + String(h.content || '').trim();
+        var text = 'xkyctp班级平台·作业·' + ds + '·' + xkyPlain(String(h.content || '')).trim();
         copyText(text, '已复制');
       });
     }, function (e) {
@@ -15037,7 +15073,7 @@ function openModule(mod, name) {
   function newsSubText(n) {
     var sb = String(n.sub || '').trim();
     if (sb) return sb;
-    var first = String(n.content || '').split(/\r?\n/)[0].trim();
+    var first = xkyPlain(String(n.content || '')).split(/\r?\n/)[0].trim();
     return first;
   }
 
@@ -15069,7 +15105,7 @@ function openModule(mod, name) {
         var data = items.filter(function (x) { return x.id === it.dataset.news; })[0];
         if (!data) return;
         modal(esc(data.title),
-          '<div class="rich">' + esc(data.content) + '</div>' +
+          '<div class="rich">' + xkyRichRender(data.content) + '</div>' +
           '<p class="hint" style="margin-top:12px">' + fmtAbs(data.created_at) + ' · ' + esc(data.author || '') + '</p>',
           '<button class="btn ghost" type="button" data-close>关闭</button>', 520, { popup: true });
       });
@@ -16139,7 +16175,7 @@ function openModule(mod, name) {
         return '<div class="news-item" data-id="' + esc(h.id) + '">' +
           '<div class="hd"><h4>' + esc(fmtAbs(h.created_at)) + '</h4>' +
             '<span class="time">' + fmt(h.created_at) + '</span></div>' +
-          '<p>' + esc(h.content) + '</p>' +
+          '<div class="xky-rich-slot">' + xkyRichRender(h.content) + '</div>' +
           '<div class="ops"><button class="link danger" type="button" data-sthwdel="' + esc(h.id) + '">删除这条作业</button></div>' +
         '</div>';
       }).join('') : '<div class="empty"><strong>还没有作业</strong>在上面写一条发出去</div>';
@@ -16157,6 +16193,7 @@ function openModule(mod, name) {
     api('api_admin_save_homework', { p_token: S.token, p_content: v }).then(function () {
       busy(btn, false);
       el.value = '';
+      try { if (window.XKY_EDITOR_CLEAR) window.XKY_EDITOR_CLEAR(el); } catch (e) {}
       toast('作业已发布', 'ok');
       stLoadHw();
     }, function (e) { busy(btn, false); toast(e.message, 'err', 3600); });
@@ -17051,7 +17088,7 @@ function openModule(mod, name) {
           esc(mail.created_by || '管理员') + ' · ' + fmtAbs(mail.created_at) + '</div>' +
         '<div class="rich">' + esc(mail.body) + '</div>' +
         (reps.length ? '<div class="fb-replies">' + reps.map(function (x) {
-          return '<div class="fb-reply"><b>' + esc(x.name) + '</b>' + esc(x.body) +
+          return '<div class="fb-reply"><b>' + esc(x.name) + '</b>' + xkyRichRender(x.body) +
             '<div style="font-size:11px;color:var(--muted);margin-top:3px">' + fmt(x.created_at) + '</div></div>';
         }).join('') + '</div>' : '') +
         (mail.allow_reply
@@ -17180,7 +17217,7 @@ function openModule(mod, name) {
           '<h4>' + esc(n.title) + '</h4><span class="time">' + fmt(n.created_at) + '</span></div>' +
         (sub ? '<p style="color:var(--muted);font-size:13px">' + esc(sub) + '</p>' : '') +
         '<div data-nbody="' + esc(n.id) + '" hidden style="margin-top:8px">' +
-          '<p>' + esc(n.content) + '</p></div>' +
+          '<div class="xky-rich-slot">' + xkyRichRender(n.content) + '</div></div>' +
         '<div class="ops"><button class="link" data-act="edit" type="button">编辑</button>' +
           '<button class="link danger" data-act="del" type="button">删除</button></div>' +
       '</div>';
@@ -17285,7 +17322,7 @@ function openModule(mod, name) {
       return '<div class="news-item" data-id="' + esc(h.id) + '">' +
         '<div class="hd"><h4>' + esc(fmtAbs(h.created_at)) + '</h4>' +
           '<span class="time">' + fmt(h.created_at) + '</span></div>' +
-        '<p>' + esc(h.content) + '</p>' +
+        '<div class="xky-rich-slot">' + xkyRichRender(h.content) + '</div>' +
         '<div class="ops"><button class="link danger" data-hw="del" type="button">删除这条作业</button></div>' +
       '</div>';
     }).join('');
@@ -26975,6 +27012,23 @@ function openModule(mod, name) {
   else { bind(); boot(); }
   setTimeout(function () { try { nyFestivalCheck(); setInterval(nyFestivalCheck, 30000); } catch (e) {} }, 500);
 
+  /* ---------- XKY feature bridge: 外部 feature 脚本访问主 IIFE 内能力 ---------- */
+  window.XKY = {
+    get S() { return S; }, get currentMod() { return currentMod; }, get APP_TAB() { return APP_TAB; },
+    get IS_APP() { return IS_APP; }, get TAB_UI() { return TAB_UI; }, get PAGE_FEATURES() { return PAGE_FEATURES; },
+    get GRADE_EXAMS() { return (typeof GRADE_EXAMS !== 'undefined') ? GRADE_EXAMS : []; },
+    get GRADE_SUBJECTS() { return (typeof GRADE_SUBJECTS !== 'undefined') ? GRADE_SUBJECTS : []; },
+    get gradeState() { return (typeof gradeState !== 'undefined') ? gradeState : null; },
+    get ledgerState() { return (typeof ledgerState !== 'undefined') ? ledgerState : null; },
+    $: $, esc: esc, fmt: fmt, api: api, modal: modal, closeModal: closeModal, toast: toast, busy: busy,
+    moreBtn: moreBtn, openModule: openModule, renderModule: renderModule, renderMore: renderMore,
+    syncAppChrome: syncAppChrome, openGradesPage: openGradesPage, saveSession: saveSession,
+    uploadToStorage: uploadToStorage, uploadAvatarFile: uploadAvatarFile, storageErrText: storageErrText,
+    bkCoverThumbHtml: (typeof bkCoverThumbHtml === 'function' ? bkCoverThumbHtml : null),
+    openImageViewer: openImageViewer, refreshSearch: function () { try { if (currentMod === 'search') renderSearchPage(); } catch (e) {} }
+  };
+
+
   /* ============================================================
    * 借阅书城 v2（多商家 / 条形码 / 可借·已借出 / 商家中心）
    * 账号 / 主题 / 底栏全部并入班级平台。
@@ -27225,10 +27279,15 @@ function openModule(mod, name) {
   }
   function bkFiltered() {
     var q = String(bkState.q || '').trim().toLowerCase();
-    return (bkState.items || []).filter(function (b) {
-      if (!q) return true;
+    var all = bkState.items || [];
+    if (!q) return all;
+    var hits = all.filter(function (b) {
       return (String(b.title || '') + ' ' + String(b.author || '') + ' ' + String(b.intro || '') + ' ' + String(b.shop_name || '') + ' ' + String(b.seller_display || b.seller_username || '')).toLowerCase().indexOf(q) >= 0;
     });
+    if (!hits.length && window.XKY_FUSE_SEARCH) {
+      try { hits = window.XKY_FUSE_SEARCH(all, bkState.q.trim(), ['title', 'author', 'intro', 'shop_name', 'seller_display', 'seller_username'], 24); } catch (e) {}
+    }
+    return hits;
   }
   function bkBookCard(b) {
     var cover = b.cover_url
@@ -29557,7 +29616,7 @@ function openModule(mod, name) {
    页面可以先用缓存秒开；这里实时对比 app_version.json 的 webBuild，
    只要服务器发布了新页面，就自动带缓存清除参数刷新一次，不用用户清缓存或退出重进。 */
 (function () {
-  var WEB_BUILD = '2026-12-31-5';
+  var WEB_BUILD = '2026-12-31-6';
   window.__XKYCTP_WEB_BUILD = WEB_BUILD;
   var checking = false;
   function isAppQuery() { return /[?&]app=1(?:&|$)/.test(String(location.search || '')); }
@@ -29876,5 +29935,34 @@ body.lg-login-on #pwaTip{display:none!important}
 /* 登录成功后必须真正隐藏登录页（覆盖 :not(.lg-landing) 的 display:block!important） */
 #loginView[hidden]{display:none!important}
 </style>
+
+<script>
+(function () {
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  window.XKY_ASSET_BASE = local ? './' : 'https://drytploqlsnszyvsvlgd.supabase.co/storage/v1/object/public/site/';
+  window.XKY_VENDOR_BASE = window.XKY_ASSET_BASE + 'vendor/';
+  var featureVersion = '2026-12-31-6';
+  var list = ['features/visual.js', 'features/analytics.js', 'features/dashboard.js', 'features/tools.js', 'features/editor.js'];
+  list.forEach(function (p) {
+    var s = document.createElement('script');
+    s.src = window.XKY_ASSET_BASE + p + '?v=' + featureVersion;
+    s.async = false;
+    s.onerror = function () { try { console.warn('feature load failed', p); } catch (e) {} };
+    document.body.appendChild(s);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#moreDashboardBtn,#moreVisitBtn') : null;
+    if (!b) return;
+    e.preventDefault();
+    if (b.id === 'moreDashboardBtn') {
+      if (window.XKY_DASHBOARD && window.XKY_DASHBOARD.open) window.XKY_DASHBOARD.open();
+      else { var X = window.XKY; if (X && X.toast) X.toast('数据看板正在加载，请稍后再点一次', 'err', 2000); }
+    } else if (b.id === 'moreVisitBtn') {
+      if (window.XKY_ANALYTICS && window.XKY_ANALYTICS.openStats) window.XKY_ANALYTICS.openStats();
+      else { var X2 = window.XKY; if (X2 && X2.toast) X2.toast('访问统计正在加载，请稍后再点一次', 'err', 2000); }
+    }
+  });
+})();
+</script>
 </body>
 </html>
